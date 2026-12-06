@@ -1,0 +1,33 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","style":{"spacing":{"margin":{"top":"0"},"padding":{"bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull" style="margin-top:0;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"style":{"spacing":{"padding":{"top":"96px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group" style="padding-top:96px;padding-bottom:48px"><!-- wp:query-title {"type":"archive","showPrefix":false} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
+<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"48px 24px"}},"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|border-strong","width":"1px"}},"spacing":{"padding":{"top":"24px"},"blockGap":"12px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="border-top-color:var(--wp--preset--color--border-strong);border-top-width:1px;padding-top:24px"><!-- wp:post-date {"className":"is-style-eyebrow","textColor":"horizon-blue-700"} /-->
+
+<!-- wp:post-title {"isLink":true,"level":3,"style":{"typography":{"fontSize":"22px","lineHeight":"1.35"},"elements":{"link":{"color":{"text":"var:preset|color|charcoal"}}}}} /-->
+
+<!-- wp:post-excerpt {"excerptLength":24,"fontSize":"body"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"style":{"spacing":{"margin":{"top":"64px"}}},"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Nothing here yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

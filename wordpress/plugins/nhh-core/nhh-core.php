@@ -1,0 +1,37 @@
+<?php
+/**
+ * Plugin Name:       NHH Core
+ * Description:       Site functionality for Next Horizon Homes: projects, home plans and ADUs, their fields and filters, project blocks, search-engine guard and structured data. Content lives here so it survives any theme change.
+ * Version:           0.1.0
+ * Requires at least: 6.6
+ * Requires PHP:      8.1
+ * Author:            Next Horizon Homes
+ * Text Domain:       nhh-core
+ *
+ * @package NHH_Core
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'NHH_CORE_VERSION', '0.1.0' );
+define( 'NHH_CORE_DIR', plugin_dir_path( __FILE__ ) );
+define( 'NHH_CORE_URL', plugin_dir_url( __FILE__ ) );
+
+require_once NHH_CORE_DIR . 'includes/post-types.php';
+require_once NHH_CORE_DIR . 'includes/fields.php';
+require_once NHH_CORE_DIR . 'includes/helpers.php';
+require_once NHH_CORE_DIR . 'includes/filters.php';
+require_once NHH_CORE_DIR . 'includes/blocks.php';
+require_once NHH_CORE_DIR . 'includes/environment.php';
+require_once NHH_CORE_DIR . 'includes/schema.php';
+
+register_activation_hook(
+	__FILE__,
+	static function () {
+		nhh_register_content_types();
+		nhh_seed_terms();
+		flush_rewrite_rules();
+	}
+);
+
+register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
