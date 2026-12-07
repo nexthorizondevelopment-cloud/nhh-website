@@ -291,6 +291,23 @@ add_action(
 );
 
 /**
+ * One-time setup (0.5.2): Process, About Us, Our Team and Warranty at their current addresses.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_about_done' ) ) {
+			return;
+		}
+		nhh_ensure_page( 'process', __( 'Process', 'nhh-core' ), 'nhh/process' );
+		nhh_ensure_page( 'about-us', __( 'About Us', 'nhh-core' ), 'nhh/about-us' );
+		nhh_ensure_page( 'our-team', __( 'Our Team', 'nhh-core' ), 'nhh/our-team' );
+		nhh_ensure_page( 'warranty', __( 'Warranty', 'nhh-core' ), 'nhh/warranty' );
+		update_option( 'nhh_about_done', 1, false );
+	}
+);
+
+/**
  * Add one image to the media library (or reuse it) and return its ID.
  */
 function nhh_import_plan_image( string $path, int $post_id, string $number, string $label, string $name = '' ): int {

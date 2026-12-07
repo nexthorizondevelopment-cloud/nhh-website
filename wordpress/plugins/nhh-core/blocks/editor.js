@@ -185,6 +185,8 @@
 		[ 'nhh/plan-video', __( 'Plan video tour', 'nhh-core' ), 'video-alt3' ],
 		[ 'nhh/plan-floor-plans', __( 'Floor plans', 'nhh-core' ), 'layout' ],
 		[ 'nhh/plan-credit', __( 'Plan designer credit', 'nhh-core' ), 'info' ],
+		[ 'nhh/team', __( 'Team', 'nhh-core' ), 'groups' ],
+		[ 'nhh/remote-image', __( 'Photo from the current site', 'nhh-core' ), 'format-image' ],
 	];
 	simple.forEach( ( [ name, title, icon ] ) =>
 		registerBlockType( name, {
@@ -196,6 +198,8 @@
 					? { withType: { type: 'boolean', default: true } }
 					: name === 'nhh/inquiry-form'
 					? { formId: { type: 'integer', default: 1 } }
+					: name === 'nhh/remote-image'
+					? { url: { type: 'string', default: '' }, alt: { type: 'string', default: '' }, ratio: { type: 'string', default: '' }, width: { type: 'string', default: '' } }
 					: {},
 			edit: preview( name ),
 		} )
