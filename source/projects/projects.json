@@ -1,0 +1,266 @@
+[
+ {
+  "slug": "nc-27",
+  "title": "NC-27",
+  "type": "custom-home",
+  "location": "Iron Station",
+  "staged": true,
+  "featured": true,
+  "summary": "A custom Iron Station home built around the kitchen and living room",
+  "story": [
+   "We built this custom Iron Station home around a kitchen with a generous pantry and a living room with a fireplace. The floor plan was tailored to give the bedrooms and closets more room."
+  ],
+  "images": [
+   {
+    "file": "01.jpg",
+    "alt": "Front of a white board-and-batten custom farmhouse with a covered front porch"
+   },
+   {
+    "file": "02.jpg",
+    "alt": "Living room with a fireplace, built-in shelving and exposed wood beams"
+   },
+   {
+    "file": "03.jpg",
+    "alt": "Kitchen with a dark island, white cabinetry and exposed wood beams"
+   },
+   {
+    "file": "04.jpg",
+    "alt": "Open kitchen and living area under exposed wood beams"
+   },
+   {
+    "file": "05.jpg",
+    "alt": "Farmhouse sink with white shaker cabinets and subway tile"
+   },
+   {
+    "file": "06.jpg",
+    "alt": "Bedroom with a ceiling fan and two windows"
+   },
+   {
+    "file": "07.jpg",
+    "alt": "Bathroom with a tiled walk-in shower and a double vanity"
+   }
+  ]
+ },
+ {
+  "slug": "water-edge",
+  "title": "Water Edge",
+  "type": "custom-home",
+  "location": "Sherrills Ford",
+  "staged": false,
+  "featured": true,
+  "summary": "A custom Lake Norman home with a finished lower level",
+  "story": [
+   "We built this custom Lake Norman home on Wateredge Drive in Sherrills Ford. The main house includes a finished lower level that adds living space beyond the main floor."
+  ],
+  "images": [
+   {
+    "file": "01.jpg",
+    "alt": "Dark green custom lake home with a three-car garage and Lake Norman beyond"
+   },
+   {
+    "file": "02.jpg",
+    "alt": "Custom lake home with board-and-batten siding and a metal-roofed porch"
+   },
+   {
+    "file": "03.jpg",
+    "alt": "Living room with a dark accent wall and a ceiling fan"
+   },
+   {
+    "file": "04.jpg",
+    "alt": "Living room with lake views through corner windows"
+   },
+   {
+    "file": "05.jpg",
+    "alt": "Kitchen with sage green cabinets and a wood island"
+   },
+   {
+    "file": "06.jpg",
+    "alt": "Kitchen island with pendant lights and built-in ovens"
+   },
+   {
+    "file": "07.jpg",
+    "alt": "Open living space with a black stair railing and a beamed ceiling"
+   },
+   {
+    "file": "08.jpg",
+    "alt": "Bedroom with a vaulted ceiling and double closet doors"
+   },
+   {
+    "file": "09.jpg",
+    "alt": "Bathroom with a freestanding tub and a black-framed window"
+   }
+  ]
+ },
+ {
+  "slug": "whitewash-trail",
+  "title": "Whitewash Trail",
+  "type": "custom-home",
+  "location": "Sherrills Ford",
+  "staged": false,
+  "featured": true,
+  "summary": "A custom home built for multigenerational living",
+  "story": [
+   "We built this custom home for multigenerational living, with a separate in-law suite and its own kitchenette. A stone fireplace and a dedicated sewing room with built-in cabinetry reflect how the homeowners use the space."
+  ],
+  "images": [
+   {
+    "file": "01.jpg",
+    "alt": "White board-and-batten custom home with a two-car garage and a covered front porch"
+   },
+   {
+    "file": "02.jpg",
+    "alt": "Stone fireplace with a blue surround and built-in shelving"
+   },
+   {
+    "file": "03.jpg",
+    "alt": "White kitchen with a navy island and pendant lights"
+   },
+   {
+    "file": "04.jpg",
+    "alt": "Kitchen with a navy island, stainless appliances and white cabinetry"
+   },
+   {
+    "file": "05.jpg",
+    "alt": "Walk-in pantry with floor-to-ceiling shelving"
+   },
+   {
+    "file": "06.jpg",
+    "alt": "In-law suite kitchenette with white cabinets and a refrigerator"
+   },
+   {
+    "file": "07.jpg",
+    "alt": "Room with dark built-in cabinetry, a sink and a counter"
+   },
+   {
+    "file": "08.jpg",
+    "alt": "Screened porch with a stained wood ceiling and ceiling fans"
+   },
+   {
+    "file": "09.jpg",
+    "alt": "Bathroom with a freestanding tub and a tiled shower"
+   }
+  ]
+ },
+ {
+  "slug": "lakeview-shores",
+  "title": "Lakeview Shores",
+  "type": "renovation",
+  "location": "Mooresville",
+  "staged": false,
+  "featured": true,
+  "summary": "An interior renovation with a new kitchen, flooring and powder room",
+  "story": [
+   "We renovated the interior of this Mooresville home, updating the kitchen with new cabinetry and quartz countertops. The work also included new flooring and updates to the powder room."
+  ],
+  "images": [
+   {
+    "file": "01.jpg",
+    "alt": "Two-story great room with arched windows and a horizontal-rail staircase"
+   },
+   {
+    "file": "02.jpg",
+    "alt": "Kitchen with a black island, white quartz countertops and globe pendants"
+   },
+   {
+    "file": "03.jpg",
+    "alt": "Kitchen island with seating and white cabinetry"
+   },
+   {
+    "file": "04.jpg",
+    "alt": "Kitchen range with a black hood and white cabinets"
+   },
+   {
+    "file": "05.jpg",
+    "alt": "Living room with arched windows and a black fireplace wall"
+   },
+   {
+    "file": "06.jpg",
+    "alt": "Dining room with navy walls, wainscoting and arched windows"
+   },
+   {
+    "file": "07.jpg",
+    "alt": "Powder room with a black vanity and brass fixtures"
+   }
+  ]
+ },
+ {
+  "slug": "waterford",
+  "title": "Waterford",
+  "type": "renovation",
+  "location": "Stanley",
+  "staged": false,
+  "featured": true,
+  "summary": "A renovated kitchen and two bathrooms, with skylights and new flooring",
+  "story": [
+   "We renovated the kitchen and two bathrooms in this Waterford Drive home. The project also included interior framing changes, skylights, and new finish flooring."
+  ],
+  "images": [
+   {
+    "file": "01.jpg",
+    "alt": "White farmhouse with a long front porch on a wide lawn"
+   },
+   {
+    "file": "02.jpg",
+    "alt": "Open kitchen and living area with a skylight and two islands"
+   },
+   {
+    "file": "03.jpg",
+    "alt": "Kitchen with a brass-trimmed range hood and double wall ovens"
+   },
+   {
+    "file": "04.jpg",
+    "alt": "Kitchen with a sage island and pendant lights"
+   },
+   {
+    "file": "05.jpg",
+    "alt": "Beverage bar with wine fridges and gray-blue cabinets"
+   },
+   {
+    "file": "06.jpg",
+    "alt": "Living room with a skylight, a fireplace and French doors"
+   },
+   {
+    "file": "07.jpg",
+    "alt": "Powder room with botanical wallpaper and a brass mirror"
+   },
+   {
+    "file": "08.jpg",
+    "alt": "Walk-in shower with patterned tile and multiple shower heads"
+   },
+   {
+    "file": "09.jpg",
+    "alt": "Glass shower with large gray tile and patterned floor tile"
+   }
+  ]
+ },
+ {
+  "slug": "cider-mill",
+  "title": "Cider Mill",
+  "type": "renovation",
+  "location": "Mooresville",
+  "staged": false,
+  "featured": true,
+  "summary": "An upstairs bathroom update with new tile",
+  "story": [
+   "We updated the upstairs bathroom in this Mooresville home, including new tile around the tub and shower."
+  ],
+  "images": [
+   {
+    "file": "01.jpg",
+    "alt": "Bathroom with a long vanity, lit mirrors and a glass shower"
+   },
+   {
+    "file": "02.jpg",
+    "alt": "Tiled shower with a brass handheld shower head and a niche"
+   },
+   {
+    "file": "03.jpg",
+    "alt": "Glass shower with brass fixtures and white tile"
+   },
+   {
+    "file": "04.jpg",
+    "alt": "Built-in linen shelves beside a patterned tile shower"
+   }
+  ]
+ }
+]

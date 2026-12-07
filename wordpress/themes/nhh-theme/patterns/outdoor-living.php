@@ -10,14 +10,10 @@
 
 // Photo slots: file in assets/images/outdoor/ => alt text, caption. Missing files are skipped.
 $nhh_outdoor_photos = array(
-	'lake-deck.webp'          => array( 'Wide lakeside deck with cable railings and patio seating overlooking the water', 'Lakeside deck, Wateredge Drive renovation in Sherrills Ford' ),
-	'lake-deck-sunroom.webp'  => array( 'Lake house with a sunroom and a long deck above a covered lower patio', 'Sunroom and deck, Wateredge Drive renovation in Sherrills Ford' ),
-	'covered-patio.webp'      => array( 'Covered patio under the deck with sliding doors to the lower level', 'Covered patio, Wateredge Drive renovation in Sherrills Ford' ),
-	'covered-porch.webp'      => array( 'Long covered front porch with cedar posts, white board-and-batten siding and black railings', 'Covered porch, Waterford Drive renovation in Stanley' ),
-	'covered-porch-rear.webp' => array( 'Covered back porch with cedar posts and a ceiling fan overlooking a landscaped yard', 'Covered back porch, Waterford Drive renovation in Stanley' ),
-	'covered-porch-lake.webp' => array( 'Covered porch with a stained tongue-and-groove ceiling and a view of Lake Norman', 'Covered porch, Lakeview Shores Loop exterior renovation' ),
-	'screened-porch.webp'     => array( 'Large screened porch with black framing on a new custom home in the woods', 'Screened porch on a custom home' ),
-	'sunroom.webp'            => array( 'Covered patio enclosed as a sunroom with floor-to-ceiling windows', 'Covered patio converted to a sunroom' ),
+	'sunroom.webp'            => array( 'Sunroom with a stained wood ceiling, ceiling fans and walls of windows facing the lake', 'Sunroom, Wateredge Drive renovation in Sherrills Ford' ),
+	'sunroom-lake.webp'       => array( 'Sunroom interior with lake views through floor-to-ceiling windows', 'Sunroom, Wateredge Drive renovation in Sherrills Ford' ),
+	'lake-deck-sunroom.webp'  => array( 'Lake house with a new sunroom and a finished addition below it', 'Sunroom and the addition below it, Wateredge Drive renovation' ),
+	'screened-porch.webp'     => array( 'Large screened porch with a stained wood ceiling, ceiling fans and big windows into the house', 'Screened porch, Whitewash Trail custom home in Sherrills Ford' ),
 	'solarium.webp'           => array( 'Glass-walled solarium built over an existing deck', 'Deck solarium' ),
 	'pergola.webp'            => array( 'Timber pergola over a pool deck', 'Timber pergola' ),
 	'outdoor-kitchen.webp'    => array( 'Outdoor kitchen with built-in grill and stone countertops under a wood ceiling', 'Outdoor kitchen and pool pavilion' ),
