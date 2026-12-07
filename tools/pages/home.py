@@ -57,7 +57,22 @@ sections = [
         ('plan', 'Planning', 'Lot evaluation, design ideas, scope, and selections, organized so your vision moves forward with fewer unknowns.'),
         ('crane', 'Build', 'Quality craftsmanship, trusted coordination, and communication that stays clear from groundbreaking to walkthrough.', ('See all 7 steps', '/process/')),
     ], eyebrow_text='Our process'),
+    lifestyle_split('truck/truck-studio.webp', 'Next Horizon Homes pickup truck with the company logo and Custom Homes | Renovations lettering',
+                    'Look for the blue truck', [
+                        'We are based in Denver, NC, and we are on our job sites every week. When you see the blue truck around the lake, that is our team on the way to a build or a renovation.'],
+                    checks=['Office at 7680 Townsend Dr. in Denver, NC', 'One point of contact from the first call to the final walkthrough', 'Veteran-owned and locally run'],
+                    eyebrow_text='Local and on site', btns=[('Call (704) 966-0510', 'tel:+17049660510')], reverse=True, warm=True, ratio='1141/520'),
     '<!-- wp:pattern {"slug":"nhh/featured-projects"} /-->',
+    band([
+        '<!-- wp:group {"style":{"spacing":{"margin":{"bottom":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->\n<div class="wp-block-group" style="margin-bottom:40px"><!-- wp:group {"layout":{"type":"default"}} -->\n<div class="wp-block-group">'
+        + eyebrow('Available house designs') + '\n\n' + h(2, 'Luxury home plans to start from')
+        + '\n\n' + p('Proven luxury designs we can build on your lot and adapt to your views and wish list.', '{"className":"nhh-measure"}', 'nhh-measure')
+        + '</div>\n<!-- /wp:group -->\n\n'
+        + p('<a href="/custom-home-plans/">Browse all home plans</a>', '{"className":"is-style-arrow-link"}', 'is-style-arrow-link')
+        + '</div>\n<!-- /wp:group -->',
+        '<!-- wp:nhh/plan-grid {"postType":"property","collection":"luxury","count":3,"useFilters":false} /-->',
+        '<!-- wp:paragraph {"className":"nhh-plan-credit"} -->\n<p class="nhh-plan-credit">Plans are designed by The House Designers and shown with their permission.</p>\n<!-- /wp:paragraph -->',
+    ]),
     photo_strip('Home is where life happens', 'We build the places where your best days happen: Saturday mornings on the dock, dinners that run late, and room for everyone, including the dog.', [
         ('life/kids-jump-dock.webp', 'Two children stretching on a lake dock on a summer day'),
         ('life/family-dinner-outdoor.webp', 'Family sharing an outdoor dinner'),

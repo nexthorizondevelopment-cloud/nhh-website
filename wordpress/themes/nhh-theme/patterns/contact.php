@@ -55,7 +55,11 @@
 
 <!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"8px"}}}} -->
 <p style="margin-top:8px">Monday – Friday, 8:00 AM – 6:00 PM<br>Saturday – Sunday, 8:00 AM – 5:00 PM</p>
-<!-- /wp:paragraph --></div>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover", "className": "nhh-rounded nhh-contact-truck"} -->
+<figure class="wp-block-image size-full nhh-rounded nhh-contact-truck"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/truck/truck-side-trees.webp' ) ); ?>" alt="The Next Horizon Homes truck parked on a tree-lined road in Denver, NC" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"64%"} -->

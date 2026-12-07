@@ -440,7 +440,75 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split nhh-split--reverse","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-split nhh-split--reverse"><!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Local and on site</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Look for the blue truck</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We are based in Denver, NC, and we are on our job sites every week. When you see the blue truck around the lake, that is our team on the way to a build or a renovation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"is-style-checklist"} -->
+<ul class="wp-block-list is-style-checklist"><!-- wp:list-item -->
+<li>Office at 7680 Townsend Dr. in Denver, NC</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>One point of contact from the first call to the final walkthrough</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Veteran-owned and locally run</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+17049660510">Call (704) 966-0510</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "1141/520", "scale": "cover", "className": "nhh-rounded"} -->
+<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/truck/truck-studio.webp' ) ); ?>" alt="Next Horizon Homes pickup truck with the company logo and Custom Homes | Renovations lettering" style="aspect-ratio:1141/520;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
 <!-- wp:pattern {"slug":"nhh/featured-projects"} /-->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"style":{"spacing":{"margin":{"bottom":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group" style="margin-bottom:40px"><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Available house designs</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Luxury home plans to start from</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure"} -->
+<p class="nhh-measure">Proven luxury designs we can build on your lot and adapt to your views and wish list.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/custom-home-plans/">Browse all home plans</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:nhh/plan-grid {"postType":"property","collection":"luxury","count":3,"useFilters":false} /-->
+
+<!-- wp:paragraph {"className":"nhh-plan-credit"} -->
+<p class="nhh-plan-credit">Plans are designed by The House Designers and shown with their permission.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->

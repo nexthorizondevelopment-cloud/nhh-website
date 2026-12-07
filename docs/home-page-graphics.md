@@ -21,3 +21,9 @@ They are never captioned as NHH clients:
 
 NHH project photos in `assets/images/projects/`: Whitewash Trail kitchen, exterior and family room; Waterford living room,
 kitchen, porch and bath. All are at least 2x the size they are shown at.
+
+## 0.6.1
+- Header video slowed down: each shot stays on screen 4.5 s (was 3.2 s), fades last 1 s, and video clips play at 80% speed. 53 s loop, 8 MB.
+- "Look for the blue truck" section on the home page: NHH's own truck photo with the background replaced by a plain warm-gray studio background and a soft ground shadow (`assets/images/truck/truck-studio.webp`).
+  The original truck photos are used unedited on About Us (front view) and Contact (side view).
+- "Luxury home plans to start from": three plans from the Luxury collection (the same plan grid as Home Plans), with the THD credit line.

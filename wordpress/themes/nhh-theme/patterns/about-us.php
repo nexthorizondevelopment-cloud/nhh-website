@@ -55,6 +55,40 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split nhh-split--reverse","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-split nhh-split--reverse"><!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Look for the blue truck</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Locally owned, on site every week</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Our office is in Denver, NC, and our team is out on job sites across the area every week. If you see the blue truck, come say hello.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"is-style-checklist"} -->
+<ul class="wp-block-list is-style-checklist"><!-- wp:list-item -->
+<li>Office at 7680 Townsend Dr. in Denver, NC</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>One point of contact from the first call to the final walkthrough</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Veteran-owned and locally run</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover", "className": "nhh-rounded"} -->
+<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/truck/truck-front-trees.webp' ) ); ?>" alt="The Next Horizon Homes truck with the company logo on the door" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"40%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:40%"><!-- wp:nhh/remote-image {"url": "https://nexthorizonhomes.com/wp-content/uploads/2026/04/image12-1-1024x832.png", "alt": "Matt Phillips, founder of Next Horizon Homes", "ratio": "4/5"} /--></div>

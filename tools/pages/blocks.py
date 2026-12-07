@@ -246,13 +246,13 @@ def mosaic(h2, text, images, eyebrow_text=None, link=('See all of our projects',
     return band([top, grid, more])
 
 
-def lifestyle_split(img, alt, h2, paras, checks=None, eyebrow_text=None, btns=None, reverse=False, warm=False):
+def lifestyle_split(img, alt, h2, paras, checks=None, eyebrow_text=None, btns=None, reverse=False, warm=False, ratio='4/3'):
     text = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + [p(x) for x in paras]
     if checks:
         text.append(checklist(checks))
     if btns:
         text.append(buttons(btns))
-    img_col = '<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%">' + theme_img(img, alt, '4/3', 'nhh-rounded') + '</div>\n<!-- /wp:column -->'
+    img_col = '<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%">' + theme_img(img, alt, ratio, 'nhh-rounded') + '</div>\n<!-- /wp:column -->'
     txt_col = '<!-- wp:column {"verticalAlignment":"center","width":"48%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%">' + '\n\n'.join(text) + '</div>\n<!-- /wp:column -->'
     cols = [txt_col, img_col] if reverse else [img_col, txt_col]
     c = ('<!-- wp:columns {"verticalAlignment":"center","className":"nhh-split' + (' nhh-split--reverse' if reverse else '') + '","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->\n'
