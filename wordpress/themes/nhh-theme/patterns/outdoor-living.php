@@ -35,7 +35,7 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Screened porches, sunrooms and outdoor living spaces on Lake Norman</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Outdoor living areas for Lake Norman and Lake Hickory homes</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
@@ -178,5 +178,7 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
 <!-- wp:pattern {"slug":"nhh/inquiry"} /-->

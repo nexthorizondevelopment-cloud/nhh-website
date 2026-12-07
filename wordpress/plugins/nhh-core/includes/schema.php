@@ -67,3 +67,44 @@ add_action(
 		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 	}
 );
+
+/**
+ * Service schema on service pages: names the service, links it to the business and lists
+ * every area served, so the page can match searches from each town.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		$services = apply_filters(
+			'nhh_service_pages',
+			array(
+				'outdoor-living'           => 'Outdoor living areas',
+				'accessory-dwelling-units' => 'Accessory dwelling units',
+			)
+		);
+		if ( ! is_page() ) {
+			return;
+		}
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		if ( ! isset( $services[ $slug ] ) || wp_get_post_parent_id( get_queried_object_id() ) ) {
+			return;
+		}
+		$b    = nhh_business_details();
+		$data = array(
+			'@context'   => 'https://schema.org',
+			'@type'      => 'Service',
+			'name'       => $services[ $slug ],
+			'url'        => get_permalink( get_queried_object_id() ),
+			'provider'   => array(
+				'@type' => 'HomeAndConstructionBusiness',
+				'@id'   => home_url( '/#business' ),
+				'name'  => $b['name'],
+			),
+			'areaServed' => array_map(
+				static fn( $area ) => array( '@type' => 'Place', 'name' => $area . ', NC' ),
+				$b['areas']
+			),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	}
+);

@@ -194,4 +194,6 @@
 <!-- /wp:details --></div>
 <!-- /wp:group -->
 
+<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
+
 <!-- wp:pattern {"slug":"nhh/inquiry"} /-->
