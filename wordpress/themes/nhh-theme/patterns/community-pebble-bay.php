@@ -127,8 +127,8 @@ https://vimeo.com/1034470138
 <h2 class="wp-block-heading">See What We Build</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"nhh-measure"} -->
-<p class="nhh-measure">Explore a selection of custom homes and renovation projects from Next Horizon Homes. From ground up builds to thoughtfully updated interiors, each project reflects our focus on craftsmanship, functionality, and lasting quality.</p>
+<!-- wp:paragraph -->
+<p>Explore a selection of custom homes and renovation projects from Next Horizon Homes. From ground up builds to thoughtfully updated interiors, each project reflects our focus on craftsmanship, functionality, and lasting quality.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -144,7 +144,7 @@ https://vimeo.com/1034470138
 <div id="inquiry" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Ready to start your project?</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Tell us about your project</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -154,6 +154,24 @@ https://vimeo.com/1034470138
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
 <p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">If you already love living in Pebble Bay but want more from your home, Next Horizon Homes is here to help. Whether you are considering a custom renovation, interior remodel, addition, or a larger update to better fit your lifestyle, our team brings local experience, thoughtful planning, and quality craftsmanship to every project.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">What happens next</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true,"className":"nhh-next-steps"} -->
+<ol class="wp-block-list nhh-next-steps"><!-- wp:list-item -->
+<li><strong>Matt gets back to you personally</strong> by phone or email.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>A complimentary conversation</strong> about your property, goals, budget and timeline.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>A clear next step</strong>, such as a walk of your lot or your home, so you know what is possible before anything is drawn.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"15px"},"elements":{"link":{"color":{"text":"var:preset|color|horizon-blue-700"}}}}} -->
 <p class="has-link-color" style="font-size:15px">Or call <a href="tel:+17049660510">(704) 966-0510</a></p>

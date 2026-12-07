@@ -178,9 +178,9 @@ PATTERNS = os.path.join(os.path.dirname(__file__), '../../wordpress/themes/nhh-t
 def inquiry_for(town, text):
     src = open(os.path.join(PATTERNS, 'inquiry.php')).read()
     body = src[src.index('?>') + 3:]
-    body = body.replace(body[body.index('<?php echo esc_html( is_singular'):body.index('</h2>')], E(f'Let’s Talk About Your {town}, NC Home'))
-    body = body.replace('Tell us a little about your plans. Matt will get back to you personally.', E(text))
-    body = body.replace('<!-- wp:heading -->\n<h2', eyebrow('Ready to start the conversation?') + '\n\n<!-- wp:heading -->\n<h2', 1)
+    body = body.replace('Tell Us About Your Project', E(f'Let’s Talk About Your {town}, NC Home'))
+    body = body.replace('A few details about your land, your home or your plans is all we need to start. Matt reads every inquiry himself.', E(text))
+    body = body.replace('<!-- wp:heading -->\n<h2', eyebrow('Tell us about your project') + '\n\n<!-- wp:heading -->\n<h2', 1)
     return body
 
 
@@ -265,3 +265,65 @@ def photo_strip(h2, text, images, eyebrow_text=None, warm=False):
     grid = ('<!-- wp:group {"align":"wide","className":"nhh-photo-strip","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->\n'
             '<div class="wp-block-group alignwide nhh-photo-strip" style="margin-top:40px">' + '\n\n'.join(theme_img(f, a, '4/5') for f, a in images) + '</div>\n<!-- /wp:group -->')
     return band(head + [grid], warm)
+
+
+def detail_grid(h2, text, entries, eyebrow_text=None, warm=False):
+    """Craftsmanship details: photo + short caption, four across (two on phones)."""
+    head = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + ([p(text)] if text else [])
+    figs = []
+    for f, alt, cap in entries:
+        figs.append('<!-- wp:group {"className":"nhh-detail","layout":{"type":"default"}} -->\n<div class="wp-block-group nhh-detail">'
+                    + theme_img(f, alt, '4/5') + '\n\n'
+                    + f'<!-- wp:paragraph {{"className":"nhh-detail__caption"}} -->\n<p class="nhh-detail__caption">{cap}</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->')
+    grid = ('<!-- wp:group {"align":"wide","className":"nhh-details","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->\n'
+            '<div class="wp-block-group alignwide nhh-details" style="margin-top:40px">' + '\n\n'.join(figs) + '</div>\n<!-- /wp:group -->')
+    return band(head + [grid], warm)
+
+
+def link_row(h2, entries, eyebrow_text=None):
+    """A quiet row of secondary services: title, one line, arrow link."""
+    cols = []
+    for title, text, href in entries:
+        cols.append('<!-- wp:column -->\n<div class="wp-block-column">' + h(3, title, 'title') + '\n\n' + p(text) + '\n\n'
+                    + p(f'<a href="{href}">Learn more</a>', '{"className":"is-style-arrow-link"}', 'is-style-arrow-link') + '</div>\n<!-- /wp:column -->')
+    row = ('<!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->\n<div class="wp-block-columns nhh-link-row" style="margin-top:32px">'
+           + '\n\n'.join(cols) + '</div>\n<!-- /wp:columns -->')
+    return band(([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2), row])
+
+
+def numbered_steps(h2, intro, entries, eyebrow_text=None, warm=False):
+    """Numbered steps without icons: large serif numeral, title, text."""
+    cols = []
+    for i, (title, text) in enumerate(entries, 1):
+        cols.append('<!-- wp:column {"className":"nhh-step"} -->\n<div class="wp-block-column nhh-step">'
+                    + f'<!-- wp:paragraph {{"className":"nhh-step__num"}} -->\n<p class="nhh-step__num">0{i}</p>\n<!-- /wp:paragraph -->\n\n'
+                    + h(3, title, 'title') + '\n\n' + p(text) + '</div>\n<!-- /wp:column -->')
+    row = ('<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"40px"},"margin":{"top":"40px"}}}} -->\n<div class="wp-block-columns" style="margin-top:40px">'
+           + '\n\n'.join(cols) + '</div>\n<!-- /wp:columns -->')
+    head = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + ([lead(intro)] if intro else [])
+    return band(head + [row], warm)
+
+
+def cover_hero(img, alt, eyebrow_text, h1, lead_text, btns, focal=None):
+    """Full-width photo header with the title over a soft dark gradient."""
+    url = f"<?php echo esc_url( get_theme_file_uri( 'assets/images/{img}' ) ); ?>"
+    grad = 'linear-gradient(90deg, rgba(35,31,32,0.62) 0%, rgba(35,31,32,0.28) 55%, rgba(35,31,32,0) 100%), linear-gradient(180deg, rgba(35,31,32,0.35) 0%, rgba(35,31,32,0) 24%, rgba(35,31,32,0.10) 48%, rgba(35,31,32,0.60) 100%)'
+    fp = f',"focalPoint":{{"x":{focal[0]},"y":{focal[1]}}}' if focal else ''
+    pos = f' style="object-position:{int(focal[0]*100)}% {int(focal[1]*100)}%"' if focal else ''
+    btn_html = []
+    for i, (label, href) in enumerate(btns):
+        if i == 0:
+            btn_html.append(f'<!-- wp:button -->\n<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{href}">{E(label)}</a></div>\n<!-- /wp:button -->')
+        else:
+            btn_html.append(f'<!-- wp:button {{"className":"is-style-outline-light"}} -->\n<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="{href}">{E(label)}</a></div>\n<!-- /wp:button -->')
+    inner = ('<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"surface-page"} -->\n'
+             f'<p class="is-style-eyebrow has-surface-page-color has-text-color">{E(eyebrow_text)}</p>\n<!-- /wp:paragraph -->\n\n'
+             f'<!-- wp:heading {{"level":1,"className":"nhh-measure-wide","textColor":"surface-page"}} -->\n<h1 class="wp-block-heading nhh-measure-wide has-surface-page-color has-text-color">{E(h1)}</h1>\n<!-- /wp:heading -->\n\n'
+             '<!-- wp:paragraph {"className":"nhh-measure","textColor":"surface-page","fontSize":"body-lg"} -->\n'
+             f'<p class="nhh-measure has-surface-page-color has-text-color has-body-lg-font-size">{E(lead_text)}</p>\n<!-- /wp:paragraph -->\n\n'
+             '<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"32px"}}}} -->\n<div class="wp-block-buttons" style="margin-top:32px">' + '\n\n'.join(btn_html) + '</div>\n<!-- /wp:buttons -->')
+    return (f'<!-- wp:cover {{"url":"{url}","alt":"{E(alt)}","dimRatio":100,"customGradient":"{grad}","isUserOverlayColor":true,"minHeight":78,"minHeightUnit":"vh","contentPosition":"bottom left","isDark":true,"align":"full","className":"nhh-page-hero"{fp},"style":{{"spacing":{{"padding":{{"bottom":"80px","top":"160px"}}}}}},"layout":{{"type":"constrained","contentSize":"1240px"}}}} -->\n'
+            f'<div class="wp-block-cover alignfull is-dark nhh-page-hero has-custom-content-position is-position-bottom-left" style="padding-top:160px;padding-bottom:80px;min-height:78vh">'
+            f'<img class="wp-block-cover__image-background" alt="{E(alt)}" src="{url}" data-object-fit="cover"{pos}/>'
+            f'<span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:{grad}"></span>'
+            '<div class="wp-block-cover__inner-container">' + inner + '</div></div>\n<!-- /wp:cover -->')

@@ -12,12 +12,30 @@
 <div id="inquiry" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php echo esc_html( is_singular( array( 'property', 'adu-pages', 'nhh_project' ) ) ? __( 'Start a conversation about a home like this', 'nhh-theme' ) : __( 'Start a conversation about your project', 'nhh-theme' ) ); ?></h2>
+<h2 class="wp-block-heading">Tell Us About Your Project</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us a little about your plans. Matt will get back to you personally.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">A few details about your land, your home or your plans is all we need to start. Matt reads every inquiry himself.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">What happens next</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true,"className":"nhh-next-steps"} -->
+<ol class="wp-block-list nhh-next-steps"><!-- wp:list-item -->
+<li><strong>Matt gets back to you personally</strong> by phone or email.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>A complimentary conversation</strong> about your property, goals, budget and timeline.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>A clear next step</strong>, such as a walk of your lot or your home, so you know what is possible before anything is drawn.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"15px"},"elements":{"link":{"color":{"text":"var:preset|color|horizon-blue-700"}}}}} -->
 <p class="has-link-color" style="font-size:15px">Or call <a href="tel:+17049660510">(704) 966-0510</a></p>

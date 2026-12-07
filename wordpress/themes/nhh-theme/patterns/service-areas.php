@@ -198,7 +198,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Reimagine your existing home with a renovation that improves function, style, and everyday living. <a href="#inquiry">Start your project</a></p>
+<p>Rework your existing home with a renovation that improves function, style, and everyday living. <a href="#inquiry">Start your project</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -218,7 +218,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Create the extra space you need with an addition that feels seamless, intentional, and built to fit your home. <a href="#inquiry">Talk with our team</a></p>
+<p>Create the extra space you need with an addition that looks like it was always part of the house. <a href="#inquiry">Talk with our team</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -284,7 +284,7 @@
 <div id="inquiry" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Ready to start the conversation?</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Tell us about your project</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -294,6 +294,24 @@
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
 <p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a full home remodel, a kitchen or bathroom renovation, or an addition to create more space, Next Horizon Homes is here to help. Our team will guide you through the process with local expertise, thoughtful planning, and craftsmanship built around your goals.</p>
 <!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">What happens next</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true,"className":"nhh-next-steps"} -->
+<ol class="wp-block-list nhh-next-steps"><!-- wp:list-item -->
+<li><strong>Matt gets back to you personally</strong> by phone or email.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>A complimentary conversation</strong> about your property, goals, budget and timeline.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>A clear next step</strong>, such as a walk of your lot or your home, so you know what is possible before anything is drawn.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"15px"},"elements":{"link":{"color":{"text":"var:preset|color|horizon-blue-700"}}}}} -->
 <p class="has-link-color" style="font-size:15px">Or call <a href="tel:+17049660510">(704) 966-0510</a></p>

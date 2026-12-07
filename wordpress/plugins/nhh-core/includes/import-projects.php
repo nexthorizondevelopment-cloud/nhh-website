@@ -62,6 +62,7 @@ function nhh_import_project_post( array $p ): int {
 	}
 	update_post_meta( $post_id, 'nhh_summary', $p['summary'] ?? '' );
 	update_post_meta( $post_id, 'nhh_staged', ! empty( $p['staged'] ) );
+	update_post_meta( $post_id, 'nhh_rendering', ! empty( $p['rendering'] ) );
 	update_post_meta( $post_id, 'nhh_featured', ! empty( $p['featured'] ) );
 	wp_set_object_terms( $post_id, array( $p['type'] ), 'project_type' );
 	wp_set_object_terms( $post_id, array( 'completed' ), 'project_status' );
@@ -74,7 +75,7 @@ function nhh_import_project_post( array $p ): int {
 /**
  * Add one project photo to the media library (or reuse it). Returns the attachment ID or 0.
  */
-function nhh_import_project_image( string $path, int $post_id, string $slug, string $alt ): int {
+function nhh_import_project_image( string $path, int $post_id, string $slug, string $alt, string $caption = '' ): int {
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -96,7 +97,7 @@ function nhh_import_project_image( string $path, int $post_id, string $slug, str
 	}
 	update_post_meta( $id, '_nhh_import_key', 'project-' . $slug . '/' . $name );
 	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
-	wp_update_post( array( 'ID' => $id, 'post_excerpt' => '' ) );
+	wp_update_post( array( 'ID' => $id, 'post_excerpt' => $caption ) );
 	return (int) $id;
 }
 
@@ -162,7 +163,7 @@ function nhh_project_import_page(): void {
 			$images = $p['images'] ?? array();
 			if ( $queue['post'] && $queue['i'] < count( $images ) ) {
 				$img = $images[ $queue['i'] ];
-				$id  = nhh_import_project_image( $dir . '/images/' . $p['slug'] . '/' . $img['file'], (int) $queue['post'], $p['slug'], $img['alt'] ?? $p['title'] );
+				$id  = nhh_import_project_image( $dir . '/images/' . $p['slug'] . '/' . $img['file'], (int) $queue['post'], $p['slug'], $img['alt'] ?? $p['title'], $img['caption'] ?? '' );
 				if ( $id ) {
 					$queue['ids'][] = $id;
 					++$queue['report']['images'];
