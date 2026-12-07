@@ -486,11 +486,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Look for the blue truck</h2>
+<h2 class="wp-block-heading">Look for the Carolina Blue truck</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>We are based in Denver, NC, and we are on our job sites every week. When you see the blue truck around the lake, that is our team on the way to a build or a renovation.</p>
+<p>We are based in Denver, NC, and we are on our job sites every week. When you see the Carolina Blue truck around the lake, that is our team on the way to a build or a renovation.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-checklist"} -->

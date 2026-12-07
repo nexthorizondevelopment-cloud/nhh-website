@@ -58,7 +58,7 @@
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split nhh-split--reverse","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center nhh-split nhh-split--reverse"><!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Look for the blue truck</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Look for the Carolina Blue truck</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -66,7 +66,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Our office is in Denver, NC, and our team is out on job sites across the area every week. If you see the blue truck, come say hello.</p>
+<p>Our office is in Denver, NC, and our team is out on job sites across the area every week. If you see the Carolina Blue truck, come say hello.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-checklist"} -->
