@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.3
+Version: 0.6.4
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -534,4 +534,68 @@ ul.is-style-checklist { --nhh-check: url("data:image/svg+xml,%3Csvg xmlns=%22htt
 	.nhh-split--reverse {
 		flex-direction: column-reverse;
 	}
+}
+
+/* =========================================================================
+   Luxury feel (0.6.4): serif headlines (EB Garamond), quieter details
+   ========================================================================= */
+h1, h2, h3, .wp-block-post-title {
+	text-wrap: balance;
+}
+.is-style-eyebrow {
+	letter-spacing: .16em;
+}
+.wp-block-button__link,
+.wp-block-button.is-style-outline > .wp-block-button__link,
+.wp-block-button.is-style-outline-light > .wp-block-button__link {
+	border-radius: 2px !important;
+}
+.has-horizon-blue-color[style*="clamp(40px, 5vw, 64px)"] {
+	font-family: var(--wp--preset--font-family--garamond);
+	font-weight: 400 !important;
+}
+.nhh-proof__item {
+	font-weight: 400;
+	letter-spacing: .02em;
+}
+.is-style-icon-card {
+	border-radius: 2px;
+}
+.nhh-rounded img {
+	border-radius: 2px;
+}
+
+/* Project interiors gallery */
+.nhh-interiors {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 28px 16px;
+}
+.nhh-interiors > * { margin: 0 !important; }
+.nhh-interior figure { margin: 0; overflow: hidden; }
+.nhh-interior img {
+	width: 100%;
+	height: auto;
+	transition: transform .6s ease;
+}
+.nhh-interior:hover img { transform: scale(1.03); }
+.nhh-interior__label {
+	margin-top: 10px !important;
+	font-size: 13px;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted);
+}
+@media (max-width: 781px) {
+	.nhh-interiors { grid-template-columns: 1fr 1fr; gap: 20px 10px; }
+	.nhh-interior__label { font-size: 11px; }
+}
+.nhh-card__title,
+.nhh-spec-strip strong,
+.nhh-testimonial p {
+	font-family: var(--wp--preset--font-family--garamond);
+}
+.nhh-card__title {
+	font-size: clamp(24px, 2.2vw, 30px) !important;
+	color: var(--wp--preset--color--ink);
 }

@@ -40,10 +40,12 @@ add_action(
 add_action(
 	'wp_head',
 	static function () {
-		printf(
-			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-			esc_url( get_theme_file_uri( 'assets/fonts/Inter-Variable.woff2' ) )
-		);
+		foreach ( array( 'Inter-Variable.woff2', 'EBGaramond-Variable.woff2' ) as $font ) {
+			printf(
+				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+				esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) )
+			);
+		}
 	},
 	1
 );

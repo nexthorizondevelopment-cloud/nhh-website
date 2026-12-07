@@ -50,6 +50,62 @@
 <!-- /wp:group -->
 <?php endif; ?>
 
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Inside our custom homes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"align":"wide","className":"nhh-interiors","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide nhh-interiors" style="margin-top:40px"><!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/water-edge-kitchen.webp' ) ); ?>" alt="Sage green kitchen with a wood island at Water Edge" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Water Edge · Kitchen</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/whitewash-kitchen.webp' ) ); ?>" alt="White kitchen with a navy island at Whitewash Trail" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Whitewash Trail · Kitchen</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/water-edge-lake-room.webp' ) ); ?>" alt="Room with windows on two walls facing the lake at Water Edge" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Water Edge · Lake view</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/whitewash-fireplace.webp' ) ); ?>" alt="Family room with a navy fireplace wall at Whitewash Trail" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Whitewash Trail · Family room</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link"><a href="/projects/?kind=custom-home">See our custom homes</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">What we offer</p>

@@ -274,6 +274,106 @@
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our interiors</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Inside our homes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A look inside a few of the homes we have built and renovated.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"nhh-interiors","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide nhh-interiors" style="margin-top:40px"><!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/water-edge-kitchen.webp' ) ); ?>" alt="Sage green kitchen with a wood island at the Water Edge custom home" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Water Edge · Kitchen</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/waterford-open-kitchen.webp' ) ); ?>" alt="Open kitchen and living area with a skylight in the Waterford renovation" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Waterford · Kitchen and living</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/whitewash-kitchen.webp' ) ); ?>" alt="White kitchen with a navy island in the Whitewash Trail custom home" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Whitewash Trail · Kitchen</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/waterford-powder.webp' ) ); ?>" alt="Powder room with botanical wallpaper and a brass mirror in the Waterford renovation" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Waterford · Powder room</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/water-edge-lake-room.webp' ) ); ?>" alt="Room with windows on two walls facing the lake at Water Edge" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Water Edge · Lake view</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/waterford-range.webp' ) ); ?>" alt="Range wall with a brass-trimmed hood in the Waterford renovation" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Waterford · Range wall</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/whitewash-fireplace.webp' ) ); ?>" alt="Family room with a navy fireplace wall in the Whitewash Trail custom home" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Whitewash Trail · Family room</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-interior"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/water-edge-bath.webp' ) ); ?>" alt="Primary bath with a freestanding tub at Water Edge" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"nhh-interior__label"} -->
+<p class="nhh-interior__label">Water Edge · Primary bath</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link"><a href="/projects/">See all of our projects</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Why choose us</p>
 <!-- /wp:paragraph -->
 
@@ -336,8 +436,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
 <h2 class="wp-block-heading">A builder you can count on</h2>
 <!-- /wp:heading -->
 
@@ -388,6 +488,38 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Lake life</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Life at the lake</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Dock mornings, boat days and dinners on the deck. We build homes for the way families here actually live.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"nhh-photo-strip","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide nhh-photo-strip" style="margin-top:40px"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/dog-dock.webp' ) ); ?>" alt="Dog walking down a wooden dock on a wooded lake" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/kids-boat.webp' ) ); ?>" alt="Father and two children in life jackets on a boat" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/friends-deck.webp' ) ); ?>" alt="Couple relaxing on a deck by the water at sunset" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/wine-dock.webp' ) ); ?>" alt="Two glasses of white wine on a wooden dock" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our process</p>
@@ -436,6 +568,46 @@
 <p class="is-style-arrow-link"><a href="/process/">See all 7 steps</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-split"><!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover", "className": "nhh-rounded"} -->
+<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/couple-porch.webp' ) ); ?>" alt="Couple with their dogs on a covered front porch" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Outdoor living</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Porches made for slow mornings</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Covered porches, screened porches and sunrooms are some of our favorite things to build, because they are where people actually spend their time.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"is-style-checklist"} -->
+<ul class="wp-block-list is-style-checklist"><!-- wp:list-item -->
+<li>Screened and covered porches</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Sunrooms and porch enclosures</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Decks, pergolas and outdoor kitchens</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/outdoor-living/">Outdoor living</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
@@ -537,7 +709,7 @@
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/pontoon-lake.webp' ) ); ?>" alt="Boat on a calm lake with a wooded shoreline" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/dinner-lights.webp' ) ); ?>" alt="Family dinner outdoors under string lights" style="aspect-ratio:4/5;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

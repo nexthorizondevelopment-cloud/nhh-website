@@ -265,3 +265,31 @@ def photo_strip(h2, text, images, eyebrow_text=None, warm=False):
     grid = ('<!-- wp:group {"align":"wide","className":"nhh-photo-strip","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->\n'
             '<div class="wp-block-group alignwide nhh-photo-strip" style="margin-top:40px">' + '\n\n'.join(theme_img(f, a, '4/5') for f, a in images) + '</div>\n<!-- /wp:group -->')
     return band(head + [grid], warm)
+
+
+def interior_gallery(h2, text, entries, eyebrow_text=None, warm=False, link=None):
+    """Project photo gallery: four across (two on phones), a short label under each photo."""
+    head = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + ([p(text)] if text else [])
+    figs = []
+    for f, alt, label in entries:
+        figs.append('<!-- wp:group {"className":"nhh-interior","layout":{"type":"default"}} -->\n<div class="wp-block-group nhh-interior">'
+                    + theme_img(f, alt, '4/3') + '\n\n'
+                    + f'<!-- wp:paragraph {{"className":"nhh-interior__label"}} -->\n<p class="nhh-interior__label">{label}</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->')
+    grid = ('<!-- wp:group {"align":"wide","className":"nhh-interiors","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->\n'
+            '<div class="wp-block-group alignwide nhh-interiors" style="margin-top:40px">' + '\n\n'.join(figs) + '</div>\n<!-- /wp:group -->')
+    out = head + [grid]
+    if link:
+        out.append(p(f'<a href="{link[1]}">{E(link[0])}</a>', '{"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}}', 'is-style-arrow-link'))
+    return band(out, warm)
+
+
+INTERIORS = [
+    ('projects/water-edge-kitchen.webp', 'Sage green kitchen with a wood island at the Water Edge custom home', 'Water Edge · Kitchen'),
+    ('projects/waterford-open-kitchen.webp', 'Open kitchen and living area with a skylight in the Waterford renovation', 'Waterford · Kitchen and living'),
+    ('projects/whitewash-kitchen.webp', 'White kitchen with a navy island in the Whitewash Trail custom home', 'Whitewash Trail · Kitchen'),
+    ('projects/waterford-powder.webp', 'Powder room with botanical wallpaper and a brass mirror in the Waterford renovation', 'Waterford · Powder room'),
+    ('projects/water-edge-lake-room.webp', 'Room with windows on two walls facing the lake at Water Edge', 'Water Edge · Lake view'),
+    ('projects/waterford-range.webp', 'Range wall with a brass-trimmed hood in the Waterford renovation', 'Waterford · Range wall'),
+    ('projects/whitewash-fireplace.webp', 'Family room with a navy fireplace wall in the Whitewash Trail custom home', 'Whitewash Trail · Family room'),
+    ('projects/water-edge-bath.webp', 'Primary bath with a freestanding tub at Water Edge', 'Water Edge · Primary bath'),
+]
