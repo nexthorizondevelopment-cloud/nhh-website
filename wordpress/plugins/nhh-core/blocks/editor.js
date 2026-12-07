@@ -41,6 +41,7 @@
 			count: { type: 'integer', default: 6 },
 			columns: { type: 'integer', default: 3 },
 			layout: { type: 'string', default: 'grid' },
+			type: { type: 'string', default: '' },
 		},
 		edit( props ) {
 			const { attributes: a, setAttributes: set } = props;
@@ -66,6 +67,18 @@
 						} ),
 						a.source !== 'archive' &&
 							el( RangeControl, { label: __( 'Number of projects', 'nhh-core' ), min: 1, max: 12, value: a.count, onChange: ( v ) => set( { count: v } ) } ),
+						( a.source === 'featured' || a.source === 'latest' ) &&
+							el( SelectControl, {
+								label: __( 'Project type', 'nhh-core' ),
+								value: a.type,
+								options: [
+									{ label: __( 'All types', 'nhh-core' ), value: '' },
+									{ label: __( 'Custom homes', 'nhh-core' ), value: 'custom-home' },
+									{ label: __( 'Renovations', 'nhh-core' ), value: 'renovation' },
+									{ label: __( 'Outdoor living', 'nhh-core' ), value: 'outdoor-living' },
+								],
+								onChange: ( v ) => set( { type: v } ),
+							} ),
 						el( SelectControl, {
 							label: __( 'Columns', 'nhh-core' ),
 							value: String( a.columns ),

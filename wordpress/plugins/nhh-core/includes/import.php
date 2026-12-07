@@ -273,6 +273,24 @@ add_action(
 );
 
 /**
+ * One-time setup (0.5.0): Custom Homes, Build on Your Lot and Renovations at their current addresses.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_services_done' ) ) {
+			return;
+		}
+		$custom = nhh_ensure_page( 'custom-homes', __( 'Custom Homes', 'nhh-core' ), 'nhh/custom-homes' );
+		if ( $custom ) {
+			nhh_ensure_page( 'build-on-your-lot', __( 'Build on Your Lot', 'nhh-core' ), 'nhh/build-on-your-lot', $custom );
+		}
+		nhh_ensure_page( 'renovations', __( 'Renovations', 'nhh-core' ), 'nhh/renovations' );
+		update_option( 'nhh_services_done', 1, false );
+	}
+);
+
+/**
  * Add one image to the media library (or reuse it) and return its ID.
  */
 function nhh_import_plan_image( string $path, int $post_id, string $number, string $label, string $name = '' ): int {

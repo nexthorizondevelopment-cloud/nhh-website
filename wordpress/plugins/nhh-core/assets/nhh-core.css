@@ -570,3 +570,8 @@ div.nhh-video.nhh-video--facade {
 }
 .nhh-inquiry .gform_wrapper.gform-theme .gform_footer .gform_button:hover { background: var(--wp--preset--color--horizon-blue-700) !important; }
 .nhh-inquiry .gform_confirmation_message { font-size: 18px; line-height: 1.6; }
+
+/* Seven steps list on service pages. */
+.nhh-steps { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 48px; }
+.nhh-steps li { border-top: 1px solid var(--wp--preset--color--border-strong); padding: 20px 0 24px; margin: 0; line-height: 1.6; }
+.nhh-steps li strong { display: block; font-size: 20px; font-weight: 400; color: var(--wp--preset--color--ink); margin-bottom: 6px; }

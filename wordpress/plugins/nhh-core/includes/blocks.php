@@ -34,6 +34,7 @@ function nhh_register_blocks(): void {
 				'count'   => array( 'type' => 'integer', 'default' => 6 ),
 				'columns' => array( 'type' => 'integer', 'default' => 3 ),
 				'layout'  => array( 'type' => 'string', 'default' => 'grid' ), // grid | feature (first card large).
+				'type'    => array( 'type' => 'string', 'default' => '' ), // project_type slug, for latest/featured.
 			),
 		),
 		'project-filters' => array( 'render' => 'nhh_render_project_filters', 'attributes' => array() ),
@@ -125,6 +126,9 @@ function nhh_render_project_grid( array $attributes, string $content = '', $bloc
 		);
 		if ( 'featured' === $source ) {
 			$args['meta_query'] = array( array( 'key' => 'nhh_featured', 'value' => '1' ) );
+		}
+		if ( ! empty( $attributes['type'] ) && 'related' !== $source ) {
+			$args['tax_query'] = array( array( 'taxonomy' => 'project_type', 'field' => 'slug', 'terms' => sanitize_key( $attributes['type'] ) ) );
 		}
 		if ( 'related' === $source ) {
 			$current              = nhh_block_post_id( $block );
