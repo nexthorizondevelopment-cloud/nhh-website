@@ -40,12 +40,10 @@ add_action(
 add_action(
 	'wp_head',
 	static function () {
-		foreach ( array( 'Inter-Variable.woff2', 'EBGaramond-Variable.woff2' ) as $font ) {
-			printf(
-				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-				esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) )
-			);
-		}
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_theme_file_uri( 'assets/fonts/Inter-Variable.woff2' ) )
+		);
 	},
 	1
 );
@@ -92,11 +90,7 @@ add_filter(
 			return $html;
 		}
 		$poster = esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) );
-		$mobile = esc_url( get_theme_file_uri( 'assets/video/hero-home-mobile.mp4' ) );
-		$html   = str_replace( '<video ', '<video poster="' . $poster . '" aria-hidden="true" data-nhh-mobile="' . $mobile . '" ', $html );
-		// Phones get a lighter copy of the video (about a third of the size).
-		$script = '<script>(function(){var v=document.querySelector(".nhh-hero-home video[data-nhh-mobile]");if(v&&window.matchMedia("(max-width: 781px)").matches){v.src=v.getAttribute("data-nhh-mobile");}})();</script>';
-		return $html . $script;
+		return str_replace( '<video ', '<video poster="' . $poster . '" aria-hidden="true" ', $html );
 	},
 	10,
 	2

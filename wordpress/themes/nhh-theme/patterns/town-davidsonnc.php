@@ -98,7 +98,7 @@
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">How We Guide You From First Call to Move-In</h2>
+<h2 class="wp-block-heading">How We Guide You To Your Dream Home</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
@@ -194,7 +194,7 @@
 <div id="inquiry" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Tell us about your project</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Ready to start the conversation?</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -204,24 +204,6 @@
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
 <p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home in Davidson, improving an existing property, or exploring what is possible in one of Lake Norman’s most distinctive communities, Next Horizon Homes is here to help. We bring local experience, thoughtful guidance, and a clear process to help you move forward with confidence.</p>
 <!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">What happens next</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list {"ordered":true,"className":"nhh-next-steps"} -->
-<ol class="wp-block-list nhh-next-steps"><!-- wp:list-item -->
-<li><strong>Matt gets back to you personally</strong> by phone or email.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>A complimentary conversation</strong> about your property, goals, budget and timeline.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>A clear next step</strong>, such as a walk of your lot or your home, so you know what is possible before anything is drawn.</li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"15px"},"elements":{"link":{"color":{"text":"var:preset|color|horizon-blue-700"}}}}} -->
 <p class="has-link-color" style="font-size:15px">Or call <a href="tel:+17049660510">(704) 966-0510</a></p>

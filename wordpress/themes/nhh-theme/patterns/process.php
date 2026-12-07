@@ -283,7 +283,7 @@
 <ul class="wp-block-list"><!-- wp:list-item -->
 <li>Host a housewarming celebration at our expense to showcase your new home</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Welcome back the craftspeople who built your home to see their finished masterpiece</li>
+<li>Welcome back the craftspeople who created your dream home to see their finished masterpiece</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Watch with pride as our subcontractors and vendors share their craftsmanship to your guests</li>
 <!-- /wp:list-item --><!-- wp:list-item -->

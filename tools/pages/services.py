@@ -10,50 +10,48 @@ STEP_TITLES = ['1. Share Your Vision With Us', '2. Design & Discovery Phase', '3
 RATES = [('First year rate', '4.49%'), ('Second year rate', '5.49%'), ('Years 3–30', '6.49%')]
 
 # ---------------------------------------------------------------- Custom Homes
-CUSTOM_FAQ = [
-    ('Can you build on land I already own?', 'Yes. We walk the lot with you first and look at the grade, drainage, setbacks and utilities, so the design starts from what your land can support.'),
-    ('Can you work from plans I already have?', 'Yes. If you already have plans or a design you love, we adapt it to fit your lot, your goals and your budget.'),
-    ('What if I love my location but need a new home?', 'A knockdown and rebuild may be the right answer. We plan the demolition, look at the site, and build new in the place you already love.'),
-    ('Do you build more than the main house?', 'Yes. We also build workshops, toy barns, garages, studios, golf simulator spaces and other buildings for your property.'),
-    ('Can you help with lot selection and where the house sits?', 'Yes. We look at grading, views, sunlight, drainage and layout so the home fits both the property and the way you want to live.'),
-    ('How long does a custom home take?', 'Most of our custom homes are finished in about eight months from the first consultation, compared to the 10 to 12 months many builders take.'),
-]
-
-custom = pattern('Custom Homes page', 'nhh/custom-homes', 'The Custom Homes service page (0.6.2): photo header, our approach, Water Edge, details, process and FAQs.', [
-    cover_hero('services/custom-homes.webp', 'The Water Edge custom home on Lake Norman in Sherrills Ford',
-               'Custom Homes', 'Custom homes designed around your land and the way you live',
-               'We design and build custom homes from Lake Norman to Lake Hickory, on land you own or land we help you evaluate.',
-               [('Tell us about your project', '#inquiry'), ('See our custom homes', '/projects/?kind=custom-home')]),
-    split('We start with your land', [
-        'Every custom home we build starts with a walk of the lot. We look at the grade, the drainage, the soil, the setbacks and the utilities, and we note where the light and the views are. That tells us where the house should sit and what it can be before anyone spends money on drawings.',
-        'From there, you can bring plans you already have, start from <a href="/custom-home-plans/">one of our home plans</a>, or design from scratch. We handle permits and approvals, and most of our custom homes are finished in about eight months, compared to the 10 to 12 months many builders take.',
-        'You work with one team the whole way. Matt Phillips leads every project, and you will always know where things stand.'],
-        eyebrow_text='Our approach'),
-    lifestyle_split('projects/water-edge-kitchen.webp', 'Sage green kitchen with a wood island at the Water Edge custom home',
-                    'Water Edge, Sherrills Ford', [
-                        'A custom home on Wateredge Drive, on a lot that falls toward Lake Norman. The main floor opens to the water, and a finished lower level adds living space below it.',
-                        'Sage cabinets run to the ceiling around a wood island, and black stair railing and wood beams carry the eye through the open living space to the lake windows.'],
-                    eyebrow_text='Featured custom home', btns=[('See the Water Edge project', '/projects/water-edge/')], warm=True, ratio='3/2'),
-    detail_grid('Where the care shows', 'A few of the details from our custom homes.', [
-        ('projects/water-edge-lake-room.webp', 'Corner of a room with windows on two walls facing the lake at Water Edge', 'Windows on two walls put the lake in view from the corner of the room at Water Edge.'),
-        ('projects/whitewash-kitchen.webp', 'White kitchen with a navy island at Whitewash Trail', 'A navy island set against white cabinets at Whitewash Trail.'),
-        ('projects/water-edge-bath.webp', 'Primary bath with a freestanding tub at Water Edge', 'A freestanding tub under the window, beside a wood-lined shower, at Water Edge.'),
-        ('projects/whitewash-fireplace.webp', 'Family room with a navy fireplace wall at Whitewash Trail', 'A navy fireplace wall framed by built-in shelves at Whitewash Trail.'),
-    ], eyebrow_text='Craftsmanship'),
-    items('What we build', '', [
-        ('New custom homes', 'Ground-up homes designed around your land. <a href="/custom-home-plans/">Browse home plans</a> or start from your own.'),
-        ('Lot evaluation and site assessment', 'We walk your land before anything is drawn, so you know what it can support. <a href="/custom-homes/build-on-your-lot/">Build on your lot</a>.'),
-        ('Knockdown and rebuild', 'Love the location but not the house? We plan the demolition and build new in the same spot.'),
-        ('Accessory buildings', 'Workshops, toy barns, garages, studios and golf simulator spaces. <a href="/accessory-dwelling-units/">See ADUs</a>.')],
-          eyebrow_text='Services', warm=True),
-    numbered_steps('How we guide you', 'A custom home means hundreds of decisions. We take them in order, so you always know what comes next.', [
-        ('Consultation', 'A complimentary conversation about your goals, your land, your budget and your timeline. If you already have a lot, we can look at it early.'),
-        ('Planning', 'Design direction, budget, lot evaluation and selections, organized before construction begins so the big decisions are made on paper.'),
-        ('Build', 'Our team builds with trusted craftsmanship and regular updates. Most custom homes are finished in about eight months.')],
-        eyebrow_text='Our process'),
-    p(f'<a href="{PDF_7_STEPS}">Read and print the 7 steps to your successful build</a>, our free guide to a no-surprises construction experience.', '{"className":"is-style-arrow-link","align":"center"}', 'is-style-arrow-link has-text-align-center'),
-    projects('Custom homes we have built', '', 'custom-home', eyebrow_text='Projects'),
-    faq('Custom home questions', CUSTOM_FAQ),
+custom = pattern('Custom Homes page', 'nhh/custom-homes', 'The Custom Homes service page, with the current site copy.', [
+    header('Build with confidence', 'Custom homes built around your life and property', [
+        'At Next Horizon Homes, we believe building your dream home should feel clear, exciting, and personal. Our team works closely with you to create a home that fits the way you want to live, with thoughtful planning, quality craftsmanship, and a process designed to keep surprises to a minimum.',
+        'Whether you already own land, are still searching for the right lot, or are considering replacing an aging home, we help you move forward with practical guidance and local insight from the very beginning.'],
+        [('Start a conversation', '#inquiry'), ('View custom homes', '/projects/?kind=custom-home')], note='Led by Matt Phillips'),
+    photo('services/custom-homes.webp', 'Custom lake home on Wateredge Drive in Sherrills Ford, built by Next Horizon Homes'),
+    items('Custom home services designed for the way you want to build',
+          'From evaluating land to building from the ground up, rebuilding in the neighborhood you love, or adding a purpose built structure to your property, Next Horizon Homes offers a range of services to support your vision from start to finish.',
+          [('New custom home construction', 'Ground-up custom homes designed around your land and the way you live. <a href="/custom-home-plans/">Browse home plans</a> or start from your own.'),
+           ('Land evaluation & site assessment', 'We walk your land before anything is drawn up, so you know what it can support from the start. <a href="/custom-homes/build-on-your-lot/">Build on your lot</a>.'),
+           ('Knockdown & rebuilds', 'Love your location but need a new home? We help you plan the demolition and build new in the place you already love.'),
+           ('Accessory buildings', 'Workshops, toy barns, garages, studios, golf simulator spaces and other buildings. <a href="/accessory-dwelling-units/">See ADUs</a>.')],
+          eyebrow_text='What we offer', warm=True),
+    steps('Your 7-step expert guided journey', 'Clear guidance and support from your first meeting to our collaborative celebration.', [(t, '') for t in STEP_TITLES]),
+    split('Why build a custom home between Lake Norman and Lake Hickory?', [
+        'Lake Norman offers a rare mix of peaceful surroundings, open space, and everyday convenience. Whether you are drawn to waterfront views, spacious lots, historic charm, or a quieter pace of life, this area gives homeowners the opportunity to build something more personal.',
+        'Next Horizon Homes builds throughout the Lake Norman to Lake Hickory area, including communities like Denver, Maiden, Iron Station, Sherrills Ford, and nearby destinations that offer the lifestyle, land, and flexibility many homeowners are looking for.'],
+        eyebrow_text='Why build here', warm=True),
+    items('Why choose us', 'We are not just builders. We are locals who understand the land, the codes, and the expectations of homeowners in the Lake Norman to Lake Hickory area. Founder Matt Phillips leads each project with discipline, integrity, and a hands on approach shaped by years of experience and service.',
+          [('Local know how', 'We live and work in the Lake Norman to Lake Hickory area and understand the details that matter when building here.'),
+           ('Veteran led leadership', 'Every project is guided with accountability, discipline, and a strong commitment to doing things the right way.'),
+           ('No surprises approach', 'We believe in clear expectations, honest communication, and keeping clients informed throughout the process.'),
+           ('Timeless craftsmanship', 'Our homes are built with care, precision, and lasting quality from the ground up.')]),
+    items('Move into your new home in about 8 months', 'Where most builders take 10 to 12 months, we move your project from the first consultation to final completion in about 8 months, with clear plans and no surprises along the way.',
+          [('01 Consultation', 'We begin with a conversation about your goals, your property, and what you want your future home to look like. If you already have land or are considering a lot, we can help assess its potential early.'),
+           ('02 Planning', 'From design direction and budgeting to land evaluation, rebuild planning, and project details, we help organize the big decisions before construction begins.'),
+           ('03 Build', 'Once the plan is in place, our team brings your home to life with trusted craftsmanship, responsive communication, and a process built to keep things moving. Most of our custom homes are completed in about 8 months, compared to the 10-12 months many builders take.')],
+          per_row=3, warm=True),
+    bullets_section('More than a standard custom home', 'Every property and every homeowner comes with different goals. That is why we help clients think beyond the typical build and explore solutions that make the most of their land, location, and lifestyle.',
+                    ['Build on land you already own', 'Evaluate a lot before you commit', 'Replace an aging home with a rebuild',
+                     'Add a workshop, toy barn, or specialty structure', 'Create a property that works better for the way you live']),
+    items('Custom homes designed for the Lake Norman lifestyle', 'Explore a selection of homes and locations that reflect the style, space, and surroundings that make building in Lake Norman so appealing.',
+          [('Waterfront and lake access homes', 'Built for scenic views, outdoor living, and effortless lake access.'),
+           ('In town and historic area builds', 'Homes that blend character, convenience, and the charm of established communities.'),
+           ('Spacious lots and forever homes', 'Thoughtfully designed homes built for comfort, flexibility, and long term living.')], per_row=3, warm=True),
+    projects('Featured custom homes', '', 'custom-home', eyebrow_text='Featured projects'),
+    faq('Custom home FAQs', [
+        ('Can you build on land I already own?', 'Yes. If you already own land, we can help evaluate the site and guide you through the next steps so the design and build process starts on the right foundation.'),
+        ('Can you work from plans I already have?', 'Yes. If you already have plans or inspiration you love, we can adapt the design to better fit your goals, your property, and your vision.'),
+        ('What if I love my location but need a new home?', 'A knockdown and rebuild may be the right solution. We can help you explore the process, including demolition planning, site considerations, and the path to building a new home in the place you already love.'),
+        ('Do you help with more than just the main house?', 'Yes. We also build custom accessory structures such as workshops, toy barns, garages, studios, golf simulator spaces, and other buildings that add functionality to your property.'),
+        ('Can Next Horizon Homes help with lot selection and home placement?', 'Yes. We help homeowners evaluate lot characteristics such as grading, views, sunlight, drainage, and layout opportunities to ensure the home design fits both the property and the client’s lifestyle goals.')]),
 ])
 
 # ---------------------------------------------------------------- Build on Your Lot
@@ -113,46 +111,38 @@ boyl = pattern('Build on Your Lot page', 'nhh/build-on-your-lot', 'The Build on 
 ])
 
 # ---------------------------------------------------------------- Renovations
-reno = pattern('Renovations page', 'nhh/renovations', 'The Major Renovations service page (0.6.2): photo header, our approach, Waterford, details, process and FAQs.', [
-    cover_hero('services/renovations.webp', 'Two-story great room with arched windows after an interior renovation in Mooresville',
-               'Major Renovations', 'Renovations for the house you already love',
-               'Whole-home remodels, kitchens, bathrooms and additions, from Lake Norman to Lake Hickory.',
-               [('Tell us about your project', '#inquiry'), ('See our renovations', '/projects/?kind=renovation')]),
-    split('Start with the house you have', [
-        'A lot of homes around the lake have good bones and the wrong layout. We take on whole-home remodels, kitchens, bathrooms and additions, including second-story additions and the framing changes that open a floor plan up.',
-        'Our in-house designer and architect help you work out the layout, cabinetry, finishes and fixtures before construction starts, so the decisions get made on paper instead of in the middle of demolition.',
-        'Most kitchen renovations take about 6 to 10 weeks. In many cases you can stay in the house while we work in planned phases.'],
-        eyebrow_text='Our approach'),
-    lifestyle_split('projects/waterford-open-kitchen.webp', 'Open kitchen and living area with a skylight in the Waterford renovation',
-                    'Waterford, Stanley', [
-                        'We renovated the kitchen and two bathrooms in this farmhouse on Waterford Drive. Interior framing changes opened the kitchen to the living area, and new skylights bring daylight into the middle of the house.',
-                        'New finish flooring ties the rooms together, and the powder room got its own personality with botanical wallpaper and brass.'],
-                    eyebrow_text='Featured renovation', btns=[('See the Waterford project', '/projects/waterford/')], warm=True, ratio='3/2'),
-    detail_grid('Where the care shows', 'A few of the details from the Waterford renovation.', [
-        ('projects/waterford-range.webp', 'Range wall with a brass-trimmed hood in the Waterford renovation', 'A brass-trimmed hood over the range, with stacked wall ovens beside it.'),
-        ('projects/waterford-kitchen.webp', 'Kitchen with two islands and pendant lights in the Waterford renovation', 'Two islands and a row of pendants down the length of the kitchen.'),
-        ('projects/waterford-powder.webp', 'Powder room with botanical wallpaper and a brass mirror', 'Botanical wallpaper, a brass mirror and a painted vanity in the powder room.'),
-        ('projects/waterford-shower.webp', 'Walk-in shower with a patterned tile wall', 'A patterned tile wall in the walk-in shower.'),
-    ], eyebrow_text='Craftsmanship'),
-    items('What we renovate', '', [
-        ('Whole-home remodeling', 'Better flow and updated finishes throughout, while keeping the character that made you buy the house.'),
-        ('Kitchens', 'Layouts that work for how your family cooks and gathers, with cabinetry and finishes chosen alongside our designer.'),
-        ('Bathrooms', 'Showers, tile, vanities and lighting, from a powder room to a full primary bath.'),
-        ('Additions', 'Primary suites, in-law suites, sunrooms, finished basements, and second- and third-story additions.')],
-          eyebrow_text='Services', warm=True),
-    numbered_steps('How we guide you', 'Renovating a house you live in takes planning. We take the decisions in order, so you always know what comes next.', [
-        ('Consultation', 'We learn about your goals, your house and what you want to change, and give you initial pricing guidance.'),
-        ('Design and planning', 'We refine the layout, check feasibility, find ways to make the most of your budget, and prepare what is needed for permits.'),
-        ('Build and completion', 'We manage the work with regular updates, quality checks and final inspections, and hand back a finished space.')],
-        eyebrow_text='Our process'),
-    projects('Renovations we have completed', '', 'renovation', eyebrow_text='Projects'),
-    faq('Renovation questions', [
-        ('Do you remodel older homes?', 'Yes. We remodel older homes from Lake Norman to Lake Hickory and help homeowners keep their character while updating for how they live now.'),
-        ('Can you help me design the space too?', 'Yes. Our in-house designer and architect guide you through layout, cabinetry, finishes, fixtures and overall function. We can also design and plan second- and third-story additions.'),
-        ('How long does a kitchen renovation take?', 'Most kitchen renovations take about 6 to 10 weeks, depending on the scope, materials and layout.'),
-        ('Can I stay in my house during the remodel?', 'In many cases, yes. We work in planned phases to reduce disruption while work is underway.'),
-        ('What types of additions add the most value?', 'Primary suites, in-law suites, sunrooms, finished basements, and second- and third-story additions add square footage and improve daily living.'),
-        ('Should I renovate or rebuild?', 'It depends on the structure, the layout and your goals. During the consultation, we look at the condition of the home, what you want to change, your budget and long-term value, and help you decide.')]),
+reno = pattern('Renovations page', 'nhh/renovations', 'The Renovation and Remodeling service page, with the current site copy.', [
+    header('Reimagine your home', 'Transform the home you already love', [
+        'At Next Horizon Homes, we help Lake Norman homeowners reimagine their spaces with expert precision and local insight. From improving flow and functionality to adding square footage and updating outdated finishes, our renovation work is designed to make your home feel better suited to the way you live today.',
+        'Whether you are enhancing one room or making larger changes throughout the house, our team guides you through the process with clear communication, thoughtful planning, and craftsmanship built to last.'],
+        [('Start a conversation', '#inquiry'), ('View renovations', '/projects/?kind=renovation')]),
+    photo('services/renovations.webp', 'Two-story great room with arched windows after an interior renovation in Mooresville'),
+    items('Renovation services designed around your home and lifestyle', 'From full home remodeling to kitchens, bathrooms, and additions, Next Horizon Homes offers renovation services that help homeowners create spaces that feel more functional, more beautiful, and more personal.',
+          [('Full home remodeling', 'Update your entire home for better flow, modern living, and a more cohesive feel. We help homeowners bring new life to older spaces while preserving the character that makes them feel like home.'),
+           ('Kitchen renovation', 'From gourmet layouts to family friendly spaces, we create kitchens that combine style, function, and craftsmanship. Our team helps transform everyday kitchens into inspired spaces built to last.'),
+           ('Bathroom remodeling', 'Create a bathroom that feels peaceful, practical, and beautifully designed. Whether you want a spa-like retreat or a smart update, we design custom bathroom spaces that balance beauty, comfort, and function.'),
+           ('Additions', 'Expand your living space with an addition that feels like a natural extension of your home. From primary suites and in-law suites to sunrooms, expanded living areas, and second-story or third-floor additions, we help create space that improves everyday life and long term value.')],
+          eyebrow_text='What we offer', warm=True),
+    items('Local expertise. Clear communication. Lasting craftsmanship.', 'Next Horizon Homes delivers expert remodeling with precision, integrity, and local insight. Homeowners across the Lake Norman to Lake Hickory area trust our team to transform their spaces with quality work, thoughtful design, and a process that stays clear from the first conversation through the final walkthrough.',
+          [('Local expertise', 'Backed by 22+ years in business, we proudly serve homeowners across Denver, Sherrills Ford, Iron Station, and nearby Lake Norman and Lake Hickory communities with renovation experience shaped by the region we know best.'),
+           ('Design build guidance', 'From layout ideas to finishes and functionality, our in-house designer and architect help guide your project with design insight and practical planning from the beginning.'),
+           ('Clear communication', 'We believe a better experience starts with realistic expectations, a clear schedule, and regular updates throughout the renovation process.'),
+           ('Craftsmanship that lasts', 'Our team focuses on every detail to deliver spaces that feel polished, functional, and built for the way you live.')],
+          eyebrow_text='Why choose Next Horizon Homes'),
+    steps('Your 7-step expert guided journey', 'Clear guidance and support from your first meeting to our collaborative celebration.', [(t, '') for t in STEP_TITLES], warm=True),
+    items('A guided renovation process from start to finish', 'Our renovation process is built to make creating or customizing your ideal home feel efficient, rewarding, and clear. From your first consultation through construction completion, we are with you every step of the way.',
+          [('01 Consultation', 'We start by learning about your goals, your space, and what you want to change. During your free consultation, we discuss your vision and provide initial pricing guidance.'),
+           ('02 Design and planning', 'Next comes design, discovery, and planning. We refine the layout, determine feasibility, find smart ways to maximize your budget, and prepare the details needed for permits and approvals.'),
+           ('03 Build and completion', 'Once everything is in place, construction begins. We manage the work with regular updates, quality checks, final inspections, and a focus on delivering a finished space that feels ready to enjoy from day one.')],
+          eyebrow_text='How we work', per_row=3),
+    projects('Explore the spaces we help transform', 'Take a closer look at the types of projects we complete for homeowners across the Lake Norman to Lake Hickory area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.', 'renovation', eyebrow_text='Featured renovations'),
+    faq('Renovation FAQs', [
+        ('Do you remodel older homes?', 'Yes. We specialize in remodeling older homes from Lake Norman to Lake Hickory, helping homeowners preserve character while upgrading for today’s lifestyle.'),
+        ('Can you help me design the space too?', 'Yes. Backed by 22+ years in business, our in-house designer and architect provide guidance throughout the renovation process, from layout ideas to cabinetry, finishes, fixtures, and overall function. We can also help design and plan second-story and third-floor additions.'),
+        ('How long does a kitchen renovation take?', 'Most kitchen renovations in the Lake Norman to Lake Hickory area take about 6 to 10 weeks, depending on the scope, materials, and layout.'),
+        ('Can I stay in my house during the remodel?', 'In many cases, yes. Our team works in planned phases to reduce disruption and make the process more manageable while work is underway.'),
+        ('What types of additions add the most value?', 'Primary suites, in-law suites, sunrooms, finished basements, and second-story and third-floor additions are some of the most valuable additions because they add square footage and improve daily living.'),
+        ('How do I know if my home is a good candidate for renovation instead of rebuilding?', 'Many homes are excellent candidates for renovation, especially when the existing structure has good bones and the layout can be improved to better fit your lifestyle. During the consultation process, Next Horizon Homes evaluates the home’s condition, renovation goals, budget, and long-term value to help homeowners determine the best path forward.')]),
 ])
 
 for name, body in [('custom-homes.php', custom), ('build-on-your-lot.php', boyl), ('renovations.php', reno)]:

@@ -1,24 +1,12 @@
-"""Home page (0.6.2): lake video header, then NHH's own work first.
+"""Home page: photo-rich, with icon cards, checkmark lists, a credentials strip and stats (0.6.0).
 
-Direction: lead with our best work, brand used with restraint, copy in Matt's direct voice.
-Stock lifestyle photography is limited to one lake section and never captioned as clients.
+Stock lifestyle photos (Pexels) are never captioned as clients; project photos are NHH's own.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from blocks import *
 
 OUT = os.path.join(os.path.dirname(__file__), '../../wordpress/themes/nhh-theme/patterns')
-
-plans = band([
-    '<!-- wp:group {"style":{"spacing":{"margin":{"bottom":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->\n<div class="wp-block-group" style="margin-bottom:40px"><!-- wp:group {"layout":{"type":"default"}} -->\n<div class="wp-block-group">'
-    + eyebrow('Available house designs') + '\n\n' + h(2, 'Luxury plans to start from')
-    + '\n\n' + p('Proven designs we can build on your lot and adapt to your views, your site and your list of must-haves.')
-    + '</div>\n<!-- /wp:group -->\n\n'
-    + p('<a href="/custom-home-plans/">Browse all home plans</a>', '{"className":"is-style-arrow-link"}', 'is-style-arrow-link')
-    + '</div>\n<!-- /wp:group -->',
-    '<!-- wp:nhh/plan-grid {"postType":"property","collection":"luxury","count":3,"useFilters":false} /-->',
-    '<!-- wp:paragraph {"className":"nhh-plan-credit"} -->\n<p class="nhh-plan-credit">Plan designs and images are by The House Designers and shown with their permission. They are not homes we have built.</p>\n<!-- /wp:paragraph -->',
-])
 
 sections = [
     '<!-- wp:pattern {"slug":"nhh/hero-home"} /-->',
@@ -29,59 +17,70 @@ sections = [
         ('award', 'NAHB &amp; LNHBA member'),
         ('shield', 'NC GC License #82063'),
     ]),
-    mosaic('Homes built around the way you live.',
-           'We design and build custom homes and major renovations from Lake Norman to Lake Hickory. You work with one team and one point of contact, and you get straight answers about cost, schedule and what your lot or your house can support.',
-           [('services/renovations.webp', 'Two-story great room with arched windows after a renovation in Mooresville'),
+    mosaic('This is Next Horizon Homes.',
+           'Veteran-owned and led by Matt Phillips, we design and build custom homes and renovations from Lake Norman to Lake Hickory. One point of contact, straight answers and no surprises, from the first conversation to the final walkthrough.',
+           [('services/renovations.webp', 'Two-story great room with arched windows after an interior renovation in Mooresville'),
             ('projects/whitewash-kitchen.webp', 'White kitchen with a navy island in the Whitewash Trail custom home'),
-            ('projects/waterford-powder.webp', 'Powder room with botanical wallpaper and a brass mirror in the Waterford renovation'),
-            ('projects/water-edge-kitchen.webp', 'Sage green kitchen with a wood island at the Water Edge custom home'),
-            ('projects/waterford-living.webp', 'Living room with a fireplace between French doors in the Waterford renovation')],
-           eyebrow_text='Our work', link=('See all of our projects', '/projects/')),
-    lifestyle_split('services/custom-homes.webp', 'The Water Edge custom home on Lake Norman in Sherrills Ford',
-                    'Custom Homes', [
-                        'We start with your land. Before anything is drawn, we walk the lot with you and look at the grade, the drainage, the setbacks and where the views are. Then we design the house around what the site gives you.',
-                        'Most of our custom homes are finished in about eight months.'],
-                    checks=['Lot evaluation before design', 'Your plans, one of ours, or a design from scratch', 'One point of contact from first meeting to move-in'],
-                    eyebrow_text='Build new', btns=[('Custom Homes', '/custom-homes/'), ('See Water Edge', '/projects/water-edge/')], ratio='3/2'),
-    lifestyle_split('projects/waterford-open-kitchen.webp', 'Open kitchen and living area with a skylight in the Waterford renovation',
-                    'Major Renovations', [
-                        'Sometimes the right house is the one you already have. We take on whole-home remodels, kitchens, bathrooms and additions, including the framing changes that open a floor plan up.',
-                        'At Waterford, that meant opening the kitchen to the living area and adding skylights to bring daylight into the middle of the house.'],
-                    checks=['Whole-home remodels and additions', 'Kitchens and bathrooms', 'Structural and layout changes'],
-                    eyebrow_text='Renovate', btns=[('Major Renovations', '/renovations/'), ('See Waterford', '/projects/waterford/')], reverse=True, warm=True, ratio='3/2'),
-    link_row('More ways we can help', [
-        ('Build on Your Lot', 'A new home on land you already own.', '/custom-homes/build-on-your-lot/'),
-        ('Home Plans', 'Luxury and lake plans to start from.', '/custom-home-plans/'),
-        ('ADUs', 'Guest houses, in-law suites and garages.', '/accessory-dwelling-units/'),
-        ('Outdoor Living', 'Porches, sunrooms, decks and boathouses.', '/outdoor-living/'),
-    ], eyebrow_text='Also'),
-    detail_grid('The details we sweat', 'The difference shows up in the places you touch and look at every day.', [
-        ('projects/waterford-range.webp', 'Range wall with a brass-trimmed hood in the Waterford renovation', 'A brass-trimmed hood over the range at Waterford.'),
-        ('projects/water-edge-kitchen.webp', 'Sage cabinets running to the ceiling with lit glass-front uppers at Water Edge', 'Cabinets to the ceiling, with lit glass-front uppers, at Water Edge.'),
-        ('projects/waterford-shower.webp', 'Walk-in shower with a patterned tile wall in the Waterford renovation', 'A patterned tile wall in the Waterford shower.'),
-        ('projects/water-edge-bath.webp', 'Primary bath with a freestanding tub under a window at Water Edge', 'A freestanding tub under the window at Water Edge.'),
-    ], eyebrow_text='Craftsmanship', warm=True),
-    numbered_steps('How we guide you', 'Building or renovating means hundreds of decisions. We walk you through them in order, so you are never guessing about what comes next.', [
-        ('Consultation', 'A complimentary conversation about your goals, property, budget and timeline. This sets the right expectations from day one.'),
-        ('Planning', 'Lot evaluation, design, scope and selections, organized so your project moves forward with fewer unknowns.'),
-        ('Build', 'Quality craftsmanship, trusted coordination and regular updates from groundbreaking to the final walkthrough.'),
-    ], eyebrow_text='Our process'),
-    stats('By the numbers', '', [
-        ('Years building', '22+'), ('Five-star Google reviews', '35+'), ('Towns we serve', '10'), ('Typical custom build', '~8 mo')], warm=True),
-    '<!-- wp:pattern {"slug":"nhh/featured-projects"} /-->',
+            ('services/custom-homes.webp', 'Custom lake home on Wateredge Drive in Sherrills Ford'),
+            ('projects/waterford-living.webp', 'Living room with a stone fireplace in the Waterford Drive renovation'),
+            ('projects/whitewash-fireplace.webp', 'Family room with a navy fireplace wall in the Whitewash Trail custom home')],
+           eyebrow_text='Custom homes & renovations'),
+    icon_cards('Start from your land, a plan or the home you have', '', [
+        ('home', 'Custom Homes', 'Designed and built from the ground up, around your land and the way you live.', ('Custom homes', '/custom-homes/')),
+        ('lot', 'Build on Your Lot', 'A new home on land you already own, with the lot evaluated before anything is drawn.', ('Build on your lot', '/custom-homes/build-on-your-lot/')),
+        ('plan', 'Home Plans', 'Luxury and lake plans to start from and make your own.', ('Browse home plans', '/custom-home-plans/')),
+        ('key', 'ADUs', 'Guest houses, in-law suites, pool houses and garages.', ('Accessory dwelling units', '/accessory-dwelling-units/')),
+        ('hammer', 'Renovations', 'Kitchens, baths, additions and whole-home updates.', ('Renovations', '/renovations/')),
+        ('sun', 'Outdoor Living', 'Screened porches, sunrooms, decks, outdoor kitchens and boathouses.', ('Outdoor living', '/outdoor-living/')),
+    ], eyebrow_text='Ways to build', warm=True),
     lifestyle_split('life/family-dock-sunset.webp', 'Children sitting on a lake dock at sunset',
                     'Built for life on the lake', [
-                        'Whether your lot is on the water or a short drive from it, we place the house, the porches and the windows around the views, the light and the way your family spends its weekends.'],
-                    checks=['Screened porches, sunrooms and decks', 'Outdoor kitchens, pavilions and boathouses', 'Waterfront and inland lots from Lake Norman to Lake Hickory'],
-                    eyebrow_text='Lake living', btns=[('Outdoor Living', '/outdoor-living/')], warm=True),
-    plans,
+                        'Whether your lot is on the water or a short drive from it, we design around the views, the light and the way your family wants to spend its weekends.'],
+                    checks=['Homes placed to make the most of lake views', 'Screened porches, sunrooms and decks', 'Outdoor kitchens, pavilions and boathouses', 'Waterfront and inland lots from Lake Norman to Lake Hickory'],
+                    eyebrow_text='Lake living', btns=[('Outdoor living', '/outdoor-living/')]),
+    lifestyle_split('life/family-kitchen.webp', 'Mother and two children decorating a cake together at a kitchen island',
+                    'Room for the people you love', [
+                        'Kitchens that hold the whole family, guest suites for visiting parents, and space that grows with you.'],
+                    checks=['Open kitchens and gathering spaces', 'Guest houses and in-law suites', 'Kitchen, bath and whole-home renovations', 'Additions that feel like they were always there'],
+                    eyebrow_text='Made for family', btns=[('See our projects', '/projects/')], reverse=True, warm=True),
+    icon_cards('Why homeowners choose Next Horizon Homes', 'We are not just builders. We are locals who understand the land, the codes, and the expectations of homeowners from Lake Norman to Lake Hickory.', [
+        ('flag', 'Veteran-led leadership', 'Every project is guided with accountability, discipline, and a strong commitment to doing things the right way.'),
+        ('chat', 'No surprises approach', 'Clear expectations, honest communication, and regular updates throughout the process.'),
+        ('lot', 'Local know-how', 'We live and work here and understand the details that matter when building around the lakes.'),
+        ('award', 'Timeless craftsmanship', 'Homes built with care, precision, and lasting quality from the ground up.'),
+    ], eyebrow_text='Why choose us', per_row=4),
+    stats('A builder you can count on', 'Most of our custom homes are completed in about 8 months, compared to the 10 to 12 months many builders take.', [
+        ('Years building', '22+'), ('Five-star Google reviews', '35+'), ('Towns we serve', '10'), ('Typical custom build', '~8 mo')],
+        warm=True),
+    icon_cards('Three steps to get started', '', [
+        ('chat', 'Consultation', 'A complimentary conversation about your goals, property, budget, and timeline. This sets the right expectations from day one.'),
+        ('plan', 'Planning', 'Lot evaluation, design ideas, scope, and selections, organized so your vision moves forward with fewer unknowns.'),
+        ('crane', 'Build', 'Quality craftsmanship, trusted coordination, and communication that stays clear from groundbreaking to walkthrough.', ('See all 7 steps', '/process/')),
+    ], eyebrow_text='Our process'),
     lifestyle_split('truck/truck-studio.webp', 'Next Horizon Homes pickup truck with the company logo and Custom Homes | Renovations lettering',
                     'Look for the blue truck', [
                         'We are based in Denver, NC, and we are on our job sites every week. When you see the blue truck around the lake, that is our team on the way to a build or a renovation.'],
-                    checks=['Office at 7680 Townsend Dr. in Denver, NC', 'Veteran-owned and locally run'],
+                    checks=['Office at 7680 Townsend Dr. in Denver, NC', 'One point of contact from the first call to the final walkthrough', 'Veteran-owned and locally run'],
                     eyebrow_text='Local and on site', btns=[('Call (704) 966-0510', 'tel:+17049660510')], reverse=True, warm=True, ratio='1141/520'),
+    '<!-- wp:pattern {"slug":"nhh/featured-projects"} /-->',
+    band([
+        '<!-- wp:group {"style":{"spacing":{"margin":{"bottom":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->\n<div class="wp-block-group" style="margin-bottom:40px"><!-- wp:group {"layout":{"type":"default"}} -->\n<div class="wp-block-group">'
+        + eyebrow('Available house designs') + '\n\n' + h(2, 'Luxury home plans to start from')
+        + '\n\n' + p('Proven luxury designs we can build on your lot and adapt to your views and wish list.', '{"className":"nhh-measure"}', 'nhh-measure')
+        + '</div>\n<!-- /wp:group -->\n\n'
+        + p('<a href="/custom-home-plans/">Browse all home plans</a>', '{"className":"is-style-arrow-link"}', 'is-style-arrow-link')
+        + '</div>\n<!-- /wp:group -->',
+        '<!-- wp:nhh/plan-grid {"postType":"property","collection":"luxury","count":3,"useFilters":false} /-->',
+        '<!-- wp:paragraph {"className":"nhh-plan-credit"} -->\n<p class="nhh-plan-credit">Plans are designed by The House Designers and shown with their permission.</p>\n<!-- /wp:paragraph -->',
+    ]),
+    photo_strip('Home is where life happens', 'We build the places where your best days happen: Saturday mornings on the dock, dinners that run late, and room for everyone, including the dog.', [
+        ('life/kids-jump-dock.webp', 'Two children stretching on a lake dock on a summer day'),
+        ('life/family-dinner-outdoor.webp', 'Family sharing an outdoor dinner'),
+        ('life/family-dog.webp', 'Couple sitting on the floor with their dog at home'),
+        ('life/pontoon-lake.webp', 'Boat on a calm lake with a wooded shoreline')],
+        eyebrow_text='Life at home', warm=True),
     '<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->',
-    '<!-- wp:pattern {"slug":"nhh/inquiry"} /-->',
+    '<!-- wp:pattern {"slug":"nhh/cta-band"} /-->',
 ]
 
 head = """<?php
@@ -89,7 +88,7 @@ head = """<?php
  * Title: Home page
  * Slug: nhh/page-home
  * Categories: nhh-pages
- * Description: The full home page: video header, credentials, our work, Custom Homes and Major Renovations, details, process, projects, plans and the inquiry form.
+ * Description: The full home page: video header, credentials, project mosaic, services, lifestyle sections, process, projects and contact.
  *
  * @package NHH_Theme
  */

@@ -108,9 +108,9 @@ sa = [
     items('Explore the Spaces We Help Transform', 'Take a closer look at the types of projects we complete for homeowners across the Lake Norman to Lake Hickory area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.',
           [(n, f'<a href="/{s}/">Building and renovating in {E(n)}</a>') for s, n in TOWNS], eyebrow_text='Proudly serving the Lake Norman to Lake Hickory area', warm=True, per_row=3),
     items('Stay Where You Are and Build Around the Life You Want', 'If you are happy with your home and location but need more space, better flow, or a fresh new look, Next Horizon Homes can help. From full renovations and interior remodeling to thoughtfully designed additions, our team helps Lake Norman and Lake Hickory homeowners transform the homes they already love.',
-          [('Full Renovation', 'Rework your existing home with a renovation that improves function, style, and everyday living. <a href="#inquiry">Start your project</a>'),
+          [('Full Renovation', 'Reimagine your existing home with a renovation that improves function, style, and everyday living. <a href="#inquiry">Start your project</a>'),
            ('Remodeling', 'Update kitchens, bathrooms, living spaces, and more with remodeling designed around your goals and lifestyle. <a href="#inquiry">Explore options</a>'),
-           ('Additions', 'Create the extra space you need with an addition that looks like it was always part of the house. <a href="#inquiry">Talk with our team</a>')], per_row=3),
+           ('Additions', 'Create the extra space you need with an addition that feels seamless, intentional, and built to fit your home. <a href="#inquiry">Talk with our team</a>')], per_row=3),
     faq('Service Area FAQs', [(q, E(a)) for q, a in SA_FAQ]),
 ]
 sa_form = inquiry_for('x', 'Whether you are planning a full home remodel, a kitchen or bathroom renovation, or an addition to create more space, Next Horizon Homes is here to help. Our team will guide you through the process with local expertise, thoughtful planning, and craftsmanship built around your goals.').replace('Let’s Talk About Your x, NC Home', 'Let’s Talk About Your Renovation')

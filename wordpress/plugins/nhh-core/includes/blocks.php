@@ -276,15 +276,14 @@ function nhh_render_project_gallery( array $attributes, string $content = '', $b
 	$post_id = nhh_block_post_id( $block );
 	$ids     = nhh_project_gallery_ids( $post_id );
 	// Plan pages already show the featured photo beside the title, so the gallery starts after it.
-	if ( in_array( get_post_type( $post_id ), array( 'property', 'adu-pages', 'nhh_project' ), true ) ) {
+	if ( in_array( get_post_type( $post_id ), array( 'property', 'adu-pages' ), true ) ) {
 		$ids = array_values( array_diff( $ids, array( (int) get_post_thumbnail_id( $post_id ) ) ) );
 	}
 	if ( ! $ids ) {
 		return '';
 	}
 	$is_plan = in_array( get_post_type( $post_id ), array( 'property', 'adu-pages' ), true );
-	// Plans: two even rows. Projects: a portfolio, every photo shown with its caption.
-	$shown   = array_slice( $ids, 0, $is_plan ? 4 : 24 );
+	$shown   = array_slice( $ids, 0, $is_plan ? 4 : 5 ); // Plans: two even rows, no wide first photo.
 	$figures = '';
 	foreach ( $ids as $index => $id ) {
 		$full    = wp_get_attachment_image_url( $id, 'nhh-hero' );
@@ -302,7 +301,7 @@ function nhh_render_project_gallery( array $attributes, string $content = '', $b
 		);
 		$figures .= sprintf(
 			'<figure class="nhh-gallery__item%1$s"%2$s><button type="button" class="nhh-gallery__open" data-nhh-full="%3$s" data-nhh-alt="%4$s" data-nhh-caption="%5$s" aria-label="%6$s">%7$s</button>%8$s</figure>',
-			( 0 === $index && ! $is_plan && 'nhh_project' !== get_post_type( $post_id ) ) ? ' nhh-gallery__item--wide' : '',
+			0 === $index ? ' nhh-gallery__item--wide' : '',
 			$hidden ? ' hidden' : '',
 			esc_url( (string) $full ),
 			esc_attr( $alt ),
@@ -316,10 +315,7 @@ function nhh_render_project_gallery( array $attributes, string $content = '', $b
 		? '<p class="nhh-gallery__more"><button type="button" class="nhh-button-outline" data-nhh-open-all>' . esc_html( sprintf( /* translators: %d: number of photos */ __( 'View all %d photos', 'nhh-core' ), count( $ids ) ) ) . '</button></p>'
 		: '';
 	$staged = get_post_meta( $post_id, 'nhh_staged', true ) ? '<p class="nhh-gallery__note">' . esc_html__( 'Some photos are virtually staged.', 'nhh-core' ) . '</p>' : '';
-	if ( get_post_meta( $post_id, 'nhh_rendering', true ) ) {
-		$staged .= '<p class="nhh-gallery__note">' . esc_html__( 'Some images are conceptual renderings, not photos of completed work.', 'nhh-core' ) . '</p>';
-	}
-	return '<div ' . nhh_wrapper( $is_plan ? 'nhh-gallery' : 'nhh-gallery nhh-gallery--portfolio' ) . ' data-nhh-gallery>' . $figures . $more . $staged . '</div>';
+	return '<div ' . nhh_wrapper( 'nhh-gallery' ) . ' data-nhh-gallery>' . $figures . $more . $staged . '</div>';
 }
 
 /**

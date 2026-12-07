@@ -586,21 +586,3 @@ div.nhh-video.nhh-video--facade {
 .nhh-team__bio { font-size: 15px; line-height: 1.6; color: var(--wp--preset--color--muted); margin: 6px auto 0; max-width: 300px; }
 .nhh-remote-image { margin: 0; }
 .nhh-remote-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-/* Project portfolio gallery (0.6.2): lead photo full width, then pairs, every photo captioned */
-.nhh-gallery--portfolio {
-	gap: 56px 32px;
-}
-.nhh-gallery--portfolio .nhh-gallery__item--wide .nhh-gallery__open {
-	aspect-ratio: 16 / 9;
-}
-.nhh-gallery--portfolio .nhh-gallery__caption {
-	max-width: 560px;
-	margin-top: 14px;
-	font-size: 15px;
-	line-height: 1.55;
-	color: var(--wp--preset--color--charcoal, #4f4d51);
-}
-.nhh-gallery--portfolio .nhh-gallery__item--wide .nhh-gallery__caption {
-	max-width: 720px;
-}
