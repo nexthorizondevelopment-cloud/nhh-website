@@ -195,6 +195,22 @@ add_action(
 );
 
 /**
+ * One-time setup (0.4.1): the Outdoor Living service page and the "Outdoor living" project type.
+ * Never overwrites an existing page.
+ */
+add_action(
+	'admin_init',
+	static function () {
+		if ( get_option( 'nhh_outdoor_done' ) ) {
+			return;
+		}
+		nhh_seed_terms();
+		nhh_ensure_page( 'outdoor-living', __( 'Outdoor Living', 'nhh-core' ), 'nhh/outdoor-living' );
+		update_option( 'nhh_outdoor_done', 1, false );
+	}
+);
+
+/**
  * Add one image to the media library (or reuse it) and return its ID.
  */
 function nhh_import_plan_image( string $path, int $post_id, string $number, string $label, string $name = '' ): int {

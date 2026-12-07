@@ -134,7 +134,7 @@ function nhh_register_content_types(): void {
 function nhh_seed_terms(): void {
 	$terms = array(
 		'project_status' => array( 'completed' => 'Completed', 'under-construction' => 'Under construction', 'proposed' => 'Proposed' ),
-		'project_type'   => array( 'custom-home' => 'Custom home', 'renovation' => 'Renovation' ),
+		'project_type'   => array( 'custom-home' => 'Custom home', 'renovation' => 'Renovation', 'outdoor-living' => 'Outdoor living' ),
 	);
 	foreach ( $terms as $taxonomy => $list ) {
 		foreach ( $list as $slug => $name ) {
