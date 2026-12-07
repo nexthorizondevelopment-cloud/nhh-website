@@ -23,7 +23,7 @@ custom = pattern('Custom Homes page', 'nhh/custom-homes', 'The Custom Homes serv
     cover_hero('services/custom-homes.webp', 'The Water Edge custom home on Lake Norman in Sherrills Ford',
                'Custom Homes', 'Custom homes designed around your land and the way you live',
                'We design and build custom homes from Lake Norman to Lake Hickory, on land you own or land we help you evaluate.',
-               [('Tell us about your project', '#inquiry'), ('See our custom homes', '/projects/?kind=custom-home')]),
+               [('Tell us about your project', '#inquiry'), ('See our custom homes', '/projects/?kind=custom-home')], focal=(0.62, 0.5)),
     split('We start with your land', [
         'Every custom home we build starts with a walk of the lot. We look at the grade, the drainage, the soil, the setbacks and the utilities, and we note where the light and the views are. That tells us where the house should sit and what it can be before anyone spends money on drawings.',
         'From there, you can bring plans you already have, start from <a href="/custom-home-plans/">one of our home plans</a>, or design from scratch. We handle permits and approvals, and most of our custom homes are finished in about eight months, compared to the 10 to 12 months many builders take.',
@@ -58,11 +58,14 @@ custom = pattern('Custom Homes page', 'nhh/custom-homes', 'The Custom Homes serv
 
 # ---------------------------------------------------------------- Build on Your Lot
 boyl = pattern('Build on Your Lot page', 'nhh/build-on-your-lot', 'The Build on Your Lot page, with the current site copy.', [
-    header('Build on your lot', 'You own the land. We’ll build the home that belongs on it.', [
+    cover_hero('services/build-on-your-lot.webp', 'Custom lake home with board-and-batten siding built on the owner’s lot in Sherrills Ford',
+               'Build on Your Lot', 'You own the land. We’ll build the home that belongs on it.',
+               'Veteran-owned, based in Denver, NC, and building on lots from Lake Norman to Lake Hickory for over 22 years.',
+               [('Tell us about your lot', '#inquiry'), ('Browse home plans', '/custom-home-plans/')]),
+    split('Why people call us about their land', [
         'Some of our clients have lived here their whole lives. Others just bought land on the lake after spending twenty years in New Jersey or outside Chicago, and they’re still figuring out the move. Both call us for the same reason: they own a piece of land in the Lake Norman to Lake Hickory area and they want someone local, experienced, and straight with them to build on it.',
-        'That’s what we do. Next Horizon Homes is a veteran-owned custom builder based in Denver, NC. We’ve been building on lots across the Lake Norman to Lake Hickory region for over 22 years. We know the counties, the permitting offices, and the soil. You bring the land. We take it from there.'],
-        [('Let’s talk about your lot', '#inquiry'), ('Browse home plans', '/custom-home-plans/')], note='Led by Matt Phillips · Veteran-Owned · 22+ Years Building from Lake Norman to Lake Hickory'),
-    photo('services/build-on-your-lot.webp', 'Custom lake home with board-and-batten siding built on the owner’s lot in Sherrills Ford'),
+        'That’s what we do. We know the counties, the permitting offices, and the soil. You bring the land. We take it from there.'],
+        eyebrow_text='Led by Matt Phillips'),
     split('What is Build on Your Lot (BOYL)?', [
         'Build on Your Lot (BOYL) means you own the land and we build a fully custom home on it. No developer. No pre-selected floor plan with limited upgrades. No subdivision telling you where your driveway goes.',
         'Every decision gets made around your property: how the home sits on the lot, how it handles the grade, what the views look like from the main living spaces. We design around what you have, not around what’s easiest to build in bulk.',
