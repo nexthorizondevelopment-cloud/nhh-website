@@ -479,3 +479,26 @@ a.nhh-video__play:focus-visible .nhh-video__icon {
 		border-width: 13px 0 13px 21px;
 	}
 }
+/* Designer video posters are about 1,280 px wide; keep them at a size that stays sharp. */
+div.nhh-video.nhh-video--facade {
+	max-width: 960px;
+	margin-left: auto;
+	margin-right: auto;
+}
+/* Floor plan drawings are shown whole, never cropped. */
+.nhh-floorplans .nhh-gallery__item img,
+.nhh-floorplans .nhh-gallery__open img {
+	aspect-ratio: auto;
+	width: 100%;
+	height: auto;
+	max-height: none;
+	object-fit: contain;
+	background: #fff;
+}
+.nhh-floorplans .nhh-gallery__open {
+	aspect-ratio: auto;
+	height: auto;
+}
+.nhh-floorplans {
+	align-items: start;
+}

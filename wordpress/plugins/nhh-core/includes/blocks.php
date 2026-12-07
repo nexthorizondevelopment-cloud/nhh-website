@@ -271,10 +271,15 @@ function nhh_render_spec_strip( array $attributes, string $content = '', $block 
 function nhh_render_project_gallery( array $attributes, string $content = '', $block = null ): string {
 	$post_id = nhh_block_post_id( $block );
 	$ids     = nhh_project_gallery_ids( $post_id );
+	// Plan pages already show the featured photo beside the title, so the gallery starts after it.
+	if ( in_array( get_post_type( $post_id ), array( 'property', 'adu-pages' ), true ) ) {
+		$ids = array_values( array_diff( $ids, array( (int) get_post_thumbnail_id( $post_id ) ) ) );
+	}
 	if ( ! $ids ) {
 		return '';
 	}
-	$shown   = array_slice( $ids, 0, 5 );
+	$is_plan = in_array( get_post_type( $post_id ), array( 'property', 'adu-pages' ), true );
+	$shown   = array_slice( $ids, 0, $is_plan ? 4 : 5 ); // Plans: two even rows, no wide first photo.
 	$figures = '';
 	foreach ( $ids as $index => $id ) {
 		$full    = wp_get_attachment_image_url( $id, 'nhh-hero' );
