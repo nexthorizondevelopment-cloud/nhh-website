@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.4
+Version: 0.6.5
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -537,65 +537,146 @@ ul.is-style-checklist { --nhh-check: url("data:image/svg+xml,%3Csvg xmlns=%22htt
 }
 
 /* =========================================================================
-   Luxury feel (0.6.4): serif headlines (EB Garamond), quieter details
+   Luxury refinement (0.6.2): serif headlines, quieter color, more air
    ========================================================================= */
 h1, h2, h3, .wp-block-post-title {
+	font-optical-sizing: auto;
 	text-wrap: balance;
 }
 .is-style-eyebrow {
 	letter-spacing: .16em;
 }
-.wp-block-button__link,
+/* Buttons: square, quiet */
+.wp-block-button__link {
+	border-radius: 2px !important;
+}
 .wp-block-button.is-style-outline > .wp-block-button__link,
 .wp-block-button.is-style-outline-light > .wp-block-button__link {
 	border-radius: 2px !important;
 }
-.has-horizon-blue-color[style*="clamp(40px, 5vw, 64px)"] {
+/* Stats in the serif */
+.nhh-stat-value, .has-horizon-blue-color[style*="clamp(40px, 5vw, 64px)"] {
 	font-family: var(--wp--preset--font-family--garamond);
 	font-weight: 400 !important;
 }
+/* Credentials strip: lighter */
+.nhh-proof {
+	background: var(--wp--preset--color--surface-page);
+}
 .nhh-proof__item {
 	font-weight: 400;
+	font-size: 15px;
 	letter-spacing: .02em;
 }
-.is-style-icon-card {
-	border-radius: 2px;
-}
-.nhh-rounded img {
-	border-radius: 2px;
+/* Mosaic: a touch more air */
+.nhh-mosaic {
+	gap: 12px;
+	grid-template-rows: 320px 320px;
 }
 
-/* Project interiors gallery */
-.nhh-interiors {
+/* Craftsmanship details */
+.nhh-details {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	gap: 28px 16px;
+	gap: 32px 20px;
 }
-.nhh-interiors > * { margin: 0 !important; }
-.nhh-interior figure { margin: 0; overflow: hidden; }
-.nhh-interior img {
+.nhh-details > * { margin: 0 !important; }
+.nhh-detail figure { margin: 0; }
+.nhh-detail img {
 	width: 100%;
 	height: auto;
-	transition: transform .6s ease;
 }
-.nhh-interior:hover img { transform: scale(1.03); }
-.nhh-interior__label {
-	margin-top: 10px !important;
-	font-size: 13px;
-	letter-spacing: .08em;
-	text-transform: uppercase;
-	color: var(--wp--preset--color--muted);
+.nhh-detail__caption {
+	margin-top: 14px !important;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--wp--preset--color--charcoal);
 }
 @media (max-width: 781px) {
-	.nhh-interiors { grid-template-columns: 1fr 1fr; gap: 20px 10px; }
-	.nhh-interior__label { font-size: 11px; }
+	.nhh-details { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+	.nhh-detail__caption { font-size: 14px; }
 }
-.nhh-card__title,
-.nhh-spec-strip strong,
-.nhh-testimonial p {
+
+/* Secondary services row */
+.nhh-link-row h3 { margin-bottom: 8px; }
+.nhh-link-row p { margin-top: 0; }
+.nhh-link-row > .wp-block-column {
+	border-top: 1px solid var(--wp--preset--color--hairline);
+	padding-top: 24px;
+}
+
+/* Numbered steps */
+.nhh-step {
+	border-top: 1px solid var(--wp--preset--color--ink);
+	padding-top: 20px;
+}
+.nhh-step__num {
+	margin: 0 0 8px !important;
 	font-family: var(--wp--preset--font-family--garamond);
+	font-size: 22px;
+	color: var(--wp--preset--color--horizon-blue);
 }
-.nhh-card__title {
-	font-size: clamp(24px, 2.2vw, 30px) !important;
+
+/* Inquiry: what happens next */
+ol.nhh-next-steps {
+	list-style: none;
+	counter-reset: nhh-step;
+	padding-left: 0;
+	margin-top: 16px;
+}
+ol.nhh-next-steps li {
+	counter-increment: nhh-step;
+	position: relative;
+	padding-left: 44px;
+	margin-bottom: 16px;
+	line-height: 1.55;
+}
+ol.nhh-next-steps li::before {
+	content: counter(nhh-step);
+	position: absolute;
+	left: 0;
+	top: -2px;
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--wp--preset--color--horizon-blue);
+	border-radius: 50%;
+	font-family: var(--wp--preset--font-family--garamond);
+	font-size: 17px;
+	line-height: 26px;
+	text-align: center;
+	color: var(--wp--preset--color--horizon-blue);
+}
+/* Form confirmation */
+.nhh-thanks {
+	padding: 32px;
+	background: var(--wp--preset--color--surface-page);
+	border-left: 3px solid var(--wp--preset--color--horizon-blue);
+}
+.nhh-thanks__title {
+	font-family: var(--wp--preset--font-family--garamond);
+	font-size: 30px;
+	line-height: 1.2;
 	color: var(--wp--preset--color--ink);
+	margin-top: 0;
+}
+/* Phones: inquiry button always in reach */
+@media (max-width: 781px) {
+	.gform_wrapper input, .gform_wrapper select, .gform_wrapper textarea { font-size: 16px !important; }
+}
+
+/* Photo page header */
+.nhh-page-hero h1 {
+	font-size: var(--wp--preset--font-size--display-lg);
+	margin-top: 12px;
+}
+.nhh-page-hero .nhh-measure {
+	max-width: 640px;
+	font-weight: 300;
+}
+@media (max-width: 781px) {
+	.nhh-page-hero {
+		min-height: 70vh !important;
+		padding-top: 120px !important;
+		padding-bottom: 48px !important;
+	}
 }

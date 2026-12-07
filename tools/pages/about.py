@@ -75,7 +75,7 @@ STEPS = [
       'Schedule final inspections and obtain occupancy permits', 'Professional deep cleaning', 'Regular check-ins during your first months after the build is complete'],
      'We ensure a smooth transition into your new home and provide ongoing support to give you complete peace of mind well beyond your final payment to us because your happiness is extremely important to us and our reputation is everything.'),
     ('Step 7: Celebrate beginnings', '',
-     ['Host a housewarming celebration at our expense to showcase your new home', 'Welcome back the craftspeople who created your dream home to see their finished masterpiece',
+     ['Host a housewarming celebration at our expense to showcase your new home', 'Welcome back the craftspeople who built your home to see their finished masterpiece',
       'Watch with pride as our subcontractors and vendors share their craftsmanship to your guests', 'Invite friends and family to experience first-hand your custom home',
       'Tell others about your experience online and through direct referrals', 'Join our community of satisfied, happy homeowners who experienced no surprises during the process and wouldn’t change a thing',
       'Stay connected for future home care guidance and support'],

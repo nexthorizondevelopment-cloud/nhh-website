@@ -19,11 +19,11 @@
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"40px"},"blockGap":"16px"}}} -->
 <div class="wp-block-buttons" style="margin-top:40px"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/projects/">View our homes</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-homes/">Custom Homes</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline-light"} -->
-<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="/contact-us/">Start a conversation</a></div>
+<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="/renovations/">Major Renovations</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div></div>
 <!-- /wp:cover -->
