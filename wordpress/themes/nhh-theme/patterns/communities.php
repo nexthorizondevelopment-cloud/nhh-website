@@ -34,6 +34,41 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"anchor":"map","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="map" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Around Lake Norman</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Find your neighborhood</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Click a neighborhood on the map or in the list to open its page.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="nhh-map nhh-map--hoods" data-labels="hood">
+<div class="nhh-map__canvas" role="region" aria-label="Map of the Lake Norman neighborhoods we build and renovate in"></div>
+<div class="nhh-map__panel">
+<div class="nhh-map__filters" hidden><button type="button" class="nhh-map__reset" hidden>Reset map</button></div>
+<div data-group="hood"><h3 class="nhh-map__heading">Lake Norman neighborhoods</h3>
+<ul class="nhh-map__list">
+<li class="nhh-map__item" data-kind="hood" data-name="Sailview" data-lat="35.5248" data-lng="-80.9713"><button type="button" class="nhh-map__locate" aria-label="Show Sailview on the map"></button><span class="nhh-map__text"><a href="/sailview/">Sailview</a> · <a href="/sailview-south/">Sailview South</a><span class="nhh-map__note">Denver · Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Sailview East / Harbor Oaks" data-lat="35.5369" data-lng="-80.9992"><button type="button" class="nhh-map__locate" aria-label="Show Sailview East / Harbor Oaks on the map"></button><span class="nhh-map__text"><a href="/sailview-east-harbor-oaks/">Sailview East / Harbor Oaks</a><span class="nhh-map__note">Denver · Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Westport" data-lat="35.504" data-lng="-80.9875" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show Westport on the map"></button><span class="nhh-map__text"><a href="/westport/">Westport</a><span class="nhh-map__note">Denver · Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Verdict Ridge" data-lat="35.4814" data-lng="-81.032"><button type="button" class="nhh-map__locate" aria-label="Show Verdict Ridge on the map"></button><span class="nhh-map__text"><a href="/verdict-ridge/">Verdict Ridge</a><span class="nhh-map__note">Denver · golf community</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Pebble Bay" data-lat="35.563" data-lng="-81.0205"><button type="button" class="nhh-map__locate" aria-label="Show Pebble Bay on the map"></button><span class="nhh-map__text"><a href="/pebble-bay/">Pebble Bay</a><span class="nhh-map__note">Sherrills Ford area · Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="The Peninsula" data-lat="35.4693" data-lng="-80.916" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show The Peninsula on the map"></button><span class="nhh-map__text"><a href="/the-peninsula/">The Peninsula</a><span class="nhh-map__note">Cornelius · Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="The Point" data-lat="35.5332" data-lng="-80.9201"><button type="button" class="nhh-map__locate" aria-label="Show The Point on the map"></button><span class="nhh-map__text"><a href="/the-point/">The Point</a><span class="nhh-map__note">Mooresville · Brawley School Rd peninsula</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="The Farms" data-lat="35.565" data-lng="-80.93"><button type="button" class="nhh-map__locate" aria-label="Show The Farms on the map"></button><span class="nhh-map__text"><a href="/the-farms/">The Farms</a><span class="nhh-map__note">Mooresville · Brawley School Rd peninsula</span></span></li>
+</ul></div>
+<ul class="nhh-map__list nhh-map__list--office"><li class="nhh-map__item nhh-map__item--office" data-kind="office" data-name="Our office" data-lat="35.4586" data-lng="-80.9958"><span class="nhh-map__text"><strong>Our office</strong><span class="nhh-map__note">7680 Townsend Dr., Denver, NC 28037</span></span></li></ul>
+</div>
+</div>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
 <h2 class="wp-block-heading">Neighborhoods</h2>

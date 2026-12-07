@@ -7,6 +7,7 @@ live pages are logged in docs/community-pages.md.
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from blocks import *
+from service_map import map_section, hood_map_section
 
 OUT = os.path.join(os.path.dirname(__file__), '../../wordpress/themes/nhh-theme/patterns')
 
@@ -74,6 +75,7 @@ hub = [
     header('Communities', 'Communities we build and renovate in', [
         'Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your community to see how we can help with a renovation, addition or new home.'],
         [('Start a conversation', '#inquiry'), ('View projects', '/projects/')]),
+    hood_map_section(),
     items('Neighborhoods', '', [(n, f'<a href="/{s}/">{E(n)} Neighborhood Home Renovations</a>') for s, n in COMMUNITIES], warm=True, per_row=3),
 ]
 open(os.path.join(OUT, 'communities.php'), 'w').write(
@@ -99,7 +101,7 @@ SA_FAQ = [
 land = band([
     '<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->\n<div class="wp-block-group">'
     + h(2, 'Free Land Evaluation') + '\n\n' + buttons([('Claim Your Free Land Evaluation', '#inquiry')]) + '</div>\n<!-- /wp:group -->'], top='48px', bottom='48px')
-from service_map import map_section
+
 sa = [
     header('Service areas', 'Service Areas', [
         'Next Horizon Homes proudly serves homeowners and property owners throughout the Lake Norman to Lake Hickory area, including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. With deep local experience and an understanding of both waterfront and inland properties, our team brings thoughtful guidance, quality craftsmanship, and a personalized approach to every project.',

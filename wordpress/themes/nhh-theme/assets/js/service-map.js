@@ -84,6 +84,7 @@
 			} catch ( e ) {}
 		}
 
+		var labelKind = root.getAttribute( 'data-labels' ) || 'town';
 		var items = root.querySelectorAll( '[data-lat][data-lng]' );
 		var bounds = [];
 		var entries = [];
@@ -105,13 +106,11 @@
 					zIndexOffset: kind === 'office' ? 1000 : kind === 'town' ? 500 : 0
 				} ).addTo( map );
 				marker.bindPopup( popupHtml( li ), { closeButton: true, maxWidth: 260, className: 'nhh-map__popup' } );
-				if ( kind === 'town' ) {
+				if ( labelKind === kind ) {
 					var left = li.getAttribute( 'data-label' ) === 'left';
 					marker.bindTooltip( name, { permanent: true, direction: left ? 'left' : 'right', className: 'nhh-map__label', offset: left ? [ -14, 0 ] : [ 4, 0 ] } );
 				}
-				if ( kind !== 'office' ) {
-					bounds.push( [ lat, lng ] );
-				}
+				bounds.push( [ lat, lng ] );
 				entries.push( { li: li, marker: marker, kind: kind } );
 
 				function on() {

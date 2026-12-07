@@ -35,3 +35,8 @@
 
 ## To change
 Edit the list in the block editor: add or remove an `<li>` with its coordinates. Labels on the left side use `data-label="left"`.
+
+## Communities page map (theme 0.6.12)
+- /communities/ has a "Find your neighborhood" map, placed above the neighborhood list.
+- It uses the same component with `data-labels="hood"`: the 8 neighborhood pins are labeled, along with the office.
+- The map fits to Lake Norman. There is no shaded area and no filter buttons.

@@ -27,7 +27,7 @@ HOODS = [
     ('The Point', [('the-point', 'The Point')], 35.5332, -80.9201, 'Mooresville · Brawley School Rd peninsula'),
     ('The Farms', [('the-farms', 'The Farms')], 35.5650, -80.9300, 'Mooresville · Brawley School Rd peninsula'),
 ]
-LEFT = {'Cornelius', 'Denver', 'Lincolnton', 'Huntersville'}
+LEFT = {'Cornelius', 'Denver', 'Lincolnton', 'Huntersville', 'Westport', 'The Peninsula'}
 OFFICE = (35.4586, -80.9958)
 
 
@@ -86,4 +86,28 @@ def map_section():
         h(2, 'Where we build'),
         lead('Click a town or neighborhood to see where it sits and open its page. The shaded area is our regular service area. Not sure if your lot is in it? Ask us.'),
         map_html(),
+    ], anchor='map')
+
+
+def hood_map_html():
+    hoods = '\n'.join(li('hood', n, links, la, lo, note) for n, links, la, lo, note in HOODS)
+    office = (f'<li class="nhh-map__item nhh-map__item--office" data-kind="office" data-name="Our office" data-lat="{OFFICE[0]}" data-lng="{OFFICE[1]}">'
+              '<span class="nhh-map__text"><strong>Our office</strong><span class="nhh-map__note">7680 Townsend Dr., Denver, NC 28037</span></span></li>')
+    return (
+        '<!-- wp:html -->\n'
+        '<div class="nhh-map nhh-map--hoods" data-labels="hood">\n'
+        '<div class="nhh-map__canvas" role="region" aria-label="Map of the Lake Norman neighborhoods we build and renovate in"></div>\n'
+        '<div class="nhh-map__panel">\n'
+        '<div class="nhh-map__filters" hidden><button type="button" class="nhh-map__reset" hidden>Reset map</button></div>\n'
+        f'<div data-group="hood"><h3 class="nhh-map__heading">Lake Norman neighborhoods</h3>\n<ul class="nhh-map__list">\n{hoods}\n</ul></div>\n'
+        f'<ul class="nhh-map__list nhh-map__list--office">{office}</ul>\n'
+        '</div>\n</div>\n<!-- /wp:html -->')
+
+
+def hood_map_section():
+    return band([
+        eyebrow('Around Lake Norman'),
+        h(2, 'Find your neighborhood'),
+        lead('Click a neighborhood on the map or in the list to open its page.'),
+        hood_map_html(),
     ], anchor='map')
