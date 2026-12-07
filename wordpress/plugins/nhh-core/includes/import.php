@@ -236,6 +236,30 @@ add_action(
 );
 
 /**
+ * One-time setup (0.4.9): the Contact page at its current address.
+ */
+add_action(
+	'admin_init',
+	static function () {
+		if ( get_option( 'nhh_contact_done' ) ) {
+			return;
+		}
+		nhh_ensure_page( 'contact-us', __( 'Contact Us', 'nhh-core' ), 'nhh/contact' );
+		// WordPress starts with an unpublished Privacy Policy draft at this address: fill and publish it.
+		$privacy = get_page_by_path( 'privacy-policy' );
+		if ( $privacy && 'publish' !== $privacy->post_status ) {
+			wp_update_post( array( 'ID' => $privacy->ID, 'post_status' => 'publish', 'post_title' => 'Privacy Policy', 'post_content' => '<!-- wp:pattern {"slug":"nhh/privacy-policy"} /-->', 'page_template' => 'page-full' ) );
+		} elseif ( ! $privacy ) {
+			$privacy = get_post( nhh_ensure_page( 'privacy-policy', __( 'Privacy Policy', 'nhh-core' ), 'nhh/privacy-policy' ) );
+		}
+		if ( $privacy ) {
+			update_option( 'wp_page_for_privacy_policy', $privacy->ID );
+		}
+		update_option( 'nhh_contact_done', 1, false );
+	}
+);
+
+/**
  * Add one image to the media library (or reuse it) and return its ID.
  */
 function nhh_import_plan_image( string $path, int $post_id, string $number, string $label, string $name = '' ): int {

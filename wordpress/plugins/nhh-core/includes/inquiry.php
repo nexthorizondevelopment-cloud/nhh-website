@@ -15,6 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const NHH_JOBTREAD_ENDPOINT = 'https://api.jobtread.com/pave';
+const NHH_INQUIRY_FORM_REV  = 2; // Raise when the form definition changes.
 
 /**
  * JobTread IDs for NHH's organization and custom fields (not secrets).
@@ -110,6 +111,18 @@ function nhh_inquiry_form_definition(): array {
 				'choices'     => $choices( array( 'As soon as possible', '3-6 Months', '6-12 Months', '12+ Months', 'Just exploring' ) ),
 			),
 			array( 'type' => 'textarea', 'id' => 8, 'label' => 'Tell us about your project' ),
+			array(
+				'type'          => 'consent',
+				'id'            => 11,
+				'label'         => 'Consent',
+				'isRequired'    => true,
+				'checkboxLabel' => 'I have read and accept the <a href="/privacy-policy/" target="_blank">Privacy Policy</a>',
+				'inputs'        => array(
+					array( 'id' => '11.1', 'label' => 'Consent', 'name' => '' ),
+					array( 'id' => '11.2', 'label' => 'Text', 'name' => '', 'isHidden' => true ),
+					array( 'id' => '11.3', 'label' => 'Description', 'name' => '', 'isHidden' => true ),
+				),
+			),
 			array( 'type' => 'hidden', 'id' => 9, 'label' => 'Page', 'defaultValue' => '{embed_post:post_title}' ),
 			array( 'type' => 'hidden', 'id' => 10, 'label' => 'Page address', 'defaultValue' => '{embed_url}' ),
 		),
@@ -120,7 +133,7 @@ function nhh_inquiry_form_definition(): array {
 				'isActive' => true,
 				'event'    => 'form_submission',
 				'toType'   => 'email',
-				'to'       => 'mail@nexthorizonhomes.com',
+				'to'       => 'matt@nexthorizonhomes.com,mail@nexthorizonhomes.com',
 				'replyTo'  => '{Email:2}',
 				'subject'  => 'New inquiry: {Name (First):1.3} {Name (Last):1.6}, {What are you planning?:4}',
 				'message'  => '{all_fields}',
@@ -147,8 +160,21 @@ add_action(
 		if ( ! class_exists( 'GFAPI' ) ) {
 			return;
 		}
-		$id = (int) get_option( 'nhh_gf_form_id' );
-		if ( $id && GFAPI::get_form( $id ) ) {
+		$id   = (int) get_option( 'nhh_gf_form_id' );
+		$form = $id ? GFAPI::get_form( $id ) : false;
+		if ( $form ) {
+			// Bring a form made by an earlier version up to date (fields, email, thank-you).
+			if ( (int) get_option( 'nhh_gf_form_rev' ) < NHH_INQUIRY_FORM_REV ) {
+				$def                   = nhh_inquiry_form_definition();
+				$form['fields']        = $def['fields'];
+				$form['notifications'] = $def['notifications'];
+				$form['confirmations'] = $def['confirmations'];
+				$form['enableHoneypot'] = true;
+				$result                = GFAPI::update_form( $form, $id );
+				if ( ! is_wp_error( $result ) ) {
+					update_option( 'nhh_gf_form_rev', NHH_INQUIRY_FORM_REV );
+				}
+			}
 			return;
 		}
 		foreach ( GFAPI::get_forms() as $form ) {
@@ -160,6 +186,7 @@ add_action(
 		$new = GFAPI::add_form( nhh_inquiry_form_definition() );
 		if ( ! is_wp_error( $new ) ) {
 			update_option( 'nhh_gf_form_id', (int) $new );
+			update_option( 'nhh_gf_form_rev', NHH_INQUIRY_FORM_REV );
 		}
 	}
 );
