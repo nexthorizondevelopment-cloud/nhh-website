@@ -54,11 +54,11 @@ https://vimeo.com/1034470138
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">23 Years Building and Renovating Lake Norman’s Most Valuable Homes</h2>
+<h2 class="wp-block-heading">23 Years Building and Renovating the Most Valuable Homes from Lake Norman to Lake Hickory</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>For over two decades, Next Horizon Homes has helped homeowners across the Lake Norman area build, renovate, and improve their homes with confidence. Our team is known for quality craftsmanship, clear communication, and a process designed to keep projects moving forward with precision and care.</p>
+<p>For over two decades, Next Horizon Homes has helped homeowners across the Lake Norman to Lake Hickory area build, renovate, and improve their homes with confidence. Our team is known for quality craftsmanship, clear communication, and a process designed to keep projects moving forward with precision and care.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
@@ -96,11 +96,11 @@ https://vimeo.com/1034470138
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
 <div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Trusted Lake Norman Builder</h3>
+<h3 class="wp-block-heading has-title-font-size">Trusted Lake Norman to Lake Hickory Builder</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>With deep roots in the Lake Norman area, we understand the homes, communities, and expectations that matter most to local homeowners.</p>
+<p>With deep roots in the Lake Norman to Lake Hickory area, we understand the homes, communities, and expectations that matter most to local homeowners.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

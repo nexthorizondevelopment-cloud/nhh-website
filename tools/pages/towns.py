@@ -23,12 +23,12 @@ STEPS = [
 ]
 
 PLANS = [
-    'Explore home plans designed for the way you want to live in the Lake Norman area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.',
-    'Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere in Lake Norman, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.',
+    'Explore home plans designed for the way you want to live in the Lake Norman to Lake Hickory area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.',
+    'Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere from Lake Norman to Lake Hickory, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.',
 ]
 
-AREA_A = 'Next Horizon Homes proudly builds throughout and near the Lake Norman area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.'
-AREA_B = AREA_A.replace('near the Lake Norman area', 'near the western Lake Norman area')
+AREA_A = 'Next Horizon Homes proudly builds throughout the Lake Norman to Lake Hickory area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.'
+AREA_B = AREA_A.replace('near the Lake Norman to Lake Hickory area', 'near the western Lake Norman area')
 CONTACT = ('7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br>'
            '<a href="mailto:matt@nexthorizonhomes.com">matt@nexthorizonhomes.com</a><br>NC GC LICENSE #82063')
 
@@ -44,7 +44,7 @@ TOWNS = [
          faq_title='Frequently Asked Questions',
          faqs=[('How long does it take to build a custom home?', 'Most custom homes in Denver, NC take 8 to 12 months from groundbreaking to move-in. The construction process depends on site conditions, design features, and permit timelines. Our custom home builder Denver NC team keeps you informed throughout the building process, ensuring everything moves forward in a timely manner.'),
                ('Can I bring my own floor plan?', 'Absolutely. Whether you already have plans from an architect or just ideas, our custom home builders can work with you to develop a plan that fits your dream home vision. We welcome collaboration and offer open communication throughout the entire process.'),
-               ('What areas do you serve outside Denver?', 'Along with Denver, we build new custom homes in Sherrills Ford, Lincolnton, Maiden, Iron Station, and across the greater Lake Norman region. If you’re in NC, contact us to discuss your location—we may serve your area.'),
+               ('What areas do you serve outside Denver?', 'Along with Denver, we build new custom homes in Sherrills Ford, Lincolnton, Maiden, Iron Station, and across the greater Lake Norman to Lake Hickory region. If you’re in NC, contact us to discuss your location—we may serve your area.'),
                ('Is your company licensed and insured?', 'Yes. As a professional home builder, we are fully licensed, bonded, and insured in North Carolina. It’s part of our commitment to quality, attention to detail, and delivering exceptional craftsmanship that gives homeowners peace of mind.')],
          cta='Whether you are planning a custom home, renovation, remodel, or addition in Denver, NC, Next Horizon Homes is here to help you move forward with clarity and confidence. As a team that knows the Denver area well, we can help you think through your property, your goals, and what makes the most sense for your next step.'),
 
@@ -77,7 +77,7 @@ TOWNS = [
                ('Can you build on land I already own?', 'Absolutely. Whether it’s a lakefront property near Lake Norman or a wooded retreat, our home builder team will assess your property, optimize the floor plan, and ensure the custom home design suits your land and lifestyle.'),
                ('Will I have a dedicated point of contact during the build?', 'Yes. You’ll have a dedicated project manager providing updates and answers. We treat your dream home like our own—offering personalized service from concept to completion.'),
                ('What’s included in your standard home features?', 'Our custom home builder services include floorplans with energy-efficient systems, durable materials, and elegant finishes. We’ll review all available options so your house blends functionality with style—the perfect blend for modern homeowners.')],
-         cta='Whether you are planning a custom home in Sherrills Ford, exploring land near the lake, or starting to think through the right layout for your property, Next Horizon Homes is here to help. As a local builder with deep roots in the Lake Norman area, we bring thoughtful guidance, trusted craftsmanship, and a process designed to help you move forward with clarity from the very beginning.'),
+         cta='Whether you are planning a custom home in Sherrills Ford, exploring land near the lake, or starting to think through the right layout for your property, Next Horizon Homes is here to help. As a local builder with deep roots in the Lake Norman to Lake Hickory area, we bring thoughtful guidance, trusted craftsmanship, and a process designed to help you move forward with clarity from the very beginning.'),
 
     dict(slug='iron-station-nc', town='Iron Station', discover='Discover What Makes Iron Station a Great Place to Call Home', area=AREA_A,
          tagline='Iron Station offers a peaceful country setting, strong community roots, and easy access to both Charlotte and Lake Norman.',
@@ -93,7 +93,7 @@ TOWNS = [
                ('Are your homes customizable?', 'Absolutely. Every house we build is crafted to meet your unique needs. From layout modifications to premium finishes, our home builders are committed to helping you create a home that reflects your style, budget, and life.'),
                ('Do you offer fixed pricing or cost-plus?', 'Yes, both options are available depending on the project. We prioritize transparency and walk our clients through every detail of the process to avoid surprises and ensure your expectations are met.'),
                ('What is your typical build time?', 'Most homes are completed within 8–12 months. Your builder will keep you updated throughout the construction timeline with proactive communication, milestone reviews, and a steady focus on quality craftsmanship.')],
-         cta='Whether you are planning a custom home in Iron Station, exploring land, or starting to think through the right layout for your property, Next Horizon Homes is here to help. As a local builder with deep roots in the Lake Norman area, we bring hands on guidance, trusted craftsmanship, and a process designed to make your next step feel clear from the start.'),
+         cta='Whether you are planning a custom home in Iron Station, exploring land, or starting to think through the right layout for your property, Next Horizon Homes is here to help. As a local builder with deep roots in the Lake Norman to Lake Hickory area, we bring hands on guidance, trusted craftsmanship, and a process designed to make your next step feel clear from the start.'),
 
     dict(slug='cornelius-nc', town='Cornelius', discover='Discover What Makes Cornelius a Great Place to Call Home', area=AREA_A,
          tagline='With waterfront neighborhoods, local restaurants, greenways, and strong everyday convenience, Cornelius is a standout place to build or improve a home',
@@ -188,7 +188,7 @@ for t in TOWNS:
         steps('How We Guide You To Your Dream Home', 'Clear guidance and support from your first meeting to our collaborative celebration.', [(a, E(b)) for a, b in STEPS]),
         plans,
         land,
-        split('Distinctive Design and Development in the Lake Norman Area', [E(t['area']), CONTACT], warm=True),
+        split('Distinctive Design and Development from Lake Norman to Lake Hickory', [E(t['area']), CONTACT], warm=True),
     ]
     if t['faqs']:
         sections.append(faq(t.get('faq_title', 'Frequently Asked Questions'), [(q, E(a)) for q, a in t['faqs']]))

@@ -20,7 +20,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman area. Choose your community to see how we can help with a renovation, addition or new home.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your community to see how we can help with a renovation, addition or new home.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

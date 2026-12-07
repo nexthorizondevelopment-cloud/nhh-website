@@ -114,7 +114,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Next Horizon Homes delivers expert remodeling with precision, integrity, and local insight. Homeowners across the Lake Norman area trust our team to transform their spaces with quality work, thoughtful design, and a process that stays clear from the first conversation through the final walkthrough.</p>
+<p>Next Horizon Homes delivers expert remodeling with precision, integrity, and local insight. Homeowners across the Lake Norman to Lake Hickory area trust our team to transform their spaces with quality work, thoughtful design, and a process that stays clear from the first conversation through the final walkthrough.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
@@ -124,7 +124,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Backed by 22+ years in business, we proudly serve homeowners across Denver, Sherrills Ford, Iron Station, and nearby Lake Norman communities with renovation experience shaped by the region we know best.</p>
+<p>Backed by 22+ years in business, we proudly serve homeowners across Denver, Sherrills Ford, Iron Station, and nearby Lake Norman and Lake Hickory communities with renovation experience shaped by the region we know best.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -252,7 +252,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure"} -->
-<p class="nhh-measure">Take a closer look at the types of projects we complete for homeowners across the Lake Norman area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.</p>
+<p class="nhh-measure">Take a closer look at the types of projects we complete for homeowners across the Lake Norman to Lake Hickory area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -272,7 +272,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Do you remodel older homes?</summary><!-- wp:paragraph -->
-<p>Yes. We specialize in remodeling older homes across Lake Norman, helping homeowners preserve character while upgrading for today’s lifestyle.</p>
+<p>Yes. We specialize in remodeling older homes from Lake Norman to Lake Hickory, helping homeowners preserve character while upgrading for today’s lifestyle.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
@@ -284,7 +284,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>How long does a kitchen renovation take?</summary><!-- wp:paragraph -->
-<p>Most kitchen renovations in the Lake Norman area take about 6 to 10 weeks, depending on the scope, materials, and layout.</p>
+<p>Most kitchen renovations in the Lake Norman to Lake Hickory area take about 6 to 10 weeks, depending on the scope, materials, and layout.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

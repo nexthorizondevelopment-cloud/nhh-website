@@ -20,15 +20,15 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Some of our clients have lived here their whole lives. Others just bought land on the lake after spending twenty years in New Jersey or outside Chicago, and they’re still figuring out the move. Both call us for the same reason: they own a piece of land in the Lake Norman area and they want someone local, experienced, and straight with them to build on it.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Some of our clients have lived here their whole lives. Others just bought land on the lake after spending twenty years in New Jersey or outside Chicago, and they’re still figuring out the move. Both call us for the same reason: they own a piece of land in the Lake Norman to Lake Hickory area and they want someone local, experienced, and straight with them to build on it.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">That’s what we do. Next Horizon Homes is a veteran-owned custom builder based in Denver, NC. We’ve been building on lots across the Lake Norman region for over 22 years. We know the counties, the permitting offices, and the soil. You bring the land. We take it from there.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">That’s what we do. Next Horizon Homes is a veteran-owned custom builder based in Denver, NC. We’ve been building on lots across the Lake Norman to Lake Hickory region for over 22 years. We know the counties, the permitting offices, and the soil. You bring the land. We take it from there.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">Led by Matt Phillips · Veteran-Owned · 22+ Years Building in Lake Norman</p>
+<p class="has-muted-color has-text-color has-caption-font-size">Led by Matt Phillips · Veteran-Owned · 22+ Years Building from Lake Norman to Lake Hickory</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -138,7 +138,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Ground-up custom homes built on land you already own anywhere in the Lake Norman area.</p>
+<p>Ground-up custom homes built on land you already own anywhere from Lake Norman to Lake Hickory.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -228,7 +228,7 @@
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Why Lake Norman</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Why build here</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -366,13 +366,13 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>What permits do I need to build in North Carolina?</summary><!-- wp:paragraph -->
-<p>Every jurisdiction requires building permits, and the details vary by county. In the Lake Norman region that means different processes for Lincoln, Catawba, Iredell, and Mecklenburg counties: zoning approvals, septic evaluations on rural lots, well permits where applicable, and inspections at multiple stages. We handle all of it.</p>
+<p>Every jurisdiction requires building permits, and the details vary by county. In the Lake Norman to Lake Hickory region that means different processes for Lincoln, Catawba, Iredell, and Mecklenburg counties: zoning approvals, septic evaluations on rural lots, well permits where applicable, and inspections at multiple stages. We handle all of it.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Is building on your own lot more expensive than buying in a subdivision?</summary><!-- wp:paragraph -->
-<p>Not automatically. Your land cost and site conditions are the biggest variables, and you get to decide where the money goes in ways you can’t with a production home. For people coming from markets like northern New Jersey or the Bay Area, the overall cost of building a custom home in the Lake Norman area is often a genuine shock — in a good way.</p>
+<p>Not automatically. Your land cost and site conditions are the biggest variables, and you get to decide where the money goes in ways you can’t with a production home. For people coming from markets like northern New Jersey or the Bay Area, the overall cost of building a custom home in the Lake Norman to Lake Hickory area is often a genuine shock — in a good way.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

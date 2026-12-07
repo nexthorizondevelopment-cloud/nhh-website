@@ -102,7 +102,7 @@
 
 <!-- wp:column {"width":"62%"} -->
 <div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Next Horizon Homes serves the Lake Norman area with custom home building, renovations, and land development backed by local experience, quality craftsmanship, and a no surprises approach. Whether you are building from the ground up or improving the home you already own, the team focuses on clear communication, smart planning, and lasting results.</p>
+<p>Next Horizon Homes serves the Lake Norman to Lake Hickory area with custom home building, renovations, and land development backed by local experience, quality craftsmanship, and a no surprises approach. Whether you are building from the ground up or improving the home you already own, the team focuses on clear communication, smart planning, and lasting results.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

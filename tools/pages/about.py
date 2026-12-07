@@ -34,7 +34,7 @@ def step_block(title, intro, bullets, outro, warm):
 
 WHO = ['As an active member of the Lake Norman community for over 22 years, Next Horizon Homes understands the unique opportunities and character of this area. Our team guides clients through a streamlined process using proven expertise, supported by our in-house drywall and painting division and long-standing relationships with trusted trade partners who share our commitment to quality.',
        'We bring a thoughtful, hands-on perspective to every project, whether it is a custom home, renovation, or development opportunity. Our no-surprises approach means you can expect regular updates, clear communication, and a team that treats your project with the same care and attention we would give our own.']
-LEAD = ['For more than two decades, Matt Phillips has helped families throughout the Lake Norman area bring their homes and ideas to life. As the founder of Next Horizon Homes, he has built the company around honesty, communication, quality craftsmanship, and treating clients like family.',
+LEAD = ['For more than two decades, Matt Phillips has helped families throughout the Lake Norman to Lake Hickory area bring their homes and ideas to life. As the founder of Next Horizon Homes, he has built the company around honesty, communication, quality craftsmanship, and treating clients like family.',
         'Before entering the construction industry, Matt served four years in the military as a flight paramedic, where he developed the discipline, attention to detail, and calm-under-pressure mindset that still guides his work today.',
         'Over the past 22 years, Matt has built strong roots in the Lake Norman community through lasting relationships with homeowners, trade partners, and local families. Clients appreciate his hands-on approach, clear communication, and ability to make the building and renovation process feel approachable and organized.',
         'Whether leading a custom home build, renovation, or development project, Matt’s focus remains the same: helping clients make confident decisions and creating spaces that feel like home for years to come.']
@@ -93,7 +93,7 @@ process = pattern('Process page', 'nhh/process', 'The 7-step process page, with 
 # ---------------------------------------------------------------- About Us
 about = pattern('About Us page', 'nhh/about-us', 'The About Us page, with the current site copy and the team.', [
     header('About us', 'About Next Horizon Homes', [
-        'For over 22 years, Next Horizon Homes has helped clients in the Lake Norman area create custom homes, transformative renovations, and development opportunities with a process built on craftsmanship, communication, and care.'],
+        'For over 22 years, Next Horizon Homes has helped clients in the Lake Norman to Lake Hickory area create custom homes, transformative renovations, and development opportunities with a process built on craftsmanship, communication, and care.'],
         [('Start a conversation', '#inquiry'), ('Meet the team', '/our-team/')]),
     split('Who we are', WHO, warm=True),
     remote_split(MATT_PHOTO, 'Matt Phillips, founder of Next Horizon Homes', 'Leadership built on trust, experience, and relationships', LEAD, eyebrow_text='Led by Matt Phillips'),
@@ -115,10 +115,10 @@ about = pattern('About Us page', 'nhh/about-us', 'The About Us page, with the cu
         ('Trust', 'We build lasting trust with clients, partners, and each other through honesty, reliability, and consistent follow-through.')],
         eyebrow_text='Our values', warm=True),
     items('Built around relationships, craftsmanship, and long-term value', '', [
-        ('Our vision', 'At Next Horizon Homes, our vision is to redefine what it means to build and live well in the Lake Norman area by delivering custom homes, transformative renovations, and purpose-driven communities that reflect our commitment to craftsmanship, client experience, and long-term value.'),
+        ('Our vision', 'At Next Horizon Homes, our vision is to redefine what it means to build and live well in the Lake Norman to Lake Hickory area by delivering custom homes, transformative renovations, and purpose-driven communities that reflect our commitment to craftsmanship, client experience, and long-term value.'),
         ('Our mission', 'We build more than homes— we build lasting relationships by listening deeply, delivering with precision, and creating spaces our clients are proud to live in, invest in, and share with others.')]),
-    split('Distinctive design and development in the Lake Norman area', [
-        'Next Horizon Homes proudly builds throughout and near the Lake Norman area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.',
+    split('Distinctive design and development from Lake Norman to Lake Hickory', [
+        'Next Horizon Homes proudly builds throughout the Lake Norman to Lake Hickory area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.',
         '7680 Townsend Dr., Denver, NC 28037 · <a href="tel:+17049660510">(704) 966-0510</a> · NC GC License #82063'],
         warm=True, extra=f'<!-- wp:nhh/remote-image {json.dumps({"url": BADGE, "alt": "America’s Trusted Builders", "width": "180px"})} /-->'),
 ])
@@ -145,7 +145,7 @@ warranty = pattern('Warranty page', 'nhh/warranty', 'The 10-year insured warrant
         ('Insurance-backed', 'Administered by PWSC and backed by Steadfast Insurance, a member of Zurich North America Group.')],
         eyebrow_text='Clear coverage, backed by insurance', warm=True),
     split('Built-in protection that goes beyond closing', [
-        'Next Horizon Homes serves the Lake Norman area with custom home building, renovations, and land development backed by local experience, quality craftsmanship, and a no surprises approach. Whether you are building from the ground up or improving the home you already own, the team focuses on clear communication, smart planning, and lasting results.']),
+        'Next Horizon Homes serves the Lake Norman to Lake Hickory area with custom home building, renovations, and land development backed by local experience, quality craftsmanship, and a no surprises approach. Whether you are building from the ground up or improving the home you already own, the team focuses on clear communication, smart planning, and lasting results.']),
     bullets_section('Why this matters', '', ['Insured warranty', 'Clear written standards', 'No claims filing fees', 'Transferrable coverage', '10-year structural protection'], warm=True),
     faq('Warranty FAQs', [
         ('How long is the warranty?', 'Our warranty follows a 1, 2, and 10-year structure: 1 year for workmanship and materials, 2 years for major systems, and 10 years for structural elements.'),

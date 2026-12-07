@@ -242,7 +242,7 @@ add_action(
 			}
 		}
 		if ( in_array( get_option( 'blogdescription' ), array( '', 'Just another WordPress site', 'My WordPress Blog' ), true ) ) {
-			update_option( 'blogdescription', 'Custom homes and renovations around Lake Norman, NC' );
+			update_option( 'blogdescription', 'Custom homes and renovations from Lake Norman to Lake Hickory, NC' );
 		}
 		update_option( 'nhh_home_done', 1, false );
 	}
@@ -478,5 +478,19 @@ add_action(
 		nhh_ensure_pattern_page( 'communities', __( 'Communities', 'nhh-core' ), 'nhh/communities' );
 		nhh_ensure_pattern_page( 'service-areas', __( 'Service Areas', 'nhh-core' ), 'nhh/service-areas' );
 		update_option( 'nhh_communities_done', 1, false );
+	}
+);
+
+/**
+ * One-time update (0.5.9): the site tagline names the whole service area.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_tagline_lh_done' ) ) {
+			return;
+		}
+		update_option( 'blogdescription', 'Custom homes and renovations from Lake Norman to Lake Hickory, NC' );
+		update_option( 'nhh_tagline_lh_done', 1, false );
 	}
 );

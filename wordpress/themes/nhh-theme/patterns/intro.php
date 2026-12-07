@@ -16,7 +16,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">A design-build team for the Lake Norman region</h2>
+<h2 class="wp-block-heading">A design-build team for the Lake Norman to Lake Hickory region</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:column -->
 

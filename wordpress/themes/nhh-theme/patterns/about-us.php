@@ -20,7 +20,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">For over 22 years, Next Horizon Homes has helped clients in the Lake Norman area create custom homes, transformative renovations, and development opportunities with a process built on craftsmanship, communication, and care.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">For over 22 years, Next Horizon Homes has helped clients in the Lake Norman to Lake Hickory area create custom homes, transformative renovations, and development opportunities with a process built on craftsmanship, communication, and care.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -70,7 +70,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>For more than two decades, Matt Phillips has helped families throughout the Lake Norman area bring their homes and ideas to life. As the founder of Next Horizon Homes, he has built the company around honesty, communication, quality craftsmanship, and treating clients like family.</p>
+<p>For more than two decades, Matt Phillips has helped families throughout the Lake Norman to Lake Hickory area bring their homes and ideas to life. As the founder of Next Horizon Homes, he has built the company around honesty, communication, quality craftsmanship, and treating clients like family.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -274,7 +274,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>At Next Horizon Homes, our vision is to redefine what it means to build and live well in the Lake Norman area by delivering custom homes, transformative renovations, and purpose-driven communities that reflect our commitment to craftsmanship, client experience, and long-term value.</p>
+<p>At Next Horizon Homes, our vision is to redefine what it means to build and live well in the Lake Norman to Lake Hickory area by delivering custom homes, transformative renovations, and purpose-driven communities that reflect our commitment to craftsmanship, client experience, and long-term value.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -294,13 +294,13 @@
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Distinctive design and development in the Lake Norman area</h2>
+<h2 class="wp-block-heading">Distinctive design and development from Lake Norman to Lake Hickory</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"62%"} -->
 <div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Next Horizon Homes proudly builds throughout and near the Lake Norman area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.</p>
+<p>Next Horizon Homes proudly builds throughout the Lake Norman to Lake Hickory area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

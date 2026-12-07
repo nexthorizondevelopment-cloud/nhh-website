@@ -23,7 +23,7 @@ VALUES = [
     ('Remodel and Renovation Specialist', 'From full home updates to kitchens, baths, and additions, we help homeowners transform existing spaces with thoughtful planning and lasting craftsmanship.'),
     ('Clear and Honest Communication', 'We believe every project should be guided by realistic expectations, regular updates, and a straightforward process that keeps clients informed from start to finish.'),
     ('Precision Project Management', 'Our team brings a detail focused approach to planning, coordination, and execution so every project stays aligned with your goals, timeline, and vision.'),
-    ('Trusted Lake Norman Builder', 'With deep roots in the Lake Norman area, we understand the homes, communities, and expectations that matter most to local homeowners.'),
+    ('Trusted Lake Norman to Lake Hickory Builder', 'With deep roots in the Lake Norman to Lake Hickory area, we understand the homes, communities, and expectations that matter most to local homeowners.'),
     ('Trust', 'We build lasting trust with clients, partners, and each other through honesty, reliability, and consistent follow-through.'),
 ]
 
@@ -56,8 +56,8 @@ for slug, name in COMMUNITIES:
             E(f'{name} residents, it’s time to modernize. If you’re planning a kitchen renovation, primary suite upgrade, whole home update, or structural redesign in 2026, now is the time to start. Design and planning slots fill early.')],
             [('Start your project', '#inquiry'), ('View projects', '/projects/')]),
         vimeo('Learn More from our Founder'),
-        items('23 Years Building and Renovating Lake Norman’s Most Valuable Homes',
-              'For over two decades, Next Horizon Homes has helped homeowners across the Lake Norman area build, renovate, and improve their homes with confidence. Our team is known for quality craftsmanship, clear communication, and a process designed to keep projects moving forward with precision and care.',
+        items('23 Years Building and Renovating the Most Valuable Homes from Lake Norman to Lake Hickory',
+              'For over two decades, Next Horizon Homes has helped homeowners across the Lake Norman to Lake Hickory area build, renovate, and improve their homes with confidence. Our team is known for quality craftsmanship, clear communication, and a process designed to keep projects moving forward with precision and care.',
               [(a, E(b)) for a, b in VALUES], eyebrow_text='Why choose Next Horizon Homes', warm=True, per_row=3),
         projects('See What We Build', 'Explore a selection of custom homes and renovation projects from Next Horizon Homes. From ground up builds to thoughtfully updated interiors, each project reflects our focus on craftsmanship, functionality, and lasting quality.', 'renovation'),
     ]
@@ -72,7 +72,7 @@ for slug, name in COMMUNITIES:
 links = ', '.join(f'<a href="/{s}/">{E(n)}</a>' for s, n in COMMUNITIES[:-1]) + f' and <a href="/{COMMUNITIES[-1][0]}/">{E(COMMUNITIES[-1][1])}</a>'
 hub = [
     header('Communities', 'Communities we build and renovate in', [
-        'Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman area. Choose your community to see how we can help with a renovation, addition or new home.'],
+        'Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your community to see how we can help with a renovation, addition or new home.'],
         [('Start a conversation', '#inquiry'), ('View projects', '/projects/')]),
     items('Neighborhoods', '', [(n, f'<a href="/{s}/">{E(n)} home renovations</a>') for s, n in COMMUNITIES], warm=True, per_row=3),
 ]
@@ -87,27 +87,27 @@ TOWNS = [('denver-nc', 'Denver, NC'), ('lincolnton-nc', 'Lincolnton, NC'), ('she
          ('mooresville-nc', 'Mooresville, NC'), ('huntersville-nc', 'Huntersville, NC'), ('davidsonnc', 'Davidson, NC'),
          ('lake-hickory', 'Lake Hickory, NC')]
 SA_FAQ = [
-    ('What areas does Next Horizon Homes serve in the Lake Norman region?', 'Next Horizon Homes proudly serves the Lake Norman area, including Denver, Lincolnton, Sherrills Ford, Maiden, and Iron Station, while also working in nearby communities such as Cornelius, Mooresville, Huntersville, and Davidson.'),
-    ('How do I know which Lake Norman area is the best fit for my custom home?', 'The best area depends on what matters most to you. Some buyers want waterfront living or lake access, while others prefer larger homesites, more privacy, a small-town feel, or easier access to Charlotte. We help clients think through lifestyle, location, and property goals before building.'),
-    ('Are waterfront and inland properties both available in the Lake Norman area?', 'Yes. The Lake Norman region offers a mix of waterfront homesites, lake-access communities, and inland properties with more land and flexibility. Each option offers a different type of lifestyle and building opportunity.'),
-    ('Which Lake Norman areas are best for more privacy and larger homesites?', 'Areas like Maiden, Iron Station, and parts of Lincolnton are often attractive to buyers looking for more space, a quieter setting, and room to build a home with greater privacy.'),
+    ('What areas does Next Horizon Homes serve in the Lake Norman to Lake Hickory region?', 'Next Horizon Homes proudly serves the Lake Norman to Lake Hickory area, including Denver, Lincolnton, Sherrills Ford, Maiden, and Iron Station, while also working in nearby communities such as Cornelius, Mooresville, Huntersville, and Davidson.'),
+    ('How do I know which area between Lake Norman and Lake Hickory is the best fit for my custom home?', 'The best area depends on what matters most to you. Some buyers want waterfront living or lake access, while others prefer larger homesites, more privacy, a small-town feel, or easier access to Charlotte. We help clients think through lifestyle, location, and property goals before building.'),
+    ('Are waterfront and inland properties both available in the Lake Norman to Lake Hickory area?', 'Yes. The Lake Norman region offers a mix of waterfront homesites, lake-access communities, and inland properties with more land and flexibility. Each option offers a different type of lifestyle and building opportunity.'),
+    ('Which areas are best for more privacy and larger homesites?', 'Areas like Maiden, Iron Station, and parts of Lincolnton are often attractive to buyers looking for more space, a quieter setting, and room to build a home with greater privacy.'),
     ('Which areas are best for lake lifestyle and water access?', 'Sherrills Ford, Cornelius, and parts of Mooresville are especially popular for buyers who want to be closer to the water, enjoy outdoor living, and take advantage of the Lake Norman lifestyle.'),
     ('Can Next Horizon Homes help if I am still deciding where to build?', 'Yes. If you are still comparing areas or looking at different properties, our team can help you think through the options and identify locations that best fit your vision, lifestyle, and long-term goals.'),
-    ('Do you work with both full-time residents and people building a second home?', 'Yes. The Lake Norman area appeals to a wide range of buyers, including full-time homeowners, families relocating to the area, and those looking to build a second home or retreat near the lake.'),
-    ('What makes the Lake Norman area appealing for custom home building?', 'The Lake Norman area offers a strong mix of scenic surroundings, growing communities, more land opportunities, and a lifestyle that balances convenience with a more relaxed pace. It gives homeowners the chance to build something personal in a setting that fits the way they want to live.'),
+    ('Do you work with both full-time residents and people building a second home?', 'Yes. The Lake Norman to Lake Hickory area appeals to a wide range of buyers, including full-time homeowners, families relocating to the area, and those looking to build a second home or retreat near the lake.'),
+    ('What makes the Lake Norman to Lake Hickory area appealing for custom home building?', 'The Lake Norman to Lake Hickory area offers a strong mix of scenic surroundings, growing communities, more land opportunities, and a lifestyle that balances convenience with a more relaxed pace. It gives homeowners the chance to build something personal in a setting that fits the way they want to live.'),
 ]
 land = band([
     '<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->\n<div class="wp-block-group">'
     + h(2, 'Free Land Evaluation') + '\n\n' + buttons([('Claim Your Free Land Evaluation', '#inquiry')]) + '</div>\n<!-- /wp:group -->'], top='48px', bottom='48px')
 sa = [
     header('Service areas', 'Service Areas', [
-        'Next Horizon Homes proudly serves homeowners and property owners throughout the Lake Norman area, including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. With deep local experience and an understanding of both waterfront and inland properties, our team brings thoughtful guidance, quality craftsmanship, and a personalized approach to every project.',
-        'Whether you are planning a custom home, renovation, or exploring the potential of your property, we are committed to helping clients across the Lake Norman region move forward with clarity and confidence.'],
+        'Next Horizon Homes proudly serves homeowners and property owners throughout the Lake Norman to Lake Hickory area, including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. With deep local experience and an understanding of both waterfront and inland properties, our team brings thoughtful guidance, quality craftsmanship, and a personalized approach to every project.',
+        'Whether you are planning a custom home, renovation, or exploring the potential of your property, we are committed to helping clients across the Lake Norman to Lake Hickory region move forward with clarity and confidence.'],
         [('Start a conversation', '#inquiry'), ('Browse home plans', '/custom-home-plans/')]),
     land,
-    items('Explore the Spaces We Help Transform', 'Take a closer look at the types of projects we complete for homeowners across the Lake Norman area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.',
-          [(n, f'<a href="/{s}/">Building and renovating in {E(n)}</a>') for s, n in TOWNS], eyebrow_text='Proudly serving the Lake Norman area', warm=True, per_row=3),
-    items('Stay Where You Are and Build Around the Life You Want', 'If you are happy with your home and location but need more space, better flow, or a fresh new look, Next Horizon Homes can help. From full renovations and interior remodeling to thoughtfully designed additions, our team helps Lake Norman homeowners transform the homes they already love.',
+    items('Explore the Spaces We Help Transform', 'Take a closer look at the types of projects we complete for homeowners across the Lake Norman to Lake Hickory area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.',
+          [(n, f'<a href="/{s}/">Building and renovating in {E(n)}</a>') for s, n in TOWNS], eyebrow_text='Proudly serving the Lake Norman to Lake Hickory area', warm=True, per_row=3),
+    items('Stay Where You Are and Build Around the Life You Want', 'If you are happy with your home and location but need more space, better flow, or a fresh new look, Next Horizon Homes can help. From full renovations and interior remodeling to thoughtfully designed additions, our team helps Lake Norman and Lake Hickory homeowners transform the homes they already love.',
           [('Full Renovation', 'Reimagine your existing home with a renovation that improves function, style, and everyday living. <a href="#inquiry">Start your project</a>'),
            ('Remodeling', 'Update kitchens, bathrooms, living spaces, and more with remodeling designed around your goals and lifestyle. <a href="#inquiry">Explore options</a>'),
            ('Additions', 'Create the extra space you need with an addition that feels seamless, intentional, and built to fit your home. <a href="#inquiry">Talk with our team</a>')], per_row=3),

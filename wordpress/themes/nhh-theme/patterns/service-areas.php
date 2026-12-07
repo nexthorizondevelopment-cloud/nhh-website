@@ -20,11 +20,11 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes proudly serves homeowners and property owners throughout the Lake Norman area, including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. With deep local experience and an understanding of both waterfront and inland properties, our team brings thoughtful guidance, quality craftsmanship, and a personalized approach to every project.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes proudly serves homeowners and property owners throughout the Lake Norman to Lake Hickory area, including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. With deep local experience and an understanding of both waterfront and inland properties, our team brings thoughtful guidance, quality craftsmanship, and a personalized approach to every project.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home, renovation, or exploring the potential of your property, we are committed to helping clients across the Lake Norman region move forward with clarity and confidence.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home, renovation, or exploring the potential of your property, we are committed to helping clients across the Lake Norman to Lake Hickory region move forward with clarity and confidence.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -54,7 +54,7 @@
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Proudly serving the Lake Norman area</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Proudly serving the Lake Norman to Lake Hickory area</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -62,7 +62,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Take a closer look at the types of projects we complete for homeowners across the Lake Norman area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.</p>
+<p>Take a closer look at the types of projects we complete for homeowners across the Lake Norman to Lake Hickory area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
@@ -188,7 +188,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>If you are happy with your home and location but need more space, better flow, or a fresh new look, Next Horizon Homes can help. From full renovations and interior remodeling to thoughtfully designed additions, our team helps Lake Norman homeowners transform the homes they already love.</p>
+<p>If you are happy with your home and location but need more space, better flow, or a fresh new look, Next Horizon Homes can help. From full renovations and interior remodeling to thoughtfully designed additions, our team helps Lake Norman and Lake Hickory homeowners transform the homes they already love.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
@@ -231,25 +231,25 @@
 <!-- /wp:heading -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>What areas does Next Horizon Homes serve in the Lake Norman region?</summary><!-- wp:paragraph -->
-<p>Next Horizon Homes proudly serves the Lake Norman area, including Denver, Lincolnton, Sherrills Ford, Maiden, and Iron Station, while also working in nearby communities such as Cornelius, Mooresville, Huntersville, and Davidson.</p>
+<details class="wp-block-details"><summary>What areas does Next Horizon Homes serve in the Lake Norman to Lake Hickory region?</summary><!-- wp:paragraph -->
+<p>Next Horizon Homes proudly serves the Lake Norman to Lake Hickory area, including Denver, Lincolnton, Sherrills Ford, Maiden, and Iron Station, while also working in nearby communities such as Cornelius, Mooresville, Huntersville, and Davidson.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>How do I know which Lake Norman area is the best fit for my custom home?</summary><!-- wp:paragraph -->
+<details class="wp-block-details"><summary>How do I know which area between Lake Norman and Lake Hickory is the best fit for my custom home?</summary><!-- wp:paragraph -->
 <p>The best area depends on what matters most to you. Some buyers want waterfront living or lake access, while others prefer larger homesites, more privacy, a small-town feel, or easier access to Charlotte. We help clients think through lifestyle, location, and property goals before building.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Are waterfront and inland properties both available in the Lake Norman area?</summary><!-- wp:paragraph -->
+<details class="wp-block-details"><summary>Are waterfront and inland properties both available in the Lake Norman to Lake Hickory area?</summary><!-- wp:paragraph -->
 <p>Yes. The Lake Norman region offers a mix of waterfront homesites, lake-access communities, and inland properties with more land and flexibility. Each option offers a different type of lifestyle and building opportunity.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Which Lake Norman areas are best for more privacy and larger homesites?</summary><!-- wp:paragraph -->
+<details class="wp-block-details"><summary>Which areas are best for more privacy and larger homesites?</summary><!-- wp:paragraph -->
 <p>Areas like Maiden, Iron Station, and parts of Lincolnton are often attractive to buyers looking for more space, a quieter setting, and room to build a home with greater privacy.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
@@ -268,13 +268,13 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Do you work with both full-time residents and people building a second home?</summary><!-- wp:paragraph -->
-<p>Yes. The Lake Norman area appeals to a wide range of buyers, including full-time homeowners, families relocating to the area, and those looking to build a second home or retreat near the lake.</p>
+<p>Yes. The Lake Norman to Lake Hickory area appeals to a wide range of buyers, including full-time homeowners, families relocating to the area, and those looking to build a second home or retreat near the lake.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>What makes the Lake Norman area appealing for custom home building?</summary><!-- wp:paragraph -->
-<p>The Lake Norman area offers a strong mix of scenic surroundings, growing communities, more land opportunities, and a lifestyle that balances convenience with a more relaxed pace. It gives homeowners the chance to build something personal in a setting that fits the way they want to live.</p>
+<details class="wp-block-details"><summary>What makes the Lake Norman to Lake Hickory area appealing for custom home building?</summary><!-- wp:paragraph -->
+<p>The Lake Norman to Lake Hickory area offers a strong mix of scenic surroundings, growing communities, more land opportunities, and a lifestyle that balances convenience with a more relaxed pace. It gives homeowners the chance to build something personal in a setting that fits the way they want to live.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --></div>

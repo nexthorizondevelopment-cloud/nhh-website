@@ -148,7 +148,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Why build a custom home in Lake Norman?</h2>
+<h2 class="wp-block-heading">Why build a custom home between Lake Norman and Lake Hickory?</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:column -->
 
@@ -158,7 +158,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Next Horizon Homes builds throughout the Lake Norman area, including communities like Denver, Maiden, Iron Station, Sherrills Ford, and nearby destinations that offer the lifestyle, land, and flexibility many homeowners are looking for.</p>
+<p>Next Horizon Homes builds throughout the Lake Norman to Lake Hickory area, including communities like Denver, Maiden, Iron Station, Sherrills Ford, and nearby destinations that offer the lifestyle, land, and flexibility many homeowners are looking for.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -170,7 +170,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>We are not just builders. We are locals who understand the land, the codes, and the expectations of homeowners in the Lake Norman area. Founder Matt Phillips leads each project with discipline, integrity, and a hands on approach shaped by years of experience and service.</p>
+<p>We are not just builders. We are locals who understand the land, the codes, and the expectations of homeowners in the Lake Norman to Lake Hickory area. Founder Matt Phillips leads each project with discipline, integrity, and a hands on approach shaped by years of experience and service.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
@@ -180,7 +180,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>We live and work in the Lake Norman area and understand the details that matter when building here.</p>
+<p>We live and work in the Lake Norman to Lake Hickory area and understand the details that matter when building here.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

@@ -12,7 +12,7 @@
 <!-- wp:group {"className":"nhh-utility nhh-hide-mobile","align":"full","layout":{"type":"constrained","contentSize":"1440px"}} -->
 <div class="wp-block-group alignfull nhh-utility nhh-hide-mobile"><!-- wp:group {"style":{"spacing":{"padding":{"top":"10px","bottom":"10px"}}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group" style="padding-top:10px;padding-bottom:10px"><!-- wp:paragraph -->
-<p>Custom homes &amp; renovations · Lake Norman, NC</p>
+<p>Custom homes &amp; renovations · Lake Norman to Lake Hickory, NC</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"28px"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->

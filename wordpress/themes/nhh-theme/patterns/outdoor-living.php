@@ -38,7 +38,7 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes designs and builds large outdoor living areas for Lake Norman homeowners. We bring covered pavilions, outdoor kitchens, fireplaces, patios, and poolside gathering spaces together so there’s room to cook, eat, and relax outside, whether it’s a quiet evening or you’re hosting the whole family.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes designs and builds large outdoor living areas for Lake Norman and Lake Hickory homeowners. We bring covered pavilions, outdoor kitchens, fireplaces, patios, and poolside gathering spaces together so there’s room to cook, eat, and relax outside, whether it’s a quiet evening or you’re hosting the whole family.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

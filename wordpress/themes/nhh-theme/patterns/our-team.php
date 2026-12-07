@@ -62,7 +62,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>For more than two decades, Matt Phillips has helped families throughout the Lake Norman area bring their homes and ideas to life. As the founder of Next Horizon Homes, he has built the company around honesty, communication, quality craftsmanship, and treating clients like family.</p>
+<p>For more than two decades, Matt Phillips has helped families throughout the Lake Norman to Lake Hickory area bring their homes and ideas to life. As the founder of Next Horizon Homes, he has built the company around honesty, communication, quality craftsmanship, and treating clients like family.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
