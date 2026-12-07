@@ -3,7 +3,7 @@
  * Title: ADU service page
  * Slug: nhh/adu-service
  * Categories: nhh-sections
- * Description: The Accessory Dwelling Units service page: intro, what we build, process, local rules, projects, featured plans, FAQ and inquiry. Text in [brackets] is waiting for NHH's facts.
+ * Description: The Accessory Dwelling Units service page: intro, what we build, process, local rules, projects, featured plans, FAQ and inquiry. Photos are NHH projects.
  *
  * @package NHH_Theme
  */
@@ -20,7 +20,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes designs and builds guest houses, garage apartments and backyard cottages in Denver, Sherrills Ford, Mooresville and nearby communities. [TBD: one or two sentences in NHH's voice on why clients choose NHH for an ADU.]</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Homeowners choose Next Horizon Homes because we start with what will actually work on their property, from zoning and septic capacity to where the front door should go. Through Design &amp; Discovery, we help you shape the layout, understand the costs, and move from plans and permits through construction with one team.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -39,34 +39,68 @@
 <h2 class="wp-block-heading">What we build</h2>
 <!-- /wp:heading -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"32px"}}}} -->
+<!-- wp:paragraph -->
+<p>Guest houses, in-law suites and garage apartments, and the spaces that make a property your own.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"32px","top":"32px"},"margin":{"top":"40px"}}}} -->
+<div class="wp-block-columns" style="margin-top:40px"><!-- wp:column -->
+<div class="wp-block-column"><?php if ( file_exists( get_theme_file_path( 'assets/images/adu/pool-cabana.webp' ) ) ) : ?>
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/adu/pool-cabana.webp' ) ); ?>" alt="Covered pool cabana with a stained wood ceiling beside an in-ground pool" style="aspect-ratio:3/2;object-fit:cover"/><figcaption class="wp-element-caption">Pool cabana built by Next Horizon Homes</figcaption></figure>
+<!-- /wp:image -->
+<?php endif; ?></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><?php if ( file_exists( get_theme_file_path( 'assets/images/adu/detached-garage.webp' ) ) ) : ?>
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/adu/detached-garage.webp' ) ); ?>" alt="Detached garage with white board-and-batten siding and black garage doors" style="aspect-ratio:3/2;object-fit:cover"/><figcaption class="wp-element-caption">Detached garage built by Next Horizon Homes (photo virtually staged)</figcaption></figure>
+<!-- /wp:image -->
+<?php endif; ?></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"32px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Pool houses and cabanas</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A place to change, cook and gather by the water, with room for guests to stay over.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Garages and barndominium garages</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Shop and garage space for cars, boats and toys, with a finished lounge or apartment above.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"32px","top":"8px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Guest houses and cottages</h3>
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Golf simulator and entertainment suites</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Detached homes for family, guests or rental. [TBD: typical sizes and uses NHH builds.]</p>
+<p>A detached space for a simulator, a bar and a place to watch the game.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Garage apartments</h3>
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Guest houses and in-law suites</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Living space above a new garage or workshop. [TBD: NHH's experience with garage apartments.]</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">In-law suites</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Private living space attached to or alongside the main home. [TBD: confirm NHH offers attached suites.]</p>
+<p>Private living space for family or guests, attached to the main home or set apart from it.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -76,28 +110,18 @@
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:48px"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"33.33%"} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:heading -->
-<h2 class="wp-block-heading">How an ADU project works</h2>
+<h2 class="wp-block-heading">Timeline and permits</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"66.66%"} -->
-<div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:list {"ordered":true} -->
-<ol class="wp-block-list"><!-- wp:list-item -->
-<li><strong>Lot and zoning check.</strong> [TBD: what NHH reviews first: setbacks, utilities, septic or sewer, HOA rules.]</li>
-<!-- /wp:list-item -->
+<div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:paragraph -->
+<p>Plan on several months from design through final inspection. We start with a site visit and Design &amp; Discovery. Once we understand the layout, utility connections, and any survey, engineering, or septic work the property needs, we can give you a schedule for your project.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:list-item -->
-<li><strong>Choose or adapt a plan.</strong> Start from one of our ADU plans or a custom design. [TBD: how NHH handles design changes.]</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Permits and approvals.</strong> [TBD: what NHH handles for the client.]</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Build.</strong> [TBD: typical timeline and how NHH keeps clients informed.]</li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list --></div>
+<!-- wp:paragraph -->
+<p>We coordinate the drawings and supporting documents, submit the required zoning and building permit applications, and follow up on review comments. If the property needs well or septic approval, we help coordinate that review. During construction, we schedule the required inspections through final approval.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
@@ -106,14 +130,18 @@
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"33.33%"} -->
 <div class="wp-block-column" style="flex-basis:33.33%"><!-- wp:heading -->
-<h2 class="wp-block-heading">ADU rules in our area</h2>
+<h2 class="wp-block-heading">Can you build an ADU on your Lake Norman property?</h2>
 <!-- /wp:heading --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"66.66%"} -->
 <div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:paragraph -->
-<p>Whether you can build an ADU, and how large, depends on your county or town and sometimes your HOA. [TBD: NHH to confirm the current rules it works with in Lincoln, Iredell, Catawba and Mecklenburg counties and the towns it serves. Do not publish until checked.]</p>
-<!-- /wp:paragraph --></div>
+<p>We start with your address because the rules come from the county or town that regulates your lot. We check what you can build, where it can sit, how it will connect to utilities, and whether your intended use is allowed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"className":"nhh-rules"} -->
+<figure class="wp-block-table nhh-rules"><table><thead><tr><th>Area</th><th>What we check</th></tr></thead><tbody><tr><td>Lincoln County</td><td>The county calls these private residential quarters. They can be attached or detached and are limited to 1,000 square feet or half the size of the main home, whichever is smaller. The owner must live in one of the two units, and the county prohibits renting the quarters.</td></tr><tr><td>Catawba County</td><td>The county allows one detached ADU per deeded lot with a detached single-family home. For a site-built or modular main home, the size limit is 1,000 square feet or half the main home’s gross heated floor area, whichever is greater. Both homes must have the same owner, who must live in one of the units or on an adjacent parcel. Setbacks, driveway access, and well and septic requirements also apply.</td></tr><tr><td>Gaston County</td><td>The county allows one attached or detached private residential quarters per lot. The ground-floor area is limited to 1,000 square feet or half the main home’s ground-floor area, whichever is smaller. A detached unit shares the main driveway and generally goes in the side or rear yard with 15-foot side and rear setbacks.</td></tr><tr><td>Iredell County</td><td>An ADU can be inside the main home, attached to it, or detached. The county caps it at 1,000 heated square feet. Detached units also have to meet the county’s accessory-building rules for size, setbacks, and height.</td></tr><tr><td>Mecklenburg County communities</td><td>We start with the town’s zoning rules for properties in Cornelius, Huntersville, and Davidson. In Cornelius, for example, the town allows one ADU on a qualifying single-family lot, and a detached unit must go in the rear yard.</td></tr></tbody></table></figure>
+<!-- /wp:table --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
@@ -130,36 +158,38 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">ADUs we have built</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>[TBD: NHH's own ADU projects with photos. Add them as Projects with the type "ADU" and they can be listed here.]</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained","contentSize":"840px"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">Questions about ADUs</h2>
+<h2 class="wp-block-heading">Questions homeowners ask</h2>
 <!-- /wp:heading -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>[TBD: a question clients ask, e.g. "Can I build an ADU on my lot?"]</summary><!-- wp:paragraph {"placeholder":"Answer"} -->
-<p>[TBD: NHH's answer.]</p>
+<details class="wp-block-details"><summary>Do I have to subdivide my property to build a second living space?</summary><!-- wp:paragraph -->
+<p>An ADU can often share a lot with the main home. If you want a larger second house or a home you can sell separately, we’ll check whether the property can support a subdivision or another approval.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>[TBD: a second client question]</summary><!-- wp:paragraph -->
-<p>[TBD: NHH's answer.]</p>
+<details class="wp-block-details"><summary>Can I build a two-bedroom ADU if I’m on septic?</summary><!-- wp:paragraph -->
+<p>It depends on the approved capacity of your septic system and the space available on the lot. We start with the existing permit and site layout so we can find out early whether the system can serve the extra bedrooms or whether additional approval or work is needed.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>[TBD: a third client question]</summary><!-- wp:paragraph -->
-<p>[TBD: NHH's answer.]</p>
+<details class="wp-block-details"><summary>Should we put the in-law suite in the basement or build it on the main level?</summary><!-- wp:paragraph -->
+<p>If a parent will live there, we usually start with a main-level option with its own entrance, especially if avoiding stairs matters. We compare that with a walkout basement or a detached cottage based on the grade, privacy, and what each option would cost to build.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>How much does an ADU cost?</summary><!-- wp:paragraph -->
+<p>The biggest variables are the size and layout, how much site work is needed, the distance to utilities, and whether the septic system needs work. During Design &amp; Discovery, we price those items alongside the building so you can make decisions with the full project cost in view.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can I rent it out?</summary><!-- wp:paragraph -->
+<p>Rental rules depend on the address, and short-term rentals can have separate requirements. Lincoln County’s private residential quarters rules prohibit rentals. If rental income is part of your plan, tell us early so we can check the local rules and any HOA or deed restrictions before design starts.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group -->
