@@ -1,18 +1,21 @@
 # Home header video
 
-Current (theme 0.5.7): `assets/video/hero-home.mp4`, 27 s, 1920x1080, no sound, 5.7 MB, H.264 CRF 30.
+Current (theme 0.5.8): `assets/video/hero-home.mp4`, 40 s, 1920x1080, no sound, H.264 CRF 32.
 Still frame: `assets/images/home/hero-video-poster.webp`. Visitors who turn off motion see only the still.
 
-Stock clips from Pexels (free for commercial use, no credit required; pexels.com/license), in order:
-1. Sunset over a lake and wooden dock — pexels.com/video/30131849
-2. Modern living room with large windows — pexels.com/video/40807450
-3. Family in the kitchen — pexels.com/video/5593446
-4. Dogs sitting on a couch — pexels.com/video/8498661
-5. Family cooking together — pexels.com/video/8479996
-6. Family in the living room — pexels.com/video/8122598
-7. Family dinner — pexels.com/video/4298650
-8. Sunset over a dock with boats — pexels.com/video/17142466
+Order (3.2 s each, 0.6 s fades): lake aerial with marina, NHH great room with lake windows (slow zoom),
+lake with speedboat, family in kitchen, NHH drone footage of the lakefront build (DJI_0017 at 1:18),
+NHH Water Edge exterior (slow zoom), lake aerial with boats, Whitewash kitchen (slow zoom), dogs on couch,
+Hyco Lake NC aerial, Waterford exterior (slow zoom), family dinner, lakeside houses aerial,
+Waterford living room fireplace (slow zoom), lake dock at sunset.
 
-No house exteriors from stock: the only homes shown on the site as NHH's work are NHH's own.
+All stock is from Pexels (free for commercial use, no credit required; pexels.com/license), and all water is lake, not ocean:
+- pexels.com/video/31765140 (lake and forest aerial), 16472782 (speedboat on a lake), 17019737 (lake with boats),
+  12891322 (Hyco Lake, NC), 13141281 (houses by a lake), 30131849 (lake dock at sunset)
+- People and pets: 5593446 (family in kitchen), 8498661 (dogs on couch), 4298650 (family dinner)
 
-Previous drone cut (construction footage, DJI_0015 + DJI_0017) kept as `assets/video/hero-drone.mp4` with `hero-drone-poster.webp`.
+NHH photos: services/renovations.webp, services/build-on-your-lot.webp, Whitewash Trail HDR 029, home/hero.webp,
+Waterford 020_dsc05951. Each is cropped to 16:9 and shown no larger than its own pixel size.
+No stock house exteriors: the only homes shown are NHH's.
+
+Earlier drone-only cut kept as `assets/video/hero-drone.mp4`.
