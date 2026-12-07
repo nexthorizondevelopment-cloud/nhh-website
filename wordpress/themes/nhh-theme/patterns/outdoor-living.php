@@ -39,7 +39,7 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">[TBD: Matt’s intro, two or three sentences on why homeowners hire Next Horizon Homes for porches and outdoor spaces.]</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes designs and builds large outdoor living areas for Lake Norman homeowners. We bring covered pavilions, outdoor kitchens, fireplaces, patios, and poolside gathering spaces together so there’s room to cook, eat, and relax outside, whether it’s a quiet evening or you’re hosting the whole family.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -143,7 +143,7 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 
 <!-- wp:column {"width":"66.66%"} -->
 <div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:paragraph -->
-<p>[TBD: Matt’s copy on how long a porch or sunroom project takes, what permits and HOA or lake approvals are involved, and how NHH handles them.]</p>
+<p>A large outdoor living project is typically a multi-month build. We start with a site visit to look at grades, drainage, utilities, and how the new space will connect to your home. Once we’ve agreed on the layout and scope, we’ll give you a schedule for design, approvals, and construction. We coordinate drawings and engineering as needed, submit permit applications for our scope, and schedule the required inspections.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -154,9 +154,29 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 <h2 class="wp-block-heading">Questions homeowners ask</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
-<p>[TBD: Matt’s FAQs, for example screened porch vs. sunroom, adding a porch to an existing home, and building near the lake.]</p>
-<!-- /wp:paragraph --></div>
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can you design the entire backyard as one project?</summary><!-- wp:paragraph -->
+<p>Yes. We look at the whole space, including how you get from the house to the kitchen, where guests will gather, and how people will move between the patio and pool. Planning it together helps us get the layout, grading, and utilities right from the start.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can you work around an existing pool or coordinate with my pool builder?</summary><!-- wp:paragraph -->
+<p>Yes. If you already have a pool, we can design around it. If you’re adding one, we can coordinate with your pool builder on elevations, drainage, utility routes, and construction access so the pool and outdoor living area fit together.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can we build it in phases?</summary><!-- wp:paragraph -->
+<p>Yes. We can design the full project now and build it in stages. For example, we can build the pavilion and patio first and run the utility lines for a future outdoor kitchen before the finished surfaces go in.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>What drives the cost of a large outdoor living project?</summary><!-- wp:paragraph -->
+<p>Grading, retaining walls, foundations, and how the roof connects to the house can have as much impact on the budget as the features you see. We talk through those costs alongside choices like appliances, fireplaces, and motorized screens so you can decide where to spend.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"nhh/inquiry"} /-->
