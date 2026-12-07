@@ -79,3 +79,17 @@ add_filter(
 	10,
 	2
 );
+
+// Home header video: show its still frame until the video plays.
+add_filter(
+	'render_block_core/cover',
+	static function ( string $html, array $block ): string {
+		if ( empty( $block['attrs']['className'] ) || false === strpos( $block['attrs']['className'], 'nhh-hero-home' ) || false === strpos( $html, '<video' ) ) {
+			return $html;
+		}
+		$poster = esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) );
+		return str_replace( '<video ', '<video poster="' . $poster . '" aria-hidden="true" ', $html );
+	},
+	10,
+	2
+);
