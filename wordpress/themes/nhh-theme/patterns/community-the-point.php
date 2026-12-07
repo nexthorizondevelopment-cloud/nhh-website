@@ -20,7 +20,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">The Point residents, it’s time to modernize. If you’re planning a kitchen renovation, primary suite upgrade, whole home update, or structural redesign in 2026, now is the time to start. Design and planning slots fill early.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">If you live in the The Point neighborhood and are planning a kitchen renovation, primary suite upgrade, whole home update, or structural redesign in 2026, now is the time to start. Design and planning slots fill early.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

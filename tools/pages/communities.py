@@ -53,7 +53,7 @@ def head(title, slug, desc):
 for slug, name in COMMUNITIES:
     sections = [
         header(f'{name} neighborhood', f'{name} Neighborhood Home Renovations', [
-            E(f'{name} residents, it’s time to modernize. If you’re planning a kitchen renovation, primary suite upgrade, whole home update, or structural redesign in 2026, now is the time to start. Design and planning slots fill early.')],
+            E(f'If you live in the {name} neighborhood and are planning a kitchen renovation, primary suite upgrade, whole home update, or structural redesign in 2026, now is the time to start. Design and planning slots fill early.')],
             [('Start your project', '#inquiry'), ('View projects', '/projects/')]),
         vimeo('Learn More from our Founder'),
         items('23 Years Building and Renovating the Most Valuable Homes from Lake Norman to Lake Hickory',
@@ -74,7 +74,7 @@ hub = [
     header('Communities', 'Communities we build and renovate in', [
         'Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your community to see how we can help with a renovation, addition or new home.'],
         [('Start a conversation', '#inquiry'), ('View projects', '/projects/')]),
-    items('Neighborhoods', '', [(n, f'<a href="/{s}/">{E(n)} home renovations</a>') for s, n in COMMUNITIES], warm=True, per_row=3),
+    items('Neighborhoods', '', [(n, f'<a href="/{s}/">{E(n)} Neighborhood Home Renovations</a>') for s, n in COMMUNITIES], warm=True, per_row=3),
 ]
 open(os.path.join(OUT, 'communities.php'), 'w').write(
     head('Communities hub', 'nhh/communities', 'Lists the neighborhood pages.') + '\n\n'.join(hub)

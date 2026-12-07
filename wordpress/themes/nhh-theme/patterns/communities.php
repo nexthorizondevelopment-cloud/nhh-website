@@ -46,7 +46,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/sailview/">Sailview home renovations</a></p>
+<p><a href="/sailview/">Sailview Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -56,7 +56,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/sailview-south/">Sailview South home renovations</a></p>
+<p><a href="/sailview-south/">Sailview South Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -66,7 +66,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/sailview-east-harbor-oaks/">Sailview East / Harbor Oaks home renovations</a></p>
+<p><a href="/sailview-east-harbor-oaks/">Sailview East / Harbor Oaks Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -78,7 +78,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/the-peninsula/">The Peninsula home renovations</a></p>
+<p><a href="/the-peninsula/">The Peninsula Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -88,7 +88,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/the-point/">The Point home renovations</a></p>
+<p><a href="/the-point/">The Point Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -98,7 +98,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/verdict-ridge/">Verdict Ridge home renovations</a></p>
+<p><a href="/verdict-ridge/">Verdict Ridge Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -110,7 +110,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/westport/">Westport home renovations</a></p>
+<p><a href="/westport/">Westport Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -120,7 +120,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/pebble-bay/">Pebble Bay home renovations</a></p>
+<p><a href="/pebble-bay/">Pebble Bay Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -130,7 +130,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/the-farms/">The Farms home renovations</a></p>
+<p><a href="/the-farms/">The Farms Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
