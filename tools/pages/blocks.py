@@ -4,6 +4,7 @@ Each function returns a string of block markup using the theme's existing styles
 (eyebrow paragraphs, section spacing presets, surface-warm bands, details FAQs).
 """
 import html
+import os
 
 E = html.escape
 PDF_7_STEPS = 'https://nexthorizonhomes.com/wp-content/uploads/2026/05/7-Steps-Next-Horizon-Homes.pdf'
@@ -169,3 +170,15 @@ def pattern(title, slug, description, sections):
 """
     tail = '\n\n<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->\n\n<!-- wp:pattern {"slug":"nhh/inquiry"} /-->\n'
     return head + '\n\n'.join(sections) + tail
+
+
+PATTERNS = os.path.join(os.path.dirname(__file__), '../../wordpress/themes/nhh-theme/patterns')
+
+
+def inquiry_for(town, text):
+    src = open(os.path.join(PATTERNS, 'inquiry.php')).read()
+    body = src[src.index('?>') + 3:]
+    body = body.replace(body[body.index('<?php echo esc_html( is_singular'):body.index('</h2>')], E(f'Let’s Talk About Your {town}, NC Home'))
+    body = body.replace('Tell us a little about your plans. Matt will get back to you personally.', E(text))
+    body = body.replace('<!-- wp:heading -->\n<h2', eyebrow('Ready to start the conversation?') + '\n\n<!-- wp:heading -->\n<h2', 1)
+    return body

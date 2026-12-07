@@ -172,15 +172,6 @@ TOWNS = [
 ]
 
 
-def inquiry_for(town, text):
-    src = open(os.path.join(OUT, 'inquiry.php')).read()
-    body = src[src.index('?>') + 3:]
-    body = body.replace(body[body.index('<?php echo esc_html( is_singular'):body.index('</h2>')], E(f'Let’s Talk About Your {town}, NC Home'))
-    body = body.replace('Tell us a little about your plans. Matt will get back to you personally.', E(text))
-    body = body.replace('<!-- wp:heading -->\n<h2', eyebrow('Ready to start the conversation?') + '\n\n<!-- wp:heading -->\n<h2', 1)
-    return body
-
-
 for t in TOWNS:
     town, slug = t['town'], t['slug']
     plans = band([

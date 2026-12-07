@@ -426,19 +426,57 @@ add_action(
 			'lake-hickory'      => 'Lake Hickory, NC',
 		);
 		foreach ( $towns as $slug => $title ) {
-			$id   = nhh_ensure_page( $slug, $title, 'nhh/town-' . $slug );
-			$post = $id ? get_post( $id ) : null;
-			// A page left over from the old site (Elementor content) gets the new layout; one already built from a pattern is left alone.
-			if ( $post && false === strpos( $post->post_content, 'wp:pattern' ) && false === strpos( $post->post_content, 'wp:nhh/' ) ) {
-				wp_update_post(
-					array(
-						'ID'            => $id,
-						'post_content'  => '<!-- wp:pattern {"slug":"nhh/town-' . $slug . '"} /-->',
-						'page_template' => 'page-full',
-					)
-				);
-			}
+			nhh_ensure_pattern_page( $slug, $title, 'nhh/town-' . $slug );
 		}
 		update_option( 'nhh_towns_done', 1, false );
+	}
+);
+
+/**
+ * Make sure a page exists at $slug showing $pattern. A page left over from the old site
+ * (Elementor content) gets the new layout; one already built from a pattern is left alone.
+ */
+function nhh_ensure_pattern_page( string $slug, string $title, string $pattern, int $parent = 0 ): int {
+	$id   = nhh_ensure_page( $slug, $title, $pattern, $parent );
+	$post = $id ? get_post( $id ) : null;
+	if ( $post && false === strpos( $post->post_content, 'wp:pattern' ) && false === strpos( $post->post_content, 'wp:nhh/' ) ) {
+		wp_update_post(
+			array(
+				'ID'            => $id,
+				'post_content'  => '<!-- wp:pattern {"slug":"' . $pattern . '"} /-->',
+				'page_template' => 'page-full',
+			)
+		);
+	}
+	return $id;
+}
+
+/**
+ * One-time setup (0.5.6): the nine neighborhood pages at their current addresses,
+ * a Communities hub at /communities/ and the Service Areas hub at /service-areas/.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_communities_done' ) ) {
+			return;
+		}
+		$communities = array(
+			'sailview'                  => 'Sailview',
+			'sailview-south'            => 'Sailview South',
+			'sailview-east-harbor-oaks' => 'Sailview East / Harbor Oaks',
+			'the-peninsula'             => 'The Peninsula',
+			'the-point'                 => 'The Point',
+			'verdict-ridge'             => 'Verdict Ridge',
+			'westport'                  => 'Westport',
+			'pebble-bay'                => 'Pebble Bay',
+			'the-farms'                 => 'The Farms',
+		);
+		foreach ( $communities as $slug => $title ) {
+			nhh_ensure_pattern_page( $slug, $title, 'nhh/community-' . $slug );
+		}
+		nhh_ensure_pattern_page( 'communities', __( 'Communities', 'nhh-core' ), 'nhh/communities' );
+		nhh_ensure_pattern_page( 'service-areas', __( 'Service Areas', 'nhh-core' ), 'nhh/service-areas' );
+		update_option( 'nhh_communities_done', 1, false );
 	}
 );
