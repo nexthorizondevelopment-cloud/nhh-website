@@ -10,6 +10,9 @@
 
 // Photo slots: file in assets/images/outdoor/ => alt text, caption. Missing files are skipped.
 $nhh_outdoor_photos = array(
+	'lake-deck.webp'          => array( 'Wide lakeside deck with cable railings and patio seating overlooking the water', 'Lakeside deck, Wateredge Drive renovation in Sherrills Ford' ),
+	'lake-deck-sunroom.webp'  => array( 'Lake house with a sunroom and a long deck above a covered lower patio', 'Sunroom and deck, Wateredge Drive renovation in Sherrills Ford' ),
+	'covered-patio.webp'      => array( 'Covered patio under the deck with sliding doors to the lower level', 'Covered patio, Wateredge Drive renovation in Sherrills Ford' ),
 	'covered-porch.webp'      => array( 'Long covered front porch with cedar posts, white board-and-batten siding and black railings', 'Covered porch, Waterford Drive renovation in Stanley' ),
 	'covered-porch-rear.webp' => array( 'Covered back porch with cedar posts and a ceiling fan overlooking a landscaped yard', 'Covered back porch, Waterford Drive renovation in Stanley' ),
 	'covered-porch-lake.webp' => array( 'Covered porch with a stained tongue-and-groove ceiling and a view of Lake Norman', 'Covered porch, Lakeview Shores Loop exterior renovation' ),
@@ -35,7 +38,7 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Outdoor living areas for Lake Norman and Lake Hickory homes</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Outdoor living areas for homes around Lake Norman and Lake Hickory</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->

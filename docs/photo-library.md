@@ -7,6 +7,7 @@ A copy is in `NHH Website\source\assets\projects\`. Each folder is matched to Jo
 |---|---|---|---|---|
 | `119-cider-mill-pl-mooresville-nc-28117 RENO` | Cook Lindsay - Reno | 119 Cider Mill Pl, Mooresville | Bathroom renovation (vanity, showers, built-ins) | Renovations, project page |
 | `5563 NC-27 CUSTOM`, `5563 NC-27 Jenkins Hi Res`, `House Photos\5563 NC-27_Jenkins - Custom` | Jenkins Marleen - Custom | 5563 NC-27, Iron Station | Custom farmhouse plus a detached garage; interiors. Some exteriors carry a "Virtually Staged" watermark | Custom Homes, project page; detached garage is on the ADU page |
+| `6961-wateredge-dr-sherrills-ford-nc-28673 RENO` | Watts Charley - Reno | 6961 Wateredge Dr, Sherrills Ford | Lake house renovation with a finished outdoor area: sunroom, long lakeside deck, covered patio below; also dock and aerial shots, interiors | Outdoor Living; Renovations, project page |
 | `7103 Wateredge Dr CUSTOM`, `235343-print-7103-wateredge-dr-...`, `House Photos\7103 Wateredge Dr_Barnes - Reno` | Barnes Cecelia&Mike Hse-Custom (and BarnesHse-Finish) | 7103 Wateredge Dr, Sherrills Ford | Lakefront custom home with an outdoor area: exteriors, living, kitchen, baths | Custom Homes, project page; Outdoor Living once outdoor-area photos are picked |
 | `7438 Whitewash Trail CUSTOM`, `House Photos\7438 Whitewash Trail_Martin - Custom` | Martin Angela - Custom | 7438 Whitewash Trail, Sherrills Ford | Custom home: exteriors (`Exterior-updated`), kitchen, living, baths | Custom Homes, project page |
 | `800 Lakeview Shores RENO`, `800-lakeview-shores-loop-mooresville-nc-28117 RENO` | King Rick & Amy House- Reno (and King R&A Basement- Reno) | 800 Lakeview Shores Loop, Mooresville | Whole-house interior renovation: great room, kitchen, baths, bedrooms. No exterior or porch shots | Renovations, project page |
@@ -20,7 +21,7 @@ A copy is in `NHH Website\source\assets\projects\`. Each folder is matched to Jo
 - Barnes also has boathouse jobs (Barnes Cecelia&Mike BtHse-Cus, Job BarneBoat-Finish, BarnesBot-Finish 330) and retaining-wall jobs. The professional set has no boathouse photos.
 - King's exterior and porch work (King800ExtRen26-3, King800ExtRen26-31) is still open in JobTread. The professional set covers only the interior renovation.
 - Several of these jobs are still open (status "approved") in JobTread even though the work is complete: Cook, Jenkins, Barnes house, Martin, King house.
-- Outdoor jobs with no professional photos yet: Watts Charley - Reno, Williams-Custom, 1750Barriger-Pergola26, Deck Solarium - Matthews, Sween5578-Outdoor26, Artistic Pools Hrtsll - Custom, the Barnes boathouse. JobTread phone photos stand in until a photo shoot.
+- Outdoor jobs with no professional photos yet: Williams-Custom, 1750Barriger-Pergola26, Deck Solarium - Matthews, Sween5578-Outdoor26, Artistic Pools Hrtsll - Custom, the Barnes boathouse. JobTread phone photos stand in until a photo shoot.
 
 ## Used on the site so far
 
@@ -29,3 +30,6 @@ A copy is in `NHH Website\source\assets\projects\`. Each folder is matched to Jo
 | `assets/images/adu/detached-garage.webp` | 5563 NC-27 CUSTOM `047_dsc06272_print_487.jpg` (cropped to remove the watermark; caption says virtually staged) |
 | `assets/images/outdoor/covered-porch.webp` | 8161 Waterford Drive RENO `008_dsc05885_magic_100.jpeg` |
 | `assets/images/outdoor/covered-porch-rear.webp` | 8161 Waterford Drive RENO `036_dsc05891_magic_755.jpeg` |
+| `assets/images/outdoor/lake-deck.webp` | 6961 Wateredge `24-web-or-mls-6961 Wateredge Dr EX 024.jpg` |
+| `assets/images/outdoor/lake-deck-sunroom.webp` | 6961 Wateredge `18-web-or-mls-6961 Wateredge Dr EX 018.jpg` |
+| `assets/images/outdoor/covered-patio.webp` | 6961 Wateredge `23-web-or-mls-6961 Wateredge Dr EX 023.jpg` |
