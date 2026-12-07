@@ -12,11 +12,11 @@
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">The Peninsula residents</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">The Peninsula neighborhood</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">The Peninsula Resident Home Renovations</h1>
+<h1 class="wp-block-heading nhh-measure-wide">The Peninsula Neighborhood Home Renovations</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->

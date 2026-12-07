@@ -52,7 +52,7 @@ def head(title, slug, desc):
 
 for slug, name in COMMUNITIES:
     sections = [
-        header(f'{name} residents', f'{name} Resident Home Renovations', [
+        header(f'{name} neighborhood', f'{name} Neighborhood Home Renovations', [
             E(f'{name} residents, it’s time to modernize. If you’re planning a kitchen renovation, primary suite upgrade, whole home update, or structural redesign in 2026, now is the time to start. Design and planning slots fill early.')],
             [('Start your project', '#inquiry'), ('View projects', '/projects/')]),
         vimeo('Learn More from our Founder'),
