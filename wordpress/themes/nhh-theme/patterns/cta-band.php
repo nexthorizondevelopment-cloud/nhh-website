@@ -8,8 +8,8 @@
  * @package NHH_Theme
  */
 ?>
-<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|section-lg","bottom":"var:preset|spacing|section-lg"}}},"layout":{"type":"constrained","contentSize":"860px"}} -->
-<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--section-lg);padding-bottom:var(--wp--preset--spacing--section-lg)"><!-- wp:heading {"textAlign":"center","style":{"typography":{"fontSize":"clamp(32px, 4vw, 48px)"}}} -->
+<!-- wp:group {"anchor":"inquiry","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|section-lg","bottom":"var:preset|spacing|section-lg"}}},"layout":{"type":"constrained","contentSize":"860px"}} -->
+<div id="inquiry" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--section-lg);padding-bottom:var(--wp--preset--spacing--section-lg)"><!-- wp:heading {"textAlign":"center","style":{"typography":{"fontSize":"clamp(32px, 4vw, 48px)"}}} -->
 <h2 class="wp-block-heading has-text-align-center" style="font-size:clamp(32px, 4vw, 48px)">Start a conversation about your home</h2>
 <!-- /wp:heading -->
 

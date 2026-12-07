@@ -52,7 +52,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"15px","lineHeight":"1.6"}}} -->
-<p style="font-size:15px;line-height:1.6">24 plans to start from and make your own.</p>
+<p style="font-size:15px;line-height:1.6">Luxury and lake plans to start from and make your own.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link","style":{"typography":{"fontSize":"15px"}}} -->

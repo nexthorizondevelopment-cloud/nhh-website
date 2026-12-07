@@ -9,8 +9,8 @@
  */
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:media-text {"mediaType":"image","mediaWidth":50,"verticalAlignment":"center","imageFill":false,"style":{"spacing":{"blockGap":"64px"}}} -->
-<div class="wp-block-media-text is-stacked-on-mobile is-vertically-aligned-center"><figure class="wp-block-media-text__media"></figure><div class="wp-block-media-text__content"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:media-text {"mediaUrl":"<?php echo esc_url( get_theme_file_uri( 'assets/images/home/process.webp' ) ); ?>","mediaType":"image","mediaAlt":"White kitchen with a navy island in the Whitewash Trail custom home","mediaWidth":50,"verticalAlignment":"center","imageFill":false,"style":{"spacing":{"blockGap":"64px"}}} -->
+<div class="wp-block-media-text is-stacked-on-mobile is-vertically-aligned-center"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/home/process.webp' ) ); ?>" alt="White kitchen with a navy island in the Whitewash Trail custom home" loading="lazy"/></figure><div class="wp-block-media-text__content"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our process</p>
 <!-- /wp:paragraph -->
 

@@ -18,8 +18,6 @@
 
 <!-- wp:pattern {"slug":"nhh/process-split"} /-->
 
-<!-- wp:pattern {"slug":"nhh/testimonial"} /-->
-
-<!-- wp:pattern {"slug":"nhh/journal-latest"} /-->
+<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
 <!-- wp:pattern {"slug":"nhh/cta-band"} /-->

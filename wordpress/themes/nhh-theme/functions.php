@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NHH_THEME_VERSION', '0.1.0' );
+define( 'NHH_THEME_VERSION', wp_get_theme( 'nhh-theme' )->get( 'Version' ) ?: '0.1.0' );
 
 add_action(
 	'after_setup_theme',

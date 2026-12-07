@@ -49,6 +49,7 @@ function nhh_import_project_post( array $p ): int {
 		'post_content' => trim( $content ),
 		'post_excerpt' => $p['summary'] ?? '',
 		'post_status'  => 'publish',
+		'menu_order'   => (int) ( $p['order'] ?? 0 ),
 	);
 	if ( $existing ) {
 		$postarr['ID'] = $existing->ID;

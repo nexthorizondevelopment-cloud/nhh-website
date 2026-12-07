@@ -5,7 +5,8 @@
   "type": "custom-home",
   "location": "Iron Station",
   "staged": true,
-  "featured": true,
+  "featured": false,
+  "order": 4,
   "summary": "A custom Iron Station home built around the kitchen and living room",
   "story": [
    "We built this custom Iron Station home around a kitchen with a generous pantry and a living room with a fireplace. The floor plan was tailored to give the bedrooms and closets more room."
@@ -48,6 +49,7 @@
   "location": "Sherrills Ford",
   "staged": false,
   "featured": true,
+  "order": 2,
   "summary": "A custom Lake Norman home with a finished lower level",
   "story": [
    "We built this custom Lake Norman home on Wateredge Drive in Sherrills Ford. The main house includes a finished lower level that adds living space beyond the main floor."
@@ -98,6 +100,7 @@
   "location": "Sherrills Ford",
   "staged": false,
   "featured": true,
+  "order": 1,
   "summary": "A custom home built for multigenerational living",
   "story": [
    "We built this custom home for multigenerational living, with a separate in-law suite and its own kitchenette. A stone fireplace and a dedicated sewing room with built-in cabinetry reflect how the homeowners use the space."
@@ -148,6 +151,7 @@
   "location": "Mooresville",
   "staged": false,
   "featured": true,
+  "order": 3,
   "summary": "An interior renovation with a new kitchen, flooring and powder room",
   "story": [
    "We renovated the interior of this Mooresville home, updating the kitchen with new cabinetry and quartz countertops. The work also included new flooring and updates to the powder room."
@@ -189,7 +193,8 @@
   "type": "renovation",
   "location": "Stanley",
   "staged": false,
-  "featured": true,
+  "featured": false,
+  "order": 5,
   "summary": "A renovated kitchen and two bathrooms, with skylights and new flooring",
   "story": [
    "We renovated the kitchen and two bathrooms in this Waterford Drive home. The project also included interior framing changes, skylights, and new finish flooring."
@@ -239,7 +244,8 @@
   "type": "renovation",
   "location": "Mooresville",
   "staged": false,
-  "featured": true,
+  "featured": false,
+  "order": 6,
   "summary": "An upstairs bathroom update with new tile",
   "story": [
    "We updated the upstairs bathroom in this Mooresville home, including new tile around the tub and shower."

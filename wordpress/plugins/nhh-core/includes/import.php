@@ -211,6 +211,31 @@ add_action(
 );
 
 /**
+ * One-time setup (0.4.6): a Home page built from the home page pattern, shown as the
+ * front page, and a site tagline. Only runs while the site still shows its latest posts
+ * on the front page, so a front page chosen in Settings → Reading is never replaced.
+ */
+add_action(
+	'admin_init',
+	static function () {
+		if ( get_option( 'nhh_home_done' ) ) {
+			return;
+		}
+		if ( 'posts' === get_option( 'show_on_front' ) ) {
+			$home = nhh_ensure_page( 'home', __( 'Home', 'nhh-core' ), 'nhh/page-home' );
+			if ( $home ) {
+				update_option( 'page_on_front', $home );
+				update_option( 'show_on_front', 'page' );
+			}
+		}
+		if ( in_array( get_option( 'blogdescription' ), array( '', 'Just another WordPress site', 'My WordPress Blog' ), true ) ) {
+			update_option( 'blogdescription', 'Custom homes and renovations around Lake Norman, NC' );
+		}
+		update_option( 'nhh_home_done', 1, false );
+	}
+);
+
+/**
  * Add one image to the media library (or reuse it) and return its ID.
  */
 function nhh_import_plan_image( string $path, int $post_id, string $number, string $label, string $name = '' ): int {
