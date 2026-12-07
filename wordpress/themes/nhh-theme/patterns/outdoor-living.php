@@ -10,7 +10,9 @@
 
 // Photo slots: file in assets/images/outdoor/ => alt text, caption. Missing files are skipped.
 $nhh_outdoor_photos = array(
-	'covered-porch-lake.webp' => array( 'Covered porch with a stained tongue-and-groove ceiling and a view of Lake Norman', 'Covered porch, exterior renovation' ),
+	'covered-porch.webp'      => array( 'Long covered front porch with cedar posts, white board-and-batten siding and black railings', 'Covered porch, Waterford Drive renovation in Stanley' ),
+	'covered-porch-rear.webp' => array( 'Covered back porch with cedar posts and a ceiling fan overlooking a landscaped yard', 'Covered back porch, Waterford Drive renovation in Stanley' ),
+	'covered-porch-lake.webp' => array( 'Covered porch with a stained tongue-and-groove ceiling and a view of Lake Norman', 'Covered porch, Lakeview Shores Loop exterior renovation' ),
 	'screened-porch.webp'     => array( 'Large screened porch with black framing on a new custom home in the woods', 'Screened porch on a custom home' ),
 	'sunroom.webp'            => array( 'Covered patio enclosed as a sunroom with floor-to-ceiling windows', 'Covered patio converted to a sunroom' ),
 	'solarium.webp'           => array( 'Glass-walled solarium built over an existing deck', 'Deck solarium' ),
