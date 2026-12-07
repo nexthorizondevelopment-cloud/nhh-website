@@ -219,59 +219,7 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Financing</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Ask about current financing options</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Next Horizon Homes currently offers financing opportunities on select homes, including a limited time 30 year fixed loan with a 2/1 buydown program. Ask our team about current availability and whether one of these options may fit your next move.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"32px","top":"24px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(40px, 5vw, 64px)","fontWeight":"300","lineHeight":"1"}},"textColor":"horizon-blue"} -->
-<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">4.49%</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">First year rate</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(40px, 5vw, 64px)","fontWeight":"300","lineHeight":"1"}},"textColor":"horizon-blue"} -->
-<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">5.49%</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">Second year rate</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(40px, 5vw, 64px)","fontWeight":"300","lineHeight":"1"}},"textColor":"horizon-blue"} -->
-<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">6.49%</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">Years 3–30</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Ask about financing</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
 <h2 class="wp-block-heading">Move into your new home in about 8 months</h2>
 <!-- /wp:heading -->
 
@@ -312,8 +260,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
 <h2 class="wp-block-heading">More than a standard custom home</h2>
@@ -342,8 +290,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
 <h2 class="wp-block-heading">Custom homes designed for the Lake Norman lifestyle</h2>
 <!-- /wp:heading -->
 
@@ -431,12 +379,6 @@
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Do you help with more than just the main house?</summary><!-- wp:paragraph -->
 <p>Yes. We also build custom accessory structures such as workshops, toy barns, garages, studios, golf simulator spaces, and other buildings that add functionality to your property.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Do you offer financing options?</summary><!-- wp:paragraph -->
-<p>Financing options may be available on select homes. Contact our team to ask about current opportunities and available programs.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

@@ -303,58 +303,6 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Financing</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Ask about current financing options</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>We currently offer a 30-year fixed loan with a 2/1 buydown program on select projects. Ask us about it.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"32px","top":"24px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(40px, 5vw, 64px)","fontWeight":"300","lineHeight":"1"}},"textColor":"horizon-blue"} -->
-<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">4.49%</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">First year rate</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(40px, 5vw, 64px)","fontWeight":"300","lineHeight":"1"}},"textColor":"horizon-blue"} -->
-<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">5.49%</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">Second year rate</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(40px, 5vw, 64px)","fontWeight":"300","lineHeight":"1"}},"textColor":"horizon-blue"} -->
-<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">6.49%</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">Years 3–30</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Ask about financing</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"style":{"spacing":{"margin":{"bottom":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group" style="margin-bottom:40px"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
