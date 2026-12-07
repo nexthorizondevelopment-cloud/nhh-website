@@ -334,7 +334,7 @@ function nhh_render_project_video( array $attributes, string $content = '', $blo
  * Inquiry form: the Gravity Forms form when it exists, else the phone and email.
  */
 function nhh_render_inquiry_form( array $attributes ): string {
-	$form_id = max( 1, (int) ( $attributes['formId'] ?? 1 ) );
+	$form_id = (int) get_option( 'nhh_gf_form_id' ) ?: max( 1, (int) ( $attributes['formId'] ?? 1 ) );
 	if ( function_exists( 'gravity_form' ) && class_exists( 'GFAPI' ) && GFAPI::get_form( $form_id ) ) {
 		return '<div ' . nhh_wrapper( 'nhh-inquiry' ) . '>' . gravity_form( $form_id, false, false, false, null, true, 0, false ) . '</div>';
 	}

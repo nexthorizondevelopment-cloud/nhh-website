@@ -1,0 +1,480 @@
+<?php
+/**
+ * Inquiry form and JobTread hand-off.
+ *
+ * - Creates the "Start a conversation" Gravity Forms form once, when Gravity Forms is active.
+ * - Settings → JobTread: the JobTread grant key (entered by NHH, never stored in code).
+ * - Each inquiry becomes a JobTread customer (Status: New Lead, Lead Source: Website) with a
+ *   contact, and, when a property location is given, a location and a job (Status: New Lead).
+ *   An existing customer with the same email is reused instead of duplicated.
+ * - The result is written to the entry's notes; if JobTread fails, the site emails the admin.
+ *
+ * @package NHH_Core
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const NHH_JOBTREAD_ENDPOINT = 'https://api.jobtread.com/pave';
+
+/**
+ * JobTread IDs for NHH's organization and custom fields (not secrets).
+ */
+function nhh_jobtread_ids(): array {
+	return apply_filters(
+		'nhh_jobtread_ids',
+		array(
+			'organization'      => '22P95s88xVD9',
+			'contact_email'     => '22P95s8yTspw',
+			'contact_phone'     => '22P95s9BtVvt',
+			'customer_source'   => '22P99dNhYsgq', // Lead Source.
+			'customer_status'   => '22PHeijz7wdY', // Status.
+			'customer_notes'    => '22P99dQZWwyT', // Notes.
+			'customer_timeline' => '22PEPUsDe2uH', // How soon would you like the build to start?
+			'customer_lot'      => '22PEPVQk92cB', // Do you own the lot (land) yet?
+			'job_status'        => '22P95s8yZUJH', // Status.
+			'job_type'          => '22PPMjU4bFcy', // Job Type.
+		)
+	);
+}
+
+/**
+ * Project type choices: label => array( job name suffix, JobTread Job Type or '' ).
+ */
+function nhh_inquiry_project_types(): array {
+	return array(
+		'Custom home'     => array( 'Custom', 'New Construction' ),
+		'Build on my lot' => array( 'Custom', 'New Construction' ),
+		'One of your home plans' => array( 'Custom', 'New Construction' ),
+		'ADU or guest house' => array( 'ADU', 'New Construction' ),
+		'Outdoor living'  => array( 'Outdoor', 'Reno' ),
+		'Renovation'      => array( 'Reno', 'Reno' ),
+		'Not sure yet'    => array( 'Lead', '' ),
+	);
+}
+
+/**
+ * The form definition (field IDs are fixed; the JobTread hand-off relies on them).
+ */
+function nhh_inquiry_form_definition(): array {
+	$choices = static fn( array $labels ) => array_map( static fn( $l ) => array( 'text' => $l, 'value' => $l ), $labels );
+	$build   = array( 'Custom home', 'Build on my lot', 'One of your home plans', 'ADU or guest house' );
+	return array(
+		'title'          => 'Start a conversation',
+		'description'    => '',
+		'labelPlacement' => 'top_label',
+		'button'         => array( 'type' => 'text', 'text' => 'Send' ),
+		'enableHoneypot' => true,
+		'fields'         => array(
+			array(
+				'type'       => 'name',
+				'id'         => 1,
+				'label'      => 'Name',
+				'isRequired' => true,
+				'nameFormat' => 'advanced',
+				'inputs'     => array(
+					array( 'id' => '1.2', 'label' => 'Prefix', 'isHidden' => true ),
+					array( 'id' => '1.3', 'label' => 'First' ),
+					array( 'id' => '1.4', 'label' => 'Middle', 'isHidden' => true ),
+					array( 'id' => '1.6', 'label' => 'Last' ),
+					array( 'id' => '1.8', 'label' => 'Suffix', 'isHidden' => true ),
+				),
+			),
+			array( 'type' => 'email', 'id' => 2, 'label' => 'Email', 'isRequired' => true, 'layoutGridColumnSpan' => 6 ),
+			array( 'type' => 'phone', 'id' => 3, 'label' => 'Phone', 'isRequired' => false, 'phoneFormat' => 'standard', 'layoutGridColumnSpan' => 6 ),
+			array(
+				'type'        => 'select',
+				'id'          => 4,
+				'label'       => 'What are you planning?',
+				'isRequired'  => true,
+				'placeholder' => 'Choose one',
+				'choices'     => $choices( array_keys( nhh_inquiry_project_types() ) ),
+			),
+			array( 'type' => 'text', 'id' => 5, 'label' => 'Property address or town', 'description' => 'Where the home or project is, if you know.' ),
+			array(
+				'type'             => 'select',
+				'id'               => 6,
+				'label'            => 'Do you own the lot yet?',
+				'placeholder'      => 'Choose one',
+				'choices'          => $choices( array( 'Yes', 'No', 'No - but under contract', 'Currently searching', 'Would like help finding land' ) ),
+				'conditionalLogic' => array(
+					'actionType' => 'show',
+					'logicType'  => 'any',
+					'rules'      => array_map( static fn( $v ) => array( 'fieldId' => 4, 'operator' => 'is', 'value' => $v ), $build ),
+				),
+			),
+			array(
+				'type'        => 'select',
+				'id'          => 7,
+				'label'       => 'When would you like to start?',
+				'placeholder' => 'Choose one',
+				'choices'     => $choices( array( 'As soon as possible', '3-6 Months', '6-12 Months', '12+ Months', 'Just exploring' ) ),
+			),
+			array( 'type' => 'textarea', 'id' => 8, 'label' => 'Tell us about your project' ),
+			array( 'type' => 'hidden', 'id' => 9, 'label' => 'Page', 'defaultValue' => '{embed_post:post_title}' ),
+			array( 'type' => 'hidden', 'id' => 10, 'label' => 'Page address', 'defaultValue' => '{embed_url}' ),
+		),
+		'notifications'  => array(
+			'nhhinquiry0001' => array(
+				'id'       => 'nhhinquiry0001',
+				'name'     => 'New inquiry to NHH',
+				'isActive' => true,
+				'event'    => 'form_submission',
+				'toType'   => 'email',
+				'to'       => 'mail@nexthorizonhomes.com',
+				'replyTo'  => '{Email:2}',
+				'subject'  => 'New inquiry: {Name (First):1.3} {Name (Last):1.6}, {What are you planning?:4}',
+				'message'  => '{all_fields}',
+			),
+		),
+		'confirmations'  => array(
+			'nhhinquiry0002' => array(
+				'id'        => 'nhhinquiry0002',
+				'name'      => 'Thank you',
+				'isDefault' => true,
+				'type'      => 'message',
+				'message'   => 'Thanks, {Name (First):1.3}. Your message is on its way to Matt, and he will get back to you personally.',
+			),
+		),
+	);
+}
+
+/**
+ * Create the form once Gravity Forms is active (never replaces an existing one).
+ */
+add_action(
+	'admin_init',
+	static function () {
+		if ( ! class_exists( 'GFAPI' ) ) {
+			return;
+		}
+		$id = (int) get_option( 'nhh_gf_form_id' );
+		if ( $id && GFAPI::get_form( $id ) ) {
+			return;
+		}
+		foreach ( GFAPI::get_forms() as $form ) {
+			if ( 'Start a conversation' === ( $form['title'] ?? '' ) ) {
+				update_option( 'nhh_gf_form_id', (int) $form['id'] );
+				return;
+			}
+		}
+		$new = GFAPI::add_form( nhh_inquiry_form_definition() );
+		if ( ! is_wp_error( $new ) ) {
+			update_option( 'nhh_gf_form_id', (int) $new );
+		}
+	}
+);
+
+/* ---------------------------------------------------------------------------------
+ * Settings → JobTread
+ * ------------------------------------------------------------------------------- */
+
+add_action(
+	'admin_menu',
+	static function () {
+		add_options_page( __( 'JobTread', 'nhh-core' ), __( 'JobTread', 'nhh-core' ), 'manage_options', 'nhh-jobtread', 'nhh_jobtread_settings_page' );
+	}
+);
+
+/**
+ * Settings screen: save, test or remove the grant key. The key is never shown again.
+ */
+function nhh_jobtread_settings_page(): void {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	echo '<div class="wrap"><h1>' . esc_html__( 'JobTread', 'nhh-core' ) . '</h1>';
+	if ( isset( $_POST['nhh_jobtread_save'] ) && check_admin_referer( 'nhh_jobtread' ) ) {
+		$key = trim( sanitize_text_field( wp_unslash( $_POST['nhh_jobtread_key'] ?? '' ) ) );
+		if ( '' !== $key ) {
+			update_option( 'nhh_jobtread_key', $key, false );
+		}
+		update_option( 'nhh_jobtread_enabled', ! empty( $_POST['nhh_jobtread_enabled'] ), false );
+		echo '<div class="notice notice-success"><p>' . esc_html__( 'Saved.', 'nhh-core' ) . '</p></div>';
+	}
+	if ( isset( $_POST['nhh_jobtread_remove'] ) && check_admin_referer( 'nhh_jobtread' ) ) {
+		delete_option( 'nhh_jobtread_key' );
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'The key was removed. Inquiries are still emailed; they no longer go to JobTread.', 'nhh-core' ) . '</p></div>';
+	}
+	if ( isset( $_POST['nhh_jobtread_test'] ) && check_admin_referer( 'nhh_jobtread' ) ) {
+		$r = nhh_jobtread_query( array( 'organization' => array( '$' => array( 'id' => nhh_jobtread_ids()['organization'] ), 'name' => new stdClass() ) ) );
+		if ( is_wp_error( $r ) ) {
+			echo '<div class="notice notice-error"><p>' . esc_html( __( 'JobTread did not accept the connection: ', 'nhh-core' ) . $r->get_error_message() ) . '</p></div>';
+		} else {
+			echo '<div class="notice notice-success"><p>' . esc_html( sprintf( /* translators: %s: organization name */ __( 'Connected to %s.', 'nhh-core' ), $r['organization']['name'] ?? '' ) ) . '</p></div>';
+		}
+	}
+	$has_key = (bool) get_option( 'nhh_jobtread_key' );
+	$enabled = (bool) get_option( 'nhh_jobtread_enabled', true );
+	?>
+	<p><?php esc_html_e( 'Website inquiries are added to JobTread as new customers (Status: New Lead, Lead Source: Website). When the visitor gives a property address or town, a location and a job are added too. Inquiries are always emailed as well.', 'nhh-core' ); ?></p>
+	<p><?php esc_html_e( 'Create a grant key in JobTread (Settings → API) and paste it here. After saving, the key is never shown again.', 'nhh-core' ); ?></p>
+	<form method="post">
+		<?php wp_nonce_field( 'nhh_jobtread' ); ?>
+		<table class="form-table" role="presentation">
+			<tr><th scope="row"><label for="nhh_jobtread_key"><?php esc_html_e( 'Grant key', 'nhh-core' ); ?></label></th>
+				<td><input type="password" id="nhh_jobtread_key" name="nhh_jobtread_key" class="regular-text" autocomplete="off" placeholder="<?php echo $has_key ? esc_attr__( 'Saved. Paste a new key to replace it.', 'nhh-core' ) : ''; ?>"></td></tr>
+			<tr><th scope="row"><?php esc_html_e( 'Send inquiries to JobTread', 'nhh-core' ); ?></th>
+				<td><label><input type="checkbox" name="nhh_jobtread_enabled" value="1" <?php checked( $enabled ); ?>> <?php esc_html_e( 'On', 'nhh-core' ); ?></label></td></tr>
+		</table>
+		<p>
+			<button type="submit" name="nhh_jobtread_save" value="1" class="button button-primary"><?php esc_html_e( 'Save', 'nhh-core' ); ?></button>
+			<?php if ( $has_key ) : ?>
+				<button type="submit" name="nhh_jobtread_test" value="1" class="button"><?php esc_html_e( 'Test connection', 'nhh-core' ); ?></button>
+				<button type="submit" name="nhh_jobtread_remove" value="1" class="button-link-delete" style="margin-left:12px"><?php esc_html_e( 'Remove key', 'nhh-core' ); ?></button>
+			<?php endif; ?>
+		</p>
+	</form>
+	</div>
+	<?php
+}
+
+/* ---------------------------------------------------------------------------------
+ * JobTread API
+ * ------------------------------------------------------------------------------- */
+
+/**
+ * Run one Pave query. Returns the decoded result or WP_Error.
+ *
+ * @param array $query Pave query (without the grant key).
+ * @return array|WP_Error
+ */
+function nhh_jobtread_query( array $query ) {
+	$key = (string) get_option( 'nhh_jobtread_key' );
+	if ( '' === $key ) {
+		return new WP_Error( 'nhh_jobtread_no_key', __( 'No JobTread key is saved.', 'nhh-core' ) );
+	}
+	$query['$'] = array( 'grantKey' => $key );
+	$response   = wp_remote_post(
+		NHH_JOBTREAD_ENDPOINT,
+		array(
+			'timeout' => 20,
+			'headers' => array( 'Content-Type' => 'application/json' ),
+			'body'    => wp_json_encode( array( 'query' => $query ) ),
+		)
+	);
+	if ( is_wp_error( $response ) ) {
+		return $response;
+	}
+	$code = wp_remote_retrieve_response_code( $response );
+	$body = wp_remote_retrieve_body( $response );
+	$data = json_decode( $body, true );
+	if ( 200 !== $code || ! is_array( $data ) ) {
+		return new WP_Error( 'nhh_jobtread_http', sprintf( 'HTTP %d: %s', $code, wp_strip_all_tags( substr( (string) $body, 0, 300 ) ) ) );
+	}
+	return $data;
+}
+
+/**
+ * Build the JobTread records for one inquiry. Pure: returns the data, sends nothing.
+ *
+ * @param array $in Normalized inquiry: first, last, email, phone, type, location, lot, timeline, message, page, url.
+ */
+function nhh_jobtread_lead_payload( array $in ): array {
+	$ids     = nhh_jobtread_ids();
+	$types   = nhh_inquiry_project_types();
+	$type    = $types[ $in['type'] ] ?? array( 'Lead', '' );
+	$name    = trim( $in['first'] . ' ' . $in['last'] );
+	$notes   = array_filter(
+		array(
+			'Website inquiry: ' . ( $in['type'] ?: 'not given' ),
+			$in['location'] ? 'Property: ' . $in['location'] : '',
+			$in['lot'] ? 'Owns lot: ' . $in['lot'] : '',
+			$in['timeline'] ? 'Start: ' . $in['timeline'] : '',
+			$in['page'] ? 'Sent from: ' . $in['page'] . ( $in['url'] ? ' (' . $in['url'] . ')' : '' ) : '',
+			$in['message'] ? "\n" . $in['message'] : '',
+		)
+	);
+	$customer = array(
+		$ids['customer_source'] => 'Website',
+		$ids['customer_status'] => 'New Lead',
+		$ids['customer_notes']  => implode( "\n", $notes ),
+	);
+	if ( in_array( $in['timeline'], array( 'As soon as possible', '3-6 Months', '6-12 Months', '12+ Months' ), true ) ) {
+		$customer[ $ids['customer_timeline'] ] = $in['timeline'];
+	}
+	if ( $in['lot'] ) {
+		$customer[ $ids['customer_lot'] ] = $in['lot'];
+	}
+	$contact = array( $ids['contact_email'] => $in['email'] );
+	if ( $in['phone'] ) {
+		$contact[ $ids['contact_phone'] ] = $in['phone'];
+	}
+	$job_fields = array( $ids['job_status'] => 'New Lead' );
+	if ( $type[1] ) {
+		$job_fields[ $ids['job_type'] ] = $type[1];
+	}
+	$job_name = trim( $in['last'] . ' ' . $in['first'] ) . ' - ' . $type[0];
+	if ( function_exists( 'mb_strlen' ) && mb_strlen( $job_name ) > 30 ) {
+		$job_name = rtrim( mb_substr( trim( $in['last'] . ' ' . $in['first'] ), 0, 27 - mb_strlen( $type[0] ) ) ) . ' - ' . $type[0];
+	}
+	return array(
+		'account_name'    => $name,
+		'customer_fields' => $customer,
+		'contact_name'    => $name,
+		'contact_fields'  => $contact,
+		'location'        => $in['location'],
+		'job_name'        => $job_name,
+		'job_fields'      => $job_fields,
+		'job_description' => implode( "\n", $notes ),
+	);
+}
+
+/**
+ * Send one inquiry to JobTread. Returns a short summary or WP_Error.
+ *
+ * @param array $in Normalized inquiry.
+ * @return string|WP_Error
+ */
+function nhh_jobtread_send_lead( array $in ) {
+	$ids = nhh_jobtread_ids();
+	$p   = nhh_jobtread_lead_payload( $in );
+	$id  = new stdClass();
+
+	// 1. Existing customer with this email?
+	$found = nhh_jobtread_query(
+		array(
+			'organization' => array(
+				'$'        => array( 'id' => $ids['organization'] ),
+				'contacts' => array(
+					'$'     => array(
+						'with'  => array(
+							'emailMatch' => array(
+								'_' => 'customFieldValues',
+								'$' => array( 'where' => array( 'and' => array( array( array( 'customField', 'id' ), $ids['contact_email'] ), array( 'value', $in['email'] ) ) ) ),
+							),
+						),
+						'where' => array( 'and' => array( array( array( 'account', 'type' ), 'customer' ), array( array( 'emailMatch', 'count' ), '>', 0 ) ) ),
+						'size'  => 1,
+					),
+					'nodes' => array( 'id' => $id, 'account' => array( 'id' => $id, 'name' => $id ) ),
+				),
+			),
+		)
+	);
+	if ( is_wp_error( $found ) ) {
+		return $found;
+	}
+	$match      = $found['organization']['contacts']['nodes'][0] ?? null;
+	$summary    = array();
+	$account_id = $match['account']['id'] ?? '';
+	$contact_id = $match['id'] ?? '';
+
+	// 2. New customer and contact.
+	if ( ! $account_id ) {
+		$r = nhh_jobtread_query(
+			array(
+				'createAccount' => array(
+					'$'              => array(
+						'organizationId'    => $ids['organization'],
+						'type'              => 'customer',
+						'name'              => $p['account_name'],
+						'suffixIfNecessary' => true,
+						'customFieldValues' => $p['customer_fields'],
+					),
+					'createdAccount' => array( 'id' => $id, 'name' => $id ),
+				),
+			)
+		);
+		if ( is_wp_error( $r ) ) {
+			return $r;
+		}
+		$account_id = $r['createAccount']['createdAccount']['id'] ?? '';
+		$summary[]  = 'customer "' . ( $r['createAccount']['createdAccount']['name'] ?? $p['account_name'] ) . '"';
+
+		$r = nhh_jobtread_query(
+			array(
+				'createContact' => array(
+					'$'              => array( 'accountId' => $account_id, 'name' => $p['contact_name'], 'customFieldValues' => $p['contact_fields'] ),
+					'createdContact' => array( 'id' => $id ),
+				),
+			)
+		);
+		if ( is_wp_error( $r ) ) {
+			return $r;
+		}
+		$contact_id = $r['createContact']['createdContact']['id'] ?? '';
+		$summary[]  = 'contact';
+	} else {
+		$summary[] = 'existing customer "' . $match['account']['name'] . '"';
+	}
+
+	// 3. Location and job, when the visitor gave a place.
+	if ( '' !== trim( $p['location'] ) ) {
+		$r = nhh_jobtread_query(
+			array(
+				'createLocation' => array(
+					'$'               => array_filter( array( 'accountId' => $account_id, 'contactId' => $contact_id, 'address' => $p['location'] ) ),
+					'createdLocation' => array( 'id' => $id ),
+				),
+			)
+		);
+		if ( is_wp_error( $r ) ) {
+			return $r;
+		}
+		$location_id = $r['createLocation']['createdLocation']['id'] ?? '';
+		$summary[]   = 'location';
+		$r           = nhh_jobtread_query(
+			array(
+				'createJob' => array(
+					'$'          => array( 'locationId' => $location_id, 'name' => $p['job_name'], 'description' => $p['job_description'], 'customFieldValues' => $p['job_fields'] ),
+					'createdJob' => array( 'id' => $id, 'name' => $id ),
+				),
+			)
+		);
+		if ( is_wp_error( $r ) ) {
+			return $r;
+		}
+		$summary[] = 'job "' . ( $r['createJob']['createdJob']['name'] ?? $p['job_name'] ) . '"';
+	}
+	return 'Added to JobTread: ' . implode( ', ', $summary ) . '.';
+}
+
+/**
+ * Normalize a Gravity Forms entry from the inquiry form.
+ */
+function nhh_inquiry_from_entry( array $entry ): array {
+	$v = static fn( $k ) => trim( (string) rgar( $entry, (string) $k ) );
+	return array(
+		'first'    => $v( '1.3' ),
+		'last'     => $v( '1.6' ),
+		'email'    => $v( 2 ),
+		'phone'    => $v( 3 ),
+		'type'     => $v( 4 ),
+		'location' => $v( 5 ),
+		'lot'      => $v( 6 ),
+		'timeline' => $v( 7 ),
+		'message'  => $v( 8 ),
+		'page'     => $v( 9 ),
+		'url'      => $v( 10 ),
+	);
+}
+
+add_action(
+	'gform_after_submission',
+	static function ( $entry, $form ) {
+		if ( (int) ( $form['id'] ?? 0 ) !== (int) get_option( 'nhh_gf_form_id' ) ) {
+			return;
+		}
+		if ( ! get_option( 'nhh_jobtread_key' ) || ! get_option( 'nhh_jobtread_enabled', true ) ) {
+			return;
+		}
+		if ( ! empty( $entry['status'] ) && 'spam' === $entry['status'] ) {
+			return;
+		}
+		$result = nhh_jobtread_send_lead( nhh_inquiry_from_entry( $entry ) );
+		$ok     = ! is_wp_error( $result );
+		$note   = $ok ? $result : 'JobTread error: ' . $result->get_error_message();
+		if ( class_exists( 'GFAPI' ) ) {
+			GFAPI::add_note( (int) $entry['id'], 0, 'NHH', $note, 'nhh-jobtread', $ok ? 'success' : 'error' );
+		}
+		if ( ! $ok ) {
+			wp_mail(
+				get_option( 'admin_email' ),
+				'Website inquiry was not added to JobTread',
+				"A website inquiry was emailed as usual, but adding it to JobTread failed.\n\n" . $note . "\n\nOpen the entry: " . admin_url( 'admin.php?page=gf_entries&view=entry&id=' . (int) $form['id'] . '&lid=' . (int) $entry['id'] )
+			);
+		}
+	},
+	10,
+	2
+);
