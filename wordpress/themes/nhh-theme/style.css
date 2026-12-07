@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -281,4 +281,21 @@ Text Domain: nhh-theme
 .is-layout-constrained > .nhh-measure,
 .is-layout-constrained > .nhh-measure-wide {
 	margin-left: 0 !important;
+}
+
+/* Plans: hide the floor plan heading when a plan has no drawings yet. */
+.nhh-floorplans-heading:not(:has(+ .nhh-floorplans)) {
+	display: none;
+}
+.wp-block-post-featured-image.alignwide img {
+	display: block;
+}
+/* Plan photos are the designer's files (about 1,200–1,800 px wide), so plan pages
+   keep every photo at half the content width or less to stay sharp. */
+.single-property .nhh-gallery__item--wide,
+.single-adu-pages .nhh-gallery__item--wide {
+	grid-column: auto;
+}
+.nhh-plan-head .wp-block-post-title {
+	margin-top: 8px;
 }

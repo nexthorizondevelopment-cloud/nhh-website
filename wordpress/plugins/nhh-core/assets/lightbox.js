@@ -1,12 +1,15 @@
 /**
- * Full-screen photo viewer for the project gallery.
+ * Full-screen photo viewer, one per gallery (photos, floor plans).
  * Native <dialog>: Escape closes, arrow keys move, focus returns to the photo opened.
  */
 ( function () {
-	const gallery = document.querySelector( '[data-nhh-gallery]' );
-	if ( ! gallery || typeof HTMLDialogElement === 'undefined' ) {
+	if ( typeof HTMLDialogElement === 'undefined' ) {
 		return;
 	}
+	document.querySelectorAll( '[data-nhh-gallery]' ).forEach( setup );
+} )();
+
+function setup( gallery ) {
 	const items = Array.from( gallery.querySelectorAll( '.nhh-gallery__open' ) );
 	if ( ! items.length ) {
 		return;
@@ -86,4 +89,4 @@
 			dialog.close();
 		}
 	} );
-} )();
+}

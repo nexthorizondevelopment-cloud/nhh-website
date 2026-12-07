@@ -1,0 +1,33 @@
+<?php
+/**
+ * Title: Home plans hub
+ * Slug: nhh/plans-hub-home
+ * Categories: nhh-sections
+ * Description: Plan hub page: heading, filters, the filtered plan grid and a call to action.
+ */
+?>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"96px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group" style="padding-top:96px;padding-bottom:48px"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Home plans</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
+<h1 class="wp-block-heading nhh-measure-wide">Luxury and lake house plans, built on your lot</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Start from a proven design. Every plan here can be built by Next Horizon Homes and adapted to your lot, your views and your wish list.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:nhh/plan-filters {"postType":"property"} /-->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"},"blockGap":"48px"}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:nhh/plan-grid {"postType":"property","count":12} /-->
+
+<!-- wp:paragraph {"className":"nhh-plan-credit"} -->
+<p class="nhh-plan-credit">Plans are designed by The House Designers and shown with their permission. Any plan can be adapted to your lot, views and wish list.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"nhh/cta-band"} /-->

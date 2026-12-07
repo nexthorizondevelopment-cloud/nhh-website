@@ -84,6 +84,79 @@
 		},
 	} );
 
+	const typeControl = ( a, set ) =>
+		el( SelectControl, {
+			label: __( 'Plan type', 'nhh-core' ),
+			value: a.postType,
+			options: [
+				{ label: __( 'Home plans', 'nhh-core' ), value: 'property' },
+				{ label: __( 'ADU plans', 'nhh-core' ), value: 'adu-pages' },
+			],
+			onChange: ( v ) => set( { postType: v } ),
+		} );
+
+	registerBlockType( 'nhh/plan-grid', {
+		...common,
+		title: __( 'Plan grid', 'nhh-core' ),
+		description: __( 'Home plan or ADU plan cards, filtered by the address on hub pages.', 'nhh-core' ),
+		icon: 'layout',
+		attributes: {
+			postType: { type: 'string', default: 'property' },
+			collection: { type: 'string', default: '' },
+			count: { type: 'integer', default: 12 },
+			useFilters: { type: 'boolean', default: true },
+		},
+		edit( props ) {
+			const { attributes: a, setAttributes: set } = props;
+			return el(
+				Fragment,
+				null,
+				el(
+					InspectorControls,
+					null,
+					el(
+						PanelBody,
+						{ title: __( 'Plans to show', 'nhh-core' ) },
+						typeControl( a, set ),
+						a.postType === 'property' &&
+							el( SelectControl, {
+								label: __( 'Collection', 'nhh-core' ),
+								value: a.collection,
+								options: [
+									{ label: __( 'All', 'nhh-core' ), value: '' },
+									{ label: __( 'Luxury', 'nhh-core' ), value: 'luxury' },
+									{ label: __( 'Lake house', 'nhh-core' ), value: 'lake' },
+								],
+								onChange: ( v ) => set( { collection: v } ),
+							} ),
+						el( RangeControl, { label: __( 'Plans per page', 'nhh-core' ), min: 1, max: 48, value: a.count, onChange: ( v ) => set( { count: v } ) } ),
+						el( ToggleControl, {
+							label: __( 'Use filters from the address', 'nhh-core' ),
+							checked: a.useFilters,
+							onChange: ( v ) => set( { useFilters: v } ),
+						} )
+					)
+				),
+				preview( 'nhh/plan-grid' )( props )
+			);
+		},
+	} );
+
+	registerBlockType( 'nhh/plan-filters', {
+		...common,
+		title: __( 'Plan filters', 'nhh-core' ),
+		icon: 'filter',
+		attributes: { postType: { type: 'string', default: 'property' } },
+		edit( props ) {
+			return el(
+				Fragment,
+				null,
+				el( InspectorControls, null, el( PanelBody, { title: __( 'Filters', 'nhh-core' ) }, typeControl( props.attributes, props.setAttributes ) ) ),
+				preview( 'nhh/plan-filters' )( props )
+			);
+		},
+	} );
+
 	const simple = [
 		[ 'nhh/project-filters', __( 'Project filters', 'nhh-core' ), 'filter' ],
 		[ 'nhh/project-meta', __( 'Project status · type · location', 'nhh-core' ), 'tag' ],
@@ -92,6 +165,12 @@
 		[ 'nhh/project-gallery', __( 'Project gallery', 'nhh-core' ), 'format-gallery' ],
 		[ 'nhh/project-video', __( 'Project video', 'nhh-core' ), 'video-alt3' ],
 		[ 'nhh/inquiry-form', __( 'Inquiry form', 'nhh-core' ), 'email-alt' ],
+		[ 'nhh/plan-meta', __( 'Plan type · number · collection', 'nhh-core' ), 'tag' ],
+		[ 'nhh/plan-specs', __( 'Plan specs', 'nhh-core' ), 'editor-table' ],
+		[ 'nhh/plan-features', __( 'Plan features', 'nhh-core' ), 'editor-ul' ],
+		[ 'nhh/plan-video', __( 'Plan video tour', 'nhh-core' ), 'video-alt3' ],
+		[ 'nhh/plan-floor-plans', __( 'Floor plans', 'nhh-core' ), 'layout' ],
+		[ 'nhh/plan-credit', __( 'Plan designer credit', 'nhh-core' ), 'info' ],
 	];
 	simple.forEach( ( [ name, title, icon ] ) =>
 		registerBlockType( name, {
