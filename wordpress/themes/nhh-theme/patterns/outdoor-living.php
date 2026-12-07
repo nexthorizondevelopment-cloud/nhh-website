@@ -14,6 +14,7 @@ $nhh_outdoor_photos = array(
 	'sunroom-lake.webp'       => array( 'Sunroom interior with lake views through floor-to-ceiling windows', 'Sunroom, Wateredge Drive renovation in Sherrills Ford' ),
 	'lake-deck-sunroom.webp'  => array( 'Lake house with a new sunroom and a finished addition below it', 'Sunroom and the addition below it, Wateredge Drive renovation' ),
 	'screened-porch.webp'     => array( 'Large screened porch with a stained wood ceiling, ceiling fans and big windows into the house', 'Screened porch, Whitewash Trail custom home in Sherrills Ford' ),
+	'stanley-outdoor-room-2.webp' => array( 'Outdoor room addition with black-framed windows and white siding, seen from the yard', 'Outdoor room addition, Caneel Lane, Stanley' ),
 	'solarium.webp'           => array( 'Glass-walled solarium built over an existing deck', 'Deck solarium' ),
 	'pergola.webp'            => array( 'Timber pergola over a pool deck', 'Timber pergola' ),
 	'outdoor-kitchen.webp'    => array( 'Outdoor kitchen with built-in grill and stone countertops under a wood ceiling', 'Outdoor kitchen and pool pavilion' ),
@@ -64,7 +65,11 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 <?php
 // Renderings: clearly labeled so they are never mistaken for completed work.
 $nhh_renderings = array(
+	'barriger-pergola.webp'         => array( 'Design rendering of a timber pergola beside a pool and a white house', 'Design rendering · Pool-deck pergola we are building in Mt. Holly' ),
+	'screened-porch-fireplace.webp' => array( 'Rendering of a lakeside screened porch with a stone fireplace and outdoor sofas', 'Conceptual rendering · Screened porch with a stone fireplace' ),
 	'outdoor-kitchen-pavilion.webp' => array( 'Rendering of an outdoor kitchen pavilion with a dining table and string lights by a lake', 'Conceptual rendering · Outdoor kitchen pavilion' ),
+	'boathouse.webp'                => array( 'Rendering of a two-level boathouse with a rooftop deck on a wooded lake', 'Conceptual rendering · Boathouse with a rooftop deck' ),
+	'pergola-deck.webp'             => array( 'Rendering of a large deck with a cedar pergola overlooking a lake at sunset', 'Conceptual rendering · Deck and pergola on the lake' ),
 );
 ?>
 <!-- wp:group {"align":"full","className":"nhh-renderings","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}},"border":{"top":{"color":"var:preset|color|hairline","width":"1px"}}},"layout":{"type":"constrained"}} -->
@@ -73,14 +78,14 @@ $nhh_renderings = array(
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">An idea for your outdoor space</h2>
+<h2 class="wp-block-heading">Ideas for your outdoor space</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>This rendering shows the kind of outdoor kitchen and pavilion we can design and build. It is a design concept, not a photo of a finished project.</p>
+<p>These renderings show the kinds of outdoor spaces we can design and build. They are design concepts, not photos of finished projects.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"32px","margin":{"top":"32px"}}},"layout":{"type":"constrained","contentSize":"720px","justifyContent":"left"}} -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"32px","margin":{"top":"32px"}}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"320px"}} -->
 <div class="wp-block-group" style="margin-top:32px">
 	<?php foreach ( $nhh_renderings as $nhh_file => $nhh_text ) : ?>
 <!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","className":"nhh-rendering"} -->

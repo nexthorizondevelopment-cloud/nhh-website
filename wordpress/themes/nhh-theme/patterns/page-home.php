@@ -509,8 +509,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "1141/520", "scale": "cover", "className": "nhh-rounded"} -->
-<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/truck/truck-studio.webp' ) ); ?>" alt="Next Horizon Homes pickup truck with the company logo and Custom Homes | Renovations lettering" style="aspect-ratio:1141/520;object-fit:cover"/></figure>
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "1263/616", "scale": "cover", "className": "nhh-rounded"} -->
+<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/truck/truck-studio.webp' ) ); ?>" alt="Next Horizon Homes pickup truck with the company logo and Custom Homes | Renovations lettering" style="aspect-ratio:1263/616;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

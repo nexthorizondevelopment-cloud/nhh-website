@@ -79,7 +79,7 @@ sections = [
                     'Look for the blue truck', [
                         'We are based in Denver, NC, and we are on our job sites every week. When you see the blue truck around the lake, that is our team on the way to a build or a renovation.'],
                     checks=['Office at 7680 Townsend Dr. in Denver, NC', 'Veteran-owned and locally run'],
-                    eyebrow_text='Local and on site', btns=[('Call (704) 966-0510', 'tel:+17049660510')], reverse=True, warm=True, ratio='1141/520'),
+                    eyebrow_text='Local and on site', btns=[('Call (704) 966-0510', 'tel:+17049660510')], reverse=True, warm=True, ratio='1263/616'),
     '<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->',
     '<!-- wp:pattern {"slug":"nhh/inquiry"} /-->',
 ]
