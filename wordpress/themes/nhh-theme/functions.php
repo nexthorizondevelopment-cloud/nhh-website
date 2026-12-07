@@ -101,3 +101,18 @@ add_filter(
 	10,
 	2
 );
+
+// Service Areas map: load Leaflet and the map script only on pages that contain a .nhh-map block.
+add_filter(
+	'render_block',
+	static function ( string $html ): string {
+		static $done = false;
+		if ( ! $done && false !== strpos( $html, 'class="nhh-map' ) ) {
+			$done = true;
+			wp_enqueue_style( 'nhh-leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.css' ), array(), '1.9.4' );
+			wp_enqueue_script( 'nhh-leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.js' ), array(), '1.9.4', array( 'in_footer' => true ) );
+			wp_enqueue_script( 'nhh-service-map', get_theme_file_uri( 'assets/js/service-map.js' ), array( 'nhh-leaflet' ), NHH_THEME_VERSION, array( 'in_footer' => true ) );
+		}
+		return $html;
+	}
+);

@@ -75,7 +75,7 @@ sections = [
                     checks=['Screened porches, sunrooms and decks', 'Outdoor kitchens, pavilions and boathouses', 'Waterfront and inland lots from Lake Norman to Lake Hickory'],
                     eyebrow_text='Lake living', btns=[('Outdoor Living', '/outdoor-living/')], warm=True),
     plans,
-    lifestyle_split('truck/truck-studio.webp', 'Next Horizon Homes pickup truck with the company logo and Custom Homes | Renovations lettering',
+    lifestyle_split('truck/truck-carolina-blue.webp', 'Next Horizon Homes pickup truck with the company logo and Custom Homes | Renovations lettering',
                     'Look for the Carolina Blue truck', [
                         'We are based in Denver, NC, and we are on our job sites every week. When you see the Carolina Blue truck around the lake, that is our team on the way to a build or a renovation.'],
                     checks=['Office at 7680 Townsend Dr. in Denver, NC', 'Veteran-owned and locally run'],

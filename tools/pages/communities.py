@@ -99,11 +99,13 @@ SA_FAQ = [
 land = band([
     '<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->\n<div class="wp-block-group">'
     + h(2, 'Free Land Evaluation') + '\n\n' + buttons([('Claim Your Free Land Evaluation', '#inquiry')]) + '</div>\n<!-- /wp:group -->'], top='48px', bottom='48px')
+from service_map import map_section
 sa = [
     header('Service areas', 'Service Areas', [
         'Next Horizon Homes proudly serves homeowners and property owners throughout the Lake Norman to Lake Hickory area, including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. With deep local experience and an understanding of both waterfront and inland properties, our team brings thoughtful guidance, quality craftsmanship, and a personalized approach to every project.',
         'Whether you are planning a custom home, renovation, or exploring the potential of your property, we are committed to helping clients across the Lake Norman to Lake Hickory region move forward with clarity and confidence.'],
         [('Start a conversation', '#inquiry'), ('Browse home plans', '/custom-home-plans/')]),
+    map_section(),
     land,
     items('Explore the Spaces We Help Transform', 'Take a closer look at the types of projects we complete for homeowners across the Lake Norman to Lake Hickory area, from full home updates to kitchens, bathrooms, and additions designed for the way people live now.',
           [(n, f'<a href="/{s}/">Building and renovating in {E(n)}</a>') for s, n in TOWNS], eyebrow_text='Proudly serving the Lake Norman to Lake Hickory area', warm=True, per_row=3),
