@@ -19,9 +19,10 @@ defined( 'ABSPATH' ) || exit;
  * @param array  $plans     Decoded plans.json.
  * @param string $image_dir Folder holding <number>/photo-01.webp etc. May be ''.
  * @param bool   $publish   Publish (true) or leave as drafts.
+ * @param int    $offset    Position of the first plan in the full list (menu order).
  * @return array{created:int,updated:int,images:int,missing:string[]}
  */
-function nhh_import_plans( array $plans, string $image_dir = '', bool $publish = true ): array {
+function nhh_import_plans( array $plans, string $image_dir = '', bool $publish = true, int $offset = 0 ): array {
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -54,7 +55,7 @@ function nhh_import_plans( array $plans, string $image_dir = '', bool $publish =
 			'post_excerpt' => $plan['summary'] ?? '',
 			'post_content' => $content,
 			'post_status'  => $publish ? 'publish' : 'draft',
-			'menu_order'   => (int) $order,
+			'menu_order'   => $offset + (int) $order,
 		);
 		if ( $existing ) {
 			$postarr['ID'] = (int) $existing[0];
@@ -91,23 +92,34 @@ function nhh_import_plans( array $plans, string $image_dir = '', bool $publish =
 			wp_set_object_terms( $post_id, $plan['collections'] ?? array(), 'plan_collection' );
 		}
 
-		if ( '' === $image_dir ) {
-			continue;
-		}
 		foreach ( array( 'gallery' => 'nhh_gallery', 'floor_plans' => 'nhh_floor_plans' ) as $list => $meta_key ) {
 			$ids = array();
 			foreach ( $plan[ $list ] ?? array() as $index => $image ) {
-				$path = trailingslashit( $image_dir ) . $image['file'];
-				if ( ! is_readable( $path ) ) {
-					$report['missing'][] = $image['file'];
+				$existing_id = nhh_import_existing_image( (string) $plan['number'], basename( $image['file'] ) );
+				if ( $existing_id ) {
+					$ids[] = $existing_id;
 					continue;
+				}
+				$path = '' !== $image_dir ? trailingslashit( $image_dir ) . $image['file'] : '';
+				if ( '' === $path || ! is_readable( $path ) ) {
+					// No local copy: fetch it from the designer's site.
+					$path = nhh_import_fetch_image( $image['url'] ?? '' );
+					if ( '' === $path ) {
+						$report['missing'][] = $image['file'];
+						continue;
+					}
+					$fetched = true;
 				}
 				$label = 'floor_plans' === $list
 					/* translators: 1: plan name, 2: drawing number */
 					? sprintf( __( '%1$s floor plan %2$d', 'nhh-core' ), $plan['title'], $index + 1 )
 					/* translators: 1: plan name, 2: photo number */
 					: sprintf( __( '%1$s, photo %2$d', 'nhh-core' ), $plan['title'], $index + 1 );
-				$id = nhh_import_plan_image( $path, (int) $post_id, (string) $plan['number'], $label );
+				$id = nhh_import_plan_image( $path, (int) $post_id, (string) $plan['number'], $label, basename( $image['file'] ) );
+				if ( ! empty( $fetched ) ) {
+					wp_delete_file( $path );
+					$fetched = false;
+				}
 				if ( $id ) {
 					$ids[] = $id;
 					++$report['images'];
@@ -119,32 +131,50 @@ function nhh_import_plans( array $plans, string $image_dir = '', bool $publish =
 			}
 		}
 	}
+	nhh_ensure_plan_hubs();
 	return $report;
+}
+
+/**
+ * Create the two plan hub pages if they do not exist yet (never overwrites edits).
+ */
+function nhh_ensure_plan_hubs(): void {
+	$hubs = array(
+		'custom-home-plans'        => array( __( 'Home Plans', 'nhh-core' ), 'nhh/plans-hub-home' ),
+		'accessory-dwelling-units' => array( __( 'ADU Plans', 'nhh-core' ), 'nhh/plans-hub-adu' ),
+	);
+	foreach ( $hubs as $slug => $hub ) {
+		if ( get_page_by_path( $slug ) ) {
+			continue;
+		}
+		wp_insert_post(
+			array(
+				'post_type'     => 'page',
+				'post_status'   => 'publish',
+				'post_title'    => $hub[0],
+				'post_name'     => $slug,
+				'post_content'  => '<!-- wp:pattern {"slug":"' . $hub[1] . '"} /-->',
+				'page_template' => 'page-full',
+			)
+		);
+	}
 }
 
 /**
  * Add one image to the media library (or reuse it) and return its ID.
  */
-function nhh_import_plan_image( string $path, int $post_id, string $number, string $label ): int {
-	$key   = $number . '/' . basename( $path );
-	$found = get_posts(
-		array(
-			'post_type'   => 'attachment',
-			'post_status' => 'inherit',
-			'meta_key'    => '_nhh_import_key', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'  => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
-			'fields'      => 'ids',
-			'numberposts' => 1,
-		)
-	);
+function nhh_import_plan_image( string $path, int $post_id, string $number, string $label, string $name = '' ): int {
+	$name  = '' !== $name ? $name : basename( $path );
+	$key   = $number . '/' . $name;
+	$found = nhh_import_existing_image( $number, $name );
 	if ( $found ) {
-		return (int) $found[0];
+		return $found;
 	}
 	$tmp = wp_tempnam( basename( $path ) );
 	copy( $path, $tmp );
 	$id = media_handle_sideload(
 		array(
-			'name'     => 'plan-' . $number . '-' . basename( $path ),
+			'name'     => 'plan-' . $number . '-' . $name,
 			'tmp_name' => $tmp,
 		),
 		$post_id,
@@ -158,6 +188,42 @@ function nhh_import_plan_image( string $path, int $post_id, string $number, stri
 	update_post_meta( $id, '_wp_attachment_image_alt', $label );
 	wp_update_post( array( 'ID' => $id, 'post_excerpt' => '' ) );
 	return (int) $id;
+}
+
+/**
+ * Attachment already imported for this plan and file name, or 0.
+ */
+function nhh_import_existing_image( string $number, string $name ): int {
+	$found = get_posts(
+		array(
+			'post_type'   => 'attachment',
+			'post_status' => 'inherit',
+			'meta_key'    => '_nhh_import_key', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'  => $number . '/' . $name, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'fields'      => 'ids',
+			'numberposts' => 1,
+		)
+	);
+	return $found ? (int) $found[0] : 0;
+}
+
+/**
+ * Download one image from the designer's site to a temp file. Returns its path or ''.
+ */
+function nhh_import_fetch_image( string $url ): string {
+	if ( '' === $url || ! str_starts_with( $url, 'https://www.thehousedesigners.com/images/plans/' ) ) {
+		return '';
+	}
+	$referer = static function ( array $args, string $request_url ) {
+		if ( str_starts_with( $request_url, 'https://www.thehousedesigners.com/' ) ) {
+			$args['headers']['Referer'] = 'https://www.thehousedesigners.com/';
+		}
+		return $args;
+	};
+	add_filter( 'http_request_args', $referer, 10, 2 );
+	$tmp = download_url( $url, 60 );
+	remove_filter( 'http_request_args', $referer, 10 );
+	return is_wp_error( $tmp ) ? '' : (string) $tmp;
 }
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
