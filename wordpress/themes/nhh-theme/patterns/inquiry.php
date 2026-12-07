@@ -12,7 +12,7 @@
 <div id="inquiry" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php echo esc_html( is_singular( array( 'property', 'adu-pages', 'project' ) ) ? __( 'Start a conversation about a home like this', 'nhh-theme' ) : __( 'Start a conversation about your project', 'nhh-theme' ) ); ?></h2>
+<h2 class="wp-block-heading"><?php echo esc_html( is_singular( array( 'property', 'adu-pages', 'nhh_project' ) ) ? __( 'Start a conversation about a home like this', 'nhh-theme' ) : __( 'Start a conversation about your project', 'nhh-theme' ) ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
