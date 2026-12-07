@@ -152,6 +152,19 @@ function nhh_ensure_page( string $slug, string $title, string $pattern, int $par
 	$path     = $parent ? get_page_uri( $parent ) . '/' . $slug : $slug;
 	$existing = get_page_by_path( $path );
 	if ( $existing ) {
+		// A draft or trashed page at this address would hide the new one: publish it with the pattern.
+		if ( 'publish' !== $existing->post_status ) {
+			wp_update_post(
+				array(
+					'ID'            => $existing->ID,
+					'post_status'   => 'publish',
+					'post_name'     => $slug,
+					'post_title'    => $title,
+					'post_content'  => '<!-- wp:pattern {"slug":"' . $pattern . '"} /-->',
+					'page_template' => 'page-full',
+				)
+			);
+		}
 		return (int) $existing->ID;
 	}
 	return (int) wp_insert_post(
@@ -173,7 +186,7 @@ function nhh_ensure_page( string $slug, string $title, string $pattern, int $par
  * still holds the untouched plan listing, so manual edits are never overwritten.
  */
 add_action(
-	'admin_init',
+	'wp_loaded',
 	static function () {
 		if ( get_option( 'nhh_adu_split_done' ) ) {
 			return;
@@ -199,7 +212,7 @@ add_action(
  * Never overwrites an existing page.
  */
 add_action(
-	'admin_init',
+	'wp_loaded',
 	static function () {
 		if ( get_option( 'nhh_outdoor_done' ) ) {
 			return;
@@ -216,7 +229,7 @@ add_action(
  * on the front page, so a front page chosen in Settings → Reading is never replaced.
  */
 add_action(
-	'admin_init',
+	'wp_loaded',
 	static function () {
 		if ( get_option( 'nhh_home_done' ) ) {
 			return;
@@ -239,7 +252,7 @@ add_action(
  * One-time setup (0.4.9): the Contact page at its current address.
  */
 add_action(
-	'admin_init',
+	'wp_loaded',
 	static function () {
 		if ( get_option( 'nhh_contact_done' ) ) {
 			return;

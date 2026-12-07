@@ -155,7 +155,7 @@ function nhh_inquiry_form_definition(): array {
  * Create the form once Gravity Forms is active (never replaces an existing one).
  */
 add_action(
-	'admin_init',
+	'wp_loaded',
 	static function () {
 		if ( ! class_exists( 'GFAPI' ) ) {
 			return;
