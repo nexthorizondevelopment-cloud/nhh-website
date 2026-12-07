@@ -8,53 +8,47 @@
  * @package NHH_Theme
  */
 ?>
-<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/services/build-on-your-lot.webp' ) ); ?>","alt":"Custom lake home with board-and-batten siding built on the owner’s lot in Sherrills Ford","dimRatio":100,"customGradient":"linear-gradient(90deg, rgba(35,31,32,0.62) 0%, rgba(35,31,32,0.28) 55%, rgba(35,31,32,0) 100%), linear-gradient(180deg, rgba(35,31,32,0.35) 0%, rgba(35,31,32,0) 24%, rgba(35,31,32,0.10) 48%, rgba(35,31,32,0.60) 100%)","isUserOverlayColor":true,"minHeight":78,"minHeightUnit":"vh","contentPosition":"bottom left","isDark":true,"align":"full","className":"nhh-page-hero","style":{"spacing":{"padding":{"bottom":"80px","top":"160px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
-<div class="wp-block-cover alignfull is-dark nhh-page-hero has-custom-content-position is-position-bottom-left" style="padding-top:160px;padding-bottom:80px;min-height:78vh"><img class="wp-block-cover__image-background" alt="Custom lake home with board-and-batten siding built on the owner’s lot in Sherrills Ford" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/services/build-on-your-lot.webp' ) ); ?>" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(90deg, rgba(35,31,32,0.62) 0%, rgba(35,31,32,0.28) 55%, rgba(35,31,32,0) 100%), linear-gradient(180deg, rgba(35,31,32,0.35) 0%, rgba(35,31,32,0) 24%, rgba(35,31,32,0.10) 48%, rgba(35,31,32,0.60) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"surface-page"} -->
-<p class="is-style-eyebrow has-surface-page-color has-text-color">Build on Your Lot</p>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:nhh/breadcrumbs /-->
+
+<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Build on your lot</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":1,"className":"nhh-measure-wide","textColor":"surface-page"} -->
-<h1 class="wp-block-heading nhh-measure-wide has-surface-page-color has-text-color">You own the land. We’ll build the home that belongs on it.</h1>
+<!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
+<h1 class="wp-block-heading nhh-measure-wide">You own the land. We’ll build the home that belongs on it.</h1>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"nhh-measure","textColor":"surface-page","fontSize":"body-lg"} -->
-<p class="nhh-measure has-surface-page-color has-text-color has-body-lg-font-size">Veteran-owned, based in Denver, NC, and building on lots from Lake Norman to Lake Hickory for over 22 years.</p>
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Some of our clients have lived here their whole lives. Others just bought land on the lake after spending twenty years in New Jersey or outside Chicago, and they’re still figuring out the move. Both call us for the same reason: they own a piece of land in the Lake Norman to Lake Hickory area and they want someone local, experienced, and straight with them to build on it.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"32px"}}}} -->
-<div class="wp-block-buttons" style="margin-top:32px"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Tell us about your lot</a></div>
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">That’s what we do. Next Horizon Homes is a veteran-owned custom builder based in Denver, NC. We’ve been building on lots across the Lake Norman to Lake Hickory region for over 22 years. We know the counties, the permitting offices, and the soil. You bring the land. We take it from there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
+<p class="has-muted-color has-text-color has-caption-font-size">Led by Matt Phillips · Veteran-Owned · 22+ Years Building from Lake Norman to Lake Hickory</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Let’s talk about your lot</a></div>
 <!-- /wp:button -->
 
-<!-- wp:button {"className":"is-style-outline-light"} -->
-<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
 <!-- /wp:button --></div>
-<!-- /wp:buttons --></div></div>
-<!-- /wp:cover -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Led by Matt Phillips</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Why people call us about their land</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Some of our clients have lived here their whole lives. Others just bought land on the lake after spending twenty years in New Jersey or outside Chicago, and they’re still figuring out the move. Both call us for the same reason: they own a piece of land in the Lake Norman to Lake Hickory area and they want someone local, experienced, and straight with them to build on it.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>That’s what we do. We know the counties, the permitting offices, and the soil. You bring the land. We take it from there.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:group -->
+
+<?php if ( file_exists( get_theme_file_path( 'assets/images/services/build-on-your-lot.webp' ) ) ) : ?>
+<!-- wp:group {"style":{"spacing":{"padding":{"bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group" style="padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:image {"aspectRatio":"16/9","scale":"cover","sizeSlug":"full"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/services/build-on-your-lot.webp' ) ); ?>" alt="Custom lake home with board-and-batten siding built on the owner’s lot in Sherrills Ford" style="aspect-ratio:16/9;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+<?php endif; ?>
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
