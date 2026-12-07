@@ -526,3 +526,47 @@ div.nhh-video.nhh-video--facade {
 .nhh-breadcrumbs a:hover {
 	text-decoration: underline;
 }
+
+/* Inquiry form (Gravity Forms, Orbital theme) in NHH colors and type. */
+.nhh-inquiry .gform_wrapper.gform-theme {
+	--gf-color-primary: #1D75A3 !important;
+	--gf-color-primary-rgb: 29, 117, 163 !important;
+	--gf-color-primary-darker: #165F86 !important;
+	--gf-color-primary-lighter: #4C93B8 !important;
+	--gf-color-primary-contrast: #fff !important;
+	--gf-ctrl-bg-color: #fff !important;
+	--gf-ctrl-bg-color-hover: #fff !important;
+	--gf-ctrl-bg-color-focus: #fff !important;
+	--gf-ctrl-border-color: #D6D2D2 !important;
+	--gf-ctrl-label-color-primary: #231F20 !important;
+	--gf-ctrl-label-color-secondary: #726F70 !important;
+	--gf-ctrl-desc-color: #726F70 !important;
+	--gf-ctrl-label-color-req: #726F70 !important;
+	--gf-radius: 4px !important;
+	--gf-font-family-base: inherit !important;
+	--gf-font-family-primary: inherit !important;
+	--gf-font-family-secondary: inherit !important;
+	--gf-ctrl-font-family: inherit !important;
+	--gf-ctrl-label-font-family-primary: inherit !important;
+	--gf-ctrl-label-font-family-secondary: inherit !important;
+	--gf-ctrl-btn-font-family: inherit !important;
+	--gf-ctrl-label-font-size-primary: 14px !important;
+	--gf-ctrl-font-size: 16px !important;
+	--gf-ctrl-size: 48px !important;
+}
+.nhh-inquiry .gform_wrapper.gform-theme .gform_footer .gform_button,
+.nhh-inquiry .gform_wrapper.gform-theme .gform_footer input[type="submit"] {
+	background: var(--wp--preset--color--horizon-blue) !important;
+	color: #fff !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	padding: 17px 36px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.12em !important;
+	text-transform: uppercase !important;
+	line-height: 1.2 !important;
+	min-height: 0 !important;
+}
+.nhh-inquiry .gform_wrapper.gform-theme .gform_footer .gform_button:hover { background: var(--wp--preset--color--horizon-blue-700) !important; }
+.nhh-inquiry .gform_confirmation_message { font-size: 18px; line-height: 1.6; }
