@@ -1,0 +1,251 @@
+<?php
+/**
+ * Title: Lincolnton town page
+ * Slug: nhh/town-lincolnton-nc
+ * Categories: nhh-pages
+ * Description: The Lincolnton, NC service area page, with the current site copy.
+ *
+ * @package NHH_Theme
+ */
+?>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:nhh/breadcrumbs /-->
+
+<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes &amp; renovations in Lincolnton</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
+<h1 class="wp-block-heading nhh-measure-wide">Build in Lincolnton, NC</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">More space, small-town charm, and room to build a home that fits your lifestyle</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Lincolnton offers the kind of balance many Lake Norman buyers are looking for small town appeal, outdoor recreation, and easy proximity to Charlotte. It is one of the most desirable places in the region to build a custom home, and it is also a great place to invest in renovating or improving an existing property.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
+<h2 class="wp-block-heading">Discover What Makes Lincolnton a Great Place to Call Home</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Lincolnton offers a unique mix of small-town charm, everyday convenience, and long-term value. With a historic downtown, strong schools, outdoor recreation, and an easy drive to Charlotte, it gives homeowners the chance to build or improve a home in a setting that feels both connected and relaxed. For buyers looking for more space, affordability, and a true sense of community, Lincolnton stands out as a smart place to invest.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Small-Town Charm</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Historic downtown, local shops, community events, and a welcoming atmosphere give Lincolnton a strong sense of identity and connection.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Convenient Location</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Lincolnton offers a quieter pace of life while still being about a 40 minute drive from Uptown Charlotte for work, dining, and entertainment.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Outdoor Recreation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>From hiking and kayaking to parks and green space, Lincolnton gives homeowners easy access to outdoor activities close to home.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Affordability and Value</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>With spacious lots, lower taxes, and strong real estate value compared to nearby towns, Lincolnton offers room to build with long-term potential.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
+<h2 class="wp-block-heading">How We Guide You To Your Dream Home</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Clear guidance and support from your first meeting to our collaborative celebration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->
+<ol class="wp-block-list nhh-steps"><!-- wp:list-item -->
+<li><strong>Share Your Vision With Us</strong><br>Meet with us to discuss your goals, budget, style, and ideal home features.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Design &amp; Discovery Phase</strong><br>We refine your ideas into detailed plans, specifications, and material selections that suit your needs.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Sign Construction Agreement</strong><br>Review and approve the final scope, timeline, and budget to officially kick off your project.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>We Secure Permits &amp; Approvals</strong><br>We handle all local permits, engineering reviews, and HOA approvals to keep things moving smoothly.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>We Build</strong><br>Our expert team brings your vision to life with high-quality craftsmanship and regular progress updates.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Certificate of Occupancy</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Celebrate Beginnings</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="https://nexthorizonhomes.com/wp-content/uploads/2026/05/7-Steps-Next-Horizon-Homes.pdf">Read &amp; print the 7 steps to your successful build</a>: your free guide to a no-surprises construction experience.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
+<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
+<h2 class="wp-block-heading">Find the Right Starting Point for Your Custom Home</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"62%"} -->
+<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
+<p>Explore home plans designed for the way you want to live in the Lake Norman area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere in Lake Norman, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group"><!-- wp:heading -->
+<h2 class="wp-block-heading">Free Land Evaluation</h2>
+<!-- /wp:heading -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Claim Your Free Land Evaluation</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
+<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
+<h2 class="wp-block-heading">Distinctive Design and Development in the Lake Norman Area</h2>
+<!-- /wp:heading --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"62%"} -->
+<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
+<p>Next Horizon Homes proudly builds throughout and near the Lake Norman area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="mailto:matt@nexthorizonhomes.com">matt@nexthorizonhomes.com</a><br>NC GC LICENSE #82063</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->
+<div class="wp-block-group"><!-- wp:heading -->
+<h2 class="wp-block-heading">Lincolnton, NC FAQs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>How long does it take to build a custom home?</summary><!-- wp:paragraph -->
+<p>Our custom home builders typically complete a new home in 8 to 12 months. Each custom home building timeline depends on your project scope, site conditions, and seasonal delays—but our home builder team keeps everything on track.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can I make changes to the floor plan during the build?</summary><!-- wp:paragraph -->
+<p>We allow design changes during key phases of construction. We align those updates with your vision, budget, and build schedule to keep your dream home on course.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>What type of warranty do you offer?</summary><!-- wp:paragraph -->
+<p>Every custom home comes with a builder-backed warranty that covers structural and finish details. It’s part of our long-term commitment to craftsmanship, pride, and protecting your family’s investment in their future house.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Do you help with land selection?</summary><!-- wp:paragraph -->
+<p>Absolutely. We assist clients in selecting lots that suit your style, utility needs, and custom home layout. From zoning to walk-throughs, we guide you before building begins.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Are your homes energy-efficient?</summary><!-- wp:paragraph -->
+<p>Yes. We use high-efficiency HVAC systems, insulation, and construction practices that support modern home improvement goals. You get comfort, performance, and savings—without sacrificing design or quality.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
+
+<!-- wp:group {"anchor":"inquiry","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="inquiry" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
+<div class="wp-block-columns"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Ready to start the conversation?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Let’s Talk About Your Lincolnton, NC Home</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home, renovation, remodel, or addition in Lincolnton, NC, Next Horizon Homes is here to help you move forward with clarity and confidence. As a team that understands the area well, we can help you think through your property, your goals, and what makes the most sense for your next step.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"15px"},"elements":{"link":{"color":{"text":"var:preset|color|horizon-blue-700"}}}}} -->
+<p class="has-link-color" style="font-size:15px">Or call <a href="tel:+17049660510">(704) 966-0510</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:nhh/inquiry-form {"formId":1} /--></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->

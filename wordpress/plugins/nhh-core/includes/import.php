@@ -403,3 +403,42 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		}
 	);
 }
+
+/**
+ * One-time setup (0.5.4): the ten town (service area) pages at their current addresses.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_towns_done' ) ) {
+			return;
+		}
+		$towns = array(
+			'denver-nc'         => 'Denver, NC',
+			'lincolnton-nc'     => 'Lincolnton, NC',
+			'sherrills-ford-nc' => 'Sherrills Ford, NC',
+			'iron-station-nc'   => 'Iron Station, NC',
+			'cornelius-nc'      => 'Cornelius, NC',
+			'huntersville-nc'   => 'Huntersville, NC',
+			'davidsonnc'        => 'Davidson, NC',
+			'mooresville-nc'    => 'Mooresville, NC',
+			'maiden-nc'         => 'Maiden, NC',
+			'lake-hickory'      => 'Lake Hickory, NC',
+		);
+		foreach ( $towns as $slug => $title ) {
+			$id   = nhh_ensure_page( $slug, $title, 'nhh/town-' . $slug );
+			$post = $id ? get_post( $id ) : null;
+			// A page left over from the old site (Elementor content) gets the new layout; one already built from a pattern is left alone.
+			if ( $post && false === strpos( $post->post_content, 'wp:pattern' ) && false === strpos( $post->post_content, 'wp:nhh/' ) ) {
+				wp_update_post(
+					array(
+						'ID'            => $id,
+						'post_content'  => '<!-- wp:pattern {"slug":"nhh/town-' . $slug . '"} /-->',
+						'page_template' => 'page-full',
+					)
+				);
+			}
+		}
+		update_option( 'nhh_towns_done', 1, false );
+	}
+);

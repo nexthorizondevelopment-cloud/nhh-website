@@ -97,7 +97,7 @@ def items(h2, intro, entries, eyebrow_text=None, warm=False, per_row=2, sub=None
     for i in range(0, len(entries), per_row):
         cols = []
         for title, text in entries[i:i + per_row]:
-            body = h(3, title, 'title') + ('\n\n' + p(text) if text else '')
+            body = (h(3, title, 'title') if title else '') + (('\n\n' if title else '') + p(text) if text else '')
             cols.append('<!-- wp:column -->\n<div class="wp-block-column">' + body + '</div>\n<!-- /wp:column -->')
         while len(cols) < per_row:
             cols.append('<!-- wp:column -->\n<div class="wp-block-column"></div>\n<!-- /wp:column -->')
