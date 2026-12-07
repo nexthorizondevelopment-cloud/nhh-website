@@ -54,6 +54,8 @@ add_action(
 		register_block_style( 'core/button', array( 'name' => 'outline-light', 'label' => __( 'Outline on photo', 'nhh-theme' ) ) );
 		register_block_style( 'core/paragraph', array( 'name' => 'eyebrow', 'label' => __( 'Eyebrow label', 'nhh-theme' ) ) );
 		register_block_style( 'core/paragraph', array( 'name' => 'arrow-link', 'label' => __( 'Link with arrow', 'nhh-theme' ) ) );
+		register_block_style( 'core/list', array( 'name' => 'checklist', 'label' => __( 'Checkmark list', 'nhh-theme' ) ) );
+		register_block_style( 'core/group', array( 'name' => 'icon-card', 'label' => __( 'Icon card (add an icon class such as nhh-icon--home)', 'nhh-theme' ) ) );
 
 		register_block_pattern_category( 'nhh-sections', array( 'label' => __( 'NHH sections', 'nhh-theme' ) ) );
 		register_block_pattern_category( 'nhh-pages', array( 'label' => __( 'NHH full pages', 'nhh-theme' ) ) );

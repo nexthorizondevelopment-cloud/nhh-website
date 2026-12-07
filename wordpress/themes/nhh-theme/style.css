@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.5.10
+Version: 0.6.0
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -340,5 +340,198 @@ Text Domain: nhh-theme
 @media (prefers-reduced-motion: reduce) {
 	.nhh-hero-home .wp-block-cover__video-background {
 		display: none;
+	}
+}
+/* ---------- Icons (original line icons; add class nhh-icon--NAME to an "Icon card" group or a heading) ---------- */
+.nhh-icon--home { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 11.5 12 4l9 7.5%22/%3E%3Cpath d=%22M5.5 9.5V20h13V9.5%22/%3E%3Cpath d=%22M10 20v-5.5h4V20%22/%3E%3C/svg%3E"); }
+.nhh-icon--lot { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10z%22/%3E%3Ccircle cx=%2212%22 cy=%2211%22 r=%222.2%22/%3E%3C/svg%3E"); }
+.nhh-icon--plan { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.5%22 y=%224.5%22 width=%2217%22 height=%2215%22 rx=%221%22/%3E%3Cpath d=%22M3.5 10h9v9.5%22/%3E%3Cpath d=%22M12.5 14.5h8%22/%3E%3Cpath d=%22M8 10v3%22/%3E%3C/svg%3E"); }
+.nhh-icon--key { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%228%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 12h9%22/%3E%3Cpath d=%22M18 12v3%22/%3E%3Cpath d=%22M15.5 12v2%22/%3E%3C/svg%3E"); }
+.nhh-icon--hammer { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 6 9.5 10.5%22/%3E%3Cpath d=%22m12 4 6 6-2.5 2.5-6-6z%22/%3E%3Cpath d=%22m10.5 9.5-7 7 2 2 7-7%22/%3E%3C/svg%3E"); }
+.nhh-icon--crane { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 21V4h2v17%22/%3E%3Cpath d=%22M4 21h8%22/%3E%3Cpath d=%22M8 5h12%22/%3E%3Cpath d=%22M8 9l4-4%22/%3E%3Cpath d=%22M17 5v5%22/%3E%3Crect x=%2215.5%22 y=%2210%22 width=%223%22 height=%223%22/%3E%3C/svg%3E"); }
+.nhh-icon--shield { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3 5 6v5.5c0 4.2 3 7.8 7 9.5 4-1.7 7-5.3 7-9.5V6z%22/%3E%3Cpath d=%22m9 12 2.2 2.2L15.5 10%22/%3E%3C/svg%3E"); }
+.nhh-icon--star { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z%22/%3E%3C/svg%3E"); }
+.nhh-icon--flag { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 21V4%22/%3E%3Cpath d=%22M5 4.5h12l-2.5 4 2.5 4H5%22/%3E%3C/svg%3E"); }
+.nhh-icon--award { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%229%22 r=%225.5%22/%3E%3Cpath d=%22m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7%22/%3E%3C/svg%3E"); }
+.nhh-icon--chat { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 5.5h16v10H9l-4.5 4v-4H4z%22/%3E%3Cpath d=%22M8 9.5h8M8 12.5h5%22/%3E%3C/svg%3E"); }
+.nhh-icon--calendar { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223.5%22 y=%225%22 width=%2217%22 height=%2215%22 rx=%221%22/%3E%3Cpath d=%22M3.5 9.5h17M8 3v4M16 3v4%22/%3E%3Cpath d=%22m9 14.5 2 2 4-4%22/%3E%3C/svg%3E"); }
+.nhh-icon--waves { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 9c2 0 2-1.5 4.5-1.5S9.5 9 12 9s2.5-1.5 4.5-1.5S19 9 21 9%22/%3E%3Cpath d=%22M3 13c2 0 2-1.5 4.5-1.5S9.5 13 12 13s2.5-1.5 4.5-1.5S19 13 21 13%22/%3E%3Cpath d=%22M3 17c2 0 2-1.5 4.5-1.5S9.5 17 12 17s2.5-1.5 4.5-1.5S19 17 21 17%22/%3E%3C/svg%3E"); }
+.nhh-icon--sun { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224%22/%3E%3Cpath d=%22M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7%22/%3E%3C/svg%3E"); }
+.nhh-icon--users { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%228.5%22 r=%223.2%22/%3E%3Cpath d=%22M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6%22/%3E%3Ccircle cx=%2217%22 cy=%229.5%22 r=%222.5%22/%3E%3Cpath d=%22M15.5 14.4c3 .3 5.5 2.6 5.5 5.6%22/%3E%3C/svg%3E"); }
+.nhh-icon--check { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m5 12.5 4.5 4.5L19 7.5%22/%3E%3C/svg%3E"); }
+.nhh-icon--sparkle { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6%22/%3E%3C/svg%3E"); }
+.nhh-icon--phone { --nhh-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4h4l1.5 4.5-2.3 1.5a11 11 0 0 0 5.8 5.8l1.5-2.3L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z%22/%3E%3C/svg%3E"); }
+
+/* ---------- Icon cards ---------- */
+.is-style-icon-card {
+	position: relative;
+	height: 100%;
+	padding: 32px 28px 28px;
+	background: var(--wp--preset--color--surface-page);
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: 6px;
+	transition: box-shadow .2s ease, transform .2s ease;
+}
+.is-style-icon-card:hover {
+	box-shadow: 0 12px 32px rgba(35, 31, 32, .08);
+	transform: translateY(-2px);
+}
+.is-style-icon-card::before {
+	content: "";
+	display: block;
+	width: 56px;
+	height: 56px;
+	margin-bottom: 20px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--horizon-blue-100);
+}
+.is-style-icon-card::after {
+	content: "";
+	position: absolute;
+	top: 46px;
+	left: 42px;
+	width: 28px;
+	height: 28px;
+	background: var(--wp--preset--color--horizon-blue);
+	-webkit-mask: var(--nhh-icon) center / contain no-repeat;
+	mask: var(--nhh-icon) center / contain no-repeat;
+}
+.is-style-icon-card h3 {
+	margin-top: 0;
+}
+.is-style-icon-card > p:last-child {
+	margin-bottom: 0;
+}
+.nhh-card-row > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+}
+
+/* ---------- Checkmark list ---------- */
+ul.is-style-checklist {
+	list-style: none;
+	padding-left: 0;
+	margin-top: 24px;
+}
+ul.is-style-checklist li {
+	position: relative;
+	padding-left: 38px;
+	margin-bottom: 14px;
+	line-height: 1.5;
+}
+ul.is-style-checklist li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: .05em;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--horizon-blue);
+}
+ul.is-style-checklist li::after {
+	content: "";
+	position: absolute;
+	left: 5px;
+	top: calc(.05em + 5px);
+	width: 14px;
+	height: 14px;
+	background: #fff;
+	-webkit-mask: var(--nhh-check) center / contain no-repeat;
+	mask: var(--nhh-check) center / contain no-repeat;
+}
+ul.is-style-checklist { --nhh-check: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m5 12.5 4.5 4.5L19 7.5%22/%3E%3C/svg%3E"); }
+
+/* ---------- Proof strip (credentials) ---------- */
+.nhh-proof {
+	gap: 16px 48px !important;
+	background: var(--wp--preset--color--surface-warm);
+	border-bottom: 1px solid var(--wp--preset--color--hairline);
+}
+.nhh-proof__item {
+	position: relative;
+	margin: 0 !important;
+	padding-left: 32px;
+	font-size: 16px;
+	font-weight: 500;
+	color: var(--wp--preset--color--charcoal);
+}
+.nhh-proof__item::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 22px;
+	height: 22px;
+	transform: translateY(-50%);
+	background: var(--wp--preset--color--horizon-blue);
+	-webkit-mask: var(--nhh-icon) center / contain no-repeat;
+	mask: var(--nhh-icon) center / contain no-repeat;
+}
+
+/* ---------- Photo mosaic ---------- */
+.nhh-mosaic {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr 1fr;
+	grid-template-rows: 300px 300px;
+	gap: 8px;
+}
+.nhh-mosaic > * {
+	margin: 0 !important;
+	overflow: hidden;
+}
+.nhh-mosaic > :first-child {
+	grid-row: span 2;
+}
+.nhh-mosaic img {
+	width: 100%;
+	height: 100% !important;
+	object-fit: cover;
+	transition: transform .6s ease;
+}
+.nhh-mosaic > *:hover img {
+	transform: scale(1.03);
+}
+@media (max-width: 781px) {
+	.nhh-mosaic {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: 260px 160px 160px;
+	}
+	.nhh-mosaic > :first-child {
+		grid-row: auto;
+		grid-column: span 2;
+	}
+	.nhh-mosaic > :nth-child(n+6) {
+		display: none;
+	}
+}
+
+/* ---------- Lifestyle photo strip ---------- */
+.nhh-photo-strip {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+}
+.nhh-photo-strip > * {
+	margin: 0 !important;
+}
+.nhh-photo-strip img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+@media (max-width: 781px) {
+	.nhh-photo-strip {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* ---------- Lifestyle split ---------- */
+.nhh-rounded img {
+	border-radius: 6px;
+}
+@media (max-width: 781px) {
+	.nhh-split--reverse {
+		flex-direction: column-reverse;
 	}
 }

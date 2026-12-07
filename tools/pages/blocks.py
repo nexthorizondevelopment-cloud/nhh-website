@@ -140,7 +140,7 @@ def bullets_section(h2, intro, entries, warm=False):
 def projects(h2, intro, ptype, eyebrow_text=None, count=3):
     head = ('<!-- wp:group {"style":{"spacing":{"margin":{"bottom":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->\n'
             '<div class="wp-block-group" style="margin-bottom:40px"><!-- wp:group {"layout":{"type":"default"}} -->\n<div class="wp-block-group">'
-            + ('\n\n'.join(([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + ([p(intro, '{"className":"nhh-measure"}', 'nhh-measure')] if intro else [])))
+            + ('\n\n'.join(([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + ([p(intro)] if intro else [])))
             + '</div>\n<!-- /wp:group -->\n\n'
             + p('<a href="/projects/">View all projects</a>', '{"className":"is-style-arrow-link"}', 'is-style-arrow-link')
             + '</div>\n<!-- /wp:group -->')
@@ -182,3 +182,86 @@ def inquiry_for(town, text):
     body = body.replace('Tell us a little about your plans. Matt will get back to you personally.', E(text))
     body = body.replace('<!-- wp:heading -->\n<h2', eyebrow('Ready to start the conversation?') + '\n\n<!-- wp:heading -->\n<h2', 1)
     return body
+
+
+# ---------------------------------------------------------------- graphic sections (0.6.0)
+
+def theme_img(file, alt, ratio=None, cls=''):
+    """core/image from the theme's assets/images folder."""
+    a = {'sizeSlug': 'full', 'linkDestination': 'none'}
+    style = ''
+    if ratio:
+        a['aspectRatio'] = ratio
+        a['scale'] = 'cover'
+        style = f' style="aspect-ratio:{ratio};object-fit:cover"'
+    if cls:
+        a['className'] = cls
+    import json
+    c = f' {cls}' if cls else ''
+    return (f'<!-- wp:image {json.dumps(a)} -->\n'
+            f"<figure class=\"wp-block-image size-full{c}\"><img src=\"<?php echo esc_url( get_theme_file_uri( 'assets/images/{file}' ) ); ?>\" alt=\"{E(alt)}\"{style}/></figure>\n<!-- /wp:image -->")
+
+
+def checklist(entries):
+    lis = ''.join(f'<!-- wp:list-item -->\n<li>{x}</li>\n<!-- /wp:list-item -->' for x in entries)
+    return '<!-- wp:list {"className":"is-style-checklist"} -->\n<ul class="wp-block-list is-style-checklist">' + lis + '</ul>\n<!-- /wp:list -->'
+
+
+def icon_card(icon, title, text, link=None):
+    body = h(3, title, 'title') + '\n\n' + p(text)
+    if link:
+        body += '\n\n' + p(f'<a href="{link[1]}">{E(link[0])}</a>', '{"className":"is-style-arrow-link"}', 'is-style-arrow-link')
+    return (f'<!-- wp:group {{"className":"is-style-icon-card nhh-icon--{icon}","layout":{{"type":"default"}}}} -->\n'
+            f'<div class="wp-block-group is-style-icon-card nhh-icon--{icon}">' + body + '</div>\n<!-- /wp:group -->')
+
+
+def icon_cards(h2, intro, entries, eyebrow_text=None, warm=False, per_row=3):
+    head = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + ([p(intro)] if intro else [])
+    rows = []
+    for i in range(0, len(entries), per_row):
+        cols = ['<!-- wp:column -->\n<div class="wp-block-column">' + icon_card(*e) + '</div>\n<!-- /wp:column -->' for e in entries[i:i + per_row]]
+        while len(cols) < per_row:
+            cols.append('<!-- wp:column -->\n<div class="wp-block-column"></div>\n<!-- /wp:column -->')
+        rows.append('<!-- wp:columns {"className":"nhh-card-row","style":{"spacing":{"blockGap":{"left":"24px","top":"24px"},"margin":{"top":"24px"}}}} -->\n'
+                    '<div class="wp-block-columns nhh-card-row" style="margin-top:24px">' + '\n\n'.join(cols) + '</div>\n<!-- /wp:columns -->')
+    return band(head + rows, warm)
+
+
+def proof_strip(entries):
+    items = []
+    for icon, text in entries:
+        items.append(f'<!-- wp:paragraph {{"className":"nhh-proof__item nhh-icon--{icon}"}} -->\n<p class="nhh-proof__item nhh-icon--{icon}">{text}</p>\n<!-- /wp:paragraph -->')
+    return ('<!-- wp:group {"align":"full","className":"nhh-proof","style":{"spacing":{"padding":{"top":"28px","bottom":"28px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->\n'
+            '<div class="wp-block-group alignfull nhh-proof" style="padding-top:28px;padding-bottom:28px">' + '\n\n'.join(items) + '</div>\n<!-- /wp:group -->')
+
+
+def mosaic(h2, text, images, eyebrow_text=None, link=('See all of our projects', '/projects/')):
+    left = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2, 'display-lg')]
+    top = ('<!-- wp:columns {"verticalAlignment":"bottom","style":{"spacing":{"blockGap":{"left":"64px","top":"16px"}}}} -->\n<div class="wp-block-columns are-vertically-aligned-bottom">'
+           '<!-- wp:column {"verticalAlignment":"bottom"} -->\n<div class="wp-block-column is-vertically-aligned-bottom">' + '\n\n'.join(left) + '</div>\n<!-- /wp:column -->\n\n'
+           '<!-- wp:column {"verticalAlignment":"bottom"} -->\n<div class="wp-block-column is-vertically-aligned-bottom">' + lead(text) + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
+    grid = ('<!-- wp:group {"align":"wide","className":"nhh-mosaic","style":{"spacing":{"margin":{"top":"48px"}}},"layout":{"type":"default"}} -->\n'
+            '<div class="wp-block-group alignwide nhh-mosaic" style="margin-top:48px">' + '\n\n'.join(theme_img(f, a) for f, a in images) + '</div>\n<!-- /wp:group -->')
+    more = p(f'<a href="{link[1]}">{E(link[0])}</a>', '{"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"24px"}}}}', 'is-style-arrow-link')
+    return band([top, grid, more])
+
+
+def lifestyle_split(img, alt, h2, paras, checks=None, eyebrow_text=None, btns=None, reverse=False, warm=False):
+    text = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + [p(x) for x in paras]
+    if checks:
+        text.append(checklist(checks))
+    if btns:
+        text.append(buttons(btns))
+    img_col = '<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%">' + theme_img(img, alt, '4/3', 'nhh-rounded') + '</div>\n<!-- /wp:column -->'
+    txt_col = '<!-- wp:column {"verticalAlignment":"center","width":"48%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%">' + '\n\n'.join(text) + '</div>\n<!-- /wp:column -->'
+    cols = [txt_col, img_col] if reverse else [img_col, txt_col]
+    c = ('<!-- wp:columns {"verticalAlignment":"center","className":"nhh-split' + (' nhh-split--reverse' if reverse else '') + '","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->\n'
+         '<div class="wp-block-columns are-vertically-aligned-center nhh-split' + (' nhh-split--reverse' if reverse else '') + '">' + '\n\n'.join(cols) + '</div>\n<!-- /wp:columns -->')
+    return band([c], warm)
+
+
+def photo_strip(h2, text, images, eyebrow_text=None, warm=False):
+    head = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + ([p(text)] if text else [])
+    grid = ('<!-- wp:group {"align":"wide","className":"nhh-photo-strip","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->\n'
+            '<div class="wp-block-group alignwide nhh-photo-strip" style="margin-top:40px">' + '\n\n'.join(theme_img(f, a, '4/5') for f, a in images) + '</div>\n<!-- /wp:group -->')
+    return band(head + [grid], warm)
