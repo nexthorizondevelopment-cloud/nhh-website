@@ -67,7 +67,7 @@ function nhh_register_content_types(): void {
 				'edit_item'     => __( 'Edit ADU Plan', 'nhh-core' ),
 			),
 			'public'       => true,
-			'has_archive'  => false, // The ADU hub is the page /accessory-dwelling-units/.
+			'has_archive'  => false, // The ADU plan listing is the page /accessory-dwelling-units/plans/.
 			'rewrite'      => array( 'slug' => 'adu-pages', 'with_front' => false ),
 			'menu_icon'    => 'dashicons-admin-multisite',
 			'show_in_rest' => true,

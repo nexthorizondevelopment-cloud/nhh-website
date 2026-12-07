@@ -4,7 +4,7 @@
  *
  * Plans come from The House Designers (THD) under NHH's Pro membership. Each plan
  * keeps its THD plan number, a link to the THD plan page and a visible credit.
- * Hubs (/custom-home-plans/ and /accessory-dwelling-units/) are ordinary pages
+ * Hubs (/custom-home-plans/ and /accessory-dwelling-units/plans/) are ordinary pages
  * holding the nhh/plan-filters and nhh/plan-grid blocks. Filters are plain links
  * (?collection=lake&beds=4&stories=2&size=3000-4000) that work without JavaScript.
  *

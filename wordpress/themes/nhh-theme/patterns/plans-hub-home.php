@@ -6,9 +6,11 @@
  * Description: Plan hub page: heading, filters, the filtered plan grid and a call to action.
  */
 ?>
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"96px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
-<div class="wp-block-group" style="padding-top:96px;padding-bottom:48px"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Home plans</p>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:nhh/breadcrumbs /-->
+
+<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Home plans</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->

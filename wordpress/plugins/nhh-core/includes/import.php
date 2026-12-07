@@ -139,26 +139,60 @@ function nhh_import_plans( array $plans, string $image_dir = '', bool $publish =
  * Create the two plan hub pages if they do not exist yet (never overwrites edits).
  */
 function nhh_ensure_plan_hubs(): void {
-	$hubs = array(
-		'custom-home-plans'        => array( __( 'Home Plans', 'nhh-core' ), 'nhh/plans-hub-home' ),
-		'accessory-dwelling-units' => array( __( 'ADU Plans', 'nhh-core' ), 'nhh/plans-hub-adu' ),
-	);
-	foreach ( $hubs as $slug => $hub ) {
-		if ( get_page_by_path( $slug ) ) {
-			continue;
-		}
-		wp_insert_post(
-			array(
-				'post_type'     => 'page',
-				'post_status'   => 'publish',
-				'post_title'    => $hub[0],
-				'post_name'     => $slug,
-				'post_content'  => '<!-- wp:pattern {"slug":"' . $hub[1] . '"} /-->',
-				'page_template' => 'page-full',
-			)
-		);
-	}
+	nhh_ensure_page( 'custom-home-plans', __( 'Home Plans', 'nhh-core' ), 'nhh/plans-hub-home' );
+	$adu = nhh_ensure_page( 'accessory-dwelling-units', __( 'Accessory Dwelling Units', 'nhh-core' ), 'nhh/adu-service' );
+	nhh_ensure_page( 'plans', __( 'ADU Plans', 'nhh-core' ), 'nhh/plans-hub-adu', $adu );
 }
+
+/**
+ * Create a full-width page holding one pattern, unless a page already exists at that path.
+ * Returns the page ID.
+ */
+function nhh_ensure_page( string $slug, string $title, string $pattern, int $parent = 0 ): int {
+	$path     = $parent ? get_page_uri( $parent ) . '/' . $slug : $slug;
+	$existing = get_page_by_path( $path );
+	if ( $existing ) {
+		return (int) $existing->ID;
+	}
+	return (int) wp_insert_post(
+		array(
+			'post_type'     => 'page',
+			'post_status'   => 'publish',
+			'post_title'    => $title,
+			'post_name'     => $slug,
+			'post_parent'   => $parent,
+			'post_content'  => '<!-- wp:pattern {"slug":"' . $pattern . '"} /-->',
+			'page_template' => 'page-full',
+		)
+	);
+}
+
+/**
+ * One-time move (0.4.0): /accessory-dwelling-units/ becomes the ADU service page and the
+ * plan listing moves to /accessory-dwelling-units/plans/. Only touches the page if it
+ * still holds the untouched plan listing, so manual edits are never overwritten.
+ */
+add_action(
+	'admin_init',
+	static function () {
+		if ( get_option( 'nhh_adu_split_done' ) ) {
+			return;
+		}
+		$page = get_page_by_path( 'accessory-dwelling-units' );
+		if ( $page && false !== strpos( $page->post_content, 'nhh/plans-hub-adu' ) && strlen( trim( $page->post_content ) ) < 80 ) {
+			wp_update_post(
+				array(
+					'ID'           => $page->ID,
+					'post_title'   => __( 'Accessory Dwelling Units', 'nhh-core' ),
+					'post_content' => '<!-- wp:pattern {"slug":"nhh/adu-service"} /-->',
+				)
+			);
+			nhh_ensure_page( 'plans', __( 'ADU Plans', 'nhh-core' ), 'nhh/plans-hub-adu', (int) $page->ID );
+			flush_rewrite_rules();
+		}
+		update_option( 'nhh_adu_split_done', 1, false );
+	}
+);
 
 /**
  * Add one image to the media library (or reuse it) and return its ID.

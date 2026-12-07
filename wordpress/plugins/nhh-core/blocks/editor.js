@@ -165,6 +165,7 @@
 		[ 'nhh/project-gallery', __( 'Project gallery', 'nhh-core' ), 'format-gallery' ],
 		[ 'nhh/project-video', __( 'Project video', 'nhh-core' ), 'video-alt3' ],
 		[ 'nhh/inquiry-form', __( 'Inquiry form', 'nhh-core' ), 'email-alt' ],
+		[ 'nhh/breadcrumbs', __( 'Breadcrumbs', 'nhh-core' ), 'arrow-right-alt2' ],
 		[ 'nhh/plan-meta', __( 'Plan type · number · collection', 'nhh-core' ), 'tag' ],
 		[ 'nhh/plan-specs', __( 'Plan specs', 'nhh-core' ), 'editor-table' ],
 		[ 'nhh/plan-features', __( 'Plan features', 'nhh-core' ), 'editor-ul' ],

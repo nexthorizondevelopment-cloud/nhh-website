@@ -502,3 +502,27 @@ div.nhh-video.nhh-video--facade {
 .nhh-floorplans {
 	align-items: start;
 }
+
+/* Breadcrumbs */
+.nhh-breadcrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--wp--preset--font-size--caption, 0.875rem);
+	color: #726F70;
+}
+.nhh-breadcrumbs li + li::before {
+	content: "›";
+	margin-right: 6px;
+	color: #726F70;
+}
+.nhh-breadcrumbs a {
+	color: #1D75A3;
+	text-decoration: none;
+}
+.nhh-breadcrumbs a:hover {
+	text-decoration: underline;
+}
