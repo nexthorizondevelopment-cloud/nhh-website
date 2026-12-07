@@ -14,6 +14,10 @@ $nhh_outdoor_photos = array(
 	'sunroom-lake.webp'       => array( 'Sunroom interior with lake views through floor-to-ceiling windows', 'Sunroom, Wateredge Drive renovation in Sherrills Ford' ),
 	'lake-deck-sunroom.webp'  => array( 'Lake house with a new sunroom and a finished addition below it', 'Sunroom and the addition below it, Wateredge Drive renovation' ),
 	'screened-porch.webp'     => array( 'Large screened porch with a stained wood ceiling, ceiling fans and big windows into the house', 'Screened porch, Whitewash Trail custom home in Sherrills Ford' ),
+	'stanley-outdoor-room.webp'   => array( 'Outdoor room addition with sliding glass doors and white siding', 'Outdoor room addition, Caneel Lane, Stanley' ),
+	'stanley-outdoor-room-2.webp' => array( 'Corner of an outdoor room addition with black-framed windows, seen from the yard', 'Outdoor room addition, Caneel Lane, Stanley' ),
+	'pergola-pool-framing.webp'   => array( 'Timber pergola frame over a pool deck with outdoor furniture', 'Pool-deck pergola during construction, Mt. Holly' ),
+	'solarium-in-progress.webp'   => array( 'Deck solarium with walls of windows looking out to the lake, before final finishes', 'Deck solarium before final finishes, Mooresville' ),
 	'solarium.webp'           => array( 'Glass-walled solarium built over an existing deck', 'Deck solarium' ),
 	'pergola.webp'            => array( 'Timber pergola over a pool deck', 'Timber pergola' ),
 	'outdoor-kitchen.webp'    => array( 'Outdoor kitchen with built-in grill and stone countertops under a wood ceiling', 'Outdoor kitchen and pool pavilion' ),
@@ -61,6 +65,40 @@ foreach ( $nhh_outdoor_photos as $nhh_file => $nhh_text ) {
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 <?php endif; ?>
+
+<?php
+// Renderings: clearly labeled so they are never mistaken for completed work.
+$nhh_renderings = array(
+	'barriger-pergola.webp'         => array( 'Design rendering of a timber pergola beside a pool and a white house', 'Design rendering · Pool-deck pergola we are building in Mt. Holly' ),
+	'screened-porch-fireplace.webp' => array( 'Rendering of a lakeside screened porch with a stone fireplace and outdoor sofas', 'Conceptual rendering · Screened porch with a stone fireplace' ),
+	'outdoor-kitchen-pavilion.webp' => array( 'Rendering of an outdoor kitchen pavilion with a dining table and string lights by a lake', 'Conceptual rendering · Outdoor kitchen pavilion' ),
+	'boathouse.webp'                => array( 'Rendering of a two-level boathouse with a rooftop deck on a wooded lake', 'Conceptual rendering · Boathouse with a rooftop deck' ),
+	'pergola-deck.webp'             => array( 'Rendering of a large deck with a cedar pergola overlooking a lake at sunset', 'Conceptual rendering · Deck and pergola on the lake' ),
+);
+?>
+<!-- wp:group {"align":"full","className":"nhh-renderings","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}},"border":{"top":{"color":"var:preset|color|hairline","width":"1px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull nhh-renderings" style="border-top-color:var(--wp--preset--color--hairline);border-top-width:1px;padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">What’s possible</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Ideas for your outdoor space</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>These renderings show the kinds of outdoor spaces we can design and build. They are design concepts, not photos of finished projects.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"32px","margin":{"top":"32px"}}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"320px"}} -->
+<div class="wp-block-group" style="margin-top:32px">
+	<?php foreach ( $nhh_renderings as $nhh_file => $nhh_text ) : ?>
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","className":"nhh-rendering"} -->
+<figure class="wp-block-image size-full nhh-rendering"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/outdoor/renderings/' . $nhh_file ) ); ?>" alt="<?php echo esc_attr( $nhh_text[0] ); ?>" style="aspect-ratio:3/2;object-fit:cover"/><figcaption class="wp-element-caption"><?php echo esc_html( $nhh_text[1] ); ?></figcaption></figure>
+<!-- /wp:image -->
+	<?php endforeach; ?>
+</div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->

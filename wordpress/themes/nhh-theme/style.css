@@ -287,7 +287,8 @@ Text Domain: nhh-theme
 /* Text with a reading measure stays aligned to the left edge of its column */
 .is-layout-constrained > .nhh-measure,
 .is-layout-constrained > .nhh-measure-wide {
-	margin-left: 0 !important;
+	/* Line up with the left edge of the content column, also inside full-width bands. */
+	margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 1240px)) / 2)) !important;
 }
 
 /* Plans: hide the floor plan heading when a plan has no drawings yet. */
@@ -679,4 +680,29 @@ ol.nhh-next-steps li::before {
 		padding-top: 120px !important;
 		padding-bottom: 48px !important;
 	}
+}
+.nhh-steps strong {
+	font-family: var(--wp--preset--font-family--garamond);
+	font-size: 23px;
+	font-weight: 400;
+	color: var(--wp--preset--color--ink);
+}
+
+/* Renderings: a visible label on the picture itself */
+.nhh-rendering {
+	position: relative;
+}
+.nhh-rendering::before {
+	content: "Rendering";
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	z-index: 1;
+	padding: 5px 10px;
+	background: rgba(35, 31, 32, .78);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .12em;
+	text-transform: uppercase;
 }
