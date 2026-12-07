@@ -14,24 +14,25 @@ defined( 'ABSPATH' ) || exit;
 const NHH_REMOTE_MEDIA_OPTION = 'nhh_remote_media';
 
 /**
- * The team, in display order. Image URLs are the current site's originals.
+ * The team, in display order: name, role, bio, photo URL (the current site's original),
+ * zoom and focus point that line each face up inside the circle.
  */
 function nhh_team_members(): array {
 	$u = 'https://nexthorizonhomes.com/wp-content/uploads/';
 	return apply_filters(
 		'nhh_team_members',
 		array(
-			array( 'Matt Phillips', 'Founder', 'Matt sets the company’s strategy and vision while ensuring each project meets the highest standards of quality.', $u . '2026/04/6892670224b24e70dbf5429e-HeadshotPro-scaled-1.webp' ),
-			array( 'Jim MacDonald', '', 'Jim ensures homeowners have a smooth and positive experience from start to finish.', $u . '2026/04/6893c9ed02d3a20b7c9857ad-HeadshotPro-scaled-1.webp' ),
-			array( 'Kathryn Arthur', '', 'Kathryn oversees operations to keep projects organized and on schedule.', $u . '2026/05/Kathryn-Arthur-Pic.jpg' ),
-			array( 'Chelsea Mills', '', 'Chelsea coordinates materials and vendors to keep projects supplied and on schedule.', $u . '2026/04/68938d291e8d5fcb65e3dd48-HeadshotPro-1536x1248-1.webp' ),
-			array( 'Todd Crane', '', 'Todd manages new home construction to ensure quality and timely completion.', $u . '2026/04/Todd-Crowe-Headshot-1024x832-1.png' ),
-			array( 'Brandon Evans', '', 'Brandon supports job site coordination and assists with daily construction operations.', $u . '2026/04/6893a4c570d0813880f41295-HeadshotPro-scaled-1.webp' ),
-			array( 'Tara Setzer', '', 'Tara guides homeowners through design selections that balance style and function.', $u . '2026/04/68963620797dabf4030afb28-HeadshotPro-scaled-1.webp' ),
-			array( 'Kharla Dayrit', '', 'Kharla prepares floor plans, elevations, and assists with estimating.', $u . '2026/04/68a4b3884cc3b608903f16c6-HeadshotPro-1024x832-1.png' ),
-			array( 'Justin Bosley', 'Finance Manager', 'Justin oversees budgets, financial tracking, and company finances.', $u . '2026/05/Justin-Bosley-Pic.jpg' ),
-			array( 'Joseph Gavine', '', 'Joseph manages marketing and branding to connect future homeowners with Next Horizon Homes.', $u . '2026/05/Joseph-Gavine-Pic.jpg' ),
-			array( 'Trevor Markwell', '', 'Trevor supports project management and construction operations through coordination, documentation, and jobsite oversight.', $u . '2026/08/Trevor-New-scaled.webp' ),
+			array( 'Matt Phillips', 'Founder', 'Matt sets the company’s strategy and vision while ensuring each project meets the highest standards of quality.', $u . '2026/04/6892670224b24e70dbf5429e-HeadshotPro-scaled-1.webp', 1.3, '50% 8%' ),
+			array( 'Jim MacDonald', '', 'Jim ensures homeowners have a smooth and positive experience from start to finish.', $u . '2026/04/6893c9ed02d3a20b7c9857ad-HeadshotPro-scaled-1.webp', 1.35, '50% 6%' ),
+			array( 'Kathryn Arthur', '', 'Kathryn oversees operations to keep projects organized and on schedule.', $u . '2026/05/Kathryn-Arthur-Pic.jpg', 1.4, '50% 12%' ),
+			array( 'Chelsea Mills', '', 'Chelsea coordinates materials and vendors to keep projects supplied and on schedule.', $u . '2026/04/68938d291e8d5fcb65e3dd48-HeadshotPro-1536x1248-1.webp', 1.3, '50% 18%' ),
+			array( 'Todd Crane', '', 'Todd manages new home construction to ensure quality and timely completion.', $u . '2026/04/Todd-Crowe-Headshot-1024x832-1.png', 1.3, '50% 14%' ),
+			array( 'Brandon Evans', '', 'Brandon supports job site coordination and assists with daily construction operations.', $u . '2026/04/6893a4c570d0813880f41295-HeadshotPro-scaled-1.webp', 2.0, '50% 12%' ),
+			array( 'Tara Setzer', '', 'Tara guides homeowners through design selections that balance style and function.', $u . '2026/04/68963620797dabf4030afb28-HeadshotPro-scaled-1.webp', 1.15, '50% 18%' ),
+			array( 'Kharla Dayrit', '', 'Kharla prepares floor plans, elevations, and assists with estimating.', $u . '2026/04/68a4b3884cc3b608903f16c6-HeadshotPro-1024x832-1.png', 1.35, '50% 10%' ),
+			array( 'Justin Bosley', 'Finance Manager', 'Justin oversees budgets, financial tracking, and company finances.', $u . '2026/05/Justin-Bosley-Pic.jpg', 1.3, '50% 14%' ),
+			array( 'Joseph Gavine', '', 'Joseph manages marketing and branding to connect future homeowners with Next Horizon Homes.', $u . '2026/05/Joseph-Gavine-Pic.jpg', 1.7, '50% 14%' ),
+			array( 'Trevor Markwell', '', 'Trevor supports project management and construction operations through coordination, documentation, and jobsite oversight.', $u . '2026/08/Trevor-New-scaled.webp', 1.3, '50% 16%' ),
 		)
 	);
 }
@@ -115,7 +116,10 @@ add_action(
 				'render_callback' => static function (): string {
 					$cards = '';
 					foreach ( nhh_team_members() as $m ) {
-						$cards .= '<li class="nhh-team__card">' . nhh_remote_media_img( $m[3], $m[0], 'large', 'nhh-team__photo' )
+						$img    = nhh_remote_media_img( $m[3], $m[0], 'medium_large', 'nhh-team__photo' );
+						$style  = sprintf( 'transform:scale(%s);transform-origin:%s', (float) ( $m[4] ?? 1 ), esc_attr( $m[5] ?? '50% 20%' ) );
+						$img    = preg_replace( '/^<img /', '<img style="' . esc_attr( $style ) . '" ', $img );
+						$cards .= '<li class="nhh-team__card"><span class="nhh-team__frame">' . $img . '</span>'
 							. '<h3 class="nhh-team__name">' . esc_html( $m[0] ) . '</h3>'
 							. ( $m[1] ? '<p class="nhh-team__role">' . esc_html( $m[1] ) . '</p>' : '' )
 							. '<p class="nhh-team__bio">' . esc_html( $m[2] ) . '</p></li>';
