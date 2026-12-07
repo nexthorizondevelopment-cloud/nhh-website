@@ -28,8 +28,9 @@ A copy is in `NHH Website\source\assets\projects\`. Each folder is matched to Jo
 | Site file | Source |
 |---|---|
 | `assets/images/adu/detached-garage.webp` | 5563 NC-27 CUSTOM `047_dsc06272_print_487.jpg` (cropped to remove the watermark; caption says virtually staged) |
-| `assets/images/outdoor/covered-porch.webp` | 8161 Waterford Drive RENO `008_dsc05885_magic_100.jpeg` |
-| `assets/images/outdoor/covered-porch-rear.webp` | 8161 Waterford Drive RENO `036_dsc05891_magic_755.jpeg` |
-| `assets/images/outdoor/lake-deck.webp` | 6961 Wateredge `24-web-or-mls-6961 Wateredge Dr EX 024.jpg` |
-| `assets/images/outdoor/lake-deck-sunroom.webp` | 6961 Wateredge `18-web-or-mls-6961 Wateredge Dr EX 018.jpg` |
-| `assets/images/outdoor/covered-patio.webp` | 6961 Wateredge `23-web-or-mls-6961 Wateredge Dr EX 023.jpg` |
+| `assets/images/outdoor/sunroom.webp`, `sunroom-lake.webp` | 6961 Wateredge `49-…HDR 071.jpg`, `48-…HDR 068.jpg` (NHH built the sunroom and the addition below it) |
+| `assets/images/outdoor/lake-deck-sunroom.webp` | 6961 Wateredge `18-…EX 018.jpg` |
+| `assets/images/outdoor/screened-porch.webp` | 7438 Whitewash Trail `52-print-…HDR 089.jpg` |
+| Project pages (Tools → Import Projects, `source/projects/projects.zip`) | Built by `tools/projects/build.py`; the photo list for each project is in that script |
+
+Not used until Matt confirms NHH built them: the 8161 Waterford porches (Butler scope was kitchen, two baths, framing, skylights, flooring) and the 6961 Wateredge deck, covered patio and dock.
