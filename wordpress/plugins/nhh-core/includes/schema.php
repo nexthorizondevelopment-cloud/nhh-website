@@ -106,3 +106,34 @@ add_action(
 		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 	}
 );
+
+/**
+ * Book schema on the About and Our Team pages: Matt Phillips's book (0.6.14).
+ */
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! is_page( array( 'about-us', 'our-team' ) ) ) {
+			return;
+		}
+		$book = array(
+			'@context'    => 'https://schema.org',
+			'@type'       => 'Book',
+			'name'        => 'Building Your Next Horizon',
+			'alternativeHeadline' => 'Clear Answers for Lake Norman Families Ready to Renovate or Build Their Dream Home',
+			'author'      => array(
+				'@type'    => 'Person',
+				'name'     => 'Matt Phillips',
+				'jobTitle' => 'Founder',
+				'worksFor' => array( '@type' => 'HomeAndConstructionBusiness', 'name' => 'Next Horizon Homes', 'url' => home_url( '/' ) ),
+			),
+			'publisher'   => array( '@type' => 'Organization', 'name' => 'Next Horizon Homes' ),
+			'datePublished' => '2025',
+			'image'       => get_theme_file_uri( 'assets/images/book/building-your-next-horizon.webp' ),
+			'bookFormat'  => array( 'https://schema.org/Paperback', 'https://schema.org/EBook' ),
+			'sameAs'      => 'https://www.amazon.com/dp/B0FN6L1XVQ',
+			'url'         => home_url( '/about-us/#book' ),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( $book, JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+	}
+);

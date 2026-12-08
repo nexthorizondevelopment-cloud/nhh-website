@@ -1,19 +1,19 @@
 # Journal import: clean-up report
 
-- Posts: 191 (published and scheduled), about 224,927 words
+- Posts: 191 (published and scheduled), about 224,926 words
 - Images carried with them: 224 (featured images and images inside posts)
-- alt added: 29
+- alt added: 26
 - attachment alt set: 93
 - attachment phone text removed: 2
 - attrs removed: 3,271
 - chat tracking removed: 24
 - duplicates redirected: 12
 - featured images replaced: 3
+- gone images removed: 9
 - h1 to h2: 16
 - heading bold removed: 1,731
-- inline image without attachment: 9
 - links made relative: 498
-- links pointed to new pages: 183
+- links pointed to new pages: 206
 - overlaps merged: 7
 - phone links fixed: 3
 - phone numbers set: 86
@@ -65,30 +65,3 @@
   - `the-real-benefits-of-building-on-your-own-lot-and-why-they-matter-more-than-most-people-realize`: The Real Benefits of Building on Your Own Lot and Why They Matter More Than Most People Realize There's a point many homebuyers reach when the search for…
   - `how-to-vet-build-on-your-own-lot-builders-the-right-questions-lead-to-the-right-builder`: The Right Questions Lead to the Right Builder Not every custom builder is set up to work with land you bring to the table.
   - `we-build-on-your-lot-in-lake-norman-what-that-promise-actually-looks-like-in-practice`: What That Promise Actually Looks Like in Practice "We build on your lot" is a phrase a lot of builders use, but what it actually delivers depends entirely…
-
-
-
-## Organization (plugin 0.6.10, theme 0.6.19)
-- **Fewer articles:** the 12 near-exact copies and the 7 overlapping pairs listed above now have one address each, so 210 articles become 191. Each removed address redirects (301) to the article that stayed (`data/journal-redirects.json`).
-- **Topics:** 6 topics replace the 15 categories and 159 tags. Each topic page (/category/<topic>/) shows:
-  - an intro
-  - a link to the matching service
-  - the topic buttons and search box
-  - the articles
-- **Old addresses:** old category addresses redirect to the matching topic, and tag addresses redirect to /blog/.
-- **Journal, topic and search pages:**
-  - topic buttons with article counts
-  - a search box that searches articles only
-  - photo cards## How to import (staging), plugin 0.6.11 and later
-Use **Tools → Import Journal** with `source/xml/journal.json`. Do not use the WordPress importer with the XML file: each run of that importer can add a second copy of every article (the "-2" addresses).
-
-What Import Journal does:
-- Matches articles by address, so running it again updates them and never makes copies.
-- Moves any article that is not in the file to the Trash, where it can be restored. That covers copies from earlier imports, the merged-away articles and "Hello world!".
-- Creates the 6 topics and removes the old categories and all tags.
-- Downloads each featured image and inline image from the current site once. An image already in the media library from an earlier import is reused.
-- Gives every article its own featured image: 20 repeats (and 2 articles with none) now use unused photos of NHH's own projects (Whitewash Trail, Wateredge Drive, Lakeview Shores).
-
-Leftover images from the earlier WordPress imports stay in the media library. They do no harm, and you can delete them later under Media → Library → Unattached.
-
-

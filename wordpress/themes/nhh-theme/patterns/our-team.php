@@ -75,7 +75,53 @@
 
 <!-- wp:paragraph -->
 <p>Whether leading a custom home build, renovation, or development project, Matt’s focus remains the same: helping clients make confident decisions and creating spaces that feel like home for years to come.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Matt is also the author of <em>Building Your Next Horizon</em>, a plain-English guide for Lake Norman families getting ready to renovate or build. <a href="#book">More about the book</a>.</p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"anchor":"book","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="book" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-book","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-book"><!-- wp:column {"verticalAlignment":"center","width":"32%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:32%"><!-- wp:image {"width":"235px","sizeSlug":"full","linkDestination":"custom","className":"nhh-book-cover"} -->
+<figure class="wp-block-image size-full is-resized nhh-book-cover"><a href="https://www.amazon.com/dp/B0FN6L1XVQ" target="_blank" rel="noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/book/building-your-next-horizon.webp' ) ); ?>" alt="Cover of Building Your Next Horizon by Matt Phillips" style="width:235px"/></a></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"68%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:68%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">The book</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building Your Next Horizon</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Clear Answers for Lake Norman Families Ready to Renovate or Build Their Dream Home.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Matt wrote this book to answer the questions families ask us before they ever sign a contract: whether to renovate or build new, what makes Lake Norman land tricky (shoreline buffers, septic, soil and rock), how open-book budgeting works, what to expect from permits and HOAs, and what happens at each of our seven steps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Every family we meet for a site visit gets a free copy.</strong> It is also available on Amazon in paperback and Kindle.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact-us/#inquiry">Schedule a site visit</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.amazon.com/dp/B0FN6L1XVQ">See it on Amazon</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->

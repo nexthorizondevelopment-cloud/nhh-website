@@ -327,3 +327,29 @@ def cover_hero(img, alt, eyebrow_text, h1, lead_text, btns, focal=None):
             f'<img class="wp-block-cover__image-background" alt="{E(alt)}" src="{url}" data-object-fit="cover"{pos}/>'
             f'<span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:{grad}"></span>'
             '<div class="wp-block-cover__inner-container">' + inner + '</div></div>\n<!-- /wp:cover -->')
+
+
+# ---------------------------------------------------------------- the book (0.6.25)
+BOOK_URL = 'https://www.amazon.com/dp/B0FN6L1XVQ'
+BOOK_TITLE = 'Building Your Next Horizon'
+BOOK_SUB = 'Clear Answers for Lake Norman Families Ready to Renovate or Build Their Dream Home'
+
+
+def book_cover(width=235):
+    return ('<!-- wp:image {"width":"' + str(width) + 'px","sizeSlug":"full","linkDestination":"custom","className":"nhh-book-cover"} -->\n'
+            f'<figure class="wp-block-image size-full is-resized nhh-book-cover"><a href="{BOOK_URL}" target="_blank" rel="noopener">'
+            f"<img src=\"<?php echo esc_url( get_theme_file_uri( 'assets/images/book/building-your-next-horizon.webp' ) ); ?>\" "
+            f'alt="Cover of {BOOK_TITLE} by Matt Phillips" style="width:{width}px"/></a></figure>\n<!-- /wp:image -->')
+
+
+def book_section(warm=False):
+    text = [eyebrow('The book'), h(2, BOOK_TITLE),
+            lead(E(BOOK_SUB) + '.'),
+            p(E('Matt wrote this book to answer the questions families ask us before they ever sign a contract: whether to renovate or build new, what makes Lake Norman land tricky (shoreline buffers, septic, soil and rock), how open-book budgeting works, what to expect from permits and HOAs, and what happens at each of our seven steps.')),
+            p('<strong>' + E('Every family we meet for a site visit gets a free copy.') + '</strong> ' + E('It is also available on Amazon in paperback and Kindle.')),
+            buttons([('Schedule a site visit', '/contact-us/#inquiry'), ('See it on Amazon', BOOK_URL)])]
+    cols = ('<!-- wp:columns {"verticalAlignment":"center","className":"nhh-book","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->\n'
+            '<div class="wp-block-columns are-vertically-aligned-center nhh-book">'
+            '<!-- wp:column {"verticalAlignment":"center","width":"32%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:32%">' + book_cover() + '</div>\n<!-- /wp:column -->\n\n'
+            '<!-- wp:column {"verticalAlignment":"center","width":"68%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:68%">' + '\n\n'.join(text) + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
+    return band([cols], warm, anchor='book')

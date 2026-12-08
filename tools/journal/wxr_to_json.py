@@ -27,6 +27,9 @@ POOL_RX = [
 ]
 
 
+from build_journal_wxr import GONE
+
+
 def unique_images(posts, export):
     """Give every article its own featured image: repeats (and articles with none) get an
     unused photo of NHH's own projects, renovation photos for renovation articles."""
@@ -47,7 +50,7 @@ def unique_images(posts, export):
     changed = 0
     for p in posts:
         u = p['image']['url'] if p['image'] else None
-        if u and u not in seen:
+        if u and u not in seen and not GONE.search(u):
             seen.add(u)
             continue
         order = ['lakeview', 'whitewash', 'wateredge'] if p['topic'] == 'renovations' else ['whitewash', 'wateredge', 'lakeview']

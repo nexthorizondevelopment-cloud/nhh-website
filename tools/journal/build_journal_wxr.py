@@ -49,6 +49,11 @@ SIZE = re.compile(r'-\d+x\d+(?=\.\w+$)')
 PHONE = re.compile(r'\(?\b704\)?[-. ]?\d{3}[-. ]\d{4}\b')
 MAIN_PHONE, MAIN_TEL = '(704) 966-0510', 'tel:+17049660510'
 # Featured images made in ChatGPT, replaced with NHH's own photos (attachment id, alt text).
+# Images the export links to that no longer exist on the live site (404, checked 2026-12-08).
+# They are removed from the articles rather than left as broken images.
+GONE = re.compile(r'(bigstock-Mature-smiling-couple-sitting-365289844|shutterstock_2368939205|/Deck16\.|'
+                  r'custom-lake-norman-home-stone-exterior-landscaped-yard|Next-Horizon-Homes-Logo-350X100|/outdoor-rooms\.)')
+
 FEATURED_OVERRIDE = {
     'what-to-look-for-in-build-on-your-lot-custom-home-builders': ('16953', 'Custom home Next Horizon Homes built on Whitewash Trail in Sherrills Ford, NC'),
     'building-on-your-own-land-in-lake-norman': ('16966', 'Aerial view of a custom home Next Horizon Homes built on a wooded lot on Whitewash Trail, Sherrills Ford, NC'),
@@ -171,6 +176,14 @@ def clean_html(src, title, stats):
         if new != str(node):
             stats['phone_numbers_set'] += len(PHONE.findall(str(node)))
             node.replace_with(new)
+    # 6b. Images that no longer exist on the live site.
+    for img in soup.find_all('img'):
+        if GONE.search(img.get('src') or ''):
+            box = img
+            while box.parent is not None and box.parent.name in ('a', 'figure', 'p', 'div') and len(box.parent.get_text(strip=True)) == 0 and len(box.parent.find_all('img')) == 1:
+                box = box.parent
+            box.decompose()
+            stats['gone_images_removed'] += 1
     # 7. Alt text.
     for img in soup.find_all('img'):
         if not (img.get('alt') or '').strip():

@@ -115,6 +115,16 @@ add_filter(
 			. '<p>' . esc_html( $service[2] ) . '</p>'
 			. '<p class="nhh-article-service__cta"><a href="' . esc_url( home_url( '/contact-us/' ) ) . '">' . esc_html__( 'Tell us about your project', 'nhh-core' ) . '</a> · <a href="tel:+17049660510">(704) 966-0510</a></p></aside>';
 
+		// The book, on articles about planning, building and renovating (0.6.14).
+		$book_topics = array( 'custom-homes', 'costs-planning', 'renovations', 'build-on-your-lot-land' );
+		$topic_slugs = wp_list_pluck( get_the_category( $post_id ), 'slug' );
+		if ( array_intersect( $book_topics, $topic_slugs ) ) {
+			$bottom .= '<aside class="nhh-article-book"><a class="nhh-article-book__cover" href="' . esc_url( home_url( '/about-us/#book' ) ) . '"><img src="' . esc_url( get_theme_file_uri( 'assets/images/book/building-your-next-horizon.webp' ) ) . '" alt="' . esc_attr__( 'Cover of Building Your Next Horizon by Matt Phillips', 'nhh-core' ) . '" width="96" height="143" loading="lazy"></a>'
+				. '<div><p class="nhh-article-book__label">' . esc_html__( 'The book', 'nhh-core' ) . '</p>'
+				. '<p>' . wp_kses_post( __( 'Want the whole process in one place? <em>Building Your Next Horizon</em> answers the questions Lake Norman families ask before they renovate or build. Every family we meet for a site visit gets a free copy.', 'nhh-core' ) ) . '</p>'
+				. '<p><a href="' . esc_url( home_url( '/about-us/#book' ) ) . '">' . esc_html__( 'About the book', 'nhh-core' ) . '</a> · <a href="' . esc_url( home_url( '/contact-us/#inquiry' ) ) . '">' . esc_html__( 'Schedule a site visit', 'nhh-core' ) . '</a></p></div></aside>';
+		}
+
 		$bottom .= '<aside class="nhh-article-about"><p class="nhh-article-about__label">' . esc_html__( 'About Next Horizon Homes', 'nhh-core' ) . '</p>'
 			. '<p>' . esc_html__( 'Next Horizon Homes is a veteran-owned custom home builder and renovation company based in Denver, NC, building from Lake Norman to Lake Hickory for more than 22 years. Our project team leads each build, and founder Matt Phillips is involved in every project and oversees the construction. NC General Contractor License #82063.', 'nhh-core' ) . '</p>'
 			. '<p><a href="' . esc_url( home_url( '/about-us/' ) ) . '">' . esc_html__( 'About us', 'nhh-core' ) . '</a> · <a href="' . esc_url( home_url( '/projects/' ) ) . '">' . esc_html__( 'Our projects', 'nhh-core' ) . '</a></p></aside>';

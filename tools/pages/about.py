@@ -37,7 +37,8 @@ WHO = ['As an active member of the Lake Norman community for over 22 years, Next
 LEAD = ['For more than two decades, Matt Phillips has helped families throughout the Lake Norman to Lake Hickory area bring their homes and ideas to life. As the founder of Next Horizon Homes, he has built the company around honesty, communication, quality craftsmanship, and treating clients like family.',
         'Before entering the construction industry, Matt served four years in the military as a flight paramedic, where he developed the discipline, attention to detail, and calm-under-pressure mindset that still guides his work today.',
         'Over the past 22 years, Matt has built strong roots in the Lake Norman community through lasting relationships with homeowners, trade partners, and local families. Clients appreciate his hands-on approach, clear communication, and ability to make the building and renovation process feel approachable and organized.',
-        'Whether leading a custom home build, renovation, or development project, Matt’s focus remains the same: helping clients make confident decisions and creating spaces that feel like home for years to come.']
+        'Whether leading a custom home build, renovation, or development project, Matt’s focus remains the same: helping clients make confident decisions and creating spaces that feel like home for years to come.',
+        'Matt is also the author of <em>Building Your Next Horizon</em>, a plain-English guide for Lake Norman families getting ready to renovate or build. <a href="#book">More about the book</a>.']
 TEAM_INTRO = 'Our team brings together leadership, design, project management, operations, and support to help every project move forward with clarity and care. From early planning through final completion, each member of Next Horizon Homes plays an important role in delivering a better client experience.'
 
 # ---------------------------------------------------------------- Process
@@ -101,6 +102,7 @@ about = pattern('About Us page', 'nhh/about-us', 'The About Us page, with the cu
         checks=['Office at 7680 Townsend Dr. in Denver, NC', 'One point of contact from the first call to the final walkthrough', 'Veteran-owned and locally run'],
         eyebrow_text='Look for the Carolina Blue truck', ratio='4/5', reverse=True),
     remote_split(MATT_PHOTO, 'Matt Phillips, founder of Next Horizon Homes', 'Leadership built on trust, experience, and relationships', LEAD, eyebrow_text='Led by Matt Phillips'),
+    book_section(),
     items('Our 7-step process', '', [
         ('1. Share your vision with us', 'Every great project starts with a conversation. We take the time to understand your goals, lifestyle, design preferences, and long-term vision for your home. Whether you’re building a custom home or transforming your existing space, this initial consultation helps us align your ideas with a realistic plan and budget.'),
         ('2. Design & discovery phase', 'This is where your vision begins to take shape. During our structured Design & Discovery phase, we collaborate on layouts, selections, functionality, and overall project planning. We evaluate the details that matter most — from architectural concepts and finishes to timelines and investment expectations — ensuring the project is thoughtfully planned before construction begins.'),
@@ -134,6 +136,7 @@ team = pattern('Our Team page', 'nhh/our-team', 'The Our Team page, with the cur
         [('Start a conversation', '#inquiry'), ('About Next Horizon Homes', '/about-us/')]),
     team_section('Meet the people behind the process', TEAM_INTRO),
     remote_split(MATT_PHOTO, 'Matt Phillips, founder of Next Horizon Homes', 'Leadership built on trust, experience, and relationships', LEAD, eyebrow_text='Led by Matt Phillips', warm=True),
+    book_section(),
     split('Who we are', WHO),
 ])
 

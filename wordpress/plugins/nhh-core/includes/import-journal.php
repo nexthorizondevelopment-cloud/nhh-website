@@ -282,7 +282,7 @@ function nhh_journal_admin_page(): void {
 			)
 		) . '</p></div>';
 		if ( $r['missing'] ) {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'These images could not be downloaded from the current site. Run the import again to retry them:', 'nhh-core' ) . '</p><p><code>' . esc_html( implode( ' ', array_slice( array_unique( $r['missing'] ), 0, 40 ) ) ) . '</code></p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'These images could not be downloaded from the current site. If they open on the live site, run the import again to retry them; if they do not, they no longer exist and should be removed from the import file:', 'nhh-core' ) . '</p><p><code>' . esc_html( implode( ' ', array_slice( array_unique( $r['missing'] ), 0, 40 ) ) ) . '</code></p></div>';
 		}
 		echo '<p><a class="button" href="' . esc_url( home_url( '/blog/' ) ) . '">' . esc_html__( 'View the Journal', 'nhh-core' ) . '</a></p></div>';
 		return;
