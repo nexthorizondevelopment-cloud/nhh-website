@@ -1,0 +1,249 @@
+"""Build a cleaned WordPress import file (WXR) holding only the Journal posts.
+
+Usage: python3 build_journal_wxr.py <full-export.xml> <out.xml> <report.md>
+
+What it keeps from the full export:
+- published and scheduled posts, their categories and tags, and Yoast SEO fields;
+- the featured image of each post and every image the posts show inline.
+
+Clean-up (no wording changes):
+- removes markup pasted in from an AI chat app (div/section wrappers, data-* attributes,
+  utility classes) and the leftover inline styles on spans;
+- turns any H1 inside a post into an H2 (the post title is the page's H1) and drops
+  bold tags wrapped around whole headings;
+- makes links to nexthorizonhomes.com pages relative, so they work on staging and after launch;
+- removes the "utm_source=chatgpt.com" tag from outside links and repairs links that pointed
+  at a chat page instead of the address shown;
+- gives images without alt text an alt taken from the post title;
+- fills the 13 missing meta descriptions with the post's own first sentences;
+- credits every post to Matt (the original authors were the agency's staff accounts).
+"""
+import re
+import sys
+import copy
+import html
+import xml.etree.ElementTree as ET
+from collections import Counter
+
+from bs4 import BeautifulSoup, Comment
+
+NS = {
+    'excerpt': 'http://wordpress.org/export/1.2/excerpt/',
+    'content': 'http://purl.org/rss/1.0/modules/content/',
+    'wfw': 'http://wellformedweb.org/CommentAPI/',
+    'dc': 'http://purl.org/dc/elements/1.1/',
+    'wp': 'http://wordpress.org/export/1.2/',
+}
+for k, v in NS.items():
+    ET.register_namespace(k, v)
+
+KEEP_META = re.compile(r'^(_thumbnail_id|_yoast_wpseo_(title|metadesc|focuskw|primary_category|primary_keyword|estimated-reading-time-minutes))$')
+SITE = re.compile(r'^https?://(www\.)?nexthorizonhomes\.com', re.I)
+UPLOAD = re.compile(r'https?://(?:www\.)?nexthorizonhomes\.com/wp-content/uploads/[^"\'\s)<>]+', re.I)
+SIZE = re.compile(r'-\d+x\d+(?=\.\w+$)')
+ALLOWED_ATTRS = {
+    'a': {'href', 'target', 'rel', 'title'},
+    'img': {'src', 'alt', 'width', 'height', 'srcset', 'sizes', 'title', 'class'},
+    'td': {'colspan', 'rowspan'}, 'th': {'colspan', 'rowspan', 'scope'},
+    'ol': {'start', 'type'}, 'li': set(), 'table': {'class'}, 'figure': {'class'},
+}
+
+
+def t(el, path):
+    x = el.find(path, NS)
+    return x.text if x is not None and x.text is not None else ''
+
+
+def clean_html(src, title, stats):
+    # Gutenberg block comments must survive; BeautifulSoup keeps comments.
+    # html.parser drops whitespace-only text between tags, which would merge paragraphs
+    # (WordPress turns blank lines into paragraphs): mark blank lines first.
+    src = re.sub(r'\r\n', '\n', src)
+    src = re.sub(r'\n[ \t]*\n', '\nNHHPARABREAK\n', src)
+    soup = BeautifulSoup(src, 'html.parser')
+    # 1. Unwrap layout wrappers that carry no meaning in a post.
+    for tag in soup.find_all(['div', 'section', 'article', 'main', 'font']):
+        if tag.name == 'div' and any(c.startswith('wp-block') for c in tag.get('class', [])):
+            continue
+        tag.unwrap()
+        stats['wrappers_removed'] += 1
+    # 2. Spans: drop style-only spans.
+    for tag in soup.find_all('span'):
+        attrs = {k: v for k, v in tag.attrs.items() if k not in ('style', 'class', 'dir', 'lang') and not k.startswith('data-')}
+        if not attrs:
+            tag.unwrap()
+            stats['spans_removed'] += 1
+    # 3. Strip data-*, chat-app classes and inline styles from everything else.
+    for tag in soup.find_all(True):
+        for k in list(tag.attrs):
+            if k.startswith('data-') or k in ('dir', 'tabindex', 'aria-hidden'):
+                del tag[k]
+                stats['attrs_removed'] += 1
+            elif k == 'style' and tag.name not in ('td', 'th', 'table'):
+                del tag[k]
+                stats['attrs_removed'] += 1
+            elif k == 'class':
+                keep = [c for c in tag.get('class', []) if c.startswith(('wp-', 'has-', 'aligncenter', 'alignleft', 'alignright', 'size-', 'is-'))]
+                if keep:
+                    tag['class'] = keep
+                else:
+                    del tag[k]
+    # 4. Headings.
+    for h1 in soup.find_all('h1'):
+        h1.name = 'h2'
+        stats['h1_to_h2'] += 1
+    for h in soup.find_all(['h2', 'h3', 'h4', 'h5', 'h6']):
+        kids = [c for c in h.contents if not (isinstance(c, str) and not c.strip())]
+        if len(kids) == 1 and getattr(kids[0], 'name', None) in ('strong', 'b'):
+            kids[0].unwrap()
+            stats['heading_bold_removed'] += 1
+    # 5. Links to the site become relative.
+    for a in soup.find_all('a', href=True):
+        href = a['href'].strip()
+        # Links pasted from an AI chat: tracking tag, or a chat URL behind a site address.
+        if 'utm_source=chatgpt.com' in href:
+            href = re.sub(r'[?&]utm_source=chatgpt\.com', '', href)
+            stats['chat_tracking_removed'] += 1
+        if re.search(r'//(chatgpt\.com|chat\.openai\.com)', href):
+            txt = a.get_text().strip()
+            if re.match(r'https?://|nexthorizonhomes\.com', txt):
+                href = txt if txt.startswith('http') else 'https://' + txt
+            else:
+                a.unwrap()
+                stats['chat_links_removed'] += 1
+                continue
+            stats['chat_links_fixed'] += 1
+        if a.get('target') == '_new':
+            a['target'] = '_blank'
+        a['href'] = href
+        if SITE.match(href) and '/wp-content/uploads/' not in href:
+            rel = SITE.sub('', href) or '/'
+            a['href'] = rel
+            stats['links_made_relative'] += 1
+    # 6. Alt text.
+    for img in soup.find_all('img'):
+        if not (img.get('alt') or '').strip():
+            img['alt'] = title
+            stats['alt_added'] += 1
+    out = str(soup).replace('NHHPARABREAK', '\n')
+    # Empty paragraphs and runs of blank lines left by unwrapping.
+    out = re.sub(r'<p>\s*(&nbsp;|\xa0)?\s*</p>', '', out)
+    out = re.sub(r'\n{3,}', '\n\n', out)
+    return out.strip()
+
+
+def first_sentences(html_text, limit=155):
+    text = BeautifulSoup(html_text, 'html.parser').get_text(' ')
+    text = re.sub(r'\s+', ' ', text).strip()
+    out = ''
+    for s in re.split(r'(?<=[.!?])\s+', text):
+        if len(out) + len(s) + 1 > limit:
+            break
+        out = (out + ' ' + s).strip()
+    if not out:
+        out = text[:limit].rsplit(' ', 1)[0] + '…'
+    return out
+
+
+def main(src, dst, report):
+    tree = ET.parse(src)
+    root = tree.getroot()
+    ch = root.find('channel')
+    items = ch.findall('item')
+    by_id = {t(i, 'wp:post_id'): i for i in items}
+    attach_by_url = {}
+    for i in items:
+        if t(i, 'wp:post_type') == 'attachment':
+            attach_by_url[t(i, 'wp:attachment_url')] = i
+
+    posts = [i for i in items if t(i, 'wp:post_type') == 'post' and t(i, 'wp:status') in ('publish', 'future')]
+    stats = Counter()
+    keep_attach = {}
+    missing_desc = []
+    for p in posts:
+        title = html.unescape(t(p, 'title'))
+        c = p.find('content:encoded', NS)
+        c.text = clean_html(c.text or '', title, stats)
+        p.find('dc:creator', NS).text = 'Matt'
+        # Meta: keep thumbnail and Yoast fields only.
+        metas = p.findall('wp:postmeta', NS)
+        keys = {}
+        for m in metas:
+            k = t(m, 'wp:meta_key')
+            if KEEP_META.match(k):
+                keys[k] = m
+            else:
+                p.remove(m)
+        if not (keys.get('_yoast_wpseo_metadesc') is not None and t(keys['_yoast_wpseo_metadesc'], 'wp:meta_value').strip()):
+            desc = first_sentences(c.text)
+            if '_yoast_wpseo_metadesc' in keys:
+                keys['_yoast_wpseo_metadesc'].find('wp:meta_value', NS).text = desc
+            else:
+                m = ET.SubElement(p, '{%s}postmeta' % NS['wp'])
+                ET.SubElement(m, '{%s}meta_key' % NS['wp']).text = '_yoast_wpseo_metadesc'
+                ET.SubElement(m, '{%s}meta_value' % NS['wp']).text = desc
+            missing_desc.append((t(p, 'wp:post_name'), desc))
+        # Comments are not carried over.
+        for cm in p.findall('wp:comment', NS):
+            p.remove(cm)
+        # Attachments: featured image + inline images.
+        if '_thumbnail_id' in keys:
+            aid = t(keys['_thumbnail_id'], 'wp:meta_value')
+            if aid in by_id:
+                keep_attach[aid] = by_id[aid]
+        for u in set(UPLOAD.findall(c.text)):
+            base = SIZE.sub('', u)
+            a = None
+            for cand in (base, u, base.replace('-scaled', '')):
+                if attach_by_url.get(cand) is not None:
+                    a = attach_by_url[cand]
+                    break
+            if a is not None:
+                keep_attach[t(a, 'wp:post_id')] = a
+            else:
+                stats['inline_image_without_attachment'] += 1
+
+    # Attachments: parent them to nothing, strip meta except the file path.
+    for a in keep_attach.values():
+        a.find('dc:creator', NS).text = 'Matt'
+        a.find('wp:post_parent', NS).text = '0'
+        for m in a.findall('wp:postmeta', NS):
+            if t(m, 'wp:meta_key') not in ('_wp_attached_file', '_wp_attachment_image_alt'):
+                a.remove(m)
+
+    # Rebuild the channel: header elements, Matt as the only author, terms used by posts.
+    used_cats = {c.get('nicename') for p in posts for c in p.findall('category') if c.get('domain') == 'category'}
+    used_tags = {c.get('nicename') for p in posts for c in p.findall('category') if c.get('domain') == 'post_tag'}
+    for el in list(ch):
+        tag = el.tag
+        if tag == 'item':
+            ch.remove(el)
+        elif tag == '{%s}author' % NS['wp'] and t(el, 'wp:author_login') != 'Matt':
+            ch.remove(el)
+        elif tag == '{%s}category' % NS['wp'] and t(el, 'wp:category_nicename') not in used_cats:
+            ch.remove(el)
+        elif tag == '{%s}tag' % NS['wp'] and t(el, 'wp:tag_slug') not in used_tags:
+            ch.remove(el)
+        elif tag == '{%s}term' % NS['wp']:
+            ch.remove(el)
+    for a in keep_attach.values():
+        ch.append(a)
+    for p in posts:
+        ch.append(p)
+    tree.write(dst, encoding='UTF-8', xml_declaration=True)
+
+    words = sum(len(BeautifulSoup(t(p, 'content:encoded'), 'html.parser').get_text(' ').split()) for p in posts)
+    with open(report, 'w') as f:
+        f.write('# Journal import: clean-up report\n\n')
+        f.write(f'- Posts: {len(posts)} (published and scheduled), about {words:,} words\n')
+        f.write(f'- Images carried with them: {len(keep_attach)} (featured images and images inside posts)\n')
+        for k, v in sorted(stats.items()):
+            f.write(f'- {k.replace("_", " ")}: {v:,}\n')
+        f.write(f'- Meta descriptions filled from the post\'s first sentences: {len(missing_desc)}\n\n')
+        for slug, d in missing_desc:
+            f.write(f'  - `{slug}`: {d}\n')
+    print(len(posts), 'posts,', len(keep_attach), 'attachments', dict(stats))
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])

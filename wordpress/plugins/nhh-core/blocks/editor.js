@@ -197,7 +197,7 @@
 				name === 'nhh/project-meta'
 					? { withType: { type: 'boolean', default: true } }
 					: name === 'nhh/inquiry-form'
-					? { formId: { type: 'integer', default: 1 } }
+					? { formId: { type: 'integer', default: 1 }, form: { type: 'string', default: '' } }
 					: name === 'nhh/remote-image'
 					? { url: { type: 'string', default: '' }, alt: { type: 'string', default: '' }, ratio: { type: 'string', default: '' }, width: { type: 'string', default: '' } }
 					: {},

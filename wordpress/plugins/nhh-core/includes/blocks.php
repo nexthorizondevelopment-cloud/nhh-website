@@ -48,7 +48,10 @@ function nhh_register_blocks(): void {
 		'project-video'   => array( 'render' => 'nhh_render_project_video', 'attributes' => array() ),
 		'inquiry-form'    => array(
 			'render'     => 'nhh_render_inquiry_form',
-			'attributes' => array( 'formId' => array( 'type' => 'integer', 'default' => 1 ) ),
+			'attributes' => array(
+				'formId' => array( 'type' => 'integer', 'default' => 1 ),
+				'form'   => array( 'type' => 'string', 'default' => '' ),
+			),
 		),
 	);
 	foreach ( $blocks as $name => $args ) {
@@ -342,7 +345,9 @@ function nhh_render_project_video( array $attributes, string $content = '', $blo
  * Inquiry form: the Gravity Forms form when it exists, else the phone and email.
  */
 function nhh_render_inquiry_form( array $attributes ): string {
-	$form_id = (int) get_option( 'nhh_gf_form_id' ) ?: max( 1, (int) ( $attributes['formId'] ?? 1 ) );
+	$form_id = 'land' === ( $attributes['form'] ?? '' )
+		? (int) get_option( 'nhh_gf_land_form_id' )
+		: ( (int) get_option( 'nhh_gf_form_id' ) ?: max( 1, (int) ( $attributes['formId'] ?? 1 ) ) );
 	if ( function_exists( 'gravity_form' ) && class_exists( 'GFAPI' ) && GFAPI::get_form( $form_id ) ) {
 		return '<div ' . nhh_wrapper( 'nhh-inquiry' ) . '>' . gravity_form( $form_id, false, false, false, null, true, 0, false ) . '</div>';
 	}
