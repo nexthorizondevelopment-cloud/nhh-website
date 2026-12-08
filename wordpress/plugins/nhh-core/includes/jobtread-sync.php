@@ -139,7 +139,6 @@ function nhh_jt_fetch_jobs() {
 						),
 						'nodes' => array(
 							'id'        => new stdClass(),
-							'fileTags'  => array( 'nodes' => array( 'name' => new stdClass() ) ),
 							'createdAt' => new stdClass(),
 							'dailyLog'  => array( 'date' => new stdClass() ),
 							'url'       => array( '$' => array( 'size' => NHH_JT_PHOTO_SIZE ) ),
@@ -152,6 +151,31 @@ function nhh_jt_fetch_jobs() {
 			return $files;
 		}
 		$jobs[ $i ]['files'] = $files['job']['files'] ?? array( 'nodes' => array() );
+
+		// The cover photo, asked for on its own (tag details on every photo make the query too large).
+		$cover = nhh_jt_api(
+			array(
+				'job' => array(
+					'$'     => array( 'id' => (string) $job['id'] ),
+					'files' => array(
+						'$'     => array(
+							'with'   => array(
+								'c' => array(
+									'_'     => 'fileTags',
+									'$'     => array( 'where' => array( 'name', 'Website Cover' ) ),
+									'count' => new stdClass(),
+								),
+							),
+							'where'  => array( array( 'c', 'count' ), '>', 0 ),
+							'size'   => 5,
+							'sortBy' => array( array( 'field' => 'createdAt', 'order' => 'desc' ) ),
+						),
+						'nodes' => array( 'id' => new stdClass() ),
+					),
+				),
+			)
+		);
+		$jobs[ $i ]['cover'] = is_wp_error( $cover ) ? array() : array_column( (array) ( $cover['job']['files']['nodes'] ?? array() ), 'id' );
 	}
 	return $jobs;
 }
@@ -369,7 +393,7 @@ function nhh_jt_sync(): string {
 				continue;
 			}
 			$want[ $fid ] = true;
-			$cover        = in_array( 'Website Cover', array_column( (array) ( $file['fileTags']['nodes'] ?? array() ), 'name' ), true );
+			$cover        = in_array( $fid, (array) ( $job['cover'] ?? array() ), true );
 			if ( isset( $have[ $fid ] ) ) {
 				update_post_meta( $have[ $fid ], '_nhh_jt_date', $date );
 				update_post_meta( $have[ $fid ], '_nhh_jt_cover', $cover ? 1 : 0 );
