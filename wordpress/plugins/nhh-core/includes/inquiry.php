@@ -341,13 +341,15 @@ function nhh_jobtread_query( array $query ) {
  */
 function nhh_jobtread_lead_payload( array $in ): array {
 	$ids     = nhh_jobtread_ids();
-	$types   = nhh_inquiry_project_types();
+	$types   = nhh_inquiry_project_types() + array( 'Land' => array( 'Land', '' ) );
 	$type    = $types[ $in['type'] ] ?? array( 'Lead', '' );
+	$is_land = 'land' === ( $in['kind'] ?? '' );
 	$name    = trim( $in['first'] . ' ' . $in['last'] );
 	$notes   = array_filter(
 		array(
-			'Website inquiry: ' . ( $in['type'] ?: 'not given' ),
+			$is_land ? 'Website land submission' : 'Website inquiry: ' . ( $in['type'] ?: 'not given' ),
 			$in['location'] ? 'Property: ' . $in['location'] : '',
+			! empty( $in['acreage'] ) ? 'Acreage: ' . $in['acreage'] : '',
 			$in['lot'] ? 'Owns lot: ' . $in['lot'] : '',
 			$in['timeline'] ? 'Start: ' . $in['timeline'] : '',
 			'Text messages: ' . ( ! empty( $in['sms'] ) ? 'agreed on the website form (' . wp_date( 'M j, Y g:i a T' ) . ')' : 'not given on the form' ),
