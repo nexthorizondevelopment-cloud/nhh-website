@@ -5,8 +5,10 @@
  *
  * JobTread side (per job): custom fields "Website" (Off / Under Construction / Completed),
  * "Website Name for Public", "Website Type", "Website Town", "Website Summary";
- * photos tagged "Website" (plus one tagged "Website Cover" for the header and thumbnail). Nothing else from JobTread is published (no client names,
- * addresses, notes or untagged files).
+ * photos tagged "Website" (plus one tagged "Website Cover" for the header and thumbnail).
+ * A job with no photo tagged "Website" shows its newest photos automatically, up to
+ * NHH_JT_AUTO_PHOTOS (0.6.26); a photo tagged "Hide from website" never appears.
+ * Nothing else from JobTread is published (no client names, addresses or notes).
  *
  * Uses the grant key saved in Settings → JobTread (shared with website inquiries)
  * and a "Sync now" button. The sync runs hourly through WP-Cron.
@@ -19,7 +21,9 @@ defined( 'ABSPATH' ) || exit;
 const NHH_JT_API          = 'https://api.jobtread.com/pave';
 const NHH_JT_DEFAULT_ORG  = '22P95s88xVD9';
 const NHH_JT_EVENT        = 'nhh_jobtread_sync_event';
-const NHH_JT_MAX_NEW      = 8;    // New photos downloaded per run; the rest follow two minutes later.
+const NHH_JT_MAX_NEW      = 15;   // New photos downloaded per run; the rest follow two minutes later.
+const NHH_JT_AUTO_PHOTOS  = 30;   // Jobs with no photo tagged "Website" show their newest photos, up to this many.
+const NHH_JT_HIDE_TAG     = 'Hide from website';
 const NHH_JT_MIN_SIDE     = 1200; // Photos smaller than this on their long side are skipped.
 const NHH_JT_PHOTO_SIZE   = 2048; // Size requested from JobTread's image service (it serves the nearest size at or above this).
 
@@ -132,8 +136,13 @@ function nhh_jt_fetch_jobs() {
 									'$'     => array( 'where' => array( 'name', 'in', array( 'Website', 'Website Cover' ) ) ),
 									'count' => new stdClass(),
 								),
+								'h' => array(
+									'_'     => 'fileTags',
+									'$'     => array( 'where' => array( 'name', NHH_JT_HIDE_TAG ) ),
+									'count' => new stdClass(),
+								),
 							),
-							'where'  => array( 'and' => array( array( array( 'w', 'count' ), '>', 0 ), array( 'type', 'like', 'image/%' ) ) ),
+							'where'  => array( 'and' => array( array( array( 'w', 'count' ), '>', 0 ), array( array( 'h', 'count' ), 0 ), array( 'type', 'like', 'image/%' ) ) ),
 							'size'   => 100,
 							'sortBy' => array( array( 'field' => 'createdAt', 'order' => 'desc' ) ),
 						),
@@ -151,6 +160,44 @@ function nhh_jt_fetch_jobs() {
 			return $files;
 		}
 		$jobs[ $i ]['files'] = $files['job']['files'] ?? array( 'nodes' => array() );
+
+		// No photo tagged "Website": use the job's newest photos, except those tagged "Hide from website".
+		if ( empty( $jobs[ $i ]['files']['nodes'] ) ) {
+			$auto = nhh_jt_api(
+				array(
+					'job' => array(
+						'$'     => array( 'id' => (string) $job['id'] ),
+						'files' => array(
+							'$'     => array(
+								'with'   => array(
+									'h' => array(
+										'_'     => 'fileTags',
+										'$'     => array( 'where' => array( 'name', NHH_JT_HIDE_TAG ) ),
+										'count' => new stdClass(),
+									),
+								),
+								// Only photos attached to daily logs: not plans, screenshots or design boards.
+								'where'  => array( 'and' => array( array( array( 'h', 'count' ), 0 ), array( 'type', 'like', 'image/%' ), array( array( 'dailyLog', 'id' ), '!=', null ) ) ),
+								'size'   => 100,
+								'sortBy' => array( array( 'field' => 'createdAt', 'order' => 'desc' ) ),
+							),
+							'nodes' => array(
+								'id'        => new stdClass(),
+								'name'      => new stdClass(),
+								'createdAt' => new stdClass(),
+								'dailyLog'  => array( 'date' => new stdClass() ),
+								'url'       => array( '$' => array( 'size' => NHH_JT_PHOTO_SIZE ) ),
+							),
+						),
+					),
+				)
+			);
+			if ( is_wp_error( $auto ) ) {
+				return $auto;
+			}
+			$jobs[ $i ]['files'] = array( 'nodes' => (array) ( $auto['job']['files']['nodes'] ?? array() ) );
+			$jobs[ $i ]['auto']  = true; // Picked in nhh_jt_sync(), where the photos already on the page are known.
+		}
 
 		// The cover photo, asked for on its own (tag details on every photo make the query too large).
 		$cover = nhh_jt_api(
@@ -178,6 +225,56 @@ function nhh_jt_fetch_jobs() {
 		$jobs[ $i ]['cover'] = is_wp_error( $cover ) ? array() : array_column( (array) ( $cover['job']['files']['nodes'] ?? array() ), 'id' );
 	}
 	return $jobs;
+}
+
+/**
+ * From a job's recent daily-log photos (newest first), pick up to NHH_JT_AUTO_PHOTOS:
+ * the same photo uploaded twice counts once and photos already found too small are left
+ * out. The three newest are always shown; photos already on the page stay (so the page
+ * does not reshuffle every hour); the rest of the places go to photos spread evenly over
+ * the build, so the gallery shows its progress rather than one busy day.
+ *
+ * @param array $files File nodes, newest first.
+ * @param array $have  Photos already on the page, keyed by JobTread file ID.
+ */
+function nhh_jt_pick_auto_photos( array $files, array $have = array() ): array {
+	$unique = array();
+	$names  = array();
+	foreach ( $files as $file ) {
+		$id  = (string) ( $file['id'] ?? '' );
+		$key = strtolower( (string) ( $file['name'] ?? '' ) ) . '|' . (string) ( $file['dailyLog']['date'] ?? '' );
+		if ( '' === $id || isset( $names[ $key ] ) || get_transient( 'nhh_jt_skip_' . $id ) ) {
+			continue;
+		}
+		$names[ $key ] = true;
+		$unique[]      = $file;
+	}
+	$n = count( $unique );
+	if ( $n <= NHH_JT_AUTO_PHOTOS ) {
+		return $unique;
+	}
+	$pick = array(); // Index => true, in $unique.
+	for ( $k = 0; $k < 3; $k++ ) {
+		$pick[ $k ] = true;
+	}
+	foreach ( $unique as $k => $file ) {
+		if ( count( $pick ) >= NHH_JT_AUTO_PHOTOS ) {
+			break;
+		}
+		if ( isset( $have[ (string) $file['id'] ] ) ) {
+			$pick[ $k ] = true;
+		}
+	}
+	$left = NHH_JT_AUTO_PHOTOS - count( $pick );
+	if ( $left > 0 ) {
+		$rest = array_values( array_diff( array_keys( $unique ), array_keys( $pick ) ) );
+		$m    = count( $rest );
+		for ( $k = 0; $k < $left && $m; $k++ ) {
+			$pick[ $rest[ (int) round( ( $k + 0.5 ) * $m / $left - 0.5 ) ] ] = true;
+		}
+	}
+	ksort( $pick );
+	return array_values( array_intersect_key( $unique, $pick ) );
 }
 
 /**
@@ -386,6 +483,9 @@ function nhh_jt_sync(): string {
 		// Photos.
 		$have  = nhh_jt_attachments( $post_id );
 		$want  = array();
+		if ( ! empty( $job['auto'] ) ) {
+			$job['files']['nodes'] = nhh_jt_pick_auto_photos( (array) ( $job['files']['nodes'] ?? array() ), $have );
+		}
 		foreach ( (array) ( $job['files']['nodes'] ?? array() ) as $file ) {
 			$fid  = (string) ( $file['id'] ?? '' );
 			$date = (string) ( $file['dailyLog']['date'] ?? substr( (string) ( $file['createdAt'] ?? '' ), 0, 10 ) );
