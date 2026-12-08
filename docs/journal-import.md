@@ -79,4 +79,16 @@
 - **Journal, topic and search pages:**
   - topic buttons with article counts
   - a search box that searches articles only
-  - photo cards
+  - photo cards## How to import (staging), plugin 0.6.11 and later
+Use **Tools → Import Journal** with `source/xml/journal.json`. Do not use the WordPress importer with the XML file: each run of that importer can add a second copy of every article (the "-2" addresses).
+
+What Import Journal does:
+- Matches articles by address, so running it again updates them and never makes copies.
+- Moves any article that is not in the file to the Trash, where it can be restored. That covers copies from earlier imports, the merged-away articles and "Hello world!".
+- Creates the 6 topics and removes the old categories and all tags.
+- Downloads each featured image and inline image from the current site once. An image already in the media library from an earlier import is reused.
+- Gives every article its own featured image: 20 repeats (and 2 articles with none) now use unused photos of NHH's own projects (Whitewash Trail, Wateredge Drive, Lakeview Shores).
+
+Leftover images from the earlier WordPress imports stay in the media library. They do no harm, and you can delete them later under Media → Library → Unattached.
+
+
