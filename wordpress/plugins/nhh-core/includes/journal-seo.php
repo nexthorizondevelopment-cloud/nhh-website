@@ -320,7 +320,21 @@ function nhh_old_redirects(): array {
 	// The current site's individual plan pages ("The Highland Manor" and so on) go to the plans hub.
 	foreach ( array( 'cypress-hollow-farmhouse', 'the-bridgewater-manor', 'the-chateau-royale', 'the-classic-bungalow-retreat', 'the-cozy-craftsman-cottage', 'the-cypress-hollow-farmhouse', 'the-denver-homestead', 'the-emerald-cottage', 'the-fairview-ranch', 'the-grand-alpine', 'the-grand-vista', 'the-heritage-house-reimagined', 'the-highland-manor', 'the-lake-vista', 'the-lakeside-loft', 'the-laurelwood', 'the-magnolia-retreat', 'the-meadowbrook-estate', 'the-millbrook-manor', 'the-modern-country-farmhouse', 'the-modern-homestead', 'the-quiet-ridge-house', 'the-ridgeview-haven', 'the-shannon-haven', 'the-silo-house', 'the-silverleaf-manor', 'the-vantage-point-retreat', 'the-westbrook-estate-2', 'the-whispering-pine', 'the-willow-haven', 'the-willow-ridge-farmhouse' ) as $old ) {
 		$map[ $old ] = $plans;
+		$map[ 'property/' . $old ] = $plans;
 	}
+	$map['property/the-westbrook-estate'] = $plans;
+	// The current site's ADU plan pages go to the ADU plans page.
+	foreach ( array( 'the-summit-adu', 'the-cozy-craftsman-cottage', 'the-craftsman-retreat', 'the-country-porches-cottage' ) as $old ) {
+		$map[ 'adu-pages/' . $old ] = '/accessory-dwelling-units/plans/';
+	}
+	// Landing pages on the current site whose topic now has one page here.
+	$map += array(
+		'build-on-your-lot-custom-home-builders-lake-norman' => $boyl,
+		'build-on-your-own-lot-builders-lake-norman'         => $boyl,
+		'we-build-on-your-lot-draft'                         => $boyl,
+		'build-on-your-own-lot-lake-norman'                  => '/build-on-your-own-land/',
+		'custom-built-home-cost-lake-norman'                 => '/custom-built-home-cost/',
+	);
 	return apply_filters( 'nhh_old_redirects', $map );
 }
 
