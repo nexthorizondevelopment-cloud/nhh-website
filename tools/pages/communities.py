@@ -76,12 +76,13 @@ for slug, name in COMMUNITIES:
         header(f'{name} neighborhood', f'{name} Neighborhood Home Renovations', [
             E(f'If you live in the {name} neighborhood and are planning a kitchen renovation, primary suite upgrade, whole home update, or structural redesign in 2026, now is the time to start. Design and planning slots fill early.')],
             [('Start your project', '#inquiry'), ('View projects', '/projects/')]),
-        youtube('Learn More from our Founder', EXTRA_VIDEOS[slug][1]) if slug in EXTRA_VIDEOS else vimeo('Learn More from our Founder'),
         items('23 Years Building and Renovating the Most Valuable Homes from Lake Norman to Lake Hickory',
               'For over two decades, Next Horizon Homes has helped homeowners across the Lake Norman to Lake Hickory area build, renovate, and improve their homes with confidence. Our team is known for quality craftsmanship, clear communication, and a process designed to keep projects moving forward with precision and care.',
               [(a, E(b)) for a, b in VALUES], eyebrow_text='Why choose Next Horizon Homes', warm=True, per_row=3),
         projects('See What We Build', 'Explore a selection of custom homes and renovation projects from Next Horizon Homes. From ground up builds to thoughtfully updated interiors, each project reflects our focus on craftsmanship, functionality, and lasting quality.', 'renovation'),
     ]
+    if slug in EXTRA_VIDEOS:  # founder section only where there is a YouTube video (Vimeo dropped, Matt 2026-12-08)
+        sections.insert(1, youtube('Learn More from our Founder', EXTRA_VIDEOS[slug][1]))
     cta = f'If you already love living in {name} but want more from your home, Next Horizon Homes is here to help. Whether you are considering a custom renovation, interior remodel, addition, or a larger update to better fit your lifestyle, our team brings local experience, thoughtful planning, and quality craftsmanship to every project.'
     form = inquiry_for(name, cta).replace(f'Let’s Talk About Your {name}, NC Home', f'Let’s Talk About Your {name} Home').replace('Ready to start the conversation?', 'Ready to start your project?')
     body = (head(f'{name} community page', f'nhh/community-{slug}', f'The {name} neighborhood page, with the current site copy.')
