@@ -182,10 +182,19 @@ function nhh_journal_faqs( string $html ): array {
 add_action(
 	'wp_head',
 	static function () {
-		if ( ! is_singular( 'post' ) ) {
+		if ( is_singular( 'post' ) ) {
+			$faqs = nhh_journal_faqs( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+		} elseif ( is_page() ) {
+			// Pages: the FAQ blocks (core/details) the page's patterns contain.
+			$html = do_blocks( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+			preg_match_all( '#<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>#is', $html, $m, PREG_SET_ORDER );
+			$faqs = array();
+			foreach ( $m as $qa ) {
+				$faqs[] = array( trim( html_entity_decode( wp_strip_all_tags( $qa[1] ), ENT_QUOTES ) ), trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $qa[2] ), ENT_QUOTES ) ) ) );
+			}
+		} else {
 			return;
 		}
-		$faqs = nhh_journal_faqs( (string) get_post_field( 'post_content', get_queried_object_id() ) );
 		if ( count( $faqs ) < 2 ) {
 			return;
 		}
@@ -246,6 +255,11 @@ add_action(
 			}
 		}
 		$lines[] = '';
+		$lines[] = '## Guides';
+		foreach ( (array) json_decode( (string) file_get_contents( NHH_CORE_DIR . 'data/seo-pages.json' ), true ) as $row ) {
+			$lines[] = '- [' . $row['title'] . '](' . $u( '/' . $row['slug'] . '/' ) . ')' . ( ! empty( $row['ydesc'] ) ? ': ' . $row['ydesc'] : '' );
+		}
+		$lines[] = '';
 		$lines[] = '## Company';
 		$lines[] = '- [About Us](' . $u( '/about-us/' ) . ')';
 		$lines[] = '- [Our Team](' . $u( '/our-team/' ) . ')';
@@ -278,13 +292,11 @@ function nhh_old_redirects(): array {
 	$plans  = '/custom-home-plans/';
 	$map    = array(
 		// Pages on the current site that the new site replaces.
-		'build-on-your-lot' => $boyl, 'build-on-your-lot-homes' => $boyl, 'build-on-your-own-land' => $boyl,
-		'build-on-your-own-lot' => $boyl, 'build-on-your-own-lot-builders' => $boyl, 'we-build-on-your-lot' => $boyl,
+		'build-on-your-lot' => $boyl, 'build-on-your-own-lot' => $boyl, 'build-on-your-own-lot-builders' => $boyl, 'we-build-on-your-lot' => $boyl,
 		'build-on-your-lot-custom-home-builders' => $boyl,
-		'built-custom-homes' => $custom, 'buying-a-custom-built-home' => $custom, 'custom-built-home-cost' => $custom,
-		'custom-builders-near-you' => $custom, 'ground-up-construction' => $custom, 'ground-up-construction-old' => $custom,
-		'quality-custom-homes' => $custom, 'top-custom-home-builders' => $custom, 'top-luxury-home-builders' => $custom,
-		'top-luxury-home-builders-in-lake-norman' => $custom, 'top-luxury-home-builders-in-the-us' => $custom,
+		'ground-up-construction-old' => '/ground-up-construction/',
+		'top-luxury-home-builders' => '/top-luxury-home-builders-in-lake-norman/',
+		'top-luxury-home-builders-in-the-us' => '/top-luxury-home-builders-in-lake-norman/',
 		'custom-homes-landing-page' => $custom, 'custom-homes-submission' => '/contact-us/', 'design-services' => $custom,
 		'custom-home-builder-denver' => '/denver-nc/', 'custom-home-builder-denver-nc' => '/denver-nc/',
 		'sherrills-ford-nc-custom-home-builder' => '/sherrills-ford-nc/', 'iron-station-nc-custom-home-builder' => '/iron-station-nc/',
@@ -339,5 +351,31 @@ add_action(
 			wp_trash_post( $sample->ID );
 		}
 		update_option( 'nhh_sample_page_done', 1, false );
+	}
+);
+
+/**
+ * One-time (0.6.9): the search landing pages rebuilt from the current site
+ * (data/seo-pages.json), with their Yoast SEO title, description and focus keyphrase.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_seo_pages_done' ) || ! function_exists( 'nhh_ensure_page' ) ) {
+			return;
+		}
+		$rows = json_decode( (string) file_get_contents( NHH_CORE_DIR . 'data/seo-pages.json' ), true );
+		foreach ( (array) $rows as $row ) {
+			$id = nhh_ensure_page( $row['slug'], $row['title'], $row['pattern'] );
+			if ( ! $id ) {
+				continue;
+			}
+			foreach ( array( '_yoast_wpseo_title' => 'ytitle', '_yoast_wpseo_metadesc' => 'ydesc', '_yoast_wpseo_focuskw' => 'focus' ) as $key => $field ) {
+				if ( '' !== (string) ( $row[ $field ] ?? '' ) && '' === (string) get_post_meta( $id, $key, true ) ) {
+					update_post_meta( $id, $key, $row[ $field ] );
+				}
+			}
+		}
+		update_option( 'nhh_seo_pages_done', 1, false );
 	}
 );
