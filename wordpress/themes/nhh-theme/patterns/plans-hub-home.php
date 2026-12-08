@@ -29,7 +29,17 @@
 
 <!-- wp:paragraph {"className":"nhh-plan-credit"} -->
 <p class="nhh-plan-credit">Plans are designed by The House Designers and shown with their permission. Any plan can be adapted to your lot, views and wish list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"nhh-plan-custom","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-plan-custom"><!-- wp:paragraph -->
+<p>Prefer something entirely your own? We can also create your plan and vision from scratch with one of our local architects.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/contact-us/#inquiry">Ask us how</a></p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"nhh/cta-band"} /-->
