@@ -224,8 +224,8 @@
 </ul></div>
 <div data-group="hood"><h3 class="nhh-map__heading">Neighborhoods we work in</h3>
 <ul class="nhh-map__list">
-<li class="nhh-map__item" data-kind="hood" data-name="The Point" data-lat="35.5332" data-lng="-80.9201"><button type="button" class="nhh-map__locate" aria-label="Show The Point on the map"></button><span class="nhh-map__text"><a href="/communities/the-point/">The Point</a><span class="nhh-map__note">Lake Norman neighborhood</span></span></li>
-<li class="nhh-map__item" data-kind="hood" data-name="The Farms" data-lat="35.565" data-lng="-80.93"><button type="button" class="nhh-map__locate" aria-label="Show The Farms on the map"></button><span class="nhh-map__text"><a href="/communities/the-farms/">The Farms</a><span class="nhh-map__note">Lake Norman neighborhood</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="The Point" data-lat="35.5332" data-lng="-80.9201"><button type="button" class="nhh-map__locate" aria-label="Show The Point on the map"></button><span class="nhh-map__text"><a href="/the-point/">The Point</a><span class="nhh-map__note">Lake Norman neighborhood</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="The Farms" data-lat="35.565" data-lng="-80.93"><button type="button" class="nhh-map__locate" aria-label="Show The Farms on the map"></button><span class="nhh-map__text"><a href="/the-farms/">The Farms</a><span class="nhh-map__note">Lake Norman neighborhood</span></span></li>
 </ul></div>
 <ul class="nhh-map__list nhh-map__list--office"><li class="nhh-map__item nhh-map__item--office" data-kind="office" data-name="Our office" data-lat="35.4586" data-lng="-80.9958"><span class="nhh-map__text"><strong>Our office</strong><span class="nhh-map__note">7680 Townsend Dr., Denver, NC 28037</span></span></li></ul>
 </div>
@@ -285,7 +285,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/communities/the-point/">The Point page</a></p>
+<p class="is-style-arrow-link"><a href="/the-point/">The Point page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -299,7 +299,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/communities/the-farms/">The Farms page</a></p>
+<p class="is-style-arrow-link"><a href="/the-farms/">The Farms page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

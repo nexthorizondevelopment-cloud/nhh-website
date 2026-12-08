@@ -40,11 +40,9 @@
 <h2 class="wp-block-heading">Learn More from our Founder</h2>
 <!-- /wp:heading -->
 
-<!-- wp:embed {"url":"https://vimeo.com/1034470138","type":"video","providerNameSlug":"vimeo","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
-<figure class="wp-block-embed is-type-video is-provider-vimeo wp-block-embed-vimeo wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
-https://vimeo.com/1034470138
-</div></figure>
-<!-- /wp:embed --></div>
+<!-- wp:html -->
+<div class="nhh-video"><iframe src="https://player.vimeo.com/video/1034470138?title=0&amp;byline=0&amp;portrait=0" title="Learn more from our founder" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<!-- /wp:html --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

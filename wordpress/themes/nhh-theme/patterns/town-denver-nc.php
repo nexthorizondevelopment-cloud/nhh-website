@@ -217,10 +217,10 @@
 </ul></div>
 <div data-group="hood"><h3 class="nhh-map__heading">Neighborhoods we work in</h3>
 <ul class="nhh-map__list">
-<li class="nhh-map__item" data-kind="hood" data-name="Sailview" data-lat="35.5248" data-lng="-80.9713"><button type="button" class="nhh-map__locate" aria-label="Show Sailview on the map"></button><span class="nhh-map__text"><a href="/communities/sailview/">Sailview</a><span class="nhh-map__note">Lake Norman neighborhood</span></span></li>
-<li class="nhh-map__item" data-kind="hood" data-name="Harbor Oaks" data-lat="35.5369" data-lng="-80.9992"><button type="button" class="nhh-map__locate" aria-label="Show Harbor Oaks on the map"></button><span class="nhh-map__text"><a href="/communities/sailview-east-harbor-oaks/">Harbor Oaks</a><span class="nhh-map__note">Sailview East</span></span></li>
-<li class="nhh-map__item" data-kind="hood" data-name="Westport" data-lat="35.504" data-lng="-80.9875"><button type="button" class="nhh-map__locate" aria-label="Show Westport on the map"></button><span class="nhh-map__text"><a href="/communities/westport/">Westport</a><span class="nhh-map__note">Lake Norman neighborhood</span></span></li>
-<li class="nhh-map__item" data-kind="hood" data-name="Verdict Ridge" data-lat="35.4814" data-lng="-81.032"><button type="button" class="nhh-map__locate" aria-label="Show Verdict Ridge on the map"></button><span class="nhh-map__text"><a href="/communities/verdict-ridge/">Verdict Ridge</a><span class="nhh-map__note">Golf neighborhood</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Sailview" data-lat="35.5248" data-lng="-80.9713"><button type="button" class="nhh-map__locate" aria-label="Show Sailview on the map"></button><span class="nhh-map__text"><a href="/sailview/">Sailview</a><span class="nhh-map__note">Lake Norman neighborhood</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Harbor Oaks" data-lat="35.5369" data-lng="-80.9992"><button type="button" class="nhh-map__locate" aria-label="Show Harbor Oaks on the map"></button><span class="nhh-map__text"><a href="/sailview-east-harbor-oaks/">Harbor Oaks</a><span class="nhh-map__note">Sailview East</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Westport" data-lat="35.504" data-lng="-80.9875"><button type="button" class="nhh-map__locate" aria-label="Show Westport on the map"></button><span class="nhh-map__text"><a href="/westport/">Westport</a><span class="nhh-map__note">Lake Norman neighborhood</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Verdict Ridge" data-lat="35.4814" data-lng="-81.032"><button type="button" class="nhh-map__locate" aria-label="Show Verdict Ridge on the map"></button><span class="nhh-map__text"><a href="/verdict-ridge/">Verdict Ridge</a><span class="nhh-map__note">Golf neighborhood</span></span></li>
 </ul></div>
 <ul class="nhh-map__list nhh-map__list--office"><li class="nhh-map__item nhh-map__item--office" data-kind="office" data-name="Our office" data-lat="35.4586" data-lng="-80.9958"><span class="nhh-map__text"><strong>Our office</strong><span class="nhh-map__note">7680 Townsend Dr., Denver, NC 28037</span></span></li></ul>
 </div>
@@ -252,7 +252,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/communities/sailview/">Sailview page</a></p>
+<p class="is-style-arrow-link"><a href="/sailview/">Sailview page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -266,7 +266,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/communities/sailview-east-harbor-oaks/">Harbor Oaks page</a></p>
+<p class="is-style-arrow-link"><a href="/sailview-east-harbor-oaks/">Harbor Oaks page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -280,7 +280,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/communities/westport/">Westport page</a></p>
+<p class="is-style-arrow-link"><a href="/westport/">Westport page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -294,7 +294,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/communities/verdict-ridge/">Verdict Ridge page</a></p>
+<p class="is-style-arrow-link"><a href="/verdict-ridge/">Verdict Ridge page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
