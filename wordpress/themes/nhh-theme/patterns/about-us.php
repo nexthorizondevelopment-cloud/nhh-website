@@ -62,11 +62,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Locally owned, on site every day</h2>
+<h2 class="wp-block-heading">Locally owned, on site all week</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Our office is in Denver, NC, and our team is out on job sites across the area every day. If you see one of our Carolina Blue trucks, come say hello.</p>
+<p>Our office is in Denver, NC, and our team is out on job sites across the area throughout the week. If you see one of our Carolina Blue trucks, come say hello.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-checklist"} -->

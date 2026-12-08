@@ -490,7 +490,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>We are based in Denver, NC, and our team is on our job sites every day. When you see the Carolina Blue trucks around the lake, that is our team on the way to a build or a renovation.</p>
+<p>We are based in Denver, NC, and our team is out on our job sites throughout the week. When you see the Carolina Blue trucks around the lake, that is our team on the way to a build or a renovation.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"is-style-checklist"} -->

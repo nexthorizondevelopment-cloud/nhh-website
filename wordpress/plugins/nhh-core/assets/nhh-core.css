@@ -604,3 +604,8 @@ div.nhh-video.nhh-video--facade {
 .nhh-gallery--portfolio .nhh-gallery__item--wide .nhh-gallery__caption {
 	max-width: 720px;
 }
+.nhh-team-groups { margin-top: 16px; }
+.nhh-team__group { margin-top: 56px; }
+.nhh-team__group-title { font-size: 13px; font-family: inherit; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--muted); padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,.12); margin: 0; }
+.nhh-team__group .nhh-team { margin-top: 32px; }
+.nhh-team__initials { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: var(--wp--preset--color--horizon-blue); color: #fff; font-size: 52px; font-weight: 500; letter-spacing: .04em; }
