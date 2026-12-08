@@ -15,7 +15,26 @@
 defined( 'ABSPATH' ) || exit;
 
 const NHH_JOBTREAD_ENDPOINT = 'https://api.jobtread.com/pave';
-const NHH_INQUIRY_FORM_REV  = 4; // Raise when the form definition changes.
+const NHH_INQUIRY_FORM_REV  = 5; // Raise when the form definition changes.
+
+/**
+ * The texting consent wording (shown on the form and kept with each entry).
+ */
+const NHH_SMS_CONSENT_TEXT = 'I agree to receive text messages from Next Horizon Homes at the number I provided about my project inquiry, appointment scheduling, and project updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Text consent is optional and is not required to submit this form or purchase services.';
+
+/**
+ * Whether the official Gravity Forms Cloudflare Turnstile Add-On is active.
+ */
+function nhh_inquiry_has_turnstile(): bool {
+	return class_exists( 'GF_Fields' ) && (bool) GF_Fields::get( 'turnstile' );
+}
+
+/**
+ * What the saved form must match: the definition revision, plus whether Turnstile is on.
+ */
+function nhh_inquiry_form_signature(): string {
+	return NHH_INQUIRY_FORM_REV . ( nhh_inquiry_has_turnstile() ? '+turnstile' : '' );
+}
 
 /**
  * JobTread IDs for NHH's organization and custom fields (not secrets).
@@ -59,13 +78,15 @@ function nhh_inquiry_project_types(): array {
 function nhh_inquiry_form_definition(): array {
 	$choices = static fn( array $labels ) => array_map( static fn( $l ) => array( 'text' => $l, 'value' => $l ), $labels );
 	$build   = array( 'Custom home', 'Build on my lot', 'One of your home plans', 'ADU or guest house' );
+	// Spam check from the official Turnstile add-on, once it is installed and has its keys.
+	$turnstile = nhh_inquiry_has_turnstile() ? array( array( 'type' => 'turnstile', 'id' => 13, 'label' => 'Spam check' ) ) : array();
 	return array(
 		'title'          => 'Start a conversation',
 		'description'    => '',
 		'labelPlacement' => 'top_label',
 		'button'         => array( 'type' => 'text', 'text' => 'Send my project' ),
 		'enableHoneypot' => true,
-		'fields'         => array(
+		'fields'         => array_merge( array(
 			array(
 				'type'       => 'name',
 				'id'         => 1,
@@ -113,6 +134,18 @@ function nhh_inquiry_form_definition(): array {
 			array( 'type' => 'textarea', 'id' => 8, 'label' => 'Tell us about your project' ),
 			array(
 				'type'          => 'consent',
+				'id'            => 12,
+				'label'         => 'Text messages (optional)',
+				'isRequired'    => false,
+				'checkboxLabel' => NHH_SMS_CONSENT_TEXT,
+				'inputs'        => array(
+					array( 'id' => '12.1', 'label' => 'Text messages', 'name' => '' ),
+					array( 'id' => '12.2', 'label' => 'Text', 'name' => '', 'isHidden' => true ),
+					array( 'id' => '12.3', 'label' => 'Description', 'name' => '', 'isHidden' => true ),
+				),
+			),
+			array(
+				'type'          => 'consent',
 				'id'            => 11,
 				'label'         => 'Consent',
 				'isRequired'    => true,
@@ -125,7 +158,7 @@ function nhh_inquiry_form_definition(): array {
 			),
 			array( 'type' => 'hidden', 'id' => 9, 'label' => 'Page', 'defaultValue' => '{embed_post:post_title}' ),
 			array( 'type' => 'hidden', 'id' => 10, 'label' => 'Page address', 'defaultValue' => '{embed_url}' ),
-		),
+		), $turnstile ),
 		'notifications'  => array(
 			'nhhinquiry0001' => array(
 				'id'       => 'nhhinquiry0001',
@@ -164,7 +197,7 @@ add_action(
 		$form = $id ? GFAPI::get_form( $id ) : false;
 		if ( $form ) {
 			// Bring a form made by an earlier version up to date (fields, email, thank-you).
-			if ( (int) get_option( 'nhh_gf_form_rev' ) < NHH_INQUIRY_FORM_REV ) {
+			if ( (string) get_option( 'nhh_gf_form_rev' ) !== nhh_inquiry_form_signature() ) {
 				$def                   = nhh_inquiry_form_definition();
 				$form['fields']        = $def['fields'];
 				$form['notifications'] = $def['notifications'];
@@ -173,7 +206,7 @@ add_action(
 				$form['enableHoneypot'] = true;
 				$result                = GFAPI::update_form( $form, $id );
 				if ( ! is_wp_error( $result ) ) {
-					update_option( 'nhh_gf_form_rev', NHH_INQUIRY_FORM_REV );
+					update_option( 'nhh_gf_form_rev', nhh_inquiry_form_signature() );
 				}
 			}
 			return;
@@ -187,7 +220,7 @@ add_action(
 		$new = GFAPI::add_form( nhh_inquiry_form_definition() );
 		if ( ! is_wp_error( $new ) ) {
 			update_option( 'nhh_gf_form_id', (int) $new );
-			update_option( 'nhh_gf_form_rev', NHH_INQUIRY_FORM_REV );
+			update_option( 'nhh_gf_form_rev', nhh_inquiry_form_signature() );
 		}
 	}
 );
@@ -309,6 +342,7 @@ function nhh_jobtread_lead_payload( array $in ): array {
 			$in['location'] ? 'Property: ' . $in['location'] : '',
 			$in['lot'] ? 'Owns lot: ' . $in['lot'] : '',
 			$in['timeline'] ? 'Start: ' . $in['timeline'] : '',
+			'Text messages: ' . ( ! empty( $in['sms'] ) ? 'agreed on the website form (' . wp_date( 'M j, Y g:i a T' ) . ')' : 'not given on the form' ),
 			$in['page'] ? 'Sent from: ' . $in['page'] . ( $in['url'] ? ' (' . $in['url'] . ')' : '' ) : '',
 			$in['message'] ? "\n" . $in['message'] : '',
 		)
@@ -475,6 +509,7 @@ function nhh_inquiry_from_entry( array $entry ): array {
 		'message'  => $v( 8 ),
 		'page'     => $v( 9 ),
 		'url'      => $v( 10 ),
+		'sms'      => '' !== $v( '12.1' ),
 	);
 }
 

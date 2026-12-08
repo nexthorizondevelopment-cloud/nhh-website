@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       NHH Core
  * Description:       Site functionality for Next Horizon Homes: projects, home plans and ADUs, their fields and filters, project blocks, search-engine guard and structured data. Content lives here so it survives any theme change.
- * Version:           0.6.21
+ * Version:           0.6.22
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Next Horizon Homes
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NHH_CORE_VERSION', '0.6.21' );
+define( 'NHH_CORE_VERSION', '0.6.22' );
 define( 'NHH_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NHH_CORE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -33,6 +33,7 @@ require_once NHH_CORE_DIR . 'includes/land-journal.php';
 require_once NHH_CORE_DIR . 'includes/journal-seo.php';
 require_once NHH_CORE_DIR . 'includes/remote-media.php';
 require_once NHH_CORE_DIR . 'includes/environment.php';
+require_once NHH_CORE_DIR . 'includes/security.php';
 require_once NHH_CORE_DIR . 'includes/schema.php';
 require_once NHH_CORE_DIR . 'includes/portfolio.php';
 require_once NHH_CORE_DIR . 'includes/jobtread-sync.php';

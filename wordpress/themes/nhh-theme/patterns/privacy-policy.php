@@ -3,7 +3,7 @@
  * Title: Privacy Policy
  * Slug: nhh/privacy-policy
  * Categories: nhh-pages
- * Description: NHH's privacy policy, word for word from the current site (effective October 28, 2026).
+ * Description: NHH's privacy policy (effective December 8, 2026).
  *
  * @package NHH_Theme
  */
@@ -14,7 +14,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><strong>Effective date:</strong> October 28, 2026</p>
+<p><strong>Effective date:</strong> December 8, 2026</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -124,7 +124,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Text messages.</strong> When you submit a form, call, or text us and give us your mobile number, you agree to receive text messages from Next Horizon Homes about your inquiry and project. These may include automated follow-up messages sent as part of a sequence. Consent is not a condition of any purchase.</p>
+<p><strong>Text messages.</strong> We text you only if you agree to it: by checking the optional text-message box on our contact form, or by asking us to text you when you call or text us. You agree to receive text messages from Next Horizon Homes about your project inquiry, appointment scheduling, and project updates. These may include automated messages. Text consent is optional and is not required to submit our form or to purchase our services.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list -->
@@ -146,7 +146,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Marketing emails.</strong> Our marketing emails come from mail@nexthorizonhomes.com, and each one includes an unsubscribe link. Opting out of marketing does not stop messages about an active project, contract, warranty, or bill.</p>
+<p><strong>Marketing emails.</strong> Each marketing email we send includes an unsubscribe link. Opting out of marketing does not stop messages about an active project, contract, warranty, or bill.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -154,7 +154,11 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>The Site uses cookies, pixels, and similar tools from Google and Meta to measure traffic and show our ads to you on other websites and apps. These tools may collect device and browsing data from the Site and share it with those companies.</p>
+<p>The Site uses Google Analytics to measure traffic and see how visitors use the Site. Google Analytics sets cookies and collects device and browsing data, which Google processes for us. You can stop it with Google&#8217;s <a href="https://tools.google.com/dlpage/gaoptout">Analytics opt-out browser add-on</a>. If we use advertising tools from Google or Meta, they may also collect this kind of data to measure our ads and show them to you on other websites and apps.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The Site also uses these services: Cloudflare, to deliver the Site securely and to check that form submissions come from people (Cloudflare Turnstile); YouTube, whose videos load from youtube-nocookie.com only after you press play; and OpenStreetMap, which supplies the map tiles on our service-area map and receives your IP address when the map loads. Inquiries you send through our form are stored in our project management system, JobTread.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
