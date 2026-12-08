@@ -70,13 +70,14 @@ function nhh_project_card( int $post_id, string $size = 'nhh-card', string $extr
 	$label = get_post_meta( $post_id, 'nhh_rendering', true ) ? '<span class="nhh-card__flag">' . esc_html__( 'Rendering', 'nhh-core' ) . '</span>' : '';
 
 	return sprintf(
-		'<a class="nhh-card %1$s" href="%2$s"><span class="nhh-card__media">%3$s%4$s</span><span class="nhh-eyebrow nhh-card__eyebrow">%5$s</span><span class="nhh-card__title">%6$s</span></a>',
+		'<a class="nhh-card %1$s" href="%2$s"><span class="nhh-card__media">%3$s%4$s</span><span class="nhh-eyebrow nhh-card__eyebrow">%5$s</span><span class="nhh-card__title">%6$s</span>%7$s</a>',
 		esc_attr( $extra_class ),
 		esc_url( get_permalink( $post_id ) ),
 		$image,
 		$label,
 		esc_html( nhh_project_eyebrow( $post_id ) ),
-		esc_html( get_the_title( $post_id ) )
+		esc_html( get_the_title( $post_id ) ),
+		( function_exists( 'nhh_jt_updated_label' ) && nhh_jt_updated_label( $post_id ) ) ? '<span class="nhh-card__updated">' . esc_html( nhh_jt_updated_label( $post_id ) ) . '</span>' : ''
 	);
 }
 

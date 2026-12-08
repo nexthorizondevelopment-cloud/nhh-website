@@ -265,6 +265,16 @@ function nhh_render_spec_strip( array $attributes, string $content = '', $block 
 	if ( $location ) {
 		$cells .= '<div class="nhh-spec"><dt class="nhh-eyebrow nhh-spec__label">' . esc_html__( 'Location', 'nhh-core' ) . '</dt><dd class="nhh-spec__value">' . esc_html( $location ) . '</dd></div>';
 	}
+	$started = (string) get_post_meta( $post_id, '_nhh_jt_started', true );
+	if ( '' !== $started ) {
+		$cells .= '<div class="nhh-spec"><dt class="nhh-eyebrow nhh-spec__label">' . esc_html__( 'First photo', 'nhh-core' ) . '</dt><dd class="nhh-spec__value">' . esc_html( wp_date( 'M Y', strtotime( $started ) ) ) . '</dd></div>';
+		$photos = count( nhh_project_gallery_ids( $post_id ) );
+		$cells .= '<div class="nhh-spec"><dt class="nhh-eyebrow nhh-spec__label">' . esc_html__( 'Photos', 'nhh-core' ) . '</dt><dd class="nhh-spec__value">' . (int) $photos . '</dd></div>';
+		$updated = function_exists( 'nhh_jt_updated_label' ) ? nhh_jt_updated_label( $post_id ) : '';
+		if ( '' !== $updated ) {
+			$cells .= '<div class="nhh-spec"><dt class="nhh-eyebrow nhh-spec__label">' . esc_html__( 'Last update', 'nhh-core' ) . '</dt><dd class="nhh-spec__value">' . esc_html( preg_replace( '/^Updated /', '', $updated ) ) . '</dd></div>';
+		}
+	}
 	$year = (string) get_post_meta( $post_id, 'nhh_year', true );
 	if ( '' !== $year ) {
 		$cells .= '<div class="nhh-spec"><dt class="nhh-eyebrow nhh-spec__label">' . esc_html__( 'Completed', 'nhh-core' ) . '</dt><dd class="nhh-spec__value">' . esc_html( $year ) . '</dd></div>';
@@ -277,6 +287,9 @@ function nhh_render_spec_strip( array $attributes, string $content = '', $block 
  */
 function nhh_render_project_gallery( array $attributes, string $content = '', $block = null ): string {
 	$post_id = nhh_block_post_id( $block );
+	if ( 'nhh_project' === get_post_type( $post_id ) && get_post_meta( $post_id, '_nhh_jt_job', true ) && function_exists( 'nhh_jt_render_updates' ) ) {
+		return nhh_jt_render_updates( $post_id ); // Synced from JobTread: build updates by date.
+	}
 	$ids     = nhh_project_gallery_ids( $post_id );
 	// Plan pages already show the featured photo beside the title, so the gallery starts after it.
 	if ( in_array( get_post_type( $post_id ), array( 'property', 'adu-pages', 'nhh_project' ), true ) ) {
