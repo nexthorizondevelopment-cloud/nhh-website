@@ -116,3 +116,16 @@ add_filter(
 		return $html;
 	}
 );
+
+// Process page: the interactive 7-step journey.
+add_filter(
+	'render_block',
+	static function ( string $html ): string {
+		static $done = false;
+		if ( ! $done && false !== strpos( $html, 'class="nhh-journey"' ) ) {
+			$done = true;
+			wp_enqueue_script( 'nhh-journey', get_theme_file_uri( 'assets/js/journey.js' ), array(), NHH_THEME_VERSION, array( 'in_footer' => true ) );
+		}
+		return $html;
+	}
+);

@@ -34,8 +34,32 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"anchor":"journey","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="journey" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">The process at a glance</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Seven Steps, No Surprises</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Click a step to see what happens, what we handle and what we need from you. The full details for every step follow below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="nhh-journey">
+<ol class="nhh-journey__phases" aria-hidden="true"><li style="--span:3">Plan</li><li style="--span:2">Approve &amp; build</li><li style="--span:2">Move in</li></ol>
+<div class="nhh-journey__track"><span class="nhh-journey__progress"></span></div>
+<ol class="nhh-journey__nodes" role="tablist" aria-label="The 7 steps"><li class="nhh-journey__node" data-phase="Plan"><button type="button" class="nhh-journey__tab" id="journey-tab-1" aria-controls="journey-panel-1" aria-selected="true"><span class="nhh-journey__num">1</span><span class="nhh-journey__label">Share your vision</span></button></li><li class="nhh-journey__node" data-phase="Plan"><button type="button" class="nhh-journey__tab" id="journey-tab-2" aria-controls="journey-panel-2" aria-selected="false"><span class="nhh-journey__num">2</span><span class="nhh-journey__label">Design &amp; discovery</span></button></li><li class="nhh-journey__node" data-phase="Plan"><button type="button" class="nhh-journey__tab" id="journey-tab-3" aria-controls="journey-panel-3" aria-selected="false"><span class="nhh-journey__num">3</span><span class="nhh-journey__label">Construction agreement</span></button></li><li class="nhh-journey__node" data-phase="Approve &amp; build"><button type="button" class="nhh-journey__tab" id="journey-tab-4" aria-controls="journey-panel-4" aria-selected="false"><span class="nhh-journey__num">4</span><span class="nhh-journey__label">Permits &amp; approvals</span></button></li><li class="nhh-journey__node" data-phase="Approve &amp; build"><button type="button" class="nhh-journey__tab" id="journey-tab-5" aria-controls="journey-panel-5" aria-selected="false"><span class="nhh-journey__num">5</span><span class="nhh-journey__label">Build</span></button></li><li class="nhh-journey__node" data-phase="Move in"><button type="button" class="nhh-journey__tab" id="journey-tab-6" aria-controls="journey-panel-6" aria-selected="false"><span class="nhh-journey__num">6</span><span class="nhh-journey__label">Certificate of occupancy</span></button></li><li class="nhh-journey__node" data-phase="Move in"><button type="button" class="nhh-journey__tab" id="journey-tab-7" aria-controls="journey-panel-7" aria-selected="false"><span class="nhh-journey__num">7</span><span class="nhh-journey__label">Celebrate beginnings</span></button></li></ol>
+<div class="nhh-journey__panels"><section class="nhh-journey__panel" id="journey-panel-1" aria-labelledby="journey-tab-1" data-step="1"><p class="nhh-journey__kicker">Step 1 of 7 · Plan</p><h3 class="nhh-journey__title">Share your vision</h3><p class="nhh-journey__summary">A complimentary conversation about your goals, lifestyle, budget and timeline.</p><div class="nhh-journey__cols"><div><p class="nhh-journey__who">What we do</p><ul><li>Ballpark price ranges, upfront</li><li>An outline of the process and timeline</li><li>The best next step for your project</li></ul></div><div><p class="nhh-journey__who">What you do</p><ul><li>Your ideas, inspiration photos and wish list</li><li>A rough budget range</li><li>Your lot or home details, if you have them</li></ul></div></div><p class="nhh-journey__note">Complimentary, no obligation</p><p class="nhh-journey__more"><a href="#step-1">Full details for step 1</a></p></section><section class="nhh-journey__panel" id="journey-panel-2" aria-labelledby="journey-tab-2" data-step="2"><p class="nhh-journey__kicker">Step 2 of 7 · Plan</p><h3 class="nhh-journey__title">Design &amp; discovery</h3><p class="nhh-journey__summary">We turn your ideas into a plan and a budget you can trust before anything is built.</p><div class="nhh-journey__cols"><div><p class="nhh-journey__who">What we do</p><ul><li>Evaluate your land, or help you find a home site</li><li>Feasibility check against your budget</li><li>Sketches, floor plan, elevations and allowances</li><li>Sitework, permit and utility fees spelled out</li></ul></div><div><p class="nhh-journey__who">What you do</p><ul><li>Feedback on layouts and elevations</li><li>A general direction for your selections</li></ul></div></div><p class="nhh-journey__note">Typical investment: $500 – $2,500</p><p class="nhh-journey__more"><a href="#step-2">Full details for step 2</a></p></section><section class="nhh-journey__panel" id="journey-panel-3" aria-labelledby="journey-tab-3" data-step="3"><p class="nhh-journey__kicker">Step 3 of 7 · Plan</p><h3 class="nhh-journey__title">Construction agreement</h3><p class="nhh-journey__summary">Everything is agreed in writing, so you start construction with complete clarity.</p><div class="nhh-journey__cols"><div><p class="nhh-journey__who">What we do</p><ul><li>Detailed cost analysis</li><li>Payment schedule and milestones</li><li>Project timeline</li><li>Your task list for selections during the build</li></ul></div><div><p class="nhh-journey__who">What you do</p><ul><li>Review the final scope, schedule and budget</li><li>Sign and make the deposit for drawings, permits and site plan</li></ul></div></div><p class="nhh-journey__note">Deposit typically $5,000 – $30,000, by scope</p><p class="nhh-journey__more"><a href="#step-3">Full details for step 3</a></p></section><section class="nhh-journey__panel" id="journey-panel-4" aria-labelledby="journey-tab-4" data-step="4"><p class="nhh-journey__kicker">Step 4 of 7 · Approve &amp; build</p><h3 class="nhh-journey__title">Permits &amp; approvals</h3><p class="nhh-journey__summary">We handle the paperwork with the county, the HOA and the utilities.</p><div class="nhh-journey__cols"><div><p class="nhh-journey__who">What we do</p><ul><li>Building permit applications and zoning checks</li><li>HOA and covenant reviews</li><li>Health department (septic) and site permits</li><li>Utility connection permits</li></ul></div><div><p class="nhh-journey__who">What you do</p><ul><li>Very little: we keep you posted as approvals come in</li></ul></div></div><p class="nhh-journey__note">We coordinate with every authority</p><p class="nhh-journey__more"><a href="#step-4">Full details for step 4</a></p></section><section class="nhh-journey__panel" id="journey-panel-5" aria-labelledby="journey-tab-5" data-step="5"><p class="nhh-journey__kicker">Step 5 of 7 · Approve &amp; build</p><h3 class="nhh-journey__title">Build</h3><p class="nhh-journey__summary">We manage the construction and keep you informed and involved the whole way.</p><div class="nhh-journey__cols"><div><p class="nhh-journey__who">What we do</p><ul><li>Sitework, foundation and utility coordination</li><li>Inspections and our own quality checks</li><li>Bi-weekly progress, budget and timeline updates</li><li>A clean, secure site</li></ul></div><div><p class="nhh-journey__who">What you do</p><ul><li>Weigh in on refinements, priced upfront</li><li>Visit the site, or watch on the optional job site camera</li></ul></div></div><p class="nhh-journey__note">Bi-weekly updates by Zoom and site visits</p><p class="nhh-journey__more"><a href="#step-5">Full details for step 5</a></p></section><section class="nhh-journey__panel" id="journey-panel-6" aria-labelledby="journey-tab-6" data-step="6"><p class="nhh-journey__kicker">Step 6 of 7 · Move in</p><h3 class="nhh-journey__title">Certificate of occupancy</h3><p class="nhh-journey__summary">Final inspections, a full walkthrough and a smooth move-in.</p><div class="nhh-journey__cols"><div><p class="nhh-journey__who">What we do</p><ul><li>Punch list and final inspections</li><li>Occupancy permit</li><li>Systems orientation, manuals and warranty review</li><li>Professional deep cleaning and a digital record of selections</li></ul></div><div><p class="nhh-journey__who">What you do</p><ul><li>Walk through the finished home with us</li><li>Move in</li></ul></div></div><p class="nhh-journey__note">Check-ins during your first months</p><p class="nhh-journey__more"><a href="#step-6">Full details for step 6</a></p></section><section class="nhh-journey__panel" id="journey-panel-7" aria-labelledby="journey-tab-7" data-step="7"><p class="nhh-journey__kicker">Step 7 of 7 · Move in</p><h3 class="nhh-journey__title">Celebrate beginnings</h3><p class="nhh-journey__summary">Your new home deserves a party, and the people who built it get to see it.</p><div class="nhh-journey__cols"><div><p class="nhh-journey__who">What we do</p><ul><li>Host a housewarming celebration at our expense</li><li>Welcome back the craftspeople who built your home</li></ul></div><div><p class="nhh-journey__who">What you do</p><ul><li>Invite your friends and family</li><li>Enjoy your new home</li></ul></div></div><p class="nhh-journey__note">Housewarming on us</p><p class="nhh-journey__more"><a href="#step-7">Full details for step 7</a></p></section></div>
+<div class="nhh-journey__nav"><button type="button" class="nhh-journey__prev">Previous step</button><button type="button" class="nhh-journey__next">Next step</button></div>
+</div>
+<!-- /wp:html --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"anchor":"step-1","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="step-1" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
 <h2 class="wp-block-heading">Step 1: Share your vision with us</h2>
@@ -74,8 +98,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"anchor":"step-2","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="step-2" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
 <h2 class="wp-block-heading">Step 2: Design &amp; discovery phase</h2>
@@ -110,8 +134,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"anchor":"step-3","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="step-3" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
 <h2 class="wp-block-heading">Step 3: Sign construction agreement</h2>
@@ -144,8 +168,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"anchor":"step-4","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="step-4" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
 <h2 class="wp-block-heading">Step 4: We secure permits &amp; approvals</h2>
@@ -184,8 +208,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"anchor":"step-5","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="step-5" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
 <h2 class="wp-block-heading">Step 5: Build</h2>
@@ -226,8 +250,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"anchor":"step-6","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="step-6" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
 <h2 class="wp-block-heading">Step 6: Certificate of occupancy</h2>
@@ -270,8 +294,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"anchor":"step-7","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="step-7" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
 <h2 class="wp-block-heading">Step 7: Celebrate beginnings</h2>

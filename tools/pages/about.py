@@ -21,7 +21,7 @@ def team_section(h2, intro, warm=False):
     return band([h(2, h2), p(intro, '{"className":"nhh-measure"}', 'nhh-measure'), '<!-- wp:nhh/team /-->'], warm)
 
 
-def step_block(title, intro, bullets, outro, warm):
+def step_block(title, intro, bullets, outro, warm, anchor=None):
     lis = ''.join(f'<!-- wp:list-item -->\n<li>{E(x)}</li>\n<!-- /wp:list-item -->' for x in bullets)
     lst = '<!-- wp:list -->\n<ul class="wp-block-list">' + lis + '</ul>\n<!-- /wp:list -->'
     right = ([p(E(intro))] if intro else []) + [lst] + ([p(E(outro))] if outro else [])
@@ -29,7 +29,7 @@ def step_block(title, intro, bullets, outro, warm):
     cols = ('<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->\n<div class="wp-block-columns">'
             '<!-- wp:column {"width":"38%"} -->\n<div class="wp-block-column" style="flex-basis:38%">' + '\n\n'.join(left) + '</div>\n<!-- /wp:column -->\n\n'
             '<!-- wp:column {"width":"62%"} -->\n<div class="wp-block-column" style="flex-basis:62%">' + '\n\n'.join(right) + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
-    return band([cols], warm)
+    return band([cols], warm, anchor=anchor)
 
 
 WHO = ['As an active member of the Lake Norman community for over 22 years, Next Horizon Homes understands the unique opportunities and character of this area. Our team guides clients through a streamlined process using proven expertise, supported by our in-house drywall and painting division and long-standing relationships with trusted trade partners who share our commitment to quality.',
@@ -88,7 +88,9 @@ process_sections = [
         [('Start a conversation', '#inquiry'), ('Read & print the 7 steps', PDF_7_STEPS)]),
 ]
 for i, (t, intro, bl, outro) in enumerate(STEPS):
-    process_sections.append(step_block(t, intro, bl, outro, warm=(i % 2 == 0)))
+    process_sections.append(step_block(t, intro, bl, outro, warm=(i % 2 == 1), anchor=f'step-{i + 1}'))
+from journey import journey_section
+process_sections.insert(1, journey_section())
 process = pattern('Process page', 'nhh/process', 'The 7-step process page, with the current site copy.', process_sections)
 
 # ---------------------------------------------------------------- About Us

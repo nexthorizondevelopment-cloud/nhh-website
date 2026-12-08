@@ -936,3 +936,48 @@ ol.nhh-next-steps li::before {
 .nhh-article-book__cover img { width: 96px; height: auto; box-shadow: 0 8px 20px rgba(0,0,0,.2); display: block; }
 .nhh-article-book__label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue, #1a6fa3); margin: 0 0 6px; }
 .nhh-article-book p { margin: 0 0 8px; }
+
+/* Process page: 7-step journey (0.6.27) */
+.nhh-journey { margin-top: 40px; background: #fff; border-radius: 8px; padding: 32px 32px 28px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+.nhh-journey ol { list-style: none; margin: 0; padding: 0; }
+.nhh-journey__phases { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 14px !important; }
+.nhh-journey__phases li { grid-column: span var(--span); text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--muted, #726f70); border-bottom: 2px solid rgba(0,0,0,.08); padding-bottom: 8px; margin: 0 6px; }
+.nhh-journey__track { position: relative; height: 4px; background: rgba(0,0,0,.08); border-radius: 2px; margin: 22px calc(100% / 14) -24px; }
+.nhh-journey__progress { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--wp--preset--color--horizon-blue, #1a6fa3); border-radius: 2px; transition: width .35s ease; }
+.nhh-journey__nodes { display: grid; grid-template-columns: repeat(7, 1fr); position: relative; }
+.nhh-journey__node { text-align: center; }
+.nhh-journey__tab { background: none; border: 0; padding: 0 4px; cursor: pointer; font: inherit; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.nhh-journey__num { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 17px; background: #fff; color: var(--wp--preset--color--horizon-blue, #1a6fa3); border: 2px solid var(--wp--preset--color--horizon-blue, #1a6fa3); transition: background .2s, color .2s, transform .2s; position: relative; z-index: 1; }
+.nhh-journey__label { font-size: 14px; line-height: 1.3; color: var(--wp--preset--color--contrast, #231f20); }
+.nhh-journey__tab:hover .nhh-journey__num { transform: scale(1.08); }
+.nhh-journey__tab:focus-visible { outline: 2px solid var(--wp--preset--color--horizon-blue, #1a6fa3); outline-offset: 4px; border-radius: 6px; }
+.nhh-journey__node.is-done .nhh-journey__num, .nhh-journey__node.is-current .nhh-journey__num { background: var(--wp--preset--color--horizon-blue, #1a6fa3); color: #fff; }
+.nhh-journey__node.is-current .nhh-journey__num { box-shadow: 0 0 0 6px rgba(26,111,163,.18); }
+.nhh-journey__node.is-current .nhh-journey__label { font-weight: 600; }
+.nhh-journey__panels { margin-top: 32px; border-top: 1px solid rgba(0,0,0,.1); padding-top: 28px; }
+.nhh-journey__panel + .nhh-journey__panel { margin-top: 32px; }
+.nhh-journey.is-interactive .nhh-journey__panel + .nhh-journey__panel { margin-top: 0; }
+.nhh-journey__panel:focus { outline: none; }
+.nhh-journey__kicker { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue, #1a6fa3); margin: 0 0 6px; }
+.nhh-journey__title { font-size: 30px; margin: 0 0 8px; }
+.nhh-journey__summary { font-size: 18px; margin: 0 0 20px; max-width: 720px; }
+.nhh-journey__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.nhh-journey__who { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+.nhh-journey__cols ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+.nhh-journey__note { display: inline-block; margin: 22px 0 0; padding: 8px 14px; border-radius: 999px; background: var(--wp--preset--color--horizon-blue-100, #e4f0f7); color: var(--wp--preset--color--horizon-blue-800, #0f4466); font-size: 15px; font-weight: 500; }
+.nhh-journey__more { margin: 14px 0 0; font-size: 15px; }
+.nhh-journey__nav { display: none; }
+.nhh-journey.is-interactive .nhh-journey__nav { display: flex; justify-content: space-between; margin-top: 24px; }
+.nhh-journey__nav button { background: none; border: 1px solid rgba(0,0,0,.2); border-radius: 4px; padding: 10px 18px; font: inherit; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.nhh-journey__nav button:disabled { opacity: .35; cursor: default; }
+.nhh-journey__next { background: var(--wp--preset--color--horizon-blue, #1a6fa3) !important; color: #fff; border-color: transparent !important; }
+@media (max-width: 781px) {
+	.nhh-journey { padding: 24px 18px; }
+	.nhh-journey__phases, .nhh-journey__track { display: none; }
+	.nhh-journey__nodes { grid-template-columns: repeat(7, 1fr); }
+	.nhh-journey__label { display: none; }
+	.nhh-journey__num { width: 32px; height: 32px; font-size: 14px; }
+	.nhh-journey__tab { padding: 0; }
+	.nhh-journey__cols { grid-template-columns: 1fr; gap: 18px; }
+	.nhh-journey__title { font-size: 26px; }
+}
