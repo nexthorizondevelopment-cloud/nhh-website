@@ -296,7 +296,7 @@ function nhh_jt_fields( array $job ): array {
 }
 
 /**
- * Town for the page: the Website Town field, else the job's city if it is one we serve.
+ * Town for the page: the Website Town field, else the job's city when it is in North Carolina.
  */
 function nhh_jt_town( array $job, array $f ): string {
 	if ( ! empty( $f['Website Town'] ) ) {
@@ -304,8 +304,10 @@ function nhh_jt_town( array $job, array $f ): string {
 	}
 	$city  = trim( (string) ( $job['location']['city'] ?? '' ) );
 	$state = strtoupper( trim( (string) ( $job['location']['state'] ?? '' ) ) );
-	$towns = array( 'Denver', 'Sherrills Ford', 'Mooresville', 'Troutman', 'Statesville', 'Cornelius', 'Huntersville', 'Davidson', 'Iron Station', 'Lincolnton', 'Maiden', 'Newton', 'Conover', 'Hickory', 'Stanley', 'Terrell', 'Catawba' );
-	return ( in_array( $state, array( 'NC', 'NORTH CAROLINA' ), true ) && in_array( $city, $towns, true ) ) ? $city : '';
+	// Census names that people do not use for their town.
+	$alias = array( 'Lake Norman of Catawba' => 'Sherrills Ford', 'Mt Holly' => 'Mount Holly', 'Mt. Holly' => 'Mount Holly' );
+	$city  = $alias[ $city ] ?? $city;
+	return ( in_array( $state, array( 'NC', 'NORTH CAROLINA' ), true ) && '' !== $city ) ? $city : '';
 }
 
 /**
