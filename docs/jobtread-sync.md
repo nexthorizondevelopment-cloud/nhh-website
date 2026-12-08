@@ -1,4 +1,4 @@
-# JobTread → website project sync (nhh-core 0.6.17)
+# JobTread → website project sync (nhh-core 0.6.18)
 
 Code: `wordpress/plugins/nhh-core/includes/jobtread-sync.php`. Settings → JobTread in WordPress (one page: the grant key and inquiries at the top, project pages below).
 
@@ -10,7 +10,7 @@ Code: `wordpress/plugins/nhh-core/includes/jobtread-sync.php`. Settings → JobT
 ## What the sync does (hourly, WP-Cron; "Save and sync now" runs it at once)
 - Jobs with Website = Under Construction or Completed become `nhh_project` posts (meta `_nhh_jt_job`).
   Title = public name; content = summary; status/type/town taxonomies set; menu_order 0 (under construction first).
-- Tagged photos are downloaded at 2560 px from JobTread's image service (no GPS data; EXIF stripped as a safeguard),
+- Jobs are fetched first, then each job's tagged photos in a separate query (JobTread returns HTTP 413 for one combined query). Tagged photos are downloaded at 2048 px from JobTread's image service (no GPS data; EXIF stripped as a safeguard),
   skipped if under 1200 px on the long side, alt text "Type in Town, NC: Name, date". Up to 25 new photos per run;
   the rest follow 2 minutes later.
 - Untagging a photo in JobTread removes it from the page. Setting Website to Off unpublishes the page (draft).

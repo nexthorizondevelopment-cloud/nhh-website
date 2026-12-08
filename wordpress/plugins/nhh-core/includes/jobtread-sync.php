@@ -21,7 +21,7 @@ const NHH_JT_DEFAULT_ORG  = '22P95s88xVD9';
 const NHH_JT_EVENT        = 'nhh_jobtread_sync_event';
 const NHH_JT_MAX_NEW      = 25;   // New photos downloaded per run; the rest follow next run.
 const NHH_JT_MIN_SIDE     = 1200; // Photos smaller than this on their long side are skipped.
-const NHH_JT_PHOTO_SIZE   = 2560; // Size requested from JobTread's image service.
+const NHH_JT_PHOTO_SIZE   = 2048; // Size requested from JobTread's image service (it serves the nearest size at or above this).
 
 /**
  * Website Type → project_type term (slug, name).
@@ -104,26 +104,6 @@ function nhh_jt_fetch_jobs() {
 								'nodes' => array( 'value' => new stdClass(), 'customField' => array( 'name' => new stdClass() ) ),
 							),
 							'location'          => array( 'city' => new stdClass(), 'state' => new stdClass() ),
-							'files'             => array(
-								'$'     => array(
-									'with'   => array(
-										'w' => array(
-											'_'     => 'fileTags',
-											'$'     => array( 'where' => array( 'name', 'Website' ) ),
-											'count' => new stdClass(),
-										),
-									),
-									'where'  => array( 'and' => array( array( array( 'w', 'count' ), '>', 0 ), array( 'type', 'like', 'image/%' ) ) ),
-									'size'   => 100,
-									'sortBy' => array( array( 'field' => 'createdAt', 'order' => 'desc' ) ),
-								),
-								'nodes' => array(
-									'id'        => new stdClass(),
-									'createdAt' => new stdClass(),
-									'dailyLog'  => array( 'date' => new stdClass() ),
-									'url'       => array( '$' => array( 'size' => NHH_JT_PHOTO_SIZE ) ),
-								),
-							),
 						),
 						'nextPage' => new stdClass(),
 					),
@@ -137,6 +117,41 @@ function nhh_jt_fetch_jobs() {
 		$jobs = array_merge( $jobs, (array) ( $conn['nodes'] ?? array() ) );
 		$page = $conn['nextPage'] ?? null;
 	} while ( $page && ++$guard < 20 );
+
+	// Photos are fetched job by job: JobTread refuses one query that asks for everything at once.
+	foreach ( $jobs as $i => $job ) {
+		$files = nhh_jt_api(
+			array(
+				'job' => array(
+					'$'     => array( 'id' => (string) $job['id'] ),
+					'files' => array(
+						'$'     => array(
+							'with'   => array(
+								'w' => array(
+									'_'     => 'fileTags',
+									'$'     => array( 'where' => array( 'name', 'Website' ) ),
+									'count' => new stdClass(),
+								),
+							),
+							'where'  => array( 'and' => array( array( array( 'w', 'count' ), '>', 0 ), array( 'type', 'like', 'image/%' ) ) ),
+							'size'   => 100,
+							'sortBy' => array( array( 'field' => 'createdAt', 'order' => 'desc' ) ),
+						),
+						'nodes' => array(
+							'id'        => new stdClass(),
+							'createdAt' => new stdClass(),
+							'dailyLog'  => array( 'date' => new stdClass() ),
+							'url'       => array( '$' => array( 'size' => NHH_JT_PHOTO_SIZE ) ),
+						),
+					),
+				),
+			)
+		);
+		if ( is_wp_error( $files ) ) {
+			return $files;
+		}
+		$jobs[ $i ]['files'] = $files['job']['files'] ?? array( 'nodes' => array() );
+	}
 	return $jobs;
 }
 
