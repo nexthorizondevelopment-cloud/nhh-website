@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 const NHH_JT_API          = 'https://api.jobtread.com/pave';
 const NHH_JT_DEFAULT_ORG  = '22P95s88xVD9';
 const NHH_JT_EVENT        = 'nhh_jobtread_sync_event';
-const NHH_JT_MAX_NEW      = 25;   // New photos downloaded per run; the rest follow next run.
+const NHH_JT_MAX_NEW      = 8;    // New photos downloaded per run; the rest follow two minutes later.
 const NHH_JT_MIN_SIDE     = 1200; // Photos smaller than this on their long side are skipped.
 const NHH_JT_PHOTO_SIZE   = 2048; // Size requested from JobTread's image service (it serves the nearest size at or above this).
 
@@ -230,9 +230,15 @@ function nhh_jt_download( string $url, string $file_id ) {
 		}
 	}
 	$info = @getimagesize( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
-	if ( ! $info || max( (int) $info[0], (int) $info[1] ) < NHH_JT_MIN_SIDE ) {
+	if ( ! $info ) {
+		$head = (string) file_get_contents( $tmp, false, null, 0, 120 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$size = (int) filesize( $tmp );
 		wp_delete_file( $tmp );
-		return new WP_Error( 'nhh_jt_small', 'too small' );
+		return new WP_Error( 'nhh_jt_not_image', sprintf( 'not an image (%d bytes, starts "%s")', $size, preg_replace( '/[^\x20-\x7E]/', '?', substr( $head, 0, 60 ) ) ) );
+	}
+	if ( max( (int) $info[0], (int) $info[1] ) < NHH_JT_MIN_SIDE ) {
+		wp_delete_file( $tmp );
+		return new WP_Error( 'nhh_jt_small', sprintf( 'too small (%dx%d)', (int) $info[0], (int) $info[1] ) );
 	}
 	nhh_jt_strip_metadata( $tmp, (int) $info[2] );
 	return $tmp;
@@ -281,6 +287,10 @@ function nhh_jt_sync(): string {
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	wp_raise_memory_limit( 'image' );
 
 	$types    = nhh_jt_type_map();
 	$seen     = array();
@@ -288,6 +298,7 @@ function nhh_jt_sync(): string {
 	$added    = 0;
 	$removed  = 0;
 	$pending  = 0;
+	$failed   = 0;
 	$pages    = 0;
 
 	foreach ( $jobs as $job ) {
@@ -369,12 +380,16 @@ function nhh_jt_sync(): string {
 				continue;
 			}
 			--$budget;
+			if ( NHH_JT_MAX_NEW - 1 === $budget ) {
+				nhh_jt_log( 'Adding photos for ' . $name . '…' );
+			}
 			$tmp = nhh_jt_download( (string) ( $file['url'] ?? '' ), $fid );
 			if ( is_wp_error( $tmp ) ) {
 				if ( 'nhh_jt_small' === $tmp->get_error_code() ) {
 					set_transient( 'nhh_jt_skip_' . $fid, 1, WEEK_IN_SECONDS );
-				} else {
-					nhh_jt_log( 'Photo download failed for ' . $name . ': ' . $tmp->get_error_message() );
+				}
+				if ( ++$failed <= 3 ) {
+					nhh_jt_log( 'Photo skipped for ' . $name . ': ' . $tmp->get_error_message() );
 				}
 				continue;
 			}
@@ -420,7 +435,7 @@ function nhh_jt_sync(): string {
 	}
 
 	delete_transient( 'nhh_jt_lock' );
-	$line = sprintf( '%d project pages, %d new photos, %d removed', $pages, $added, $removed ) . ( $pending ? sprintf( ', %d more on the next run', $pending ) : '' ) . '.';
+	$line = sprintf( '%d project pages, %d new photos, %d removed', $pages, $added, $removed ) . ( $failed ? sprintf( ', %d photos could not be added', $failed ) : '' ) . ( $pending ? sprintf( ', %d more on the next run', $pending ) : '' ) . '.';
 	$s         = nhh_jt_settings();
 	$s['last'] = time();
 	nhh_jt_save_state( $s );
@@ -477,6 +492,8 @@ add_action(
 			wp_die( esc_html__( 'Not allowed.', 'nhh-core' ) );
 		}
 		check_admin_referer( 'nhh_jobtread_sync' );
+		global $wpdb;
+		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_nhh\\_jt\\_skip\\_%' OR option_name LIKE '\\_transient\\_timeout\\_nhh\\_jt\\_skip\\_%'" ); // phpcs:ignore WordPress.DB
 		$msg = rawurlencode( nhh_jt_sync() );
 		wp_safe_redirect( admin_url( 'options-general.php?page=nhh-jobtread&nhh_sync_msg=' . $msg ) );
 		exit;
