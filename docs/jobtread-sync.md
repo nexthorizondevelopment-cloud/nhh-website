@@ -1,6 +1,6 @@
-# JobTread → website project sync (nhh-core 0.6.16)
+# JobTread → website project sync (nhh-core 0.6.17)
 
-Code: `wordpress/plugins/nhh-core/includes/jobtread-sync.php`. Settings → JobTread in WordPress.
+Code: `wordpress/plugins/nhh-core/includes/jobtread-sync.php`. Settings → JobTread in WordPress (one page: the grant key and inquiries at the top, project pages below).
 
 ## JobTread setup (done 2026-12-08)
 - Job custom fields: **Website** (Off / Under Construction / Completed), **Website Name for Public**, **Website Type** (Custom Home, Renovation, Addition, Outdoor Living, ADU), **Website Town** (picklist of service towns), **Website Summary**.

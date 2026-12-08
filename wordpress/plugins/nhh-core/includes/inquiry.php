@@ -210,7 +210,7 @@ function nhh_jobtread_settings_page(): void {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	echo '<div class="wrap"><h1>' . esc_html__( 'JobTread', 'nhh-core' ) . '</h1>';
+	echo '<div class="wrap"><h1>' . esc_html__( 'JobTread', 'nhh-core' ) . '</h1><h2>' . esc_html__( 'Connection and website inquiries', 'nhh-core' ) . '</h2>';
 	if ( isset( $_POST['nhh_jobtread_save'] ) && check_admin_referer( 'nhh_jobtread' ) ) {
 		$key = trim( sanitize_text_field( wp_unslash( $_POST['nhh_jobtread_key'] ?? '' ) ) );
 		if ( '' !== $key ) {
@@ -235,7 +235,7 @@ function nhh_jobtread_settings_page(): void {
 	$enabled = (bool) get_option( 'nhh_jobtread_enabled', true );
 	?>
 	<p><?php esc_html_e( 'Website inquiries are added to JobTread as new customers (Status: New Lead, Lead Source: Website). When the visitor gives a property address or town, a location and a job are added too. Inquiries are always emailed as well.', 'nhh-core' ); ?></p>
-	<p><?php esc_html_e( 'Create a grant key in JobTread (Settings → API) and paste it here. After saving, the key is never shown again.', 'nhh-core' ); ?></p>
+	<p><?php esc_html_e( 'Create a grant key in JobTread (your profile → Grants) and paste it here. The same key also powers the project pages below. After saving, the key is never shown again.', 'nhh-core' ); ?></p>
 	<form method="post">
 		<?php wp_nonce_field( 'nhh_jobtread' ); ?>
 		<table class="form-table" role="presentation">
@@ -252,6 +252,7 @@ function nhh_jobtread_settings_page(): void {
 			<?php endif; ?>
 		</p>
 	</form>
+	<?php do_action( 'nhh_jobtread_settings_after' ); ?>
 	</div>
 	<?php
 }

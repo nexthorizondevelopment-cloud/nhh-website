@@ -8,7 +8,7 @@
  * photos tagged "Website". Nothing else from JobTread is published (no client names,
  * addresses, notes or untagged files).
  *
- * Settings → JobTread holds the grant key (stored in the database, never shown again)
+ * Uses the grant key saved in Settings → JobTread (shared with website inquiries)
  * and a "Sync now" button. The sync runs hourly through WP-Cron.
  *
  * @package NHH_Core
@@ -40,22 +40,21 @@ function nhh_jt_type_map(): array {
  * Settings, with defaults.
  */
 function nhh_jt_settings(): array {
-	return wp_parse_args(
-		(array) get_option( 'nhh_jobtread', array() ),
-		array(
-			'key'  => '',
-			'org'  => NHH_JT_DEFAULT_ORG,
-			'last' => 0,
-			'log'  => array(),
-		)
-	);
+	$s        = wp_parse_args( (array) get_option( 'nhh_jobtread_sync', array() ), array( 'last' => 0, 'log' => array() ) );
+	$s['key'] = (string) get_option( 'nhh_jobtread_key' ); // Shared with website inquiries (inquiry.php).
+	$s['org'] = function_exists( 'nhh_jobtread_ids' ) ? nhh_jobtread_ids()['organization'] : NHH_JT_DEFAULT_ORG;
+	return $s;
+}
+
+function nhh_jt_save_state( array $s ): void {
+	update_option( 'nhh_jobtread_sync', array( 'last' => $s['last'], 'log' => $s['log'] ), false );
 }
 
 function nhh_jt_log( string $line ): void {
 	$s          = nhh_jt_settings();
 	$s['log'][] = wp_date( 'M j, g:i a' ) . ' — ' . $line;
 	$s['log']   = array_slice( $s['log'], -40 );
-	update_option( 'nhh_jobtread', $s, false );
+	nhh_jt_save_state( $s );
 }
 
 /**
@@ -66,28 +65,7 @@ function nhh_jt_api( array $query ) {
 	if ( null !== $pre ) {
 		return $pre;
 	}
-	$s = nhh_jt_settings();
-	if ( '' === $s['key'] ) {
-		return new WP_Error( 'nhh_jt_no_key', __( 'No JobTread grant key saved yet.', 'nhh-core' ) );
-	}
-	$query['$'] = array( 'grantKey' => $s['key'] );
-	$response   = wp_remote_post(
-		NHH_JT_API,
-		array(
-			'timeout' => 45,
-			'headers' => array( 'Content-Type' => 'application/json' ),
-			'body'    => wp_json_encode( array( 'query' => $query ) ),
-		)
-	);
-	if ( is_wp_error( $response ) ) {
-		return $response;
-	}
-	$code = (int) wp_remote_retrieve_response_code( $response );
-	$data = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-	if ( 200 !== $code || ! is_array( $data ) ) {
-		return new WP_Error( 'nhh_jt_http', sprintf( 'JobTread answered %d.', $code ) );
-	}
-	return $data;
+	return nhh_jobtread_query( $query );
 }
 
 /**
@@ -430,7 +408,7 @@ function nhh_jt_sync(): string {
 	$line = sprintf( '%d project pages, %d new photos, %d removed', $pages, $added, $removed ) . ( $pending ? sprintf( ', %d more on the next run', $pending ) : '' ) . '.';
 	$s         = nhh_jt_settings();
 	$s['last'] = time();
-	update_option( 'nhh_jobtread', $s, false );
+	nhh_jt_save_state( $s );
 	nhh_jt_log( 'Sync: ' . $line );
 	if ( $pending && ! wp_next_scheduled( 'nhh_jobtread_sync_soon' ) ) {
 		wp_schedule_single_event( time() + 2 * MINUTE_IN_SECONDS, 'nhh_jobtread_sync_soon' );
@@ -475,77 +453,45 @@ add_action(
 	}
 );
 
-// ---------------------------------------------------------------- settings screen
+// ---------------------------------------------------------------- settings section (Settings → JobTread)
 
 add_action(
-	'admin_menu',
-	static function () {
-		add_options_page( __( 'JobTread', 'nhh-core' ), __( 'JobTread', 'nhh-core' ), 'manage_options', 'nhh-jobtread', 'nhh_jt_settings_page' );
-	}
-);
-
-add_action(
-	'admin_post_nhh_jobtread',
+	'admin_post_nhh_jobtread_sync',
 	static function () {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Not allowed.', 'nhh-core' ) );
 		}
-		check_admin_referer( 'nhh_jobtread' );
-		$s   = nhh_jt_settings();
-		$msg = 'saved';
-		$key = isset( $_POST['nhh_jt_key'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['nhh_jt_key'] ) ) ) : '';
-		if ( ! empty( $_POST['nhh_jt_forget'] ) ) {
-			$s['key'] = '';
-		} elseif ( '' !== $key ) {
-			$s['key'] = $key;
-		}
-		if ( isset( $_POST['nhh_jt_org'] ) ) {
-			$org      = preg_replace( '/[^A-Za-z0-9]/', '', (string) wp_unslash( $_POST['nhh_jt_org'] ) );
-			$s['org'] = $org ? $org : NHH_JT_DEFAULT_ORG;
-		}
-		update_option( 'nhh_jobtread', $s, false );
-		if ( ! empty( $_POST['nhh_jt_sync'] ) ) {
-			$msg = rawurlencode( nhh_jt_sync() );
-		}
-		wp_safe_redirect( admin_url( 'options-general.php?page=nhh-jobtread&nhh_msg=' . $msg ) );
+		check_admin_referer( 'nhh_jobtread_sync' );
+		$msg = rawurlencode( nhh_jt_sync() );
+		wp_safe_redirect( admin_url( 'options-general.php?page=nhh-jobtread&nhh_sync_msg=' . $msg ) );
 		exit;
 	}
 );
 
-function nhh_jt_settings_page(): void {
+add_action( 'nhh_jobtread_settings_after', 'nhh_jt_settings_section' );
+
+function nhh_jt_settings_section(): void {
 	$s      = nhh_jt_settings();
-	$msg    = isset( $_GET['nhh_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['nhh_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$msg    = isset( $_GET['nhh_sync_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['nhh_sync_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$synced = get_posts( array( 'post_type' => 'nhh_project', 'post_status' => array( 'publish', 'draft' ), 'meta_key' => '_nhh_jt_job', 'posts_per_page' => -1 ) );
 	$next   = wp_next_scheduled( NHH_JT_EVENT );
-	echo '<div class="wrap"><h1>' . esc_html__( 'JobTread', 'nhh-core' ) . '</h1>';
+	echo '<hr style="margin:32px 0"><h2>' . esc_html__( 'Project pages from JobTread', 'nhh-core' ) . '</h2>';
 	if ( $msg ) {
-		echo '<div class="notice notice-success"><p>' . esc_html( 'saved' === $msg ? __( 'Settings saved.', 'nhh-core' ) : $msg ) . '</p></div>';
+		echo '<div class="notice notice-success inline"><p>' . esc_html( $msg ) . '</p></div>';
 	}
-	echo '<p>' . esc_html__( 'Jobs with "Website" set to Under Construction or Completed in JobTread become project pages here, with the photos tagged "Website". This runs every hour; use Sync now to run it straight away.', 'nhh-core' ) . '</p>';
-	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-	wp_nonce_field( 'nhh_jobtread' );
-	echo '<input type="hidden" name="action" value="nhh_jobtread"><table class="form-table" role="presentation">';
-	echo '<tr><th scope="row"><label for="nhh_jt_key">' . esc_html__( 'Grant key', 'nhh-core' ) . '</label></th><td>';
-	echo '<input type="password" id="nhh_jt_key" name="nhh_jt_key" class="regular-text" autocomplete="off" placeholder="' . esc_attr( $s['key'] ? __( 'Saved. Paste a new key to replace it.', 'nhh-core' ) : __( 'Paste your JobTread grant key', 'nhh-core' ) ) . '">';
-	echo '<p class="description">' . esc_html__( 'Create it in JobTread under your profile → Grants. It is stored on this server and never shown again. JobTread removes keys unused for 90 days; the hourly sync keeps it active.', 'nhh-core' ) . '</p>';
-	if ( $s['key'] ) {
-		echo '<p><label><input type="checkbox" name="nhh_jt_forget" value="1"> ' . esc_html__( 'Remove the saved key (stops the sync)', 'nhh-core' ) . '</label></p>';
+	echo '<p>' . esc_html__( 'Jobs with "Website" set to Under Construction or Completed in JobTread become project pages, with the photos tagged "Website". This uses the grant key above and runs every hour.', 'nhh-core' ) . '</p>';
+	echo '<p>' . esc_html( $s['last'] ? sprintf( /* translators: %s: time */ __( 'Last sync: %s.', 'nhh-core' ), wp_date( 'M j, Y g:i a', (int) $s['last'] ) ) : __( 'Not synced yet.', 'nhh-core' ) );
+	echo ' ' . esc_html( $next ? sprintf( /* translators: %s: time */ __( 'Next: %s.', 'nhh-core' ), wp_date( 'g:i a', (int) $next ) ) : __( 'The hourly sync starts once a key is saved.', 'nhh-core' ) ) . '</p>';
+	if ( '' !== $s['key'] ) {
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'nhh_jobtread_sync' );
+		echo '<input type="hidden" name="action" value="nhh_jobtread_sync">';
+		submit_button( __( 'Sync now', 'nhh-core' ), 'primary', 'submit', false );
+		echo '</form>';
 	}
-	echo '</td></tr>';
-	echo '<tr><th scope="row"><label for="nhh_jt_org">' . esc_html__( 'Organization ID', 'nhh-core' ) . '</label></th><td><input type="text" id="nhh_jt_org" name="nhh_jt_org" class="regular-text" value="' . esc_attr( $s['org'] ) . '"></td></tr>';
-	echo '</table><p class="submit">';
-	submit_button( __( 'Save', 'nhh-core' ), 'secondary', 'submit', false );
-	echo ' ';
-	submit_button( __( 'Save and sync now', 'nhh-core' ), 'primary', 'nhh_jt_sync', false );
-	echo '</p></form>';
-
-	echo '<h2>' . esc_html__( 'Status', 'nhh-core' ) . '</h2><p>';
-	echo esc_html( $s['last'] ? sprintf( /* translators: %s: time */ __( 'Last sync: %s.', 'nhh-core' ), wp_date( 'M j, Y g:i a', (int) $s['last'] ) ) : __( 'Not synced yet.', 'nhh-core' ) );
-	echo ' ' . esc_html( $next ? sprintf( /* translators: %s: time */ __( 'Next: %s.', 'nhh-core' ), wp_date( 'g:i a', (int) $next ) ) : __( 'Hourly sync starts once a key is saved.', 'nhh-core' ) ) . '</p>';
-
-	echo '<h2>' . esc_html__( 'Synced projects', 'nhh-core' ) . '</h2>';
+	echo '<h3>' . esc_html__( 'Synced projects', 'nhh-core' ) . '</h3>';
 	if ( $synced ) {
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Project', 'nhh-core' ) . '</th><th>' . esc_html__( 'Status', 'nhh-core' ) . '</th><th>' . esc_html__( 'Photos', 'nhh-core' ) . '</th><th>' . esc_html__( 'Last photo', 'nhh-core' ) . '</th></tr></thead><tbody>';
+		echo '<table class="widefat striped" style="max-width:900px"><thead><tr><th>' . esc_html__( 'Project', 'nhh-core' ) . '</th><th>' . esc_html__( 'Status', 'nhh-core' ) . '</th><th>' . esc_html__( 'Photos', 'nhh-core' ) . '</th><th>' . esc_html__( 'Last photo', 'nhh-core' ) . '</th></tr></thead><tbody>';
 		foreach ( $synced as $p ) {
 			echo '<tr><td><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a>' . ( 'draft' === $p->post_status ? ' <em>(' . esc_html__( 'off', 'nhh-core' ) . ')</em>' : '' ) . '</td><td>' . esc_html( nhh_first_term( $p->ID, 'project_status' ) ) . '</td><td>' . count( nhh_project_gallery_ids( $p->ID ) ) . '</td><td>' . esc_html( (string) get_post_meta( $p->ID, '_nhh_jt_updated', true ) ) . '</td></tr>';
 		}
@@ -553,7 +499,7 @@ function nhh_jt_settings_page(): void {
 	} else {
 		echo '<p>' . esc_html__( 'None yet.', 'nhh-core' ) . '</p>';
 	}
-	echo '<h2>' . esc_html__( 'Recent activity', 'nhh-core' ) . '</h2><pre style="background:#fff;padding:12px;max-height:320px;overflow:auto">' . esc_html( implode( "\n", array_reverse( $s['log'] ) ) ) . '</pre></div>';
+	echo '<h3>' . esc_html__( 'Recent activity', 'nhh-core' ) . '</h3><pre style="background:#fff;padding:12px;max-width:900px;max-height:320px;overflow:auto">' . esc_html( $s['log'] ? implode( "\n", array_reverse( $s['log'] ) ) : __( 'Nothing yet.', 'nhh-core' ) ) . '</pre>';
 }
 
 // A note on synced project edit screens: these fields come from JobTread.
