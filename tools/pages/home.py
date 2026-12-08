@@ -76,8 +76,8 @@ sections = [
                     eyebrow_text='Lake living', btns=[('Outdoor Living', '/outdoor-living/')], warm=True),
     plans,
     lifestyle_split('truck/truck-carolina-blue.webp', 'Next Horizon Homes pickup truck with the company logo and Custom Homes | Renovations lettering',
-                    'Look for the Carolina Blue truck', [
-                        'We are based in Denver, NC, and we are on our job sites every week. When you see the Carolina Blue truck around the lake, that is our team on the way to a build or a renovation.'],
+                    'Look for the Carolina Blue trucks', [
+                        'We are based in Denver, NC, and our team is on our job sites every day. When you see the Carolina Blue trucks around the lake, that is our team on the way to a build or a renovation.'],
                     checks=['Office at 7680 Townsend Dr. in Denver, NC', 'Veteran-owned and locally run'],
                     eyebrow_text='Local and on site', btns=[('Call (704) 966-0510', 'tel:+17049660510')], reverse=True, warm=True, ratio='1263/616'),
     '<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->',

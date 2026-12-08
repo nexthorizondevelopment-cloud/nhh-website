@@ -97,10 +97,10 @@ about = pattern('About Us page', 'nhh/about-us', 'The About Us page, with the cu
         'For over 22 years, Next Horizon Homes has helped clients in the Lake Norman to Lake Hickory area create custom homes, transformative renovations, and development opportunities with a process built on craftsmanship, communication, and care.'],
         [('Start a conversation', '#inquiry'), ('Meet the team', '/our-team/')]),
     split('Who we are', WHO, warm=True),
-    lifestyle_split('truck/truck-front-trees.webp', 'The Next Horizon Homes truck with the company logo on the door', 'Locally owned, on site every week', [
-        'Our office is in Denver, NC, and our team is out on job sites across the area every week. If you see the Carolina Blue truck, come say hello.'],
+    lifestyle_split('truck/truck-front-trees.webp', 'The Next Horizon Homes truck with the company logo on the door', 'Locally owned, on site every day', [
+        'Our office is in Denver, NC, and our team is out on job sites across the area every day. If you see one of our Carolina Blue trucks, come say hello.'],
         checks=['Office at 7680 Townsend Dr. in Denver, NC', 'One point of contact from the first call to the final walkthrough', 'Veteran-owned and locally run'],
-        eyebrow_text='Look for the Carolina Blue truck', ratio='4/5', reverse=True),
+        eyebrow_text='Look for the Carolina Blue trucks', ratio='4/5', reverse=True),
     remote_split(MATT_PHOTO, 'Matt Phillips, founder of Next Horizon Homes', 'Leadership built on trust, experience, and relationships', LEAD, eyebrow_text='Led by Matt Phillips'),
     book_section(),
     items('Our 7-step process', '', [
