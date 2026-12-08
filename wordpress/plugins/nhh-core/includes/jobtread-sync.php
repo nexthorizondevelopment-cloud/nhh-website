@@ -5,7 +5,7 @@
  *
  * JobTread side (per job): custom fields "Website" (Off / Under Construction / Completed),
  * "Website Name for Public", "Website Type", "Website Town", "Website Summary";
- * photos tagged "Website". Nothing else from JobTread is published (no client names,
+ * photos tagged "Website" (plus one tagged "Website Cover" for the header and thumbnail). Nothing else from JobTread is published (no client names,
  * addresses, notes or untagged files).
  *
  * Uses the grant key saved in Settings → JobTread (shared with website inquiries)
@@ -129,7 +129,7 @@ function nhh_jt_fetch_jobs() {
 							'with'   => array(
 								'w' => array(
 									'_'     => 'fileTags',
-									'$'     => array( 'where' => array( 'name', 'Website' ) ),
+									'$'     => array( 'where' => array( 'name', 'in', array( 'Website', 'Website Cover' ) ) ),
 									'count' => new stdClass(),
 								),
 							),
@@ -139,6 +139,7 @@ function nhh_jt_fetch_jobs() {
 						),
 						'nodes' => array(
 							'id'        => new stdClass(),
+							'fileTags'  => array( 'nodes' => array( 'name' => new stdClass() ) ),
 							'createdAt' => new stdClass(),
 							'dailyLog'  => array( 'date' => new stdClass() ),
 							'url'       => array( '$' => array( 'size' => NHH_JT_PHOTO_SIZE ) ),
@@ -368,8 +369,10 @@ function nhh_jt_sync(): string {
 				continue;
 			}
 			$want[ $fid ] = true;
+			$cover        = in_array( 'Website Cover', array_column( (array) ( $file['fileTags']['nodes'] ?? array() ), 'name' ), true );
 			if ( isset( $have[ $fid ] ) ) {
 				update_post_meta( $have[ $fid ], '_nhh_jt_date', $date );
+				update_post_meta( $have[ $fid ], '_nhh_jt_cover', $cover ? 1 : 0 );
 				continue;
 			}
 			if ( get_transient( 'nhh_jt_skip_' . $fid ) ) {
@@ -410,6 +413,7 @@ function nhh_jt_sync(): string {
 			}
 			update_post_meta( $att, '_nhh_jt_file', $fid );
 			update_post_meta( $att, '_nhh_jt_date', $date );
+			update_post_meta( $att, '_nhh_jt_cover', $cover ? 1 : 0 );
 			update_post_meta( $att, '_wp_attachment_image_alt', $alt );
 			$have[ $fid ] = (int) $att;
 			++$added;
@@ -458,7 +462,15 @@ function nhh_jt_order_gallery( int $post_id ): void {
 	$ids = array_map( static fn( $r ) => (int) $r[0], $rows );
 	update_post_meta( $post_id, 'nhh_gallery', $ids );
 	if ( $ids ) {
-		set_post_thumbnail( $post_id, $ids[0] );
+		// The photo tagged "Website Cover" in JobTread is the header and thumbnail; otherwise the newest photo.
+		$cover = $ids[0];
+		foreach ( $ids as $id ) {
+			if ( get_post_meta( $id, '_nhh_jt_cover', true ) ) {
+				$cover = $id;
+				break;
+			}
+		}
+		set_post_thumbnail( $post_id, $cover );
 		update_post_meta( $post_id, '_nhh_jt_updated', $rows[0][1] );
 		update_post_meta( $post_id, '_nhh_jt_started', end( $rows )[1] );
 	} else {

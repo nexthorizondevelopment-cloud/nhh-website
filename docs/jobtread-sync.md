@@ -5,6 +5,7 @@ Code: `wordpress/plugins/nhh-core/includes/jobtread-sync.php`. Settings → JobT
 ## JobTread setup (done 2026-12-08)
 - Job custom fields: **Website** (Off / Under Construction / Completed), **Website Name for Public**, **Website Type** (Custom Home, Renovation, Addition, Outdoor Living, ADU), **Website Town** (picklist of service towns), **Website Summary**.
 - File tag **Website** (id 22PjUxrB3QGi). Only image files with this tag are published.
+- File tag **Website Cover** (id 22PjV95SA7WX): the header photo and thumbnail (otherwise the newest photo). A photo with only this tag is also published.
 - Organization ID 22P95s88xVD9.
 
 ## What the sync does (hourly, WP-Cron; "Save and sync now" runs it at once)
