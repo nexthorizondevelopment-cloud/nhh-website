@@ -29,6 +29,9 @@ from collections import Counter
 
 from bs4 import BeautifulSoup, Comment
 
+sys.path.insert(0, __import__('os').path.dirname(__file__))
+from organize import DUPLICATES, OVERLAPS, TOPICS, topic_for, merge_sections, looks_truncated  # noqa: E402
+
 NS = {
     'excerpt': 'http://wordpress.org/export/1.2/excerpt/',
     'content': 'http://purl.org/rss/1.0/modules/content/',
@@ -76,6 +79,7 @@ def old_redirects():
 
 
 OLD = old_redirects()
+JOURNAL_REDIRECTS = {}
 
 
 def t(el, path):
@@ -205,6 +209,24 @@ def main(src, dst, report):
 
     posts = [i for i in items if t(i, 'wp:post_type') == 'post' and t(i, 'wp:status') in ('publish', 'future')]
     stats = Counter()
+
+    # --- Which copy of each duplicate or overlapping pair stays (before any clean-up). ---
+    by_slug = {t(p, 'wp:post_name'): p for p in posts}
+    raw_all = ' '.join(t(p, 'content:encoded') for p in posts)
+    def inbound(slug):
+        return len(re.findall(r'nexthorizonhomes\.com/' + re.escape(slug) + r'/?["#]', raw_all))
+    def words(slug):
+        return len(re.sub('<[^>]+>', ' ', t(by_slug[slug], 'content:encoded')).split())
+    decisions = []  # (kind, keep, drop)
+    for kind, pairs in (('duplicate', DUPLICATES), ('merged', OVERLAPS)):
+        for a, b in pairs:
+            if a not in by_slug or b not in by_slug:
+                continue
+            keep, drop = sorted((a, b), key=lambda s: (looks_truncated(s), -inbound(s), -words(s), len(s)))
+            decisions.append((kind, keep, drop))
+            OLD[drop] = '/' + keep + '/'
+    global JOURNAL_REDIRECTS
+    JOURNAL_REDIRECTS = {drop: '/' + keep + '/' for _, keep, drop in decisions}
     keep_attach = {}
     alt_for = {}
     used_by = {}
@@ -260,6 +282,34 @@ def main(src, dst, report):
             else:
                 stats['inline_image_without_attachment'] += 1
 
+    # --- Merge overlapping pairs, drop the redirected copies. ---
+    merged_notes = []
+    for kind, keep, drop in decisions:
+        kp, dp = by_slug[keep], by_slug[drop]
+        if kind == 'merged':
+            kc = kp.find('content:encoded', NS)
+            kc.text, added = merge_sections(kc.text, t(dp, 'content:encoded'))
+            merged_notes.append((keep, drop, added))
+        else:
+            merged_notes.append((keep, drop, None))
+        posts.remove(dp)
+    stats['duplicates_redirected'] = sum(1 for k, _, _ in decisions if k == 'duplicate')
+    stats['overlaps_merged'] = sum(1 for k, _, _ in decisions if k == 'merged')
+
+    # --- Topics replace the old categories and tags. ---
+    topic_names = {slug: name for slug, name, _, _ in TOPICS}
+    topic_count = Counter()
+    for p in posts:
+        for c in p.findall('category'):
+            p.remove(c)
+        slug = topic_for(html.unescape(t(p, 'title')))
+        topic_count[slug] += 1
+        c = ET.SubElement(p, 'category', {'domain': 'category', 'nicename': slug})
+        c.text = topic_names[slug]
+        for m in p.findall('wp:postmeta', NS):
+            if t(m, 'wp:meta_key') == '_yoast_wpseo_primary_category':
+                p.remove(m)
+
     # Attachments: parent them to nothing, strip meta except the file path.
     for a in keep_attach.values():
         a.find('dc:creator', NS).text = 'Matt'
@@ -289,8 +339,8 @@ def main(src, dst, report):
             ET.SubElement(m, '{%s}meta_value' % NS['wp']).text = alt_for[aid]
 
     # Rebuild the channel: header elements, Matt as the only author, terms used by posts.
-    used_cats = {c.get('nicename') for p in posts for c in p.findall('category') if c.get('domain') == 'category'}
-    used_tags = {c.get('nicename') for p in posts for c in p.findall('category') if c.get('domain') == 'post_tag'}
+    used_cats = set()
+    used_tags = set()
     for el in list(ch):
         tag = el.tag
         if tag == 'item':
@@ -303,6 +353,29 @@ def main(src, dst, report):
             ch.remove(el)
         elif tag == '{%s}term' % NS['wp']:
             ch.remove(el)
+    # The six topics, with their descriptions, before the items.
+    first_item_pos = 0
+    for slug, name, desc, _ in TOPICS:
+        cat = ET.Element('{%s}category' % NS['wp'])
+        ET.SubElement(cat, '{%s}term_id' % NS['wp']).text = str(900 + len(ch))
+        ET.SubElement(cat, '{%s}category_nicename' % NS['wp']).text = slug
+        ET.SubElement(cat, '{%s}category_parent' % NS['wp']).text = ''
+        ET.SubElement(cat, '{%s}cat_name' % NS['wp']).text = name
+        ET.SubElement(cat, '{%s}category_description' % NS['wp']).text = desc
+        ch.append(cat)
+    # Only attachments still used by the remaining posts.
+    still = set()
+    for p in posts:
+        for m in p.findall('wp:postmeta', NS):
+            if t(m, 'wp:meta_key') == '_thumbnail_id':
+                still.add(t(m, 'wp:meta_value'))
+        for u in set(UPLOAD.findall(t(p, 'content:encoded'))):
+            base = SIZE.sub('', u)
+            for cand in (base, u, base.replace('-scaled', '')):
+                if attach_by_url.get(cand) is not None:
+                    still.add(t(attach_by_url[cand], 'wp:post_id'))
+                    break
+    keep_attach = {k: v for k, v in keep_attach.items() if k in still}
     for a in keep_attach.values():
         ch.append(a)
     for p in posts:
@@ -316,10 +389,22 @@ def main(src, dst, report):
         f.write(f'- Images carried with them: {len(keep_attach)} (featured images and images inside posts)\n')
         for k, v in sorted(stats.items()):
             f.write(f'- {k.replace("_", " ")}: {v:,}\n')
-        f.write(f'- Meta descriptions filled from the post\'s first sentences: {len(missing_desc)}\n\n')
+        f.write(f'- Meta descriptions filled from the post\'s first sentences: {len(missing_desc)}\n')
+        f.write('\n## Topics\n\n')
+        for slug, name, desc, _ in TOPICS:
+            f.write(f'- **{name}** (/category/{slug}/): {topic_count[slug]} articles\n')
+        f.write('\n## Duplicates and merges (the second address redirects to the first)\n\n')
+        for keep, drop, added in merged_notes:
+            if added is None:
+                f.write(f'- Duplicate: `/{keep}/` kept; `/{drop}/` redirects to it\n')
+            else:
+                f.write(f'- Merged: `/{keep}/` kept; `/{drop}/` redirects to it. Sections added from the other article: {", ".join(added) if added else "none (it covered the same ground)"}\n')
+        f.write('\n')
         for slug, d in missing_desc:
             f.write(f'  - `{slug}`: {d}\n')
-    print(len(posts), 'posts,', len(keep_attach), 'attachments', dict(stats))
+    print(len(posts), 'posts,', len(keep_attach), 'attachments', dict(stats), dict(topic_count))
+    import json, os
+    json.dump(JOURNAL_REDIRECTS, open(os.path.join(os.path.dirname(__file__), '../../wordpress/plugins/nhh-core/data/journal-redirects.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':

@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.18
+Version: 0.6.19
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -886,3 +886,20 @@ ol.nhh-next-steps li::before {
 .nhh-article-about p { margin: 0 0 8px; }
 .nhh-article-about p:last-child { margin: 0; }
 .nhh-article-related ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+
+/* ---------- Journal navigation (0.6.19) ---------- */
+.nhh-journal-nav { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
+.nhh-journal-nav__topics { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nhh-journal-nav__topics a { display: inline-block; padding: 8px 14px; border: 1px solid var(--wp--preset--color--border-strong, #c9c7c8); font-size: 14px; color: var(--wp--preset--color--charcoal, #4f4d51); text-decoration: none; background: #fff; }
+.nhh-journal-nav__topics a:hover { border-color: var(--wp--preset--color--horizon-blue, #1d75a3); color: var(--wp--preset--color--horizon-blue, #1d75a3); }
+.nhh-journal-nav__topics a[aria-current="page"] { background: var(--wp--preset--color--horizon-blue, #1d75a3); border-color: var(--wp--preset--color--horizon-blue, #1d75a3); color: #fff; }
+.nhh-journal-nav__count { opacity: .65; font-size: 12px; margin-left: 2px; }
+.nhh-journal-nav__search { display: flex; gap: 0; min-width: 280px; }
+.nhh-journal-nav__search input[type=search] { flex: 1; padding: 10px 12px; border: 1px solid var(--wp--preset--color--border-strong, #c9c7c8); font: inherit; font-size: 15px; }
+.nhh-journal-nav__search button { padding: 10px 16px; border: 0; background: var(--wp--preset--color--horizon-blue, #1d75a3); color: #fff; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.nhh-topic-service { margin-top: 12px; }
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px); }
+@media (max-width: 700px) { .nhh-journal-nav__search { width: 100%; } }
+
+/* Checklists in two columns: keep each item (and its check mark) in one column */
+.nhh-two-col-list .is-style-checklist li { display: inline-block; width: 100%; }

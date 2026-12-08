@@ -30,19 +30,12 @@ defined( 'ABSPATH' ) || exit;
  */
 function nhh_journal_service_for( int $post_id ): ?array {
 	$map = array(
-		'land-development'      => array( 'Land Acquisition & Development', '/land-acquisition-development/', 'Have land in the Lake Norman area? Send us the property and we will take a look.' ),
-		'adus'                  => array( 'Accessory Dwelling Units', '/accessory-dwelling-units/', 'Guest houses, in-law suites and garages with living space, designed and built for your lot.' ),
-		'accessory-buildings'   => array( 'Accessory Dwelling Units', '/accessory-dwelling-units/', 'Guest houses, in-law suites and garages with living space, designed and built for your lot.' ),
-		'outdoor-living'        => array( 'Outdoor Living', '/outdoor-living/', 'Porches, sunrooms, decks and outdoor kitchens built for life on the lake.' ),
-		'kitchen-renovation'    => array( 'Renovations', '/renovations/', 'Kitchens, baths and whole-home renovations from Lake Norman to Lake Hickory.' ),
-		'bathroom-renovation'   => array( 'Renovations', '/renovations/', 'Kitchens, baths and whole-home renovations from Lake Norman to Lake Hickory.' ),
-		'home-additions'        => array( 'Renovations', '/renovations/', 'Kitchens, baths, additions and whole-home renovations from Lake Norman to Lake Hickory.' ),
-		'renovations'           => array( 'Renovations', '/renovations/', 'Kitchens, baths and whole-home renovations from Lake Norman to Lake Hickory.' ),
-		'knockdowns-rebuilds'   => array( 'Build on Your Lot', '/custom-homes/build-on-your-lot/', 'You own the land. We build the home that belongs on it.' ),
-		'new-custom-homes'      => array( 'Custom Homes', '/custom-homes/', 'Custom homes designed around your land and the way you live.' ),
-		'luxury-living'         => array( 'Custom Homes', '/custom-homes/', 'Custom homes designed around your land and the way you live.' ),
-		'design'                => array( 'Custom Homes', '/custom-homes/', 'Custom homes designed around your land and the way you live.' ),
-		'lake-norman-living'    => array( 'Communities we build in', '/communities/', 'The Lake Norman neighborhoods and towns where we build and renovate.' ),
+		'build-on-your-lot-land' => array( 'Build on Your Lot', '/custom-homes/build-on-your-lot/', 'You own the land. We build the home that belongs on it, and we can help you evaluate the lot first.' ),
+		'renovations'            => array( 'Renovations', '/renovations/', 'Kitchens, baths, additions and whole-home renovations from Lake Norman to Lake Hickory.' ),
+		'outdoor-living-adus'    => array( 'Outdoor Living', '/outdoor-living/', 'Porches, sunrooms, decks, outdoor kitchens and guest houses built for life on the lake.' ),
+		'costs-planning'         => array( 'Our Process', '/process/', 'Seven clear steps from the first conversation to the day we hand you the keys, with itemized pricing up front.' ),
+		'lake-norman-living'     => array( 'Communities we build in', '/communities/', 'The Lake Norman neighborhoods and towns where we build and renovate.' ),
+		'custom-homes'           => array( 'Custom Homes', '/custom-homes/', 'Custom homes designed around your land and the way you live.' ),
 	);
 	foreach ( wp_get_post_categories( $post_id, array( 'fields' => 'slugs' ) ) as $slug ) {
 		foreach ( $map as $key => $service ) {
@@ -329,6 +322,24 @@ add_action(
 		}
 		$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$map  = nhh_old_redirects();
+		$journal = json_decode( (string) @file_get_contents( NHH_CORE_DIR . 'data/journal-redirects.json' ), true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		if ( is_array( $journal ) ) {
+			$map += $journal;
+		}
+		// Old categories and tags of the Journal.
+		if ( preg_match( '#^category/([^/]+)#', $path, $m ) ) {
+			$cats = array(
+				'blog' => '/blog/', 'new-custom-homes' => '/category/custom-homes/', 'luxury-living' => '/category/custom-homes/',
+				'design' => '/category/custom-homes/', 'land-development' => '/category/build-on-your-lot-land/',
+				'knockdowns-rebuilds' => '/category/build-on-your-lot-land/', 'outdoor-living' => '/category/outdoor-living-adus/',
+				'accessory-buildings' => '/category/outdoor-living-adus/', 'adus' => '/category/outdoor-living-adus/',
+				'home-maintenance-tips' => '/category/renovations/', 'home-additions' => '/category/renovations/',
+				'bathroom-renovation' => '/category/renovations/', 'kitchen-renovation' => '/category/renovations/',
+			);
+			$map[ $path ] = $cats[ $m[1] ] ?? '/blog/';
+		} elseif ( str_starts_with( $path, 'tag/' ) ) {
+			$map[ $path ] = '/blog/';
+		}
 		if ( isset( $map[ $path ] ) ) {
 			wp_safe_redirect( home_url( $map[ $path ] ), 301 );
 			exit;
@@ -377,5 +388,102 @@ add_action(
 			}
 		}
 		update_option( 'nhh_seo_pages_done', 1, false );
+	}
+);
+
+/* ---------------------------------------------------------------------------------
+ * Journal navigation: topic buttons and a search box (block nhh/journal-nav)
+ * ------------------------------------------------------------------------------- */
+
+add_action(
+	'init',
+	static function () {
+		register_block_type(
+			'nhh/journal-nav',
+			array(
+				'api_version'     => 3,
+				'render_callback' => 'nhh_render_journal_nav',
+				'attributes'      => array(),
+			)
+		);
+	}
+);
+
+/**
+ * Topic buttons (current topic marked) and an article search form.
+ */
+function nhh_render_journal_nav(): string {
+	$current = is_category() ? get_queried_object()->slug : '';
+	$topics  = array(
+		'custom-homes'           => 'Custom Homes',
+		'build-on-your-lot-land' => 'Build on Your Lot & Land',
+		'renovations'            => 'Renovations',
+		'outdoor-living-adus'    => 'Outdoor Living & ADUs',
+		'costs-planning'         => 'Costs & Planning',
+		'lake-norman-living'     => 'Lake Norman Living & Towns',
+	);
+	$blog  = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/blog/' );
+	$links = '<li><a href="' . esc_url( $blog ) . '"' . ( ( is_home() && ! is_search() ) ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'All articles', 'nhh-core' ) . '</a></li>';
+	foreach ( $topics as $slug => $name ) {
+		$term = get_category_by_slug( $slug );
+		if ( ! $term || ! $term->count ) {
+			continue;
+		}
+		$links .= '<li><a href="' . esc_url( get_category_link( $term ) ) . '"' . ( $current === $slug ? ' aria-current="page"' : '' ) . '>' . esc_html( $name ) . ' <span class="nhh-journal-nav__count">' . (int) $term->count . '</span></a></li>';
+	}
+	$q    = is_search() ? get_search_query() : '';
+	$form = '<form class="nhh-journal-nav__search" role="search" method="get" action="' . esc_url( home_url( '/' ) ) . '">'
+		. '<label class="screen-reader-text" for="nhh-journal-search">' . esc_html__( 'Search the Journal', 'nhh-core' ) . '</label>'
+		. '<input id="nhh-journal-search" type="search" name="s" value="' . esc_attr( $q ) . '" placeholder="' . esc_attr__( 'Search articles', 'nhh-core' ) . '">'
+		. '<input type="hidden" name="post_type" value="post">'
+		. '<button type="submit">' . esc_html__( 'Search', 'nhh-core' ) . '</button></form>';
+	return '<nav class="nhh-journal-nav" aria-label="' . esc_attr__( 'Journal topics', 'nhh-core' ) . '"><ul class="nhh-journal-nav__topics">' . $links . '</ul>' . $form . '</nav>';
+}
+
+/**
+ * Topic pages: the service that matches the topic, under the description.
+ */
+function nhh_journal_topic_service(): string {
+	if ( ! is_category() ) {
+		return '';
+	}
+	$map = array(
+		'build-on-your-lot-land' => array( 'Build on Your Lot', '/custom-homes/build-on-your-lot/' ),
+		'renovations'            => array( 'Renovations', '/renovations/' ),
+		'outdoor-living-adus'    => array( 'Outdoor Living', '/outdoor-living/' ),
+		'costs-planning'         => array( 'Our Process', '/process/' ),
+		'lake-norman-living'     => array( 'Communities', '/communities/' ),
+		'custom-homes'           => array( 'Custom Homes', '/custom-homes/' ),
+	);
+	$slug = get_queried_object()->slug;
+	if ( ! isset( $map[ $slug ] ) ) {
+		return '';
+	}
+	return '<p class="nhh-topic-service is-style-arrow-link"><a href="' . esc_url( home_url( $map[ $slug ][1] ) ) . '">' . esc_html( sprintf( /* translators: %s: service */ __( 'Our %s service', 'nhh-core' ), $map[ $slug ][0] ) ) . '</a></p>';
+}
+
+add_action(
+	'init',
+	static function () {
+		register_block_type(
+			'nhh/topic-service',
+			array(
+				'api_version'     => 3,
+				'render_callback' => 'nhh_journal_topic_service',
+				'attributes'      => array(),
+			)
+		);
+	}
+);
+
+/**
+ * Searches from the Journal search box stay within articles.
+ */
+add_action(
+	'pre_get_posts',
+	static function ( $q ) {
+		if ( ! is_admin() && $q->is_main_query() && $q->is_search() && 'post' === ( $_GET['post_type'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$q->set( 'post_type', 'post' );
+		}
 	}
 );
