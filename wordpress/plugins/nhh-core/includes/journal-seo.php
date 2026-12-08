@@ -1,0 +1,343 @@
+<?php
+/**
+ * Journal (blog) search and AI helpers, and redirects from the old site's addresses (0.6.8).
+ *
+ * On each article:
+ * - "In short": the article's own meta description shown as a summary at the top, so a reader
+ *   (or an AI answer engine) gets the answer first;
+ * - "In this article": a table of contents with jump links when there are four or more sections;
+ * - a "Related service" link chosen from the article's category;
+ * - an "About Next Horizon Homes" box with the company's credentials;
+ * - three related articles from the same category.
+ * In the page head: FAQPage structured data built from the article's own FAQ section.
+ * Site-wide: /llms.txt, a plain-text guide to the site for AI tools.
+ * Old addresses: a visit that would end on "page not found" is sent (301) to the page that
+ * replaced it, so links from Google and other sites keep working after launch.
+ *
+ * @package NHH_Core
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/* ---------------------------------------------------------------------------------
+ * Article helpers
+ * ------------------------------------------------------------------------------- */
+
+/**
+ * Service page for an article, from its categories (first match wins).
+ *
+ * @return array{0:string,1:string,2:string}|null Label, URL, one-line pitch.
+ */
+function nhh_journal_service_for( int $post_id ): ?array {
+	$map = array(
+		'land-development'      => array( 'Land Acquisition & Development', '/land-acquisition-development/', 'Have land in the Lake Norman area? Send us the property and we will take a look.' ),
+		'adus'                  => array( 'Accessory Dwelling Units', '/accessory-dwelling-units/', 'Guest houses, in-law suites and garages with living space, designed and built for your lot.' ),
+		'accessory-buildings'   => array( 'Accessory Dwelling Units', '/accessory-dwelling-units/', 'Guest houses, in-law suites and garages with living space, designed and built for your lot.' ),
+		'outdoor-living'        => array( 'Outdoor Living', '/outdoor-living/', 'Porches, sunrooms, decks and outdoor kitchens built for life on the lake.' ),
+		'kitchen-renovation'    => array( 'Renovations', '/renovations/', 'Kitchens, baths and whole-home renovations from Lake Norman to Lake Hickory.' ),
+		'bathroom-renovation'   => array( 'Renovations', '/renovations/', 'Kitchens, baths and whole-home renovations from Lake Norman to Lake Hickory.' ),
+		'home-additions'        => array( 'Renovations', '/renovations/', 'Kitchens, baths, additions and whole-home renovations from Lake Norman to Lake Hickory.' ),
+		'renovations'           => array( 'Renovations', '/renovations/', 'Kitchens, baths and whole-home renovations from Lake Norman to Lake Hickory.' ),
+		'knockdowns-rebuilds'   => array( 'Build on Your Lot', '/custom-homes/build-on-your-lot/', 'You own the land. We build the home that belongs on it.' ),
+		'new-custom-homes'      => array( 'Custom Homes', '/custom-homes/', 'Custom homes designed around your land and the way you live.' ),
+		'luxury-living'         => array( 'Custom Homes', '/custom-homes/', 'Custom homes designed around your land and the way you live.' ),
+		'design'                => array( 'Custom Homes', '/custom-homes/', 'Custom homes designed around your land and the way you live.' ),
+		'lake-norman-living'    => array( 'Communities we build in', '/communities/', 'The Lake Norman neighborhoods and towns where we build and renovate.' ),
+	);
+	foreach ( wp_get_post_categories( $post_id, array( 'fields' => 'slugs' ) ) as $slug ) {
+		foreach ( $map as $key => $service ) {
+			if ( str_starts_with( $slug, $key ) ) {
+				return $service;
+			}
+		}
+	}
+	return array( 'Custom Homes', '/custom-homes/', 'Custom homes and renovations from Lake Norman to Lake Hickory.' );
+}
+
+/**
+ * The article's summary: its meta description (Yoast), else its excerpt.
+ */
+function nhh_journal_summary( int $post_id ): string {
+	$desc = trim( (string) get_post_meta( $post_id, '_yoast_wpseo_metadesc', true ) );
+	if ( '' === $desc ) {
+		$desc = trim( (string) get_post_field( 'post_excerpt', $post_id ) );
+	}
+	return false !== strpos( $desc, '%%' ) ? '' : $desc; // Skip unresolved Yoast variables.
+}
+
+add_filter(
+	'the_content',
+	static function ( string $content ): string {
+		if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+			return $content;
+		}
+		$post_id = (int) get_the_ID();
+
+		// Jump-link ids on section headings, and the table of contents.
+		$toc  = array();
+		$used = array();
+		$content = preg_replace_callback(
+			'#<h2([^>]*)>(.*?)</h2>#is',
+			static function ( $m ) use ( &$toc, &$used ) {
+				$text = trim( wp_strip_all_tags( $m[2] ) );
+				if ( '' === $text ) {
+					return $m[0];
+				}
+				if ( preg_match( '/\sid="([^"]+)"/', $m[1], $id ) ) {
+					$slug = $id[1];
+					$attrs = $m[1];
+				} else {
+					$slug = sanitize_title( $text ) ?: 'section';
+					$base = $slug;
+					$n    = 2;
+					while ( isset( $used[ $slug ] ) ) {
+						$slug = $base . '-' . $n++;
+					}
+					$attrs = $m[1] . ' id="' . esc_attr( $slug ) . '"';
+				}
+				$used[ $slug ] = true;
+				$toc[]         = array( $slug, $text );
+				return '<h2' . $attrs . '>' . $m[2] . '</h2>';
+			},
+			$content
+		);
+
+		$top     = '';
+		$summary = nhh_journal_summary( $post_id );
+		if ( '' !== $summary ) {
+			$top .= '<aside class="nhh-article-summary" aria-label="' . esc_attr__( 'Summary', 'nhh-core' ) . '"><p class="nhh-article-summary__label">' . esc_html__( 'In short', 'nhh-core' ) . '</p><p>' . esc_html( $summary ) . '</p></aside>';
+		}
+		if ( count( $toc ) >= 4 ) {
+			$items = '';
+			foreach ( $toc as $entry ) {
+				$label  = strtoupper( $entry[1] ) === $entry[1] ? ucwords( strtolower( $entry[1] ) ) : $entry[1];
+				$items .= '<li><a href="#' . esc_attr( $entry[0] ) . '">' . esc_html( $label ) . '</a></li>';
+			}
+			$top .= '<nav class="nhh-article-toc" aria-label="' . esc_attr__( 'In this article', 'nhh-core' ) . '"><p class="nhh-article-toc__label">' . esc_html__( 'In this article', 'nhh-core' ) . '</p><ol>' . $items . '</ol></nav>';
+		}
+
+		$service = nhh_journal_service_for( $post_id );
+		$bottom  = '<aside class="nhh-article-service"><p class="nhh-article-service__label">' . esc_html__( 'Related service', 'nhh-core' ) . '</p>'
+			. '<p class="nhh-article-service__title"><a href="' . esc_url( home_url( $service[1] ) ) . '">' . esc_html( $service[0] ) . '</a></p>'
+			. '<p>' . esc_html( $service[2] ) . '</p>'
+			. '<p class="nhh-article-service__cta"><a href="' . esc_url( home_url( '/contact-us/' ) ) . '">' . esc_html__( 'Tell us about your project', 'nhh-core' ) . '</a> · <a href="tel:+17049660510">(704) 966-0510</a></p></aside>';
+
+		$bottom .= '<aside class="nhh-article-about"><p class="nhh-article-about__label">' . esc_html__( 'About Next Horizon Homes', 'nhh-core' ) . '</p>'
+			. '<p>' . esc_html__( 'Next Horizon Homes is a veteran-owned custom home builder and renovation company based in Denver, NC, building from Lake Norman to Lake Hickory for more than 22 years. Our project team leads each build, and founder Matt Phillips is involved in every project and oversees the construction. NC General Contractor License #82063.', 'nhh-core' ) . '</p>'
+			. '<p><a href="' . esc_url( home_url( '/about-us/' ) ) . '">' . esc_html__( 'About us', 'nhh-core' ) . '</a> · <a href="' . esc_url( home_url( '/projects/' ) ) . '">' . esc_html__( 'Our projects', 'nhh-core' ) . '</a></p></aside>';
+
+		$cats    = wp_get_post_categories( $post_id );
+		$related = $cats ? get_posts(
+			array(
+				'category__in'        => $cats,
+				'post__not_in'        => array( $post_id ),
+				'posts_per_page'      => 3,
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+			)
+		) : array();
+		if ( $related ) {
+			$li = '';
+			foreach ( $related as $r ) {
+				$li .= '<li><a href="' . esc_url( get_permalink( $r ) ) . '">' . esc_html( get_the_title( $r ) ) . '</a></li>';
+			}
+			$bottom .= '<nav class="nhh-article-related" aria-label="' . esc_attr__( 'Related articles', 'nhh-core' ) . '"><p class="nhh-article-related__label">' . esc_html__( 'Keep reading', 'nhh-core' ) . '</p><ul>' . $li . '</ul></nav>';
+		}
+
+		return $top . $content . $bottom;
+	},
+	20
+);
+
+/* ---------------------------------------------------------------------------------
+ * FAQPage structured data from the article's FAQ section
+ * ------------------------------------------------------------------------------- */
+
+/**
+ * Question and answer pairs found under a heading that says "FAQ" or "Frequently Asked".
+ *
+ * @return array<int,array{0:string,1:string}>
+ */
+function nhh_journal_faqs( string $html ): array {
+	if ( ! preg_match( '#<h([2-4])[^>]*>[^<]*(?:FAQ|Frequently Asked)[^<]*</h\1>#i', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+		return array();
+	}
+	$level   = $m[1][0];
+	$section = substr( $html, $m[0][1] + strlen( $m[0][0] ) );
+	if ( preg_match( '#<h[2-' . $level . '][\s>]#i', $section, $end, PREG_OFFSET_CAPTURE ) ) {
+		$section = substr( $section, 0, $end[0][1] );
+	}
+	$parts = preg_split( '#<(h[3-6]|b|strong)[^>]*>\s*([^<]{8,250}\?)\s*</\1>#i', $section, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$out   = array();
+	for ( $i = 1; $i + 2 < count( $parts ); $i += 3 ) {
+		$q = trim( html_entity_decode( $parts[ $i + 1 ], ENT_QUOTES ) );
+		$a = trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $parts[ $i + 2 ] ), ENT_QUOTES ) ) );
+		if ( '' !== $q && strlen( $a ) > 20 ) {
+			$out[] = array( $q, $a );
+		}
+	}
+	return $out;
+}
+
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! is_singular( 'post' ) ) {
+			return;
+		}
+		$faqs = nhh_journal_faqs( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+		if ( count( $faqs ) < 2 ) {
+			return;
+		}
+		$data = array(
+			'@context'   => 'https://schema.org',
+			'@type'      => 'FAQPage',
+			'mainEntity' => array_map(
+				static fn( $qa ) => array(
+					'@type'          => 'Question',
+					'name'           => $qa[0],
+					'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $qa[1] ),
+				),
+				$faqs
+			),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	},
+	30
+);
+
+/* ---------------------------------------------------------------------------------
+ * /llms.txt
+ * ------------------------------------------------------------------------------- */
+
+add_action(
+	'init',
+	static function () {
+		$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( 'llms.txt' !== $path ) {
+			return;
+		}
+		$u     = static fn( $p ) => home_url( $p );
+		$lines = array(
+			'# Next Horizon Homes',
+			'',
+			'> Veteran-owned custom home builder and renovation company based in Denver, NC (7680 Townsend Dr., Denver, NC 28037), building and renovating homes from Lake Norman to Lake Hickory for more than 22 years. NC General Contractor License #82063. Phone (704) 966-0510. Contact: ' . $u( '/contact-us/' ),
+			'',
+			'Founder Matt Phillips is involved in every project and oversees the construction; the project team leads each build. Services: custom homes, building on the owner\'s lot, renovations, outdoor living, accessory dwelling units, and land acquisition and development.',
+			'',
+			'## Services',
+			'- [Custom Homes](' . $u( '/custom-homes/' ) . ')',
+			'- [Build on Your Lot](' . $u( '/custom-homes/build-on-your-lot/' ) . ')',
+			'- [Renovations](' . $u( '/renovations/' ) . ')',
+			'- [Outdoor Living](' . $u( '/outdoor-living/' ) . ')',
+			'- [Accessory Dwelling Units](' . $u( '/accessory-dwelling-units/' ) . ')',
+			'- [Land Acquisition & Development](' . $u( '/land-acquisition-development/' ) . ')',
+			'- [Home Plans](' . $u( '/custom-home-plans/' ) . ')',
+			'- [Our Process](' . $u( '/process/' ) . ')',
+			'- [Projects](' . $u( '/projects/' ) . ')',
+			'',
+			'## Where we build',
+			'- [Service Areas](' . $u( '/service-areas/' ) . ')',
+			'- [Communities](' . $u( '/communities/' ) . ')',
+		);
+		foreach ( get_pages( array( 'sort_column' => 'menu_order,post_title' ) ) as $page ) {
+			if ( preg_match( '/-nc$|^lake-hickory$/', $page->post_name ) && 'publish' === $page->post_status ) {
+				$lines[] = '- [' . html_entity_decode( get_the_title( $page ) ) . '](' . get_permalink( $page ) . ')';
+			}
+		}
+		$lines[] = '';
+		$lines[] = '## Company';
+		$lines[] = '- [About Us](' . $u( '/about-us/' ) . ')';
+		$lines[] = '- [Our Team](' . $u( '/our-team/' ) . ')';
+		$lines[] = '- [Warranty](' . $u( '/warranty/' ) . ')';
+		$lines[] = '';
+		$lines[] = '## Journal (latest articles)';
+		foreach ( get_posts( array( 'posts_per_page' => 60, 'no_found_rows' => true ) ) as $p ) {
+			$sum     = nhh_journal_summary( $p->ID );
+			$lines[] = '- [' . html_entity_decode( get_the_title( $p ) ) . '](' . get_permalink( $p ) . ')' . ( $sum ? ': ' . $sum : '' );
+		}
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'Cache-Control: public, max-age=3600' );
+		echo implode( "\n", $lines ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
+	},
+	1
+);
+
+/* ---------------------------------------------------------------------------------
+ * Old addresses → new pages (only when the old address would otherwise 404)
+ * ------------------------------------------------------------------------------- */
+
+/**
+ * Old path (no slashes) => new path.
+ */
+function nhh_old_redirects(): array {
+	$custom = '/custom-homes/';
+	$boyl   = '/custom-homes/build-on-your-lot/';
+	$reno   = '/renovations/';
+	$plans  = '/custom-home-plans/';
+	$map    = array(
+		// Pages on the current site that the new site replaces.
+		'build-on-your-lot' => $boyl, 'build-on-your-lot-homes' => $boyl, 'build-on-your-own-land' => $boyl,
+		'build-on-your-own-lot' => $boyl, 'build-on-your-own-lot-builders' => $boyl, 'we-build-on-your-lot' => $boyl,
+		'build-on-your-lot-custom-home-builders' => $boyl,
+		'built-custom-homes' => $custom, 'buying-a-custom-built-home' => $custom, 'custom-built-home-cost' => $custom,
+		'custom-builders-near-you' => $custom, 'ground-up-construction' => $custom, 'ground-up-construction-old' => $custom,
+		'quality-custom-homes' => $custom, 'top-custom-home-builders' => $custom, 'top-luxury-home-builders' => $custom,
+		'top-luxury-home-builders-in-lake-norman' => $custom, 'top-luxury-home-builders-in-the-us' => $custom,
+		'custom-homes-landing-page' => $custom, 'custom-homes-submission' => '/contact-us/', 'design-services' => $custom,
+		'custom-home-builder-denver' => '/denver-nc/', 'custom-home-builder-denver-nc' => '/denver-nc/',
+		'sherrills-ford-nc-custom-home-builder' => '/sherrills-ford-nc/', 'iron-station-nc-custom-home-builder' => '/iron-station-nc/',
+		'maiden-nc-custom-home-builder' => '/maiden-nc/', 'home-builder-lincolnton-nc' => '/lincolnton-nc/',
+		'renovation-landing-page' => $reno, 'renovation-submission' => '/contact-us/', 'remodeling' => $reno,
+		'bathroom-remodeling' => $reno, 'bathroom-remodeling-lake-norman-nc' => $reno, 'kitchen-renovation-lake-norman-nc' => $reno,
+		'additions' => $reno, 'additions-builder-denver-nc' => $reno, 'existing-home' => $reno, 'home-remodeling-denver-nc' => $reno,
+		'bathroom-remodeling-denver-nc' => $reno, 'denver-nc-kitchen-remodeler' => $reno, 'sherrills-ford-nc-kitchen-remodeling' => $reno,
+		'bath-renovation-iron-station-nc' => $reno, 'bath-remodeler-sherrills-ford-nc' => $reno, 'bath-renovation-maiden-nc' => $reno,
+		'lincolnton-nc-kitchen-remodeler' => $reno, 'maiden-nc-kitchen-remodeler' => $reno, 'iron-station-nc-kitchen-remodeler-company' => $reno,
+		'lincolnton-nc-bathroom-remodeler' => $reno,
+		'land-development' => '/land-acquisition-development/', 'land-evaluation' => '/land-acquisition-development/',
+		'gallery' => '/projects/', 'home-plans' => $plans, 'floorplans' => $plans,
+		'about' => '/about-us/', 'our-process' => '/process/', 'contact' => '/contact-us/', 'schedule' => '/contact-us/',
+		'financing' => '/contact-us/', 'thank-you' => '/', 'homepage' => '/', 'homepage-demo' => '/', 'resources' => '/blog/',
+		'resources-2' => '/blog/', 'blog/custom-home-building-tips' => '/blog/',
+	);
+	// The current site's individual plan pages ("The Highland Manor" and so on) go to the plans hub.
+	foreach ( array( 'cypress-hollow-farmhouse', 'the-bridgewater-manor', 'the-chateau-royale', 'the-classic-bungalow-retreat', 'the-cozy-craftsman-cottage', 'the-cypress-hollow-farmhouse', 'the-denver-homestead', 'the-emerald-cottage', 'the-fairview-ranch', 'the-grand-alpine', 'the-grand-vista', 'the-heritage-house-reimagined', 'the-highland-manor', 'the-lake-vista', 'the-lakeside-loft', 'the-laurelwood', 'the-magnolia-retreat', 'the-meadowbrook-estate', 'the-millbrook-manor', 'the-modern-country-farmhouse', 'the-modern-homestead', 'the-quiet-ridge-house', 'the-ridgeview-haven', 'the-shannon-haven', 'the-silo-house', 'the-silverleaf-manor', 'the-vantage-point-retreat', 'the-westbrook-estate-2', 'the-whispering-pine', 'the-willow-haven', 'the-willow-ridge-farmhouse' ) as $old ) {
+		$map[ $old ] = $plans;
+	}
+	return apply_filters( 'nhh_old_redirects', $map );
+}
+
+add_action(
+	'template_redirect',
+	static function () {
+		if ( ! is_404() ) {
+			return;
+		}
+		$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$map  = nhh_old_redirects();
+		if ( isset( $map[ $path ] ) ) {
+			wp_safe_redirect( home_url( $map[ $path ] ), 301 );
+			exit;
+		}
+	},
+	1
+);
+
+/**
+ * One-time (0.6.8): trash WordPress's untouched "Sample Page".
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_sample_page_done' ) ) {
+			return;
+		}
+		$sample = get_page_by_path( 'sample-page' );
+		if ( $sample && false !== strpos( $sample->post_content, 'This is an example page' ) ) {
+			wp_trash_post( $sample->ID );
+		}
+		update_option( 'nhh_sample_page_done', 1, false );
+	}
+);

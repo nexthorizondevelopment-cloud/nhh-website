@@ -15,6 +15,8 @@ Clean-up (no wording changes):
 - removes the "utm_source=chatgpt.com" tag from outside links and repairs links that pointed
   at a chat page instead of the address shown;
 - gives images without alt text an alt taken from the post title;
+- uses (704) 966-0510 for every phone number and phone link;
+- swaps the three ChatGPT-made featured images for NHH's own project photos;
 - fills the 13 missing meta descriptions with the post's own first sentences;
 - credits every post to Matt (the original authors were the agency's staff accounts).
 """
@@ -41,12 +43,39 @@ KEEP_META = re.compile(r'^(_thumbnail_id|_yoast_wpseo_(title|metadesc|focuskw|pr
 SITE = re.compile(r'^https?://(www\.)?nexthorizonhomes\.com', re.I)
 UPLOAD = re.compile(r'https?://(?:www\.)?nexthorizonhomes\.com/wp-content/uploads/[^"\'\s)<>]+', re.I)
 SIZE = re.compile(r'-\d+x\d+(?=\.\w+$)')
+PHONE = re.compile(r'\(?\b704\)?[-. ]?\d{3}[-. ]\d{4}\b')
+MAIN_PHONE, MAIN_TEL = '(704) 966-0510', 'tel:+17049660510'
+# Featured images made in ChatGPT, replaced with NHH's own photos (attachment id, alt text).
+FEATURED_OVERRIDE = {
+    'what-to-look-for-in-build-on-your-lot-custom-home-builders': ('16953', 'Custom home Next Horizon Homes built on Whitewash Trail in Sherrills Ford, NC'),
+    'building-on-your-own-land-in-lake-norman': ('16966', 'Aerial view of a custom home Next Horizon Homes built on a wooded lot on Whitewash Trail, Sherrills Ford, NC'),
+    'phase-by-phase-ground-up-construction-in-lake-norman': ('16483', 'Lakefront custom home Next Horizon Homes built on Wateredge Drive in Sherrills Ford, NC'),
+}
 ALLOWED_ATTRS = {
     'a': {'href', 'target', 'rel', 'title'},
     'img': {'src', 'alt', 'width', 'height', 'srcset', 'sizes', 'title', 'class'},
     'td': {'colspan', 'rowspan'}, 'th': {'colspan', 'rowspan', 'scope'},
     'ol': {'start', 'type'}, 'li': set(), 'table': {'class'}, 'figure': {'class'},
 }
+
+
+def old_redirects():
+    """The old-address map from the plugin (journal-seo.php), so post links skip the redirect."""
+    import os
+    php = open(os.path.join(os.path.dirname(__file__), '../../wordpress/plugins/nhh-core/includes/journal-seo.php')).read()
+    body = php[php.index('function nhh_old_redirects'):]
+    var = dict(re.findall(r"\$(\w+)\s*=\s*'([^']+)';", body[:body.index('$map')]))
+    m = {}
+    for k, v in re.findall(r"'([a-z0-9/-]+)'\s*=>\s*(\$\w+|'[^']*')", body):
+        m[k] = var[v[1:]] if v.startswith('$') else v.strip("'")
+    plans = var['plans']
+    lst = body[body.index('foreach ( array('):]
+    for k in re.findall(r"'([a-z0-9-]+)'", lst[:lst.index(') as $old')]):
+        m[k] = plans
+    return m
+
+
+OLD = old_redirects()
 
 
 def t(el, path):
@@ -118,9 +147,27 @@ def clean_html(src, title, stats):
         a['href'] = href
         if SITE.match(href) and '/wp-content/uploads/' not in href:
             rel = SITE.sub('', href) or '/'
-            a['href'] = rel
+            href = rel
             stats['links_made_relative'] += 1
-    # 6. Alt text.
+        if href.startswith('/') and not href.startswith('/wp-content/'):
+            path, _, frag = href.partition('#')
+            key = path.split('?')[0].strip('/')
+            if key in OLD:
+                href = OLD[key] + ('#' + frag if frag else '')
+                stats['links_pointed_to_new_pages'] += 1
+    # 6. One phone number everywhere.
+    for a in soup.find_all('a', href=True):
+        if a['href'].startswith('tel:') and a['href'] != MAIN_TEL:
+            a['href'] = MAIN_TEL
+            stats['phone_links_fixed'] += 1
+    for node in soup.find_all(string=PHONE):
+        if node.parent.name in ('script', 'style'):
+            continue
+        new = PHONE.sub(MAIN_PHONE, str(node))
+        if new != str(node):
+            stats['phone_numbers_set'] += len(PHONE.findall(str(node)))
+            node.replace_with(new)
+    # 7. Alt text.
     for img in soup.find_all('img'):
         if not (img.get('alt') or '').strip():
             img['alt'] = title
@@ -159,6 +206,8 @@ def main(src, dst, report):
     posts = [i for i in items if t(i, 'wp:post_type') == 'post' and t(i, 'wp:status') in ('publish', 'future')]
     stats = Counter()
     keep_attach = {}
+    alt_for = {}
+    used_by = {}
     missing_desc = []
     for p in posts:
         title = html.unescape(t(p, 'title'))
@@ -187,10 +236,17 @@ def main(src, dst, report):
         for cm in p.findall('wp:comment', NS):
             p.remove(cm)
         # Attachments: featured image + inline images.
+        slug = t(p, 'wp:post_name')
+        if slug in FEATURED_OVERRIDE and '_thumbnail_id' in keys:
+            new_id, alt = FEATURED_OVERRIDE[slug]
+            keys['_thumbnail_id'].find('wp:meta_value', NS).text = new_id
+            alt_for[new_id] = alt
+            stats['featured_images_replaced'] += 1
         if '_thumbnail_id' in keys:
             aid = t(keys['_thumbnail_id'], 'wp:meta_value')
             if aid in by_id:
                 keep_attach[aid] = by_id[aid]
+                used_by.setdefault(aid, title)
         for u in set(UPLOAD.findall(c.text)):
             base = SIZE.sub('', u)
             a = None
@@ -200,6 +256,7 @@ def main(src, dst, report):
                     break
             if a is not None:
                 keep_attach[t(a, 'wp:post_id')] = a
+                used_by.setdefault(t(a, 'wp:post_id'), title)
             else:
                 stats['inline_image_without_attachment'] += 1
 
@@ -210,6 +267,26 @@ def main(src, dst, report):
         for m in a.findall('wp:postmeta', NS):
             if t(m, 'wp:meta_key') not in ('_wp_attached_file', '_wp_attachment_image_alt'):
                 a.remove(m)
+        aid = t(a, 'wp:post_id')
+        # Captions or descriptions that are only a phone number, and missing or phone-number alts.
+        for path in ('content:encoded', 'excerpt:encoded'):
+            el = a.find(path, NS)
+            if el is not None and el.text and PHONE.fullmatch(el.text.strip()):
+                el.text = ''
+                stats['attachment_phone_text_removed'] += 1
+        alts = [m for m in a.findall('wp:postmeta', NS) if t(m, 'wp:meta_key') == '_wp_attachment_image_alt']
+        good = next((t(m, 'wp:meta_value') for m in alts if t(m, 'wp:meta_value').strip() and not PHONE.search(t(m, 'wp:meta_value'))), '')
+        if aid not in alt_for:
+            alt_for[aid] = good or used_by.get(aid, '')
+            if not good:
+                stats['attachment_alt_set'] += 1
+        if aid in alt_for:
+            for m in a.findall('wp:postmeta', NS):
+                if t(m, 'wp:meta_key') == '_wp_attachment_image_alt':
+                    a.remove(m)
+            m = ET.SubElement(a, '{%s}postmeta' % NS['wp'])
+            ET.SubElement(m, '{%s}meta_key' % NS['wp']).text = '_wp_attachment_image_alt'
+            ET.SubElement(m, '{%s}meta_value' % NS['wp']).text = alt_for[aid]
 
     # Rebuild the channel: header elements, Matt as the only author, terms used by posts.
     used_cats = {c.get('nicename') for p in posts for c in p.findall('category') if c.get('domain') == 'category'}

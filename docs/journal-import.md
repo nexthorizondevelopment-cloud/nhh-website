@@ -1,14 +1,20 @@
 # Journal import: clean-up report
 
-- Posts: 210 (published and scheduled), about 242,058 words
-- Images carried with them: 242 (featured images and images inside posts)
+- Posts: 210 (published and scheduled), about 242,144 words
+- Images carried with them: 241 (featured images and images inside posts)
 - alt added: 29
+- attachment alt set: 93
+- attachment phone text removed: 2
 - attrs removed: 3,271
 - chat tracking removed: 24
+- featured images replaced: 3
 - h1 to h2: 16
 - heading bold removed: 1,731
 - inline image without attachment: 9
 - links made relative: 498
+- links pointed to new pages: 245
+- phone links fixed: 3
+- phone numbers set: 86
 - spans removed: 5,652
 - wrappers removed: 333
 - Meta descriptions filled from the post's first sentences: 13
@@ -27,31 +33,42 @@
   - `how-to-vet-build-on-your-own-lot-builders-the-right-questions-lead-to-the-right-builder`: The Right Questions Lead to the Right Builder Not every custom builder is set up to work with land you bring to the table.
   - `we-build-on-your-lot-in-lake-norman-what-that-promise-actually-looks-like-in-practice`: What That Promise Actually Looks Like in Practice "We build on your lot" is a phrase a lot of builders use, but what it actually delivers depends entirely…
 
-## How to import (staging)
-1. Upload theme 0.6.13 and plugin nhh-core 0.6.6. This creates:
-   - the Journal page at /blog/, set as the posts page
-   - the Land Acquisition & Development page
-   - the land form
-   It also trashes WordPress's "Hello world!" sample post.
-2. Go to Tools → Import → WordPress. Install the importer if asked, then run it.
-3. Choose `nhh-journal-import.xml`.
-4. Assign the posts to Matt's user and tick "Download and import file attachments".
-   The images download from nexthorizonhomes.com, so the live site must stay up during the import.
-5. If the import stops partway (a hosting time limit), run it again. Posts that are already
-   in are skipped.
+## Search and AI additions (plugin 0.6.8, theme 0.6.17)
+- **Every article:**
+  - "In short" summary at the top, taken from the article's own meta description;
+  - a table of contents with jump links when there are 4 or more sections;
+  - a "Related service" link based on the article's category;
+  - an "About Next Horizon Homes" box (veteran-owned, 22+ years, NC GC License #82063, team-led with Matt involved);
+  - three related articles;
+  - breadcrumbs with structured data, and a "Next Horizon Homes" byline.
+- **FAQ data:** FAQPage structured data built from the article's own FAQ section, when it has at least 2 questions.
+- **/llms.txt:** a plain-text guide to the site for AI tools. It covers services, towns, communities and the latest 60 articles.
+- **Old addresses:** the current site's addresses that the new site replaces get a 301 redirect, but only when the address would otherwise show "page not found":
+  - about 60 old service and landing pages
+  - 31 old plan pages
+  - links that were already broken, such as /schedule
+- **Links inside posts:** they point straight at the new pages, so no link in a post goes through a redirect or ends on "page not found".
+- **Phone number:** every phone number and phone link in the posts is now (704) 966-0510.
+- **Featured images:** the three ChatGPT-made images are replaced with NHH photos:
+  - Whitewash Trail front
+  - Whitewash Trail aerial
+  - Wateredge Drive lakefront
 
-## Left for Matt to decide (not changed)
-- **Phone numbers.** Some posts give a number other than (704) 966-0510:
-  - 704-389-5324 (37 times)
-  - 704-677-6970 (2)
-  - 704-966-7838 (2)
-  - 704-318-2484 (1)
-- **AI-made featured images.** Three posts use featured images whose file names show they
-  were made in ChatGPT:
-  - what-to-look-for-in-build-on-your-lot-custom-home-builders
-  - building-on-your-own-land-in-lake-norman
-  - phase-by-phase-ground-up-construction-in-lake-norman
-- **Missing images.** 9 inline images point to files that are not in the media library
-  export. They keep loading from the live site until launch.
-- **A page and a post share an address.** On the current site, a page and a post both use
-  /built-custom-homes-in-lake-norman-nc/. If both exist on the new site, the page wins.
+## How to import (staging)
+1. Upload plugin nhh-core 0.6.8, then theme 0.6.17, using "Replace current with uploaded" for each. Then load any page. This:
+   - creates the Journal and Land pages and the land form;
+   - trashes the "Hello world!" post and the "Sample Page".
+2. Go to Tools → Import → WordPress. Install the importer if asked, then run it.
+3. Choose `source\xml\nhh-journal-import.xml`.
+4. Assign the posts to Matt's user and tick "Download and import file attachments".
+   The images download from nexthorizonhomes.com, so keep the live site up. If the import stops partway, run it again; posts already in are skipped.
+5. Purge the Rocket cache.
+
+## Still open
+- **Missing images.** 9 inline images point to files that are not in the media library export. They keep loading from the live site until launch.
+- **Old SEO pages.** About 20 of them are now redirected, not rebuilt, for example:
+  - /ground-up-construction/
+  - /top-custom-home-builders/
+  - /build-on-your-own-land/
+
+  If any of them brings in real search traffic, it can be rebuilt as its own page.

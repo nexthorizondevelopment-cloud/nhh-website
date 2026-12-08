@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.16
+Version: 0.6.17
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -860,3 +860,29 @@ ol.nhh-next-steps li::before {
 .is-layout-constrained > .nhh-plan-custom { margin-left: max(0px, calc((100% - var(--wp--style--global--content-size, 1240px)) / 2)) !important; }
 .nhh-plan-custom { border-left: 3px solid var(--wp--preset--color--horizon-blue, #1d75a3); padding: 4px 0 4px 20px; margin-top: 8px !important; max-width: 720px; }
 .nhh-plan-custom p { margin: 0 0 6px; }
+
+/* ---------- Journal articles (0.6.17) ---------- */
+.nhh-byline { gap: 6px 18px !important; font-size: 14px; color: var(--wp--preset--color--muted, #726f70); margin-top: 8px; }
+.nhh-byline p, .nhh-byline .wp-block-post-date { margin: 0; font-size: 14px; }
+.nhh-byline > * + *::before { content: "·"; margin-right: 18px; color: #c9c7c8; }
+.nhh-article-summary, .nhh-article-toc, .nhh-article-service, .nhh-article-about, .nhh-article-related { margin: 32px 0; }
+.nhh-article-summary { background: var(--wp--preset--color--surface-warm, #f0eeee); border-left: 3px solid var(--wp--preset--color--horizon-blue, #1d75a3); padding: 20px 24px; }
+.nhh-article-summary p { margin: 0; font-size: 17px; line-height: 1.6; }
+.nhh-article-summary__label, .nhh-article-toc__label, .nhh-article-service__label, .nhh-article-about__label, .nhh-article-related__label {
+	font-size: 12px !important; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+	color: var(--wp--preset--color--horizon-blue, #1d75a3); margin: 0 0 8px !important;
+}
+.nhh-article-toc { border: 1px solid var(--wp--preset--color--hairline, #dedcdc); padding: 20px 24px; }
+.nhh-article-toc ol { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+.nhh-article-toc a { color: var(--wp--preset--color--charcoal, #4f4d51); text-decoration: none; }
+.nhh-article-toc a:hover { color: var(--wp--preset--color--horizon-blue, #1d75a3); text-decoration: underline; }
+.wp-block-post-content h2[id] { scroll-margin-top: 110px; }
+.nhh-article-service { border-top: 1px solid var(--wp--preset--color--border-strong, #c9c7c8); padding-top: 28px; margin-top: 56px; }
+.nhh-article-service p { margin: 0 0 6px; }
+.nhh-article-service__title { font-family: var(--wp--preset--font-family--garamond, "EB Garamond", serif); font-size: 26px !important; }
+.nhh-article-service__title a { color: var(--wp--preset--color--ink, #231f20); text-decoration: none; }
+.nhh-article-service__cta a { font-weight: 600; }
+.nhh-article-about { background: var(--wp--preset--color--surface-warm, #f0eeee); padding: 20px 24px; font-size: 15px; }
+.nhh-article-about p { margin: 0 0 8px; }
+.nhh-article-about p:last-child { margin: 0; }
+.nhh-article-related ul { margin: 0; padding-left: 18px; line-height: 1.7; }
