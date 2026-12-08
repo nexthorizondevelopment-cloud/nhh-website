@@ -27,7 +27,7 @@ custom = pattern('Custom Homes page', 'nhh/custom-homes', 'The Custom Homes serv
     split('We start with your land', [
         'Every custom home we build starts with a walk of the lot. We look at the grade, the drainage, the soil, the setbacks and the utilities, and we note where the light and the views are. That tells us where the house should sit and what it can be before anyone spends money on drawings.',
         'From there, you can bring plans you already have, start from <a href="/custom-home-plans/">one of our home plans</a>, or design from scratch. We handle permits and approvals, and most of our custom homes are finished in about eight months, compared to the 10 to 12 months many builders take.',
-        'You work with one team the whole way. Matt Phillips leads every project, and you will always know where things stand.'],
+        'You work with one team the whole way. Our project team leads your build, Matt is involved in every project and oversees the construction, and you will always know where things stand.'],
         eyebrow_text='Our approach'),
     lifestyle_split('projects/water-edge-kitchen.webp', 'Sage green kitchen with a wood island at the Water Edge custom home',
                     'Water Edge, Sherrills Ford', [
@@ -65,7 +65,7 @@ boyl = pattern('Build on Your Lot page', 'nhh/build-on-your-lot', 'The Build on 
     split('Why people call us about their land', [
         'Some of our clients have lived here their whole lives. Others just bought land on the lake after spending twenty years in New Jersey or outside Chicago, and they’re still figuring out the move. Both call us for the same reason: they own a piece of land in the Lake Norman to Lake Hickory area and they want someone local, experienced, and straight with them to build on it.',
         'That’s what we do. We know the counties, the permitting offices, and the soil. You bring the land. We take it from there.'],
-        eyebrow_text='Led by Matt Phillips'),
+        eyebrow_text='Veteran-owned and local'),
     split('What is Build on Your Lot (BOYL)?', [
         'Build on Your Lot (BOYL) means you own the land and we build a fully custom home on it. No developer. No pre-selected floor plan with limited upgrades. No subdivision telling you where your driveway goes.',
         'Every decision gets made around your property: how the home sits on the lot, how it handles the grade, what the views look like from the main living spaces. We design around what you have, not around what’s easiest to build in bulk.',

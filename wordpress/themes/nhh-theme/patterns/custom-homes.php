@@ -54,7 +54,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>You work with one team the whole way. Matt Phillips leads every project, and you will always know where things stand.</p>
+<p>You work with one team the whole way. Our project team leads your build, Matt is involved in every project and oversees the construction, and you will always know where things stand.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

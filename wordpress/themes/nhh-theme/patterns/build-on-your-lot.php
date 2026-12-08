@@ -36,7 +36,7 @@
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Led by Matt Phillips</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Veteran-owned and local</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
