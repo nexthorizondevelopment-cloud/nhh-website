@@ -38,6 +38,13 @@ land_form = """<!-- wp:group {"anchor":"land-form","align":"full","backgroundCol
 CTA = '#land-form'
 
 
+def plan_img(file, alt, caption):
+    url = f"<?php echo esc_url( get_theme_file_uri( 'assets/images/{file}' ) ); ?>"
+    return ('<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"nhh-plan-sheet"} -->\n'
+            f'<figure class="wp-block-image size-full nhh-plan-sheet"><a href="{url}" target="_blank" rel="noopener"><img src="{url}" alt="{E(alt)}"/></a>'
+            f'<figcaption class="wp-element-caption">{E(caption)}</figcaption></figure>\n<!-- /wp:image -->')
+
+
 def with_button(section, btn):
     i = section.rfind('</div>\n<!-- /wp:group -->')
     return section[:i] + '\n\n' + buttons([btn]) + section[i:]
@@ -53,6 +60,22 @@ sections = [
         'And on larger properties, we’re looking at whether there could be room for more than one home.',
         'Sometimes the answer is one great homesite. Sometimes it’s several.'],
         eyebrow_text='A builder’s eye on your land'),
+    band([eyebrow('What you get from us'), h(2, 'Your Property, Planned on Paper'),
+          lead('Before anyone commits, we put the property on paper. Landowners and buyers get a site plan that shows what the lot can actually hold, and floor plans for a home that fits it.'),
+          '<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"32px","top":"32px"},"margin":{"top":"32px"}}}} -->\n<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column {"width":"58%"} -->\n<div class="wp-block-column" style="flex-basis:58%">'
+          + plan_img('land/sample-site-plan.webp', 'Sample site plan for a Lake Norman waterfront lot: boundary and bearings from the survey, the proposed house with setbacks, a septic drainfield concept, retaining walls, the driveway, a stormwater no-build area and a proposed dock', 'Sample site plan (SP-1) for a waterfront lot. Client details removed. Click to enlarge.')
+          + '</div>\n<!-- /wp:column -->\n\n<!-- wp:column {"width":"42%"} -->\n<div class="wp-block-column" style="flex-basis:42%">'
+          + p('A typical site plan shows:')
+          + checklist(['Boundary lines, bearings and corner pins from the survey',
+                       'Where the house fits, with distances to the property lines, the road and the shoreline',
+                       'A septic drainfield concept, kept clear of the well and the shoreline',
+                       'Driveway, retaining walls and stormwater no-build areas',
+                       'Dock and shoreline notes for waterfront lots',
+                       'The lot area, house footprint and coverage'])
+          + plan_img('land/sample-floor-plans.webp', 'Sample floor plan sheet for the home planned on the lot, with main and second floor plans and plan details', 'Floor plan sheet (A-1) for the home planned on the same lot.')
+          + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->',
+          p('Site plans are preliminary and not for construction. Final septic layout comes from the county’s soil evaluation and permit, and engineered items are designed and sealed by a licensed engineer.', '{"className":"nhh-plan-credit"}', 'nhh-plan-credit')],
+         warm=True),
     band([eyebrow('What we look for'), h(2, 'What Kind of Land Are We Looking For?'),
           lead('We’re interested in land throughout Denver, Lincolnton, Sherrills Ford, Mooresville, Troutman, Iron Station, Maiden, and the surrounding Lake Norman area. That includes:'),
           '<!-- wp:group {"className":"nhh-two-col-list","layout":{"type":"default"}} -->\n<div class="wp-block-group nhh-two-col-list">' + checklist([
@@ -60,13 +83,13 @@ sections = [
               'Farms with residential potential', 'Oversized residential properties', 'Wooded or uncleared land',
               'Property that could potentially be divided', 'Larger tracts for multiple homesites']) + '</div>\n<!-- /wp:group -->',
           p('The property doesn’t have to be cleared, surveyed, or ready to build.'),
-          buttons([('Have us look at your land', CTA)])], warm=True),
+          buttons([('Have us look at your land', CTA)])]),
     split('You May Not Have to Sell All of It.', [
         'You may want to keep the house and most of the property, but there could be enough road frontage or usable land to create one or two additional homesites.',
         'Or maybe you have an oversized lot, inherited acreage, or a back field that has never really been used.',
         'Before selling the whole property, it’s worth understanding what you actually have.',
         'Depending on the land, there may be an opportunity to sell a portion, create additional building lots, or develop part of the property while keeping the rest.',
-        'We can help you look at those options from a builder’s perspective.'], eyebrow_text='Keep what you love'),
+        'We can help you look at those options from a builder’s perspective.'], eyebrow_text='Keep what you love', warm=True),
     icon_cards('Development Capability',
                'For the right property, our involvement can go well beyond purchasing the land. Next Horizon Homes can help take a property from the early evaluation through site development and ultimately into home construction. Depending on the project, that may involve:',
                [('lot', 'Site Evaluation', 'Where a home could sit, access, grade, septic and utilities.'),

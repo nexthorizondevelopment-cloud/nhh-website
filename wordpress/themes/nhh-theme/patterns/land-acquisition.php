@@ -72,6 +72,54 @@
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">What you get from us</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Your Property, Planned on Paper</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Before anyone commits, we put the property on paper. Landowners and buyers get a site plan that shows what the lot can actually hold, and floor plans for a home that fits it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"32px","top":"32px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column {"width":"58%"} -->
+<div class="wp-block-column" style="flex-basis:58%"><!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"nhh-plan-sheet"} -->
+<figure class="wp-block-image size-full nhh-plan-sheet"><a href="<?php echo esc_url( get_theme_file_uri( 'assets/images/land/sample-site-plan.webp' ) ); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/land/sample-site-plan.webp' ) ); ?>" alt="Sample site plan for a Lake Norman waterfront lot: boundary and bearings from the survey, the proposed house with setbacks, a septic drainfield concept, retaining walls, the driveway, a stormwater no-build area and a proposed dock"/></a><figcaption class="wp-element-caption">Sample site plan (SP-1) for a waterfront lot. Client details removed. Click to enlarge.</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"42%"} -->
+<div class="wp-block-column" style="flex-basis:42%"><!-- wp:paragraph -->
+<p>A typical site plan shows:</p>
+<!-- /wp:paragraph --><!-- wp:list {"className":"is-style-checklist"} -->
+<ul class="wp-block-list is-style-checklist"><!-- wp:list-item -->
+<li>Boundary lines, bearings and corner pins from the survey</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Where the house fits, with distances to the property lines, the road and the shoreline</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>A septic drainfield concept, kept clear of the well and the shoreline</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Driveway, retaining walls and stormwater no-build areas</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Dock and shoreline notes for waterfront lots</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>The lot area, house footprint and coverage</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --><!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"nhh-plan-sheet"} -->
+<figure class="wp-block-image size-full nhh-plan-sheet"><a href="<?php echo esc_url( get_theme_file_uri( 'assets/images/land/sample-floor-plans.webp' ) ); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/land/sample-floor-plans.webp' ) ); ?>" alt="Sample floor plan sheet for the home planned on the lot, with main and second floor plans and plan details"/></a><figcaption class="wp-element-caption">Floor plan sheet (A-1) for the home planned on the same lot.</figcaption></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"className":"nhh-plan-credit"} -->
+<p class="nhh-plan-credit">Site plans are preliminary and not for construction. Final septic layout comes from the county’s soil evaluation and permit, and engineered items are designed and sealed by a licensed engineer.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">What we look for</p>
 <!-- /wp:paragraph -->
 
@@ -118,8 +166,8 @@
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
 <div class="wp-block-column" style="flex-basis:38%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Keep what you love</p>
