@@ -23,10 +23,18 @@ const NHH_INQUIRY_FORM_REV  = 5; // Raise when the form definition changes.
 const NHH_SMS_CONSENT_TEXT = 'I agree to receive text messages from Next Horizon Homes at the number I provided about my project inquiry, appointment scheduling, and project updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Text consent is optional and is not required to submit this form or purchase services.';
 
 /**
- * Whether the official Gravity Forms Cloudflare Turnstile Add-On is active.
+ * Whether the form should carry a Turnstile spam check: only when the official
+ * Gravity Forms Cloudflare Turnstile Add-On is active AND its keys are saved.
+ * A Turnstile field without a site key blocks every submission, so anything
+ * less leaves the field off (the honeypot still runs).
  */
 function nhh_inquiry_has_turnstile(): bool {
-	return class_exists( 'GF_Fields' ) && (bool) GF_Fields::get( 'turnstile' );
+	$ready = false;
+	if ( class_exists( 'GF_Fields' ) && GF_Fields::get( 'turnstile' ) ) {
+		$settings = get_option( 'gravityformsaddon_gravityformsturnstile_settings' );
+		$ready    = is_array( $settings ) && '' !== trim( implode( '', array_map( 'strval', array_filter( $settings, 'is_scalar' ) ) ) );
+	}
+	return (bool) apply_filters( 'nhh_inquiry_turnstile', $ready );
 }
 
 /**
