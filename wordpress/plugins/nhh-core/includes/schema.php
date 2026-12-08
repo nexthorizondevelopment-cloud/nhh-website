@@ -26,7 +26,7 @@ function nhh_business_details(): array {
 			'city'      => 'Denver',
 			'region'    => 'NC',
 			'postcode'  => '28037',
-			'areas'     => array( 'Denver', 'Lincolnton', 'Sherrills Ford', 'Iron Station', 'Cornelius', 'Huntersville', 'Davidson', 'Mooresville', 'Maiden', 'Lake Hickory' ),
+			'areas'     => array( 'Denver', 'Lincolnton', 'Sherrills Ford', 'Iron Station', 'Cornelius', 'Huntersville', 'Davidson', 'Mooresville', 'Maiden', 'Troutman', 'Statesville', 'Newton', 'Conover', 'Hickory', 'Lake Hickory' ),
 		)
 	);
 }

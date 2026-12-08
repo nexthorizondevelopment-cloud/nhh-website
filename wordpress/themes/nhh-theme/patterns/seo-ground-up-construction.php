@@ -398,7 +398,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>We build in <a href="/denver-nc/">Denver</a>, <a href="/sherrills-ford-nc/">Sherrills Ford</a>, <a href="/lincolnton-nc/">Lincolnton</a>, <a href="/iron-station-nc/">Iron Station</a>, <a href="/maiden-nc/">Maiden</a>, <a href="/mooresville-nc/">Mooresville</a>, <a href="/cornelius-nc/">Cornelius</a>, <a href="/huntersville-nc/">Huntersville</a>, <a href="/davidsonnc/">Davidson</a> and <a href="/lake-hickory/">Lake Hickory</a>. <a href="/service-areas/">See the service area map</a>.</p>
+<p>We build in <a href="/denver-nc/">Denver</a>, <a href="/sherrills-ford-nc/">Sherrills Ford</a>, <a href="/lincolnton-nc/">Lincolnton</a>, <a href="/iron-station-nc/">Iron Station</a>, <a href="/maiden-nc/">Maiden</a>, <a href="/mooresville-nc/">Mooresville</a>, <a href="/cornelius-nc/">Cornelius</a>, <a href="/huntersville-nc/">Huntersville</a>, <a href="/davidsonnc/">Davidson</a>, <a href="/troutman-nc/">Troutman</a>, <a href="/statesville-nc/">Statesville</a>, <a href="/newton-nc/">Newton</a>, <a href="/conover-nc/">Conover</a>, <a href="/hickory-nc/">Hickory</a> and <a href="/lake-hickory/">Lake Hickory</a>. <a href="/service-areas/">See the service area map</a>.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

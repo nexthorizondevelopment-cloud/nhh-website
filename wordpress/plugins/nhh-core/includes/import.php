@@ -433,6 +433,22 @@ add_action(
 );
 
 /**
+ * One-time setup (0.6.12): town pages for Troutman, Statesville, Hickory, Newton and Conover.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_towns3_done' ) ) {
+			return;
+		}
+		foreach ( array( 'troutman-nc' => 'Troutman, NC', 'statesville-nc' => 'Statesville, NC', 'hickory-nc' => 'Hickory, NC', 'newton-nc' => 'Newton, NC', 'conover-nc' => 'Conover, NC' ) as $slug => $title ) {
+			nhh_ensure_pattern_page( $slug, $title, 'nhh/town-' . $slug );
+		}
+		update_option( 'nhh_towns3_done', 1, false );
+	}
+);
+
+/**
  * Make sure a page exists at $slug showing $pattern. A page left over from the old site
  * (Elementor content) gets the new layout; one already built from a pattern is left alone.
  */

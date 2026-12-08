@@ -18,7 +18,7 @@
 
 <!-- wp:column {"width":"66.66%"} -->
 <div class="wp-block-column" style="flex-basis:66.66%"><!-- wp:paragraph -->
-<p>We build on the water and off it, across the Lake Norman and Lake Hickory area: <a href="/denver-nc/">Denver</a>, <a href="/sherrills-ford-nc/">Sherrills Ford</a>, <a href="/mooresville-nc/">Mooresville</a>, <a href="/cornelius-nc/">Cornelius</a>, <a href="/huntersville-nc/">Huntersville</a>, <a href="/davidsonnc/">Davidson</a>, <a href="/iron-station-nc/">Iron Station</a>, <a href="/lincolnton-nc/">Lincolnton</a>, <a href="/maiden-nc/">Maiden</a> and <a href="/lake-hickory/">Lake Hickory</a>. Not sure if your property is in our area? <a href="#inquiry">Ask us</a>.</p>
+<p>We build on the water and off it, across the Lake Norman and Lake Hickory area: <a href="/denver-nc/">Denver</a>, <a href="/sherrills-ford-nc/">Sherrills Ford</a>, <a href="/mooresville-nc/">Mooresville</a>, <a href="/troutman-nc/">Troutman</a>, <a href="/statesville-nc/">Statesville</a>, <a href="/cornelius-nc/">Cornelius</a>, <a href="/huntersville-nc/">Huntersville</a>, <a href="/davidsonnc/">Davidson</a>, <a href="/iron-station-nc/">Iron Station</a>, <a href="/lincolnton-nc/">Lincolnton</a>, <a href="/maiden-nc/">Maiden</a>, <a href="/newton-nc/">Newton</a>, <a href="/conover-nc/">Conover</a>, <a href="/hickory-nc/">Hickory</a> and <a href="/lake-hickory/">Lake Hickory</a>. Not sure if your property is in our area? <a href="#inquiry">Ask us</a>.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

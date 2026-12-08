@@ -43,7 +43,7 @@ SRC = '/tmp/seo'
 TOWNS = [('Denver', '/denver-nc/'), ('Sherrills Ford', '/sherrills-ford-nc/'), ('Lincolnton', '/lincolnton-nc/'),
          ('Iron Station', '/iron-station-nc/'), ('Maiden', '/maiden-nc/'), ('Mooresville', '/mooresville-nc/'),
          ('Cornelius', '/cornelius-nc/'), ('Huntersville', '/huntersville-nc/'), ('Davidson', '/davidsonnc/'),
-         ('Lake Hickory', '/lake-hickory/')]
+         ('Troutman', '/troutman-nc/'), ('Statesville', '/statesville-nc/'), ('Newton', '/newton-nc/'), ('Conover', '/conover-nc/'), ('Hickory', '/hickory-nc/'), ('Lake Hickory', '/lake-hickory/')]
 SITE = re.compile(r'^https?://(www\.)?nexthorizonhomes\.com', re.I)
 PHONE = re.compile(r'\(?\b704\)?[-. ]?\d{3}[-. ]\d{4}\b')
 WORDING = [

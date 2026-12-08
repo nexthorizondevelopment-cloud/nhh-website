@@ -10,7 +10,12 @@ TOWNS = [
     ('iron-station-nc', 'Iron Station', 35.4415, -81.1562, 'Lincoln County'),
     ('lincolnton-nc', 'Lincolnton', 35.4737, -81.2545, 'Lincoln County seat'),
     ('maiden-nc', 'Maiden', 35.5766, -81.2139, 'Catawba County'),
-    ('lake-hickory', 'Lake Hickory', 35.7944, -81.3439, 'Catawba County · Hickory'),
+    ('statesville-nc', 'Statesville', 35.7826, -80.8873, 'Iredell County seat · I-40 and I-77'),
+    ('troutman-nc', 'Troutman', 35.7006, -80.8882, 'Iredell County · north of Lake Norman'),
+    ('newton-nc', 'Newton', 35.6631, -81.2219, 'Catawba County seat'),
+    ('conover-nc', 'Conover', 35.7065, -81.2184, 'Catawba County · on I-40'),
+    ('hickory-nc', 'Hickory', 35.7333, -81.3443, 'Catawba County'),
+    ('lake-hickory', 'Lake Hickory', 35.7944, -81.3439, 'Catawba County · north of Hickory'),
     ('mooresville-nc', 'Mooresville', 35.5849, -80.8101, 'Iredell County · east of Lake Norman'),
     ('davidsonnc', 'Davidson', 35.4993, -80.8485, 'Mecklenburg County'),
     ('cornelius-nc', 'Cornelius', 35.4817, -80.8590, 'Mecklenburg County · east shore of Lake Norman'),
@@ -27,7 +32,7 @@ HOODS = [
     ('The Point', [('the-point', 'The Point')], 35.5332, -80.9201, 'Mooresville · Brawley School Rd peninsula'),
     ('The Farms', [('the-farms', 'The Farms')], 35.5650, -80.9300, 'Mooresville · Brawley School Rd peninsula'),
 ]
-LEFT = {'Cornelius', 'Denver', 'Lincolnton', 'Huntersville', 'Westport', 'The Peninsula'}
+LEFT = {'Cornelius', 'Denver', 'Lincolnton', 'Huntersville', 'Westport', 'The Peninsula', 'Hickory', 'Conover'}
 OFFICE = (35.4586, -80.9958)
 
 

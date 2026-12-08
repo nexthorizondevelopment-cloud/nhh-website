@@ -106,9 +106,10 @@ print('wrote communities hub')
 TOWNS = [('denver-nc', 'Denver, NC'), ('lincolnton-nc', 'Lincolnton, NC'), ('sherrills-ford-nc', 'Sherrills Ford, NC'),
          ('maiden-nc', 'Maiden, NC'), ('iron-station-nc', 'Iron Station, NC'), ('cornelius-nc', 'Cornelius, NC'),
          ('mooresville-nc', 'Mooresville, NC'), ('huntersville-nc', 'Huntersville, NC'), ('davidsonnc', 'Davidson, NC'),
+         ('troutman-nc', 'Troutman, NC'), ('statesville-nc', 'Statesville, NC'), ('newton-nc', 'Newton, NC'), ('conover-nc', 'Conover, NC'), ('hickory-nc', 'Hickory, NC'),
          ('lake-hickory', 'Lake Hickory, NC')]
 SA_FAQ = [
-    ('What areas does Next Horizon Homes serve in the Lake Norman to Lake Hickory region?', 'Next Horizon Homes proudly serves the Lake Norman to Lake Hickory area, including Denver, Lincolnton, Sherrills Ford, Maiden, and Iron Station, while also working in nearby communities such as Cornelius, Mooresville, Huntersville, and Davidson.'),
+    ('What areas does Next Horizon Homes serve in the Lake Norman to Lake Hickory region?', 'Next Horizon Homes proudly serves the Lake Norman to Lake Hickory area, including Denver, Lincolnton, Sherrills Ford, Maiden, and Iron Station, while also working in nearby communities such as Cornelius, Mooresville, Troutman, Statesville, Huntersville, Davidson, Newton, Conover and Hickory.'),
     ('How do I know which area between Lake Norman and Lake Hickory is the best fit for my custom home?', 'The best area depends on what matters most to you. Some buyers want waterfront living or lake access, while others prefer larger homesites, more privacy, a small-town feel, or easier access to Charlotte. We help clients think through lifestyle, location, and property goals before building.'),
     ('Are waterfront and inland properties both available in the Lake Norman to Lake Hickory area?', 'Yes. The Lake Norman region offers a mix of waterfront homesites, lake-access communities, and inland properties with more land and flexibility. Each option offers a different type of lifestyle and building opportunity.'),
     ('Which areas are best for more privacy and larger homesites?', 'Areas like Maiden, Iron Station, and parts of Lincolnton are often attractive to buyers looking for more space, a quieter setting, and room to build a home with greater privacy.'),

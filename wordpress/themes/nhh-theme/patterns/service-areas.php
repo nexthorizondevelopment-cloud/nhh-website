@@ -52,7 +52,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:html -->
-<div class="nhh-map" data-area="[[35.362,-80.8535],[35.3927,-81.1668],[35.3986,-81.1866],[35.4308,-81.2849],[35.4419,-81.3011],[35.4568,-81.3117],[35.7775,-81.4013],[35.7944,-81.405],[35.8113,-81.4013],[35.8262,-81.3907],[35.8373,-81.3744],[35.8432,-81.3545],[35.8432,-81.3333],[35.8373,-81.3134],[35.6278,-80.7796],[35.6167,-80.7634],[35.6018,-80.7528],[35.5849,-80.7492],[35.4108,-80.7821],[35.3939,-80.7858],[35.379,-80.7963],[35.3679,-80.8125],[35.362,-80.8323]]">
+<div class="nhh-map" data-area="[[35.362,-80.8535],[35.3927,-81.1668],[35.3986,-81.1866],[35.4308,-81.2849],[35.4419,-81.3011],[35.4568,-81.3117],[35.7164,-81.4017],[35.7333,-81.4053],[35.7944,-81.405],[35.8113,-81.4013],[35.8262,-81.3907],[35.8373,-81.3744],[35.8432,-81.3545],[35.8432,-81.3333],[35.8314,-80.8767],[35.8255,-80.8568],[35.8144,-80.8405],[35.7995,-80.8299],[35.6018,-80.7528],[35.5849,-80.7492],[35.4108,-80.7821],[35.3939,-80.7858],[35.379,-80.7963],[35.3679,-80.8125],[35.362,-80.8323]]">
 <div class="nhh-map__canvas" role="region" aria-label="Map of the towns and neighborhoods we serve from Lake Norman to Lake Hickory"></div>
 <div class="nhh-map__panel">
 <div class="nhh-map__filters" role="group" aria-label="Show on map" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="town" aria-pressed="false">Towns</button><button type="button" data-filter="hood" aria-pressed="false">Neighborhoods</button><button type="button" class="nhh-map__reset" hidden>Reset map</button></div>
@@ -63,7 +63,12 @@
 <li class="nhh-map__item" data-kind="town" data-name="Iron Station" data-lat="35.4415" data-lng="-81.1562"><button type="button" class="nhh-map__locate" aria-label="Show Iron Station on the map"></button><span class="nhh-map__text"><a href="/iron-station-nc/">Iron Station</a><span class="nhh-map__note">Lincoln County</span></span></li>
 <li class="nhh-map__item" data-kind="town" data-name="Lincolnton" data-lat="35.4737" data-lng="-81.2545" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show Lincolnton on the map"></button><span class="nhh-map__text"><a href="/lincolnton-nc/">Lincolnton</a><span class="nhh-map__note">Lincoln County seat</span></span></li>
 <li class="nhh-map__item" data-kind="town" data-name="Maiden" data-lat="35.5766" data-lng="-81.2139"><button type="button" class="nhh-map__locate" aria-label="Show Maiden on the map"></button><span class="nhh-map__text"><a href="/maiden-nc/">Maiden</a><span class="nhh-map__note">Catawba County</span></span></li>
-<li class="nhh-map__item" data-kind="town" data-name="Lake Hickory" data-lat="35.7944" data-lng="-81.3439"><button type="button" class="nhh-map__locate" aria-label="Show Lake Hickory on the map"></button><span class="nhh-map__text"><a href="/lake-hickory/">Lake Hickory</a><span class="nhh-map__note">Catawba County · Hickory</span></span></li>
+<li class="nhh-map__item" data-kind="town" data-name="Statesville" data-lat="35.7826" data-lng="-80.8873"><button type="button" class="nhh-map__locate" aria-label="Show Statesville on the map"></button><span class="nhh-map__text"><a href="/statesville-nc/">Statesville</a><span class="nhh-map__note">Iredell County seat · I-40 and I-77</span></span></li>
+<li class="nhh-map__item" data-kind="town" data-name="Troutman" data-lat="35.7006" data-lng="-80.8882"><button type="button" class="nhh-map__locate" aria-label="Show Troutman on the map"></button><span class="nhh-map__text"><a href="/troutman-nc/">Troutman</a><span class="nhh-map__note">Iredell County · north of Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="town" data-name="Newton" data-lat="35.6631" data-lng="-81.2219"><button type="button" class="nhh-map__locate" aria-label="Show Newton on the map"></button><span class="nhh-map__text"><a href="/newton-nc/">Newton</a><span class="nhh-map__note">Catawba County seat</span></span></li>
+<li class="nhh-map__item" data-kind="town" data-name="Conover" data-lat="35.7065" data-lng="-81.2184" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show Conover on the map"></button><span class="nhh-map__text"><a href="/conover-nc/">Conover</a><span class="nhh-map__note">Catawba County · on I-40</span></span></li>
+<li class="nhh-map__item" data-kind="town" data-name="Hickory" data-lat="35.7333" data-lng="-81.3443" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show Hickory on the map"></button><span class="nhh-map__text"><a href="/hickory-nc/">Hickory</a><span class="nhh-map__note">Catawba County</span></span></li>
+<li class="nhh-map__item" data-kind="town" data-name="Lake Hickory" data-lat="35.7944" data-lng="-81.3439"><button type="button" class="nhh-map__locate" aria-label="Show Lake Hickory on the map"></button><span class="nhh-map__text"><a href="/lake-hickory/">Lake Hickory</a><span class="nhh-map__note">Catawba County · north of Hickory</span></span></li>
 <li class="nhh-map__item" data-kind="town" data-name="Mooresville" data-lat="35.5849" data-lng="-80.8101"><button type="button" class="nhh-map__locate" aria-label="Show Mooresville on the map"></button><span class="nhh-map__text"><a href="/mooresville-nc/">Mooresville</a><span class="nhh-map__note">Iredell County · east of Lake Norman</span></span></li>
 <li class="nhh-map__item" data-kind="town" data-name="Davidson" data-lat="35.4993" data-lng="-80.8485"><button type="button" class="nhh-map__locate" aria-label="Show Davidson on the map"></button><span class="nhh-map__text"><a href="/davidsonnc/">Davidson</a><span class="nhh-map__note">Mecklenburg County</span></span></li>
 <li class="nhh-map__item" data-kind="town" data-name="Cornelius" data-lat="35.4817" data-lng="-80.859" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show Cornelius on the map"></button><span class="nhh-map__text"><a href="/cornelius-nc/">Cornelius</a><span class="nhh-map__note">Mecklenburg County · east shore of Lake Norman</span></span></li>
@@ -212,20 +217,64 @@
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
 <div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Troutman, NC</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/troutman-nc/">Building and renovating in Troutman, NC</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Statesville, NC</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/statesville-nc/">Building and renovating in Statesville, NC</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Newton, NC</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/newton-nc/">Building and renovating in Newton, NC</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Conover, NC</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/conover-nc/">Building and renovating in Conover, NC</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Hickory, NC</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/hickory-nc/">Building and renovating in Hickory, NC</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
 <h3 class="wp-block-heading has-title-font-size">Lake Hickory, NC</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
 <p><a href="/lake-hickory/">Building and renovating in Lake Hickory, NC</a></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
@@ -280,7 +329,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>What areas does Next Horizon Homes serve in the Lake Norman to Lake Hickory region?</summary><!-- wp:paragraph -->
-<p>Next Horizon Homes proudly serves the Lake Norman to Lake Hickory area, including Denver, Lincolnton, Sherrills Ford, Maiden, and Iron Station, while also working in nearby communities such as Cornelius, Mooresville, Huntersville, and Davidson.</p>
+<p>Next Horizon Homes proudly serves the Lake Norman to Lake Hickory area, including Denver, Lincolnton, Sherrills Ford, Maiden, and Iron Station, while also working in nearby communities such as Cornelius, Mooresville, Troutman, Statesville, Huntersville, Davidson, Newton, Conover and Hickory.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
