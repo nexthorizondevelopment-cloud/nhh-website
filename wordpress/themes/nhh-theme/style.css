@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.21
+Version: 0.6.22
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -908,3 +908,21 @@ ol.nhh-next-steps li::before {
 .nhh-plan-sheet img { border: 1px solid var(--wp--preset--color--hairline, #dedcdc); box-shadow: 0 6px 24px rgba(0,0,0,.08); background: #fff; }
 .nhh-plan-sheet figcaption { font-size: 13px; color: var(--wp--preset--color--muted, #726f70); margin-top: 8px; }
 .nhh-plan-sheet a { display: block; cursor: zoom-in; }
+
+/* Hyperlocal town pages (0.6.22) */
+.nhh-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 32px; border-top: 1px solid rgba(0,0,0,.12); }
+.nhh-facts .nhh-facts__item { margin: 0; padding: 20px 24px 20px 0; border-bottom: 1px solid rgba(0,0,0,.12); font-size: 16px; line-height: 1.55; }
+.nhh-facts .nhh-facts__item strong { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue, #1a6fa3); margin-bottom: 6px; }
+@media (max-width: 900px) { .nhh-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .nhh-facts { grid-template-columns: 1fr; } .nhh-facts .nhh-facts__item { padding-right: 0; } }
+.nhh-know { counter-reset: know; list-style: none; padding-left: 0; margin-top: 32px; }
+.nhh-know > li { counter-increment: know; position: relative; padding: 0 0 24px 56px; margin: 0; line-height: 1.65; }
+.nhh-know > li::before { content: counter(know); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--wp--preset--color--horizon-blue, #1a6fa3); color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.nhh-know > li strong { display: block; margin-bottom: 4px; }
+.nhh-figure { margin-left: auto; margin-right: auto; }
+.nhh-figure img { width: 100%; height: auto; border-radius: 4px; }
+.nhh-figure figcaption { font-size: 13px; line-height: 1.5; color: var(--wp--preset--color--muted, #726f70); margin-top: 10px; text-align: left; }
+.nhh-sources { font-size: 14px; color: var(--wp--preset--color--muted, #726f70); }
+.nhh-sources h2 { font-size: 18px; color: var(--wp--preset--color--contrast, #231f20); }
+.nhh-sources ul { padding-left: 18px; }
+.nhh-sources li { margin-bottom: 4px; }

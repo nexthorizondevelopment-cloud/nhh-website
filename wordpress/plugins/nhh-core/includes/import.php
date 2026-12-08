@@ -510,3 +510,30 @@ add_action(
 		update_option( 'nhh_tagline_lh_done', 1, false );
 	}
 );
+
+/**
+ * One-time setup (0.6.13): search titles and descriptions for the three hyperlocal town pages.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_local_towns_seo_1' ) ) {
+			return;
+		}
+		$pages = array(
+			'denver-nc'         => array( 'Custom Home Builder in Denver, NC | Next Horizon Homes', 'Building or renovating in Denver, NC? Permits, water and sewer, Lake Norman buffer and dock rules, schools and parks, from a builder based in Denver.', 'custom home builder Denver NC' ),
+			'sherrills-ford-nc' => array( 'Custom Home Builder in Sherrills Ford, NC | Next Horizon Homes', 'Building on Lake Norman in Sherrills Ford, NC? Catawba County permits, septic and sewer, lake buffers, Duke Energy dock permits, schools and parks.', 'custom home builder Sherrills Ford NC' ),
+			'mooresville-nc'    => array( 'Mooresville, NC Custom Homes & Renovations | Next Horizon Homes', 'In the town or in Iredell County? What Mooresville, NC buyers should know about permits, water and sewer, school districts and Lake Norman docks.', 'home builder Mooresville NC' ),
+		);
+		foreach ( $pages as $slug => $meta ) {
+			$page = get_page_by_path( $slug );
+			if ( ! $page ) {
+				continue;
+			}
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $meta[0] );
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $meta[1] );
+			update_post_meta( $page->ID, '_yoast_wpseo_focuskw', $meta[2] );
+		}
+		update_option( 'nhh_local_towns_seo_1', 1, false );
+	}
+);

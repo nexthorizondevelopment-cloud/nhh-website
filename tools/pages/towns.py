@@ -229,8 +229,13 @@ TOWNS = [
 ]
 
 
-for t in TOWNS:
+# These three are built by town_local.py with local research.
+LOCAL = {'denver-nc', 'sherrills-ford-nc', 'mooresville-nc'}
+
+for t in (TOWNS if __name__ == '__main__' else []):
     town, slug = t['town'], t['slug']
+    if slug in LOCAL:
+        continue
     plans = band([
         '<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->\n<div class="wp-block-columns">'
         '<!-- wp:column {"width":"38%"} -->\n<div class="wp-block-column" style="flex-basis:38%">' + h(2, 'Find the Right Starting Point for Your Custom Home') + '</div>\n<!-- /wp:column -->\n\n'
