@@ -54,6 +54,19 @@ MAIN_PHONE, MAIN_TEL = '(704) 966-0510', 'tel:+17049660510'
 GONE = re.compile(r'(bigstock-Mature-smiling-couple-sitting-365289844|shutterstock_2368939205|/Deck16\.|'
                   r'custom-lake-norman-home-stone-exterior-landscaped-yard|Next-Horizon-Homes-Logo-350X100|/outdoor-rooms\.)')
 
+# Design & discovery pricing changed (Matt, 2026-12-08): $2,500 and up, billed by the hours
+# involved, outside the construction agreement.
+DD_PRICE = [
+    ('typically costs between $500 and $2,500 depending on complexity', 'typically starts at $2,500, depending on the hours involved'),
+    ('typically $500 to $2,500 depending on project scope', 'typically $2,500 or more depending on the hours involved'),
+    ('an investment of $500 to $2,500 depending on project scope', 'an investment of $2,500 or more depending on the hours involved'),
+    ('The typical cost ranges from $500 to $2,500 depending on project complexity.', 'The typical cost starts at $2,500, depending on the hours involved.'),
+    ('an investment of $500 to $2,500 depending on project complexity', 'an investment of $2,500 or more depending on the hours involved'),
+    ('typically $500 to $2,500 depending on project complexity', 'typically $2,500 or more depending on the hours involved'),
+    ('typically costs between $500 and $2,500, depending on the project scope', 'typically costs $2,500 or more, depending on the hours involved'),
+    ('The typical investment of $500 to $2,500 for this phase', 'The typical investment of $2,500 or more for this phase'),
+]
+
 FEATURED_OVERRIDE = {
     'what-to-look-for-in-build-on-your-lot-custom-home-builders': ('16953', 'Custom home Next Horizon Homes built on Whitewash Trail in Sherrills Ford, NC'),
     'building-on-your-own-land-in-lake-norman': ('16966', 'Aerial view of a custom home Next Horizon Homes built on a wooded lot on Whitewash Trail, Sherrills Ford, NC'),
@@ -190,6 +203,10 @@ def clean_html(src, title, stats):
             img['alt'] = title
             stats['alt_added'] += 1
     out = str(soup).replace('NHHPARABREAK', '\n')
+    for old, new in DD_PRICE:
+        if old in out:
+            out = out.replace(old, new)
+            stats['design_discovery_price_updated'] += 1
     # Empty paragraphs and runs of blank lines left by unwrapping.
     out = re.sub(r'<p>\s*(&nbsp;|\xa0)?\s*</p>', '', out)
     out = re.sub(r'\n{3,}', '\n\n', out)

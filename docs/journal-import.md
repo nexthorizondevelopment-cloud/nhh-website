@@ -1,12 +1,13 @@
 # Journal import: clean-up report
 
-- Posts: 191 (published and scheduled), about 224,926 words
+- Posts: 191 (published and scheduled), about 224,930 words
 - Images carried with them: 224 (featured images and images inside posts)
 - alt added: 26
 - attachment alt set: 93
 - attachment phone text removed: 2
 - attrs removed: 3,271
 - chat tracking removed: 24
+- design discovery price updated: 11
 - duplicates redirected: 12
 - featured images replaced: 3
 - gone images removed: 9
