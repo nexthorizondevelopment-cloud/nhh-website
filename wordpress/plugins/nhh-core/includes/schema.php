@@ -22,7 +22,6 @@ function nhh_business_details(): array {
 		array(
 			'name'      => 'Next Horizon Homes',
 			'telephone' => '+1-704-966-0510',
-			'email'     => 'mail@nexthorizonhomes.com',
 			'street'    => '7680 Townsend Dr.',
 			'city'      => 'Denver',
 			'region'    => 'NC',
@@ -46,7 +45,6 @@ add_action(
 			'name'       => $b['name'],
 			'url'        => home_url( '/' ),
 			'telephone'  => $b['telephone'],
-			'email'      => $b['email'],
 			'address'    => array(
 				'@type'           => 'PostalAddress',
 				'streetAddress'   => $b['street'],

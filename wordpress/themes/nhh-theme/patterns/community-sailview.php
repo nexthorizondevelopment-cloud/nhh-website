@@ -175,7 +175,7 @@ https://www.youtube.com/watch?v=46Ih7xPSoto
 
 <!-- wp:list {"ordered":true,"className":"nhh-next-steps"} -->
 <ol class="wp-block-list nhh-next-steps"><!-- wp:list-item -->
-<li><strong>Matt gets back to you personally</strong> by phone or email.</li>
+<li><strong>A project consultant gets back to you personally</strong> by phone or email.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

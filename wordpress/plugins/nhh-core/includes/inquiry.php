@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const NHH_JOBTREAD_ENDPOINT = 'https://api.jobtread.com/pave';
-const NHH_INQUIRY_FORM_REV  = 3; // Raise when the form definition changes.
+const NHH_INQUIRY_FORM_REV  = 4; // Raise when the form definition changes.
 
 /**
  * JobTread IDs for NHH's organization and custom fields (not secrets).
@@ -63,7 +63,7 @@ function nhh_inquiry_form_definition(): array {
 		'title'          => 'Start a conversation',
 		'description'    => '',
 		'labelPlacement' => 'top_label',
-		'button'         => array( 'type' => 'text', 'text' => 'Send to Matt' ),
+		'button'         => array( 'type' => 'text', 'text' => 'Send my project' ),
 		'enableHoneypot' => true,
 		'fields'         => array(
 			array(
@@ -145,7 +145,7 @@ function nhh_inquiry_form_definition(): array {
 				'name'      => 'Thank you',
 				'isDefault' => true,
 				'type'      => 'message',
-				'message'   => '<div class="nhh-thanks"><p class="nhh-thanks__title">Thank you, {Name (First):1.3}.</p><p>Your project details are on their way to Matt. He reads every inquiry himself and will reach out by phone or email to set up a conversation about your property, your goals, your budget and your timeline.</p><p>If you would rather talk sooner, call <a href="tel:+17049660510">(704) 966-0510</a>.</p></div>',
+				'message'   => '<div class="nhh-thanks"><p class="nhh-thanks__title">Thank you, {Name (First):1.3}.</p><p>Your project details are on their way to our team. A project consultant will reach out by phone or email to set up a conversation about your property, your goals, your budget and your timeline.</p><p>If you would rather talk sooner, call <a href="tel:+17049660510">(704) 966-0510</a>.</p></div>',
 			),
 		),
 	);

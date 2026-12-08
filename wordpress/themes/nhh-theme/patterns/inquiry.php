@@ -16,7 +16,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">A few details about your land, your home or your plans is all we need to start. Matt reads every inquiry himself.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">A few details about your land, your home or your plans is all we need to start. Every inquiry is reviewed by our team, and Matt is involved in every project.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
@@ -25,7 +25,7 @@
 
 <!-- wp:list {"ordered":true,"className":"nhh-next-steps"} -->
 <ol class="wp-block-list nhh-next-steps"><!-- wp:list-item -->
-<li><strong>Matt gets back to you personally</strong> by phone or email.</li>
+<li><strong>A project consultant gets back to you personally</strong> by phone or email.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

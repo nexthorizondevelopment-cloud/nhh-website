@@ -179,7 +179,7 @@ def inquiry_for(town, text):
     src = open(os.path.join(PATTERNS, 'inquiry.php')).read()
     body = src[src.index('?>') + 3:]
     body = body.replace('Tell Us About Your Project', E(f'Let’s Talk About Your {town}, NC Home'))
-    body = body.replace('A few details about your land, your home or your plans is all we need to start. Matt reads every inquiry himself.', E(text))
+    body = body.replace('A few details about your land, your home or your plans is all we need to start. Every inquiry is reviewed by our team, and Matt is involved in every project.', E(text))
     body = body.replace('<!-- wp:heading -->\n<h2', eyebrow('Tell us about your project') + '\n\n<!-- wp:heading -->\n<h2', 1)
     return body
 

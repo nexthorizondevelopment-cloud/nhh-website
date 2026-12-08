@@ -21,7 +21,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="mailto:mail@nexthorizonhomes.com">mail@nexthorizonhomes.com</a></p>
+<p><a href="/contact-us/">Contact us</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

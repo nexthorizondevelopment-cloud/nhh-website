@@ -356,13 +356,12 @@ function nhh_render_inquiry_form( array $attributes ): string {
 		? '<p class="nhh-inquiry__admin">' . esc_html( sprintf( /* translators: %d: form ID */ __( 'Editors only: Gravity Forms form #%d is not set up yet, so visitors see the phone and email below instead.', 'nhh-core' ), $form_id ) ) . '</p>'
 		: '';
 	return sprintf(
-		'<div %1$s>%2$s<p class="nhh-inquiry__fallback">%3$s <a href="tel:%4$s">%5$s</a> · <a href="mailto:%6$s">%6$s</a></p></div>',
+		'<div %1$s>%2$s<p class="nhh-inquiry__fallback">%3$s <a href="tel:%4$s">%5$s</a></p></div>',
 		nhh_wrapper( 'nhh-inquiry' ),
 		$note,
-		esc_html__( 'Call or email us:', 'nhh-core' ),
+		esc_html__( 'Call us:', 'nhh-core' ),
 		esc_attr( $b['telephone'] ),
-		esc_html( '(704) 966-0510' ),
-		esc_html( $b['email'] )
+		esc_html( '(704) 966-0510' )
 	);
 }
 

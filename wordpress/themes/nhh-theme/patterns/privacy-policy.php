@@ -248,7 +248,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>You can ask to see, correct, or delete your personal information, and opt out of marketing, by contacting us at <a href="mailto:matt@nexthorizonhomes.com">matt@nexthorizonhomes.com</a> or <a href="tel:+17049660510">(704) 966-0510</a>.</p>
+<p>You can ask to see, correct, or delete your personal information, and opt out of marketing, by contacting us through our <a href="/contact-us/">contact form</a> or at <a href="tel:+17049660510">(704) 966-0510</a>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list -->
@@ -308,6 +308,6 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>Next Horizon Homes</strong><br>7680 Townsend Dr., Denver, NC 28037<br>Email: <a href="mailto:matt@nexthorizonhomes.com">matt@nexthorizonhomes.com</a><br>Phone: <a href="tel:+17049660510">(704) 966-0510</a><br>Website: <a href="https://nexthorizonhomes.com/">nexthorizonhomes.com</a></p>
+<p><strong>Next Horizon Homes</strong><br>7680 Townsend Dr., Denver, NC 28037<br>Contact form: <a href="/contact-us/">nexthorizonhomes.com/contact-us</a><br>Phone: <a href="tel:+17049660510">(704) 966-0510</a><br>Website: <a href="https://nexthorizonhomes.com/">nexthorizonhomes.com</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->

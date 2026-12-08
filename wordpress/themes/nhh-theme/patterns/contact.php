@@ -20,7 +20,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">If you’re interested in learning more about our services, fill out the form and leave us a detailed message about your project. Matt will get back to you personally.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">If you’re interested in learning more about our services, fill out the form and leave us a detailed message about your project. A project consultant will get back to you personally.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"anchor":"inquiry","style":{"spacing":{"margin":{"top":"56px"},"blockGap":{"left":"80px","top":"48px"}}}} -->
@@ -39,14 +39,6 @@
 
 <!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"8px","bottom":"32px"}}}} -->
 <p style="margin-top:8px;margin-bottom:32px"><a href="tel:+17049660510">(704) 966-0510</a></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":3,"className":"is-style-eyebrow","fontSize":"caption","textColor":"muted"} -->
-<h3 class="wp-block-heading is-style-eyebrow has-muted-color has-text-color has-caption-font-size">Email</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"8px","bottom":"32px"}}}} -->
-<p style="margin-top:8px;margin-bottom:32px"><a href="mailto:matt@nexthorizonhomes.com">matt@nexthorizonhomes.com</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3,"className":"is-style-eyebrow","fontSize":"caption","textColor":"muted"} -->

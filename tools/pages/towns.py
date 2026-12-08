@@ -30,7 +30,7 @@ PLANS = [
 AREA_A = 'Next Horizon Homes proudly builds throughout the Lake Norman to Lake Hickory area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.'
 AREA_B = AREA_A.replace('near the Lake Norman to Lake Hickory area', 'near the western Lake Norman area')
 CONTACT = ('7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br>'
-           '<a href="mailto:matt@nexthorizonhomes.com">matt@nexthorizonhomes.com</a><br>NC GC LICENSE #82063')
+           '<a href="/contact-us/">Send us a message</a><br>NC GC LICENSE #82063')
 
 TOWNS = [
     dict(slug='denver-nc', town='Denver', discover='Discover What Makes Denver Great', area=AREA_A,

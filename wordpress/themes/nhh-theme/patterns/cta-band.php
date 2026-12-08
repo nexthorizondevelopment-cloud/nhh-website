@@ -14,7 +14,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"align":"center","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-text-align-center has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us about your land, your plans or the home you want to change. Matt will get back to you personally.</p>
+<p class="has-text-align-center has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us about your land, your plans or the home you want to change. A member of our team will get back to you personally.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"40px"}}}} -->

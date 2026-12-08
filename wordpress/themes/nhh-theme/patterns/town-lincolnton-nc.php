@@ -178,7 +178,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="mailto:matt@nexthorizonhomes.com">matt@nexthorizonhomes.com</a><br>NC GC LICENSE #82063</p>
+<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="/contact-us/">Send us a message</a><br>NC GC LICENSE #82063</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -245,7 +245,7 @@
 
 <!-- wp:list {"ordered":true,"className":"nhh-next-steps"} -->
 <ol class="wp-block-list nhh-next-steps"><!-- wp:list-item -->
-<li><strong>Matt gets back to you personally</strong> by phone or email.</li>
+<li><strong>A project consultant gets back to you personally</strong> by phone or email.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
