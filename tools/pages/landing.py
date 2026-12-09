@@ -63,6 +63,12 @@ def sticky(label):
             f'<!-- wp:paragraph {{"className":"nhh-lp-sticky__inquire"}} -->\n<p class="nhh-lp-sticky__inquire"><a href="#inquiry">{E(label)}</a></p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->')
 
 
+def hc(level, text, cls):
+    """Heading with a class name (h()'s third argument is a font size, not a class)."""
+    return (f'<!-- wp:heading {{"level":{level},"className":"{cls}"}} -->\n'
+            f'<h{level} class="wp-block-heading {cls}">{E(text)}</h{level}>\n<!-- /wp:heading -->')
+
+
 def hero_form(kind, img, alt, eyebrow_text, h1, lead_text, form_title, form_intro, focal=None):
     """Photo hero with the headline on the left and the inquiry form card on the right (0.6.33).
 
@@ -81,7 +87,7 @@ def hero_form(kind, img, alt, eyebrow_text, h1, lead_text, form_title, form_intr
             f'<!-- wp:button {{"className":"is-style-outline-light"}} -->\n<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="{TEL}">{E(CALL)}</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n\n'
             '<!-- wp:paragraph {"className":"nhh-lp-hero-more nhh-lp-guide-link","textColor":"surface-page"} -->\n'
             '<p class="nhh-lp-hero-more nhh-lp-guide-link has-surface-page-color has-text-color">Not ready to talk yet? <a class="nhh-arrow-link" href="#guide">Get the free building guide for your county</a></p>\n<!-- /wp:paragraph -->')
-    card = (h(2, form_title, 'nhh-lp-form-title') + '\n\n' + p(E(form_intro), cls='nhh-lp-form-intro') + '\n\n'
+    card = (hc(2, form_title, 'nhh-lp-form-title') + '\n\n' + p(E(form_intro), cls='nhh-lp-form-intro') + '\n\n'
             f'<!-- wp:shortcode -->\n[nhh_landing_form kind="{kind}"]\n<!-- /wp:shortcode -->')
     cols = ('<!-- wp:columns {"className":"nhh-lp-hero-cols","style":{"spacing":{"blockGap":{"left":"64px","top":"28px"}}}} -->\n'
             '<div class="wp-block-columns nhh-lp-hero-cols">'
@@ -95,20 +101,38 @@ def hero_form(kind, img, alt, eyebrow_text, h1, lead_text, form_title, form_intr
 
 
 def guide_section(kind):
-    """The free county guide offer, with its own short form (0.6.33)."""
+    """The free county guide offer, with its own short form (0.6.34: blue band, guide graphic, what's inside)."""
     img = ("<!-- wp:image {\"sizeSlug\":\"full\",\"className\":\"nhh-lp-guide-img\"} -->\n<figure class=\"wp-block-image size-full nhh-lp-guide-img\">"
            "<img src=\"<?php echo esc_url( get_theme_file_uri( 'assets/images/landing/county-guides.webp' ) ); ?>\" "
            "alt=\"Covers of the four county building guides: Lincoln, Catawba, Iredell and Mecklenburg\" width=\"1896\" height=\"1066\"/></figure>\n<!-- /wp:image -->")
-    left = [img, eyebrow('Free county guide'), h(2, 'Building or renovating in Lincoln, Catawba, Iredell or Mecklenburg County?'),
-            p('Get our free guide for your county. It’s a short PDF that covers what to check before you buy land, design a home or plan a major renovation.'),
-            checklist(['Which offices issue permits and handle well and septic', 'Lake lot buffers and Duke Energy shoreline permits',
-                       'Septic, additions and older-home rules for renovations', 'Questions to answer before you buy or design'])]
-    card = (h(3, 'Get the free guide', 'nhh-lp-form-title') + '\n\n' + p('Choose your county and we’ll show you the download link and email it to you.', cls='nhh-lp-form-intro') + '\n\n'
-            f'<!-- wp:shortcode -->\n[nhh_guide_form kind="{kind}"]\n<!-- /wp:shortcode -->')
-    cols = ('<!-- wp:columns {"verticalAlignment":"center","className":"nhh-lp-guide-cols","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->\n<div class="wp-block-columns are-vertically-aligned-center nhh-lp-guide-cols">'
-            '<!-- wp:column {"verticalAlignment":"center","width":"55%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%">' + '\n\n'.join(left) + '</div>\n<!-- /wp:column -->\n\n'
-            '<!-- wp:column {"verticalAlignment":"center","width":"45%","className":"nhh-lp-form-card"} -->\n<div class="wp-block-column is-vertically-aligned-center nhh-lp-form-card" style="flex-basis:45%">' + card + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
-    return band([cols], anchor='guide')
+    badge = p('<span>Free</span> download', cls='nhh-lp-guide-badge')
+    chips = ('<!-- wp:paragraph {"className":"nhh-lp-guide-chips"} -->\n<p class="nhh-lp-guide-chips">'
+             + ''.join(f'<span>{c} County</span>' for c in ('Lincoln', 'Catawba', 'Iredell', 'Mecklenburg'))
+             + '</p>\n<!-- /wp:paragraph -->')
+    tiles = [('users', 'Who to call', 'The offices that issue permits and handle well and septic in your county.'),
+             ('waves', 'Lake lot rules', 'The 50-ft buffer, setbacks and Duke Energy permits for docks and shoreline work.'),
+             ('hammer', 'Renovation rules', 'Adding bedrooms on septic, structural changes and homes built before 1978.'),
+             ('check', 'Before you buy', 'The questions to answer before you buy land, design or start a renovation.')]
+    grid = ('<!-- wp:group {"className":"nhh-lp-guide-tiles","layout":{"type":"default"}} -->\n<div class="wp-block-group nhh-lp-guide-tiles">'
+            + ''.join('<!-- wp:group {"className":"nhh-lp-guide-tile nhh-icon--' + ic + '","layout":{"type":"default"}} -->\n'
+                      f'<div class="wp-block-group nhh-lp-guide-tile nhh-icon--{ic}">' + p(f'<strong>{E(t)}</strong>', cls='nhh-lp-guide-tile__t') + p(E(d), cls='nhh-lp-guide-tile__d')
+                      + '</div>\n<!-- /wp:group -->' for ic, t, d in tiles)
+            + '</div>\n<!-- /wp:group -->')
+    left = [eyebrow('Free county building guide'),
+            hc(2, 'Know the rules before you buy, build or renovate', 'nhh-lp-guide-h'),
+            p('Lake buffers, septic limits and permit offices change from one county to the next, and they can decide what you can build. '
+              'Our free guide puts it in one place, written by a builder who has worked here since 2003.', cls='nhh-lp-guide-lead'),
+            '<!-- wp:group {"className":"nhh-lp-guide-visual","layout":{"type":"default"}} -->\n<div class="wp-block-group nhh-lp-guide-visual">' + img + badge + '</div>\n<!-- /wp:group -->',
+            chips, grid]
+    card = (hc(3, 'Get your free county guide', 'nhh-lp-form-title') + '\n\n'
+            + p('Choose your county. You’ll get the download right away, and we’ll email you a copy.', cls='nhh-lp-form-intro') + '\n\n'
+            f'<!-- wp:shortcode -->\n[nhh_guide_form kind="{kind}"]\n<!-- /wp:shortcode -->\n\n'
+            + p('Instant PDF download · 4 pages · Updated December 2026', cls='nhh-lp-guide-fine'))
+    cols = ('<!-- wp:columns {"className":"nhh-lp-guide-cols","style":{"spacing":{"blockGap":{"left":"64px","top":"36px"}}}} -->\n<div class="wp-block-columns nhh-lp-guide-cols">'
+            '<!-- wp:column {"width":"56%"} -->\n<div class="wp-block-column" style="flex-basis:56%">' + '\n\n'.join(left) + '</div>\n<!-- /wp:column -->\n\n'
+            '<!-- wp:column {"width":"44%","className":"nhh-lp-form-card nhh-lp-guide-card"} -->\n<div class="wp-block-column nhh-lp-form-card nhh-lp-guide-card" style="flex-basis:44%">' + card + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
+    return ('<!-- wp:group {"anchor":"guide","align":"full","className":"nhh-lp-guide","layout":{"type":"constrained","contentSize":"1240px"}} -->\n'
+            '<div id="guide" class="wp-block-group alignfull nhh-lp-guide">' + cols + '</div>\n<!-- /wp:group -->')
 
 
 def next_section(h2_text, steps, primary):
@@ -132,7 +156,7 @@ def dd_intro():
 # ------------------------------------------------------------------ custom homes
 def custom():
     s = [hero_form('custom', 'landing/custom-hero.webp', 'Dark green board-and-batten custom lake home with a three-car garage, Lake Norman beyond',
-                   'Luxury custom home builder · Lake Norman to Lake Hickory', 'Luxury Custom Homes from Lake Norman to Lake Hickory',
+                   'Next Horizon Homes · Builder since 2003', 'Luxury Custom Homes from Lake Norman to Lake Hickory',
                    'Build a home around the way you live, the property you chose, and the details that make it yours. '
                    'We’ll help you work through the lot, plans, and budget before construction begins.',
                    'Discuss your custom home', 'It takes a couple of minutes. You don’t need a lot or plans to start.', focal=(0.5, 0.55)),
@@ -196,7 +220,7 @@ def custom():
 # ------------------------------------------------------------------ renovations
 def renovations():
     s = [hero_form('renovation', 'landing/reno-hero.webp', 'Two-story great room with tall arched windows and a horizontal-rail staircase',
-                   'Luxury home renovations · Lake Norman to Lake Hickory', 'Luxury Home Renovations from Lake Norman to Lake Hickory',
+                   'Next Horizon Homes · Builder since 2003', 'Luxury Home Renovations from Lake Norman to Lake Hickory',
                    'Keep the location you love and make your home work better for the way you live. '
                    'We handle whole-home renovations, major additions, and significant layout changes.',
                    'Discuss your renovation', 'Tell us where the home is and what you want to change. A few sentences is plenty.', focal=(0.5, 0.5)),

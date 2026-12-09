@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.34
+Version: 0.6.35
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -994,7 +994,7 @@ ol.nhh-next-steps li::before {
 .nhh-lp-next li { margin-bottom: .6em; line-height: 1.6; }
 .nhh-lp-book { font-size: 15px; color: var(--wp--preset--color--muted); }
 .nhh-lp-call a { font-weight: 600; }
-.nhh-lp-form-card { background: var(--wp--preset--color--surface-warm); border-radius: 6px; padding: clamp(24px, 4vw, 44px); }
+.nhh-lp-form-card { background: #fff; border: 1px solid var(--wp--preset--color--hairline, #DEDCDC); border-radius: 6px; padding: clamp(24px, 4vw, 44px); }
 .nhh-lp-form-card .gform_wrapper .gform_title { display: none; }
 .nhh-lp-form-fallback { font-size: 20px; }
 .wp-block-group.nhh-lp-sticky { display: none; }
@@ -1041,4 +1041,34 @@ ol.nhh-next-steps li::before {
 .nhh-arrow-link { font-weight: 600; text-decoration: none; letter-spacing: .02em; }
 .nhh-arrow-link::after { content: " \2192"; }
 .nhh-arrow-link:hover { text-decoration: underline; }
-.nhh-lp .nhh-lp-guide-link a { color: #fff; }
+
+/* 0.6.34: readable form titles, white form cards, guide offer band. */
+.nhh-lp .nhh-lp-form-card .nhh-lp-form-title, .nhh-lp .nhh-lp-hero .nhh-lp-form-card h2.nhh-lp-form-title { color: var(--wp--preset--color--horizon-blue) !important; }
+.nhh-lp .nhh-lp-hero-form { border: 0; }
+.nhh-lp .nhh-lp-hero .nhh-lp-guide-link a { color: #fff !important; text-decoration: underline; text-underline-offset: 3px; }
+.nhh-lp-guide { background: var(--wp--preset--color--horizon-blue); color: #fff; padding: clamp(56px, 8vw, 104px) 24px !important; margin-top: 0 !important; }
+.nhh-lp-guide .is-style-eyebrow { color: #fff !important; opacity: .85; }
+.nhh-lp-guide h2.nhh-lp-guide-h { color: #fff; margin-top: 8px; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.1; }
+.nhh-lp-guide-lead { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.92); max-width: 40em; }
+.nhh-lp-guide-visual { position: relative; margin: 28px 0 8px; }
+.nhh-lp-guide-visual .wp-block-image { margin: 0; }
+.nhh-lp-guide-visual img { width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(0,0,0,.25)); }
+.nhh-lp-guide-badge { position: absolute; top: -10px; right: 2%; margin: 0 !important; width: 112px; height: 112px; border-radius: 50%; background: #fff; color: var(--wp--preset--color--horizon-blue); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.1; box-shadow: 0 8px 24px rgba(0,0,0,.25); transform: rotate(8deg); }
+.nhh-lp-guide-badge span { font-size: 30px; letter-spacing: .02em; display: block; }
+.nhh-lp-guide-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 26px; }
+.nhh-lp-guide-chips span { border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+.nhh-lp-guide-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.nhh-lp-guide-tile { position: relative; background: rgba(255,255,255,.1); border-radius: 6px; padding: 18px 18px 18px 60px; margin: 0 !important; }
+.nhh-lp-guide-tile::before { content: ""; position: absolute; left: 18px; top: 18px; width: 28px; height: 28px; background: #fff; -webkit-mask: var(--nhh-icon) center / contain no-repeat; mask: var(--nhh-icon) center / contain no-repeat; }
+.nhh-lp-guide-tile p { margin: 0 !important; color: #fff; }
+.nhh-lp-guide-tile__t { font-size: 17px; }
+.nhh-lp-guide-tile__d { font-size: 14.5px; line-height: 1.5; opacity: .88; margin-top: 4px !important; }
+.nhh-lp-guide-card { color: var(--wp--preset--color--charcoal); border: 0; box-shadow: 0 24px 60px rgba(0,0,0,.28); align-self: flex-start; position: sticky; top: 24px; }
+.nhh-lp-guide-card label, .nhh-lp-guide-card legend { color: var(--wp--preset--color--charcoal); }
+.nhh-lp-guide-fine { font-size: 13px; color: var(--wp--preset--color--muted); margin-top: 14px !important; }
+@media (max-width: 781px) {
+	.nhh-lp-guide-tiles { grid-template-columns: 1fr; }
+	.nhh-lp-guide-badge { width: 84px; height: 84px; font-size: 10px; }
+	.nhh-lp-guide-badge span { font-size: 22px; }
+	.nhh-lp-guide-card { position: static; }
+}

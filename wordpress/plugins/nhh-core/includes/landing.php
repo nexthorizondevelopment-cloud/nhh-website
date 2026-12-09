@@ -416,7 +416,7 @@ add_action(
 	'wp_loaded',
 	static function () {
 		$rev = (int) get_option( 'nhh_landing_pages_rev' );
-		if ( $rev >= 2 ) {
+		if ( $rev >= 3 ) {
 			return;
 		}
 		foreach ( nhh_landing_pages() as $page ) {
@@ -427,6 +427,11 @@ add_action(
 					wp_update_post( array( 'ID' => $existing[0]->ID, 'post_title' => $page['title'] ) );
 					update_post_meta( $existing[0]->ID, '_yoast_wpseo_title', $page['seo'][0] );
 					update_post_meta( $existing[0]->ID, '_yoast_wpseo_metadesc', $page['seo'][1] );
+				}
+				// 0.6.31: make sure the page uses the landing template (logo and phone only, no page title),
+				// in case it was created before the theme offered that template.
+				if ( 'page-landing' !== get_page_template_slug( $existing[0]->ID ) ) {
+					update_post_meta( $existing[0]->ID, '_wp_page_template', 'page-landing' );
 				}
 				continue;
 			}
@@ -444,11 +449,12 @@ add_action(
 				)
 			);
 			if ( $id && ! is_wp_error( $id ) ) {
+				update_post_meta( $id, '_wp_page_template', 'page-landing' );
 				update_post_meta( $id, '_yoast_wpseo_title', $page['seo'][0] );
 				update_post_meta( $id, '_yoast_wpseo_metadesc', $page['seo'][1] );
 			}
 		}
-		update_option( 'nhh_landing_pages_rev', 2, false );
+		update_option( 'nhh_landing_pages_rev', 3, false );
 	}
 );
 

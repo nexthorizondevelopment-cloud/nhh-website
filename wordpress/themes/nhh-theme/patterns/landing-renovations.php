@@ -15,7 +15,7 @@
 <div class="wp-block-cover alignfull is-dark nhh-page-hero nhh-lp-hero" style="padding-top:64px;padding-bottom:64px"><img class="wp-block-cover__image-background" alt="Two-story great room with tall arched windows and a horizontal-rail staircase" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/landing/reno-hero.webp' ) ); ?>" data-object-fit="cover" style="object-position:50% 50%"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(90deg, rgba(35,31,32,0.66) 0%, rgba(35,31,32,0.40) 50%, rgba(35,31,32,0.20) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:columns {"className":"nhh-lp-hero-cols","style":{"spacing":{"blockGap":{"left":"64px","top":"28px"}}}} -->
 <div class="wp-block-columns nhh-lp-hero-cols"><!-- wp:column {"width":"52%","className":"nhh-lp-hero-text"} -->
 <div class="wp-block-column nhh-lp-hero-text" style="flex-basis:52%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"surface-page"} -->
-<p class="is-style-eyebrow has-surface-page-color has-text-color">Luxury home renovations · Lake Norman to Lake Hickory</p>
+<p class="is-style-eyebrow has-surface-page-color has-text-color">Next Horizon Homes · Builder since 2003</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"textColor":"surface-page"} -->
@@ -38,8 +38,8 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"48%","anchor":"inquiry","className":"nhh-lp-form-card nhh-lp-hero-form"} -->
-<div id="inquiry" class="wp-block-column nhh-lp-form-card nhh-lp-hero-form" style="flex-basis:48%"><!-- wp:heading {"level":2,"fontSize":"nhh-lp-form-title"} -->
-<h2 class="wp-block-heading has-nhh-lp-form-title-font-size">Discuss your renovation</h2>
+<div id="inquiry" class="wp-block-column nhh-lp-form-card nhh-lp-hero-form" style="flex-basis:48%"><!-- wp:heading {"level":2,"className":"nhh-lp-form-title"} -->
+<h2 class="wp-block-heading nhh-lp-form-title">Discuss your renovation</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -311,50 +311,78 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"anchor":"guide","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div id="guide" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-lp-guide-cols","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
-<div class="wp-block-columns are-vertically-aligned-center nhh-lp-guide-cols"><!-- wp:column {"verticalAlignment":"center","width":"55%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%"><!-- wp:image {"sizeSlug":"full","className":"nhh-lp-guide-img"} -->
-<figure class="wp-block-image size-full nhh-lp-guide-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/landing/county-guides.webp' ) ); ?>" alt="Covers of the four county building guides: Lincoln, Catawba, Iredell and Mecklenburg" width="1896" height="1066"/></figure>
-<!-- /wp:image -->
-
-<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Free county guide</p>
+<!-- wp:group {"anchor":"guide","align":"full","className":"nhh-lp-guide","layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div id="guide" class="wp-block-group alignfull nhh-lp-guide"><!-- wp:columns {"className":"nhh-lp-guide-cols","style":{"spacing":{"blockGap":{"left":"64px","top":"36px"}}}} -->
+<div class="wp-block-columns nhh-lp-guide-cols"><!-- wp:column {"width":"56%"} -->
+<div class="wp-block-column" style="flex-basis:56%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Free county building guide</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Building or renovating in Lincoln, Catawba, Iredell or Mecklenburg County?</h2>
+<!-- wp:heading {"level":2,"className":"nhh-lp-guide-h"} -->
+<h2 class="wp-block-heading nhh-lp-guide-h">Know the rules before you buy, build or renovate</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Get our free guide for your county. It’s a short PDF that covers what to check before you buy land, design a home or plan a major renovation.</p>
+<p class="nhh-lp-guide-lead">Lake buffers, septic limits and permit offices change from one county to the next, and they can decide what you can build. Our free guide puts it in one place, written by a builder who has worked here since 2003.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"className":"is-style-checklist"} -->
-<ul class="wp-block-list is-style-checklist"><!-- wp:list-item -->
-<li>Which offices issue permits and handle well and septic</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li>Lake lot buffers and Duke Energy shoreline permits</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li>Septic, additions and older-home rules for renovations</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li>Questions to answer before you buy or design</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
+<!-- wp:group {"className":"nhh-lp-guide-visual","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-lp-guide-visual"><!-- wp:image {"sizeSlug":"full","className":"nhh-lp-guide-img"} -->
+<figure class="wp-block-image size-full nhh-lp-guide-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/landing/county-guides.webp' ) ); ?>" alt="Covers of the four county building guides: Lincoln, Catawba, Iredell and Mecklenburg" width="1896" height="1066"/></figure>
+<!-- /wp:image --><!-- wp:paragraph -->
+<p class="nhh-lp-guide-badge"><span>Free</span> download</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"nhh-lp-guide-chips"} -->
+<p class="nhh-lp-guide-chips"><span>Lincoln County</span><span>Catawba County</span><span>Iredell County</span><span>Mecklenburg County</span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"nhh-lp-guide-tiles","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-lp-guide-tiles"><!-- wp:group {"className":"nhh-lp-guide-tile nhh-icon--users","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-lp-guide-tile nhh-icon--users"><!-- wp:paragraph -->
+<p class="nhh-lp-guide-tile__t"><strong>Who to call</strong></p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p class="nhh-lp-guide-tile__d">The offices that issue permits and handle well and septic in your county.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"nhh-lp-guide-tile nhh-icon--waves","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-lp-guide-tile nhh-icon--waves"><!-- wp:paragraph -->
+<p class="nhh-lp-guide-tile__t"><strong>Lake lot rules</strong></p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p class="nhh-lp-guide-tile__d">The 50-ft buffer, setbacks and Duke Energy permits for docks and shoreline work.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"nhh-lp-guide-tile nhh-icon--hammer","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-lp-guide-tile nhh-icon--hammer"><!-- wp:paragraph -->
+<p class="nhh-lp-guide-tile__t"><strong>Renovation rules</strong></p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p class="nhh-lp-guide-tile__d">Adding bedrooms on septic, structural changes and homes built before 1978.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --><!-- wp:group {"className":"nhh-lp-guide-tile nhh-icon--check","layout":{"type":"default"}} -->
+<div class="wp-block-group nhh-lp-guide-tile nhh-icon--check"><!-- wp:paragraph -->
+<p class="nhh-lp-guide-tile__t"><strong>Before you buy</strong></p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p class="nhh-lp-guide-tile__d">The questions to answer before you buy land, design or start a renovation.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"verticalAlignment":"center","width":"45%","className":"nhh-lp-form-card"} -->
-<div class="wp-block-column is-vertically-aligned-center nhh-lp-form-card" style="flex-basis:45%"><!-- wp:heading {"level":3,"fontSize":"nhh-lp-form-title"} -->
-<h3 class="wp-block-heading has-nhh-lp-form-title-font-size">Get the free guide</h3>
+<!-- wp:column {"width":"44%","className":"nhh-lp-form-card nhh-lp-guide-card"} -->
+<div class="wp-block-column nhh-lp-form-card nhh-lp-guide-card" style="flex-basis:44%"><!-- wp:heading {"level":3,"className":"nhh-lp-form-title"} -->
+<h3 class="wp-block-heading nhh-lp-form-title">Get your free county guide</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p class="nhh-lp-form-intro">Choose your county and we’ll show you the download link and email it to you.</p>
+<p class="nhh-lp-form-intro">Choose your county. You’ll get the download right away, and we’ll email you a copy.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:shortcode -->
 [nhh_guide_form kind="renovation"]
-<!-- /wp:shortcode --></div>
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p class="nhh-lp-guide-fine">Instant PDF download · 4 pages · Updated December 2026</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
