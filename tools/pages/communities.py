@@ -29,21 +29,8 @@ VALUES = [
 ]
 
 
-# Extra videos for single community pages: slug -> (heading, YouTube URL).
-EXTRA_VIDEOS = {
-    'the-point': ('Is Your Home Living Up to the Address?', 'https://www.youtube.com/watch?v=xpe4upyv7rA'),
-    'the-peninsula': ('Living in The Peninsula but Your Home Feels Dated?', 'https://www.youtube.com/watch?v=8PeNLHT6ZLw'),
-    'verdict-ridge': ('Verdict Ridge Homeowners: Your Next Chapter Starts Here', 'https://www.youtube.com/watch?v=M69KEOjVSYc'),
-    'sailview': ('Your Sailview Home Has More Potential Than You Think', 'https://www.youtube.com/watch?v=46Ih7xPSoto'),
-}
+from local_helpers import EXTRA_VIDEOS, youtube
 
-
-def youtube(h2, url):
-    emb = (f'<!-- wp:embed {{"url":"{url}","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"}} -->\n'
-           f'<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">\n{url}\n</div></figure>\n<!-- /wp:embed -->')
-    inner = ('<!-- wp:group {"layout":{"type":"constrained","contentSize":"960px"}} -->\n<div class="wp-block-group">'
-             + h(2, h2) + '\n\n' + emb + '</div>\n<!-- /wp:group -->')
-    return band([inner])
 
 
 def vimeo(h2):

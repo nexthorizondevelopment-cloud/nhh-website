@@ -9,7 +9,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from blocks import *
 from town_local import A, OUT, sources, CHECKED
-from local_helpers import checklist_band, text_band, process_band, work_band
+from local_helpers import checklist_band, text_band, process_band, work_band, EXTRA_VIDEOS, youtube
 
 from neighborhoods_list import REWRITTEN
 
@@ -36,6 +36,8 @@ def write(slug, name, sections, cta):
 ?>
 """
     sections = [hero_with_guide(sections[0], slug, name)] + sections[1:]
+    if slug in EXTRA_VIDEOS:  # Matt's YouTube video, kept from the earlier page (Matt 2026-12-09)
+        sections.insert(1, youtube('Learn More from our Founder', EXTRA_VIDEOS[slug][1]))
     body = head + '\n\n'.join(sections) + '\n\n<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->\n\n' + inquiry_for(name, cta)
     open(os.path.join(OUT, f'community-{slug}.php'), 'w').write(body)
     print('wrote', slug)

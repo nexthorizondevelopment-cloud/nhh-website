@@ -29,6 +29,7 @@ Each page: county guide card beside the header, local angle, checklists, FAQ, so
 Sailview South merged into Sailview: core 0.6.39 sets the sailview-south page to draft once (option `nhh_hoods_batch1_1`)
 and the redirect map sends /sailview-south/ to /sailview/ (301). Yoast titles set by the same option.
 Facts from public sources and Canopy MLS listing fields (counts only, no addresses or individual sales on the site).
+Matt's YouTube videos stay on Sailview, The Peninsula and The Point (theme 0.6.45), as on Verdict Ridge.
 Open: photos for all four; Matt's OK to mention our Westport job; Harbor Oaks page (rename of Sailview East / Harbor Oaks).
 
 ## Veteran-owned mark (theme 0.6.44)
