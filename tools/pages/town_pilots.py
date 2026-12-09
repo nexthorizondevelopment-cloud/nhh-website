@@ -10,7 +10,7 @@ Run:  python3 town_pilots.py
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from blocks import *
-from town_local import A, figure, history, local_map, link_row_inner, sources, write
+from town_local import A, S, SHERRILLS, MOORESVILLE, figure, history, local_map, link_row_inner, sources, write
 
 PROCESS = ('Design &amp; Discovery is a separate agreement that comes before construction. We study the property and its rules, '
            'work with you and our project manager, architect, drafter and interior designer on the plan and selections, and price '
@@ -237,3 +237,211 @@ lake_hickory = [
 ]
 write('lake-hickory', 'Lake Hickory', lake_hickory,
       'Tell us the address or which shore you’re on, whether you’re building or renovating, and where you are in the process. We’ll help you sort out who governs the lot first.')
+
+
+# ================================================================== Batch 1 (approved 2026-12-09)
+CATAWBA_BUFFER = ('Catawba County erosion and sedimentation control (lake buffers)', S['catawba_buffer'][1])
+
+# ------------------------------------------------------------------ Sherrills Ford
+sherrills = [
+    header('Lake homes, additions and renovations · Sherrills Ford, NC', 'Building and Adding On in Sherrills Ford, NC', [
+        E('Much of our lake work is in Sherrills Ford: two custom lake homes, several additions, a finished basement and a boathouse. Most owners who call us want more from the house or the lot than it has today.'),
+        E('In Sherrills Ford, how much more usually comes down to two things: what the septic system can carry, and where the lake buffers fall.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Sherrills Ford history', 'A River Crossing That Became a Lake Community', [
+        E('Sherrills Ford takes its name from Adam Sherrill, who crossed the Catawba River here around 1747. The ford itself now lies under Lake Norman.'),
+        E('Just south, Terrell grew up where NC 150 meets Sherrills Ford Road, and its old crossroads is a National Register historic district. Away from that corner, much of the area is still wooded, with larger lots and deep coves.')]),
+    checklist_band('Before you add on', 'Can the Lot or the House Carry More?', None, [
+        ('Septic capacity.', E('Catawba County Environmental Health reviews the septic system whenever you add bedrooms or living space. On a septic lot, that review is often the first limit on an addition.')),
+        ('Two lake buffers.', E('The state’s Catawba River buffer protects the first 50 feet of shoreline from full pond, and Catawba County requires its own 25-foot buffer for most land disturbance near lakes. Grading, patios and pools have to work around both.')),
+        ('Public water and sewer along the corridors.', E('Catawba County built water and sewer for the southeast part of the county along NC 150 and Sherrills Ford Road. Where it reaches, septic stops being the limit, but connections carry system development fees.')),
+        ('Duke Energy for anything at the water.', E('Docks, boathouses, piers and shoreline stabilization need a Duke Energy Lake Services permit.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you buy or design', 'Building a Custom Home in Sherrills Ford', None, [
+        ('One package, submitted together.', E('The Catawba County Permit Center asks for zoning, water and sewer or septic approval, an erosion control affidavit and the building permit together. We assemble it.')),
+        ('Soil first on a septic lot.', E('The soil evaluation decides where the house, drain field and repair area go.')),
+        ('The slope and the view.', E('Many lots fall toward the water; how they fall decides where a walk-out lower level goes.')),
+    ]),
+    checklist_band('Before you set the scope', 'Renovating or Adding On in Sherrills Ford', None, [
+        ('Up or under before out.', E('When the septic or the buffers limit the footprint, finishing a basement or enclosing space under a porch can add room without a new footprint. We have done both here.')),
+        ('Additions toward the water', E('often meet the buffers. Primary-suite additions to the side or the street usually fit better.')),
+        ('Exterior work with the addition.', E('New siding or windows are easier to match and plan at the same time.')),
+    ], warm=True),
+    SHERRILLS['map'],
+    work_band('Our Work in Sherrills Ford', 'Two of our featured custom homes are here, along with additions, remodels and a boathouse. The additions and the boathouse are shown in photos our team took on site.', [
+        ('Water Edge', 'A custom lake home with a finished lower level.', '/projects/water-edge/', 'See the project'),
+        ('Whitewash Trail', 'A custom home built for multigenerational living.', '/projects/whitewash-trail/', 'See the project'),
+        ('Lake Norman Remodel & Addition', 'A remodel and addition on a lake home.', '/projects/lake-norman-remodel-addition-sherrills-ford/', 'See the project'),
+        ('Primary Suite Expansion & New Siding', 'A larger primary suite and new siding.', '/projects/primary-suite-expansion-new-siding-sherrills-ford/', 'See the project'),
+        ('Under-Porch Room Addition', 'New living space enclosed under a porch.', '/projects/under-porch-room-addition-sherrills-ford/', 'See the project'),
+        ('Finished Basement with Full Bath', 'A finished lower level with a full bathroom.', '/projects/finished-basement-with-full-bath-sherrills-ford/', 'See the project'),
+        ('Lake Norman Boathouse', 'A boathouse on Lake Norman.', '/projects/lake-norman-boathouse-sherrills-ford/', 'See the project'),
+        ('Pebble Bay', 'Lake Norman neighborhood near Sherrills Ford.', '/pebble-bay/', 'Pebble Bay page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Sherrills Ford, NC: Questions We Hear', [
+        ('Is Sherrills Ford a town?', E('No. It is unincorporated Catawba County, so the county handles zoning, permits and inspections.')),
+        ('Can I add a bedroom to my lake house on septic?', E('Only if the system is approved for it. Catawba County Environmental Health reviews the septic whenever bedrooms or living space are added.')),
+        ('How close to the lake can I build or grade?', E('The state buffer covers the first 50 feet from full pond, and the county requires a 25-foot buffer for most land disturbance near lakes. We confirm both on your survey.')),
+        ('Is there public sewer in Sherrills Ford?', E('Along parts of NC 150 and Sherrills Ford Road, yes. Elsewhere, most lots use septic.')),
+        ('Can I build a boathouse or dock?', E('Usually, with a Duke Energy Lake Services permit. We built a boathouse on Lake Norman here.')),
+    ]),
+    sources([S['catawba_permits'], S['catawba_eh'], S['catawba_ws'], CATAWBA_BUFFER, BUFFER, DUKE, DUKE_SMP, S['gazetteer']]),
+]
+write('sherrills-ford-nc', 'Sherrills Ford', sherrills,
+      'Tell us the address or cove if you have one, whether you’re building, adding on or renovating, and where you are in the process.')
+
+# ------------------------------------------------------------------ Mooresville
+mooresville = [
+    header('Renovations and custom homes · Mooresville, NC', 'Renovating and Building in Mooresville, NC', [
+        E('Most of our Mooresville work is renovation: a whole-house interior, kitchens and baths, a finished basement, exterior work and a new deck, and repairs after water damage.'),
+        E('Before any of that is planned, one question needs an answer that a mailing address won’t give you: is the property inside the Town of Mooresville, or in unincorporated Iredell County? It changes who issues the permit, who supplies water and sewer, and which school district serves the house.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    history('A Depot Town That Grew to the Lake', [
+        E('Mooresville was incorporated in 1873 and named for John F. Moore, its first mayor, who gave land for the railroad depot. The town’s first limits ran a mile around that depot, which became the center of downtown.'),
+        E('Racing, Lowe’s headquarters and the lake came much later, and they pulled growth west toward Lake Norman, much of it outside the town limits.')],
+        figure('towns/mooresville-lakeview-great-room.webp', 'Two-story great room with arched windows in a Mooresville home renovated by Next Horizon Homes',
+               'The great room in our Lakeview Shores renovation in Mooresville.'),
+        'Mooresville history'),
+    checklist_band('Start here', 'Who Governs Your Mooresville Property', None, [
+        ('Inside the town or its extraterritorial area:', E('the Town of Mooresville has issued building permits since September 5, 2023, from One Mooresville Center.')),
+        ('Outside the town:', E('Iredell County Building Standards issues the permit.')),
+        ('Either way:', E('Iredell County still handles erosion control and well and septic permits.')),
+        ('Schools:', E('Mooresville Graded School District’s lines don’t move when the town annexes land, so a newer Mooresville address can be served by Iredell-Statesville Schools.')),
+    ], warm=True, ordered=True, outro=E('The county’s GIS map shows the town limits; we check it before anything else.')),
+    checklist_band('Before you set the scope', 'Renovating in Mooresville', None, [
+        ('Older in-town homes', E('around downtown: what’s behind the walls, and whether wiring, plumbing and HVAC can carry a new layout.')),
+        ('Lake homes outside town:', E('septic capacity before added bedrooms, the 50-foot state buffer before additions toward the water, and Duke Energy for docks.')),
+        ('Water damage:', E('we’ve repaired homes here after leaks; opening walls early tells you the real scope.')),
+    ]),
+    checklist_band('Before you buy or design', 'Building a Custom Home in Mooresville', None, [
+        ('Confirm the jurisdiction,', E('then zoning and setbacks from that office.')),
+        ('Water and sewer:', E('town service inside the limits; outside, many lake lots rely on a well and septic, and the soil evaluation drives the site plan.')),
+        ('School district:', E('check the address with both districts before you buy.')),
+    ], warm=True),
+    MOORESVILLE['map'],
+    work_band('Our Work in Mooresville', 'Most of our Mooresville projects are renovations. Lakeview Shores has professional photos; the others are shown in photos our team took on site.', [
+        ('Lakeview Shores', 'A whole-house interior renovation with a new kitchen, flooring and powder room.', '/projects/lakeview-shores/', 'See the project'),
+        ('Basement Renovation with Tiled Shower', 'A finished basement with a new tiled shower.', '/projects/basement-renovation-with-tiled-shower-mooresville/', 'See the project'),
+        ('Exterior Renovation & New Deck', 'Exterior updates and a new deck.', '/projects/exterior-renovation-new-deck-mooresville/', 'See the project'),
+        ('Water Damage Restoration', 'Repairs after water damage.', '/projects/water-damage-restoration-mooresville/', 'See the project'),
+        ('Bath & Window Renovation', 'A bathroom and new windows.', '/projects/bath-window-renovation-mooresville/', 'See the project'),
+        ('Cider Mill', 'An upstairs bathroom update with new tile.', '/projects/cider-mill/', 'See the project'),
+        ('The Point', 'Lake and golf community on the Brawley School Road peninsula.', '/the-point/', 'The Point page'),
+        ('The Farms', 'Lake Norman neighborhood in Mooresville.', '/the-farms/', 'The Farms page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Mooresville, NC: Questions We Hear', [
+        ('Who issues building permits in Mooresville?', E('It depends on the parcel: the Town of Mooresville inside the town and its extraterritorial area, Iredell County outside it.')),
+        ('Is my Mooresville address inside the town limits?', E('Not necessarily. Many lake properties with a Mooresville address are in unincorporated Iredell County. The county GIS map shows it.')),
+        ('Which school district serves my home?', E('Mooresville Graded or Iredell-Statesville, depending on the address; annexation doesn’t change it.')),
+        ('Who handles septic for a Mooresville house?', E('Iredell County, even for projects inside the town.')),
+        ('Do you renovate as well as build in Mooresville?', E('Yes. Most of our Mooresville work is renovation.')),
+    ]),
+    sources([S['moores_permits'], S['moores_county'], S['moores_faq'], S['moores_util'], S['mgsd'], S['ag'],
+             ('NCpedia gazetteer: Mooresville', 'https://ncpedia.org/gazetteer/search/Mooresville'),
+             ('NC State Historic Preservation Office: Mooresville historic district report', 'https://hpo.nc.gov/media/581/open'),
+             BUFFER, DUKE]),
+]
+write('mooresville-nc', 'Mooresville', mooresville,
+      'Tell us the address or neighborhood, whether you’re renovating or building, and where you are in the process.')
+
+# ------------------------------------------------------------------ Iron Station
+iron_station = [
+    header('Custom homes on acreage · Iron Station, NC', 'Building a Custom Home in Iron Station, NC', [
+        E('People usually come to Iron Station for land: a few acres off NC 27 or NC 73, room for a shop, distance from neighbors. We built our NC-27 home here, with a floor plan designed around the kitchen and living room under exposed beams.'),
+        E('On rural land, the house goes where the ground allows, so the septic field, the well and the driveway get planned before the floor plan.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Iron Station history', 'A Town Named for Iron', [
+        E('Iron Station was settled about 1789 and was once known as Sharon. It took its name from the iron mines and forges that operated within about 10 miles of it between 1790 and 1880.'),
+        E('Lincoln County’s iron production peaked in 1830, centered around what is now Iron Station, and Vesuvius Furnace, between Iron Station and Denver, has been on the National Register since 1974. Today the iron is gone, and the area is mostly farms, woods and homes on larger lots.')]),
+    checklist_band('Start with the ground', 'Planning a Home on Acreage', None, [
+        ('The soil evaluation.', E('Most land here uses a septic system. The soil evaluation decides where the drain field and its repair area go, and Lincoln County won’t accept building plans until Environmental Health has issued the septic permit.')),
+        ('The well.', E('The well has to keep its distance from the septic system and property lines, so the two are placed together.')),
+        ('The driveway.', E('On a long lot, the driveway’s length, slope and drainage are real costs, and access onto a state road needs its own approval.')),
+        ('Outbuildings.', E('A detached garage or shop is an accessory structure under the county’s ordinance, with its own placement rules.')),
+        ('The permit.', E('Lincoln County Planning & Inspections in Lincolnton issues zoning and building permits for Iron Station.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you buy or design', 'Building a Custom Home in Iron Station', None, [
+        ('Before you buy:', E('ask for the soil evaluation, or make the purchase depend on it.')),
+        ('Before you design:', E('know the buildable area after setbacks, the septic field, the well and any easements.')),
+        ('Before you budget:', E('clearing, grading, driveway, septic and well are site costs that town lots don’t have.')),
+    ]),
+    checklist_band('Before you set the scope', 'Renovating in Iron Station', None, [
+        ('Bedrooms and septic:', E('added bedrooms mean the septic permit has to be reviewed.')),
+        ('Older farmhouses:', E('structure, wiring and moisture first; then the layout.')),
+    ], warm=True),
+    work_band('Our Work in Iron Station', 'Our NC-27 home is in Iron Station.', [
+        ('NC-27', 'A custom home built around the kitchen and living room, under exposed wood beams.', '/projects/nc-27/', 'See the project'),
+        ('Build on your lot', 'How we build a custom home on land you already own.', '/custom-homes/build-on-your-lot/', 'Building on your lot'),
+        ('Denver, NC', 'Lake lots, HOA neighborhoods and acreage in eastern Lincoln County.', '/denver-nc/', 'Our Denver page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction',
+                 E('On acreage, Design & Discovery starts with the land: the soil, the well, the driveway and where the house can sit.')),
+    faq('Iron Station, NC: Questions We Hear', [
+        ('Who issues building permits in Iron Station?', E('Lincoln County Planning & Inspections, in Lincolnton.')),
+        ('Do I need a septic permit before I can build?', E('Yes. Lincoln County won’t accept building plans until the septic permit is issued, or there is proof of public sewer.')),
+        ('Can I build a shop or detached garage too?', E('Usually. It’s an accessory structure under the county ordinance, with its own setback and placement rules.')),
+        ('How much land do I need for a house on septic?', E('It depends on the soil, not just the acreage. A smaller lot with good soil can work better than a larger one with poor soil.')),
+    ]),
+    sources([
+        ('NCpedia gazetteer: Iron Station', 'https://www.ncpedia.org/es/gazetteer/i?page=13'),
+        ('NC Department of Natural and Cultural Resources: historical marker O-9, Iron Works', 'https://www.dncr.nc.gov/blog/2024/01/18/iron-works-o-9'),
+        ('National Park Service: Vesuvius Furnace, National Register (1974)', 'https://npgallery.nps.gov/AssetDetail/NRIS/74001359'),
+        ('Lincoln County residential building permit application', 'https://www.lincolncountync.gov/DocumentCenter/View/7022'),
+        ('Lincoln County Unified Development Ordinance', 'https://www.lincolncountync.gov/DocumentCenter/View/24389'),
+        ('Lincoln County Planning & Inspections', 'https://www.lincolncountync.gov/104'),
+    ]),
+]
+write('iron-station-nc', 'Iron Station', iron_station,
+      'Tell us where the land is, how many acres, and where you are in the process. You don’t need plans to start.')
+
+# ------------------------------------------------------------------ Lincolnton
+lincolnton = [
+    header('Renovations and custom homes · Lincolnton, NC', 'Renovating and Building in Lincolnton, NC', [
+        E('Lincolnton, established in 1785, is the county seat, and its housing shows that long history: older homes near the courthouse square, mid-century neighborhoods, and newer homes on county land outside the city.'),
+        E('Whether you’re renovating in town or building outside it, the first step is the same: find out whether the property is inside the city or its extraterritorial area, and whether it sits in the historic district. That decides which approvals come before the building permit.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Lincolnton history', 'A County Seat Named for a General', [
+        E('Lincolnton was established in 1785 and named, like the county, for Gen. Benjamin Lincoln of the Revolutionary War. Its downtown grew around the courthouse square, and the Lincolnton Commercial Historic District has been on the National Register since 2005.'),
+        E('Older houses near downtown are a big part of the city’s character, and they are where renovation questions get the most specific.')]),
+    checklist_band('Start here', 'Inside the City or Outside It', None, [
+        ('Inside the city or its extraterritorial area:', E('you need a City of Lincolnton zoning permit from the city’s planning office on W. Sycamore Street before Lincoln County will take the building permit. The county’s GIS map shows city limits in light green and the extraterritorial area in pink.')),
+        ('In the historic overlay district:', E('exterior changes, additions, new construction and demolition need a certificate of appropriateness from the city’s Historic District Commission before work starts.')),
+        ('Outside the city:', E('Lincoln County Planning & Inspections handles zoning and building permits, and well and septic go through Environmental Health.')),
+        ('Water and sewer:', E('the city’s rules call for city water and sewer on new subdivision lots inside the city limits; outside, many properties use a well and septic.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you set the scope', 'Renovating an Older Lincolnton Home', None, [
+        ('Historic district first.', E('If the house is in the overlay, the certificate of appropriateness sets what the exterior can become; plan the design around it.')),
+        ('What’s behind the walls.', E('Older homes often need structure, wiring and plumbing work that changes the budget; we check before the scope is fixed.')),
+        ('Homes built before 1978:', E('work that disturbs painted surfaces follows the EPA lead-safe rule.')),
+    ]),
+    checklist_band('Before you buy or design', 'Building a Custom Home Around Lincolnton', None, [
+        ('County land:', E('soil evaluation and septic permit before plans; well placement with it.')),
+        ('City lots:', E('city zoning first, then the county permit; city water and sewer connections.')),
+        ('Infill in town:', E('how the new house fits next to older neighbors, and whether historic review applies.')),
+    ], warm=True),
+    work_band('Our Work Near Lincolnton', 'Our nearest projects are in Iron Station and Denver, both in Lincoln County.', [
+        ('NC-27', 'A custom home in Iron Station built around the kitchen and living room.', '/projects/nc-27/', 'See the project'),
+        ('Denver Spec Home (2025)', 'A new home in Denver, from rebar to finish.', '/projects/denver-spec-home-2025-denver/', 'See the project'),
+        ('Renovations', 'Whole-home renovations, additions and new layouts.', '/renovations/', 'Our renovation work'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Lincolnton, NC: Questions We Hear', [
+        ('Is my property inside Lincolnton’s city limits?', E('Check the Lincoln County GIS map: city limits show in light green, and the city’s extraterritorial area in pink. The city and county planning offices can confirm it.')),
+        ('Who issues building permits in Lincolnton?', E('Lincoln County, after the city’s zoning approval for properties in the city or its extraterritorial area.')),
+        ('Do I need historic approval to renovate?', E('Only if the property is in the historic overlay district or is a designated landmark. Then exterior changes need a certificate of appropriateness first.')),
+        ('Does a Lincolnton lot have city water and sewer?', E('Inside the city limits, usually yes. Outside, check whether a line reaches; otherwise plan for a well and septic.')),
+    ]),
+    sources([
+        ('NCpedia gazetteer: Lincolnton', 'https://ncpedia.org/gazetteer/search/Lincolnton'),
+        ('Lincoln County residential building permit application (city zoning permit step)', 'https://www.lincolncountync.gov/DocumentCenter/View/7022'),
+        ('City of Lincolnton FAQs (city limits and extraterritorial area)', 'https://lincolntonnc.org/m/faq?cat=19'),
+        ('City of Lincolnton code: Historic Overlay District', 'https://codelibrary.amlegal.com/codes/lincolnton/latest/lincolnton_nc/0-0-0-7408'),
+        ('City of Lincolnton code: subdivision water and sewer', 'https://codelibrary.amlegal.com/codes/lincolnton/latest/lincolnton_nc/0-0-0-9137'),
+        ('Lincoln County Historic Preservation Commission: landmark report (Lincolnton Commercial Historic District)', 'https://www.lincolncountync.gov/DocumentCenter/View/18656/Reinhardt_Building_Landmark_Report_November_2015'),
+        ('U.S. EPA Renovation, Repair and Painting Program', 'https://www.epa.gov/lead/renovation-repair-and-painting-program'),
+    ]),
+]
+write('lincolnton-nc', 'Lincolnton', lincolnton,
+      'Tell us the address if you have one, whether you’re renovating in town or building outside it, and where you are in the process.')

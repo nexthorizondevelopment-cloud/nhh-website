@@ -14,28 +14,28 @@
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes &amp; renovations in Sherrills Ford, NC</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Lake homes, additions and renovations · Sherrills Ford, NC</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Building and Renovating in Sherrills Ford, NC</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Building and Adding On in Sherrills Ford, NC</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Sherrills Ford sits on the northwest side of Lake Norman in southeastern Catawba County. We have built custom lake homes here, including our Whitewash Trail and Water Edge projects, so we know the county process, the soils and the lake rules firsthand.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Much of our lake work is in Sherrills Ford: two custom lake homes, several additions, a finished basement and a boathouse. Most owners who call us want more from the house or the lot than it has today.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Here is what we tell people who are building in Sherrills Ford or moving here: who issues permits, how water, sewer and septic work, the lake rules, and what the area is like to live in.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">In Sherrills Ford, how much more usually comes down to two things: what the septic system can carry, and where the lake buffers fall.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Discuss your project</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#local-map">See the local map</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+17049660510">Call 704-966-0510</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
@@ -62,52 +62,9 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"56px","bottom":"56px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:56px;padding-bottom:56px"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Sherrills Ford at a glance</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">The basics for building in Sherrills Ford</h2>
-<!-- /wp:heading -->
-
-<!-- wp:group {"className":"nhh-facts","layout":{"type":"default"}} -->
-<div class="wp-block-group nhh-facts"><!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>County</strong>Catawba County. Sherrills Ford is unincorporated, and the Census now counts it as part of Lake Norman of Catawba</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>Building permits</strong><a href="https://catawbacountync.gov/county-services/utilities-and-engineering/building-services/permit-services/permit-information/" target="_blank" rel="noopener">Catawba County Permit Center</a>, 25 Government Dr., Newton</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>Water and sewer</strong>Southeast Catawba County Water and Sewer District along the main corridors; well and septic elsewhere</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>Public schools</strong>Catawba County Schools: Sherrills Ford Elementary, Mill Creek Middle, Bandys High</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>The lake</strong>Lake Norman’s northwest shore. Docks and shoreline work need a Duke Energy permit</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>ZIP codes</strong>28673, and 28682 for Terrell</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
-<div class="wp-block-columns are-vertically-aligned-center nhh-split"><!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover", "className": "nhh-rounded"} -->
-<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/whitewash-exterior.webp' ) ); ?>" alt="Craftsman-style custom home with a stone and shingle exterior built by Next Horizon Homes in Sherrills Ford" style="aspect-ratio:4/3;object-fit:cover"/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Sherrills Ford history</p>
 <!-- /wp:paragraph -->
 
@@ -116,106 +73,79 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Sherrills Ford takes its name from Adam Sherrill, a settler who crossed the Catawba River here around 1747. The ford itself is now under the waters of Lake Norman, and a post office opened in the community in 1842.</p>
+<p>Sherrills Ford takes its name from Adam Sherrill, who crossed the Catawba River here around 1747. The ford itself now lies under Lake Norman.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Just to the south, Terrell grew up where NC 150 meets Sherrills Ford Road. Its old crossroads is a National Register historic district, and the area around it is now where most of the shopping and dining is.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Pictured: our Whitewash Trail custom home in Sherrills Ford.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/projects/whitewash-trail/">See the Whitewash Trail project</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Living here</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Everyday Life in Sherrills Ford</h2>
-<!-- /wp:heading -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Mountain Creek Park</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Catawba County’s 606-acre park on Little Mountain Road opened in 2022 at the northwestern tip of Lake Norman. It has about 19.5 miles of hiking and biking trails, an adventure playground and a dog park.</p>
+<p>Just south, Terrell grew up where NC 150 meets Sherrills Ford Road, and its old crossroads is a National Register historic district. Away from that corner, much of the area is still wooded, with larger lots and deep coves.</p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Schools</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Catawba County Schools serves the area. Sherrills Ford Elementary feeds Mill Creek Middle and Bandys High. Assignment depends on your address, so check it with the district.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Getting around</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>NC 150 runs east across the lake to Mooresville and I-77. Sherrills Ford Road runs north toward Catawba and south to Terrell.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Quiet, but close</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Much of Sherrills Ford is still wooded and rural, with larger lots and lake coves. Shopping and dining cluster along NC 150 in Terrell, a short drive from most homes.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you build</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you add on</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">What to Know About Building in Sherrills Ford</h2>
+<h2 class="wp-block-heading">Can the Lot or the House Carry More?</h2>
 <!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>These shape almost every Sherrills Ford build. We check them for your lot before design starts, so there are no surprises later.</p>
-<!-- /wp:paragraph -->
 
 <!-- wp:list {"ordered":true,"className":"nhh-know"} -->
 <ol class="wp-block-list nhh-know"><!-- wp:list-item -->
-<li><strong>Permits run through the Catawba County Permit Center.</strong> Most projects need zoning approval first, then water and sewer or septic and well approval, an erosion control affidavit and the building permit. The Permit Center in Newton asks for everything at once to avoid delays, and we put that package together.</li>
+<li><strong>Septic capacity.</strong> Catawba County Environmental Health reviews the septic system whenever you add bedrooms or living space. On a septic lot, that review is often the first limit on an addition.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Many lots use septic and a well.</strong> Catawba County Environmental Health evaluates the soil and issues the septic permits. Their review is required whenever you add bedrooms or living space, which matters for additions and renovations too.</li>
+<li><strong>Two lake buffers.</strong> The state’s Catawba River buffer protects the first 50 feet of shoreline from full pond, and Catawba County requires its own 25-foot buffer for most land disturbance near lakes. Grading, patios and pools have to work around both.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Public water and sewer follow the main roads.</strong> Catawba County built a water and sewer system for the southeast part of the county along NC 150 and Sherrills Ford Road. A connected property becomes a customer of the city that provides the service, and new connections carry system development fees.</li>
+<li><strong>Public water and sewer along the corridors.</strong> Catawba County built water and sewer for the southeast part of the county along NC 150 and Sherrills Ford Road. Where it reaches, septic stops being the limit, but connections carry system development fees.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Lake lots have buffers.</strong> Catawba County requires a standard 25-foot buffer for most land disturbance near lakes and streams, and the state’s Catawba River buffer rules also apply along Lake Norman. We plan the house, grading and landscaping around those lines.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Docks and shoreline work need Duke Energy.</strong> Duke Energy owns or controls the lakebed. A new dock, pier or shoreline stabilization needs a permit from Duke Energy Lake Services, which reviews your lot against its Shoreline Management Plan.</li>
+<li><strong>Duke Energy for anything at the water.</strong> Docks, boathouses, piers and shoreline stabilization need a Duke Energy Lake Services permit.</li>
 <!-- /wp:list-item --></ol>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you buy or design</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building a Custom Home in Sherrills Ford</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>One package, submitted together.</strong> The Catawba County Permit Center asks for zoning, water and sewer or septic approval, an erosion control affidavit and the building permit together. We assemble it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Soil first on a septic lot.</strong> The soil evaluation decides where the house, drain field and repair area go.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The slope and the view.</strong> Many lots fall toward the water; how they fall decides where a walk-out lower level goes.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you set the scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Renovating or Adding On in Sherrills Ford</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>Up or under before out.</strong> When the septic or the buffers limit the footprint, finishing a basement or enclosing space under a porch can add room without a new footprint. We have done both here.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Additions toward the water</strong> often meet the buffers. Primary-suite additions to the side or the street usually fit better.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Exterior work with the addition.</strong> New siding or windows are easier to match and plan at the same time.</li>
+<!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -256,25 +186,39 @@
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Projects and neighborhoods</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our work</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Our Work In and Around Sherrills Ford</h2>
+<h2 class="wp-block-heading">Our Work in Sherrills Ford</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Two of our featured custom homes are in Sherrills Ford, and we work in the lake neighborhoods nearby.</p>
+<p>Two of our featured custom homes are here, along with additions, remodels and a boathouse. The additions and the boathouse are shown in photos our team took on site.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->
 <div class="wp-block-columns nhh-link-row" style="margin-top:32px"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Water Edge</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A custom lake home with a finished lower level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/water-edge/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
 <h3 class="wp-block-heading has-title-font-size">Whitewash Trail</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>A custom home with a stone and shingle exterior.</p>
+<p>A custom home built for multigenerational living.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
@@ -284,15 +228,73 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Water Edge</h3>
+<h3 class="wp-block-heading has-title-font-size">Lake Norman Remodel &amp; Addition</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>A lakefront custom home with an outdoor living area.</p>
+<p>A remodel and addition on a lake home.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/projects/water-edge/">See the project</a></p>
+<p class="is-style-arrow-link"><a href="/projects/lake-norman-remodel-addition-sherrills-ford/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Primary Suite Expansion &amp; New Siding</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A larger primary suite and new siding.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/primary-suite-expansion-new-siding-sherrills-ford/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns nhh-link-row" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Under-Porch Room Addition</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>New living space enclosed under a porch.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/under-porch-room-addition-sherrills-ford/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Finished Basement with Full Bath</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A finished lower level with a full bathroom.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/finished-basement-with-full-bath-sherrills-ford/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Lake Norman Boathouse</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A boathouse on Lake Norman.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/lake-norman-boathouse-sherrills-ford/">See the project</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -313,136 +315,58 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">How We Guide You From First Call to Move-In</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Clear guidance and support from your first meeting to our collaborative celebration.</p>
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we work</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->
-<ol class="wp-block-list nhh-steps"><!-- wp:list-item -->
-<li><strong>Share Your Vision With Us</strong><br>Meet with us to discuss your goals, budget, style, and ideal home features.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Design &amp; Discovery Phase</strong><br>We refine your ideas into detailed plans, specifications, and material selections that suit your needs.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Sign Construction Agreement</strong><br>Review and approve the final scope, timeline, and budget to officially kick off your project.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Secure Permits &amp; Approvals</strong><br>We handle all local permits, engineering reviews, and HOA approvals to keep things moving smoothly.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Build</strong><br>Our expert team brings your vision to life with high-quality craftsmanship and regular progress updates.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Certificate of Occupancy</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Celebrate Beginnings</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Design &amp; Discovery: Plans and Numbers Before Construction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Design &amp; Discovery is a separate agreement that comes before construction. We study the property and its rules, work with you and our project manager, architect, drafter and interior designer on the plan and selections, and price the work with our subcontractors and suppliers. At the end we present a Construction Agreement, and you decide whether to build.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="https://nexthorizonhomes.com/wp-content/uploads/2026/05/7-Steps-Next-Horizon-Homes.pdf">Read &amp; print the 7 steps to your successful build</a>: your free guide to a no-surprises construction experience.</p>
+<p class="is-style-arrow-link"><a href="/process/">How our process works</a></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Find the Right Starting Point for Your Custom Home</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Explore home plans designed for the way you want to live in the Lake Norman to Lake Hickory area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere from Lake Norman to Lake Hickory, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Free Land Evaluation</h2>
-<!-- /wp:heading -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Claim Your Free Land Evaluation</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Distinctive Design and Development from Lake Norman to Lake Hickory</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Next Horizon Homes builds custom homes, renovations and additions from Lake Norman to Lake Hickory, with experience on both waterfront and inland lots. Our office is in Denver.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="/contact-us/">Send us a message</a><br>NC GC LICENSE #82063</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Sherrills Ford, NC Questions We Hear Most</h2>
+<h2 class="wp-block-heading">Sherrills Ford, NC: Questions We Hear</h2>
 <!-- /wp:heading -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Is Sherrills Ford a town?</summary><!-- wp:paragraph -->
-<p>No. Sherrills Ford is an unincorporated community in Catawba County, so the county handles zoning, permits and inspections. The Census now counts the area as part of Lake Norman of Catawba.</p>
+<p>No. It is unincorporated Catawba County, so the county handles zoning, permits and inspections.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Who issues building permits in Sherrills Ford?</summary><!-- wp:paragraph -->
-<p>The Catawba County Permit Center in Newton. Most projects need zoning approval, water and sewer or septic and well approval, and an erosion control affidavit before the building permit. We prepare and submit all of it.</p>
+<details class="wp-block-details"><summary>Can I add a bedroom to my lake house on septic?</summary><!-- wp:paragraph -->
+<p>Only if the system is approved for it. Catawba County Environmental Health reviews the septic whenever bedrooms or living space are added.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Will I need a septic system in Sherrills Ford?</summary><!-- wp:paragraph -->
-<p>Many lots do. Public water and sewer follow the main corridors such as NC 150 and Sherrills Ford Road. Away from those lines, Catawba County Environmental Health evaluates the soil and issues the septic permit, which sets where the house can go.</p>
+<details class="wp-block-details"><summary>How close to the lake can I build or grade?</summary><!-- wp:paragraph -->
+<p>The state buffer covers the first 50 feet from full pond, and the county requires a 25-foot buffer for most land disturbance near lakes. We confirm both on your survey.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Can I build a dock in Sherrills Ford?</summary><!-- wp:paragraph -->
-<p>Often, yes, with a permit from Duke Energy Lake Services, which reviews the shoreline classification for your lot and its Shoreline Management Plan. We plan the house and dock together.</p>
+<details class="wp-block-details"><summary>Is there public sewer in Sherrills Ford?</summary><!-- wp:paragraph -->
+<p>Along parts of NC 150 and Sherrills Ford Road, yes. Elsewhere, most lots use septic.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>What schools serve Sherrills Ford?</summary><!-- wp:paragraph -->
-<p>Catawba County Schools. Sherrills Ford Elementary feeds Mill Creek Middle and Bandys High School. Confirm the assignment for your address with the district.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>How long does a custom home take in Sherrills Ford?</summary><!-- wp:paragraph -->
-<p>Most custom homes take 8 to 12 months from groundbreaking to move-in. Septic approval, site work on lake lots and design choices affect the schedule, and we keep you updated throughout.</p>
+<details class="wp-block-details"><summary>Can I build a boathouse or dock?</summary><!-- wp:paragraph -->
+<p>Usually, with a Duke Energy Lake Services permit. We built a boathouse on Lake Norman here.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --></div>
@@ -466,15 +390,13 @@
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://catawbacountync.gov/departments/utilities-and-engineering/water-sewer/" target="_blank" rel="noopener">Catawba County Utilities &amp; Engineering: water and sewer</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://catawbacountync.gov/departments/utilities-and-engineering/erosion-control-sedimentation-control/" target="_blank" rel="noopener">Catawba County erosion and sedimentation control</a></li>
+<li><a href="https://catawbacountync.gov/departments/utilities-and-engineering/erosion-control-sedimentation-control/" target="_blank" rel="noopener">Catawba County erosion and sedimentation control (lake buffers)</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://www.duke-energy.com/community/lakes/services/permits-shoreline-activities" target="_blank" rel="noopener">Duke Energy Lake Services: permits for shoreline activities</a></li>
+<li><a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-02B-0614" target="_blank" rel="noopener">15A NCAC 02B .0614: Catawba River buffer rule</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.duke-energy.com/community/lakes/services/permits-shoreline-activities" target="_blank" rel="noopener">Duke Energy Lake Services: shoreline permits</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://www.duke-energy.com/community/lakes/services/cw-shoreline-management-plan" target="_blank" rel="noopener">Duke Energy: Catawba-Wateree Shoreline Management Plan</a></li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://catawbacountync.gov/news/catawba-county-celebrates-opening-of-mountain-creek-park/" target="_blank" rel="noopener">Catawba County: Mountain Creek Park opening</a></li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://catawbaschools.net/district-map" target="_blank" rel="noopener">Catawba County Schools: schools by feeder</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://dev.ncpedia.org/gazetteer/browse/All?page=1715" target="_blank" rel="noopener">NCpedia gazetteer: Sherrills Ford</a></li>
 <!-- /wp:list-item --></ul>
@@ -496,7 +418,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home in Sherrills Ford, looking at a lake lot, or renovating the home you have, our team can walk the property with you, check the septic, sewer and lake rules, and help you plan the next step.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us the address or cove if you have one, whether you’re building, adding on or renovating, and where you are in the process.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->

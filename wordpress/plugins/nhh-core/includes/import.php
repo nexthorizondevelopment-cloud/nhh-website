@@ -568,3 +568,35 @@ add_action(
 		update_option( 'nhh_pilot_towns_seo_1', 1, false );
 	}
 );
+
+/**
+ * One-time setup (0.6.35): search titles and descriptions for batch 1 of the location pages
+ * (Sherrills Ford, Mooresville, Iron Station, Lincolnton), approved by Matt on 2026-12-09.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_batch1_towns_seo_1' ) ) {
+			return;
+		}
+		$pages = array(
+			'sherrills-ford-nc' => array( 'Lake Homes, Additions & Renovations in Sherrills Ford, NC | Next Horizon Homes', 'Adding on or building on a Sherrills Ford lake lot? Septic, Catawba County buffers and what to check first, from the builder behind Water Edge and Whitewash Trail.', 'Sherrills Ford home builder' ),
+			'mooresville-nc'    => array( 'Renovations & Custom Homes in Mooresville, NC | Next Horizon Homes', 'Town of Mooresville or Iredell County? Who permits your project, water and sewer, school lines and what to check before you renovate or build in Mooresville.', 'home renovation Mooresville NC' ),
+			'iron-station-nc'   => array( 'Custom Homes on Acreage in Iron Station, NC | Next Horizon Homes', 'Building a custom home on land in Iron Station, NC? Septic, wells, driveways and Lincoln County permits: what to check before you buy or design.', 'custom home builder Iron Station NC' ),
+			'lincolnton-nc'     => array( 'Renovations & Custom Homes in Lincolnton, NC | Next Horizon Homes', 'Renovating an older Lincolnton home or building outside the city? City zoning, the historic district, Lincoln County permits and what to check first.', 'home renovation Lincolnton NC' ),
+		);
+		foreach ( $pages as $slug => $meta ) {
+			$page = get_page_by_path( $slug );
+			if ( ! $page ) {
+				continue;
+			}
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $meta[0] );
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $meta[1] );
+			update_post_meta( $page->ID, '_yoast_wpseo_focuskw', $meta[2] );
+			if ( function_exists( 'nhh_seo_update_indexable' ) ) {
+				nhh_seo_update_indexable( $page->ID, array( 'title' => $meta[0], 'description' => $meta[1] ) );
+			}
+		}
+		update_option( 'nhh_batch1_towns_seo_1', 1, false );
+	}
+);

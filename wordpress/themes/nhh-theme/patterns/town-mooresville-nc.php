@@ -14,28 +14,28 @@
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes &amp; renovations in Mooresville, NC</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Renovations and custom homes · Mooresville, NC</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Building and Renovating in Mooresville, NC</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Renovating and Building in Mooresville, NC</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Mooresville sits on the east side of Lake Norman in southern Iredell County. It is home to Lowe’s headquarters, a busy downtown and many of NASCAR’s race shops, which is why it is known as Race City USA. We have renovated homes here, including our Lakeview Shores project.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Most of our Mooresville work is renovation: a whole-house interior, kitchens and baths, a finished basement, exterior work and a new deck, and repairs after water damage.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">One thing surprises many buyers: a Mooresville mailing address does not always mean the Town of Mooresville. Much of the lakefront is unincorporated Iredell County, and that changes who issues your permits, who provides water and sewer, and even which school district serves you.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Before any of that is planned, one question needs an answer that a mailing address won’t give you: is the property inside the Town of Mooresville, or in unincorporated Iredell County? It changes who issues the permit, who supplies water and sewer, and which school district serves the house.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Discuss your project</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#local-map">See the local map</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+17049660510">Call 704-966-0510</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
@@ -62,130 +62,30 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"56px","bottom":"56px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:56px;padding-bottom:56px"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Mooresville at a glance</p>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"55%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Mooresville history</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">The basics for building in Mooresville</h2>
+<h2 class="wp-block-heading">A Depot Town That Grew to the Lake</h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"className":"nhh-facts","layout":{"type":"default"}} -->
-<div class="wp-block-group nhh-facts"><!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>County</strong>Iredell County. Check whether your parcel is inside the town limits on Iredell County’s GIS map</p>
+<!-- wp:paragraph -->
+<p>Mooresville was incorporated in 1873 and named for John F. Moore, its first mayor, who gave land for the railroad depot. The town’s first limits ran a mile around that depot, which became the center of downtown.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>Building permits</strong>Inside town: <a href="https://mooresvillenc.gov/government/departments/building_permitting___inspections/" target="_blank" rel="noopener">Town of Mooresville</a>, One Mooresville Center. Outside: Iredell County</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>Water and sewer</strong>Town of Mooresville inside the town limits; a private well and septic system is common outside</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>Public schools</strong>Mooresville Graded School District or Iredell-Statesville Schools, depending on your address</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>The lake</strong>Lake Norman’s east shore. Docks and shoreline work need a Duke Energy permit</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-facts__item"} -->
-<p class="nhh-facts__item"><strong>ZIP codes</strong>28115 and 28117</p>
+<!-- wp:paragraph -->
+<p>Racing, Lowe’s headquarters and the lake came much later, and they pulled growth west toward Lake Norman, much of it outside the town limits.</p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
+<!-- /wp:column -->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
-<div class="wp-block-columns are-vertically-aligned-center nhh-split"><!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover", "className": "nhh-rounded"} -->
-<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/towns/mooresville-lakeview-great-room.webp' ) ); ?>" alt="Two-story great room with arched windows and a horizontal-rail staircase in a Mooresville home renovated by Next Horizon Homes" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- wp:column {"verticalAlignment":"center","width":"45%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:45%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "className": "nhh-figure"} -->
+<figure class="wp-block-image size-full nhh-figure" style="max-width:475px"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/towns/mooresville-lakeview-great-room.webp' ) ); ?>" alt="Two-story great room with arched windows in a Mooresville home renovated by Next Horizon Homes"/><figcaption class="wp-element-caption">The great room in our Lakeview Shores renovation in Mooresville.</figcaption></figure>
 <!-- /wp:image --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Mooresville today</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Mill Town, Race City, Lake Town</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Mooresville grew around the railroad and its textile mills. Racing came later, and today the town is home to many race teams and racing businesses, plus Lowe’s 275-acre headquarters campus off I-77.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Downtown keeps its traditional Main Street, with shops, restaurants and events. Liberty Park, a 5.5-acre park in the center of town, connects straight to downtown.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Pictured: the great room in our Lakeview Shores renovation in Mooresville.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/projects/lakeview-shores/">See the Lakeview Shores project</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Living here</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Everyday Life in Mooresville</h2>
-<!-- /wp:heading -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Parks</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Mazeppa Park is the town’s largest at 163 acres, with ball fields and about six miles of mountain bike trails. Lake Norman State Park is just north in Troutman.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Schools</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Mooresville Graded School District serves the older core of town. Its boundaries were set long ago and do not grow when the town annexes land, so many newer Mooresville addresses are served by Iredell-Statesville Schools. Check your address with both districts.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Getting around</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>I-77 runs north and south through town toward Charlotte and Statesville. NC 150 is the main east-west road and crosses the lake toward Sherrills Ford.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Work close to home</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Lowe’s headquarters, the race shops and a growing list of employers mean many residents work in town rather than commuting to Charlotte.</p>
-<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
@@ -193,29 +93,71 @@
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you build</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Start here</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">What to Know About Building in Mooresville</h2>
+<h2 class="wp-block-heading">Who Governs Your Mooresville Property</h2>
 <!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Most of these depend on one question: is your parcel inside the Town of Mooresville or in unincorporated Iredell County? We check that first.</p>
-<!-- /wp:paragraph -->
 
 <!-- wp:list {"ordered":true,"className":"nhh-know"} -->
 <ol class="wp-block-list nhh-know"><!-- wp:list-item -->
-<li><strong>Inside the town, permits come from the town.</strong> Since September 2023, the Town of Mooresville has issued building permits and done inspections for the town and its extraterritorial area, at One Mooresville Center on West Iredell Avenue. Zoning approval comes first.</li>
+<li><strong>Inside the town or its extraterritorial area:</strong> the Town of Mooresville has issued building permits since September 5, 2023, from One Mooresville Center.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Outside the town, permits come from Iredell County.</strong> Lake lots with a Mooresville address that sit outside the town limits are permitted by Iredell County Building Standards. Iredell County also still handles erosion control and well and septic permits, even for projects inside the town.</li>
+<li><strong>Outside the town:</strong> Iredell County Building Standards issues the permit.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Water and sewer depend on the town limits.</strong> The town’s utilities department serves nearly 17,000 homes and businesses. Inside the town limits, the town’s engineering staff can tell you whether water and sewer reach your lot. Outside, many lake lots rely on a well and septic, so the soil evaluation drives the site plan.</li>
+<li><strong>Either way:</strong> Iredell County still handles erosion control and well and septic permits.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Check the school district before you buy.</strong> Mooresville Graded School District’s boundaries don’t follow the town limits. A home in a recently annexed part of town can still be assigned to Iredell-Statesville Schools.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Docks and shoreline work need Duke Energy.</strong> Duke Energy owns or controls the lakebed. New docks, piers and shoreline stabilization need a permit from Duke Energy Lake Services, which reviews your lot against its Shoreline Management Plan.</li>
+<li><strong>Schools:</strong> Mooresville Graded School District’s lines don’t move when the town annexes land, so a newer Mooresville address can be served by Iredell-Statesville Schools.</li>
 <!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The county’s GIS map shows the town limits; we check it before anything else.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you set the scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Renovating in Mooresville</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>Older in-town homes</strong> around downtown: what’s behind the walls, and whether wiring, plumbing and HVAC can carry a new layout.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Lake homes outside town:</strong> septic capacity before added bedrooms, the 50-foot state buffer before additions toward the water, and Duke Energy for docks.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Water damage:</strong> we’ve repaired homes here after leaks; opening walls early tells you the real scope.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you buy or design</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building a Custom Home in Mooresville</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>Confirm the jurisdiction,</strong> then zoning and setbacks from that office.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Water and sewer:</strong> town service inside the limits; outside, many lake lots rely on a well and septic, and the soil evaluation drives the site plan.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>School district:</strong> check the address with both districts before you buy.</li>
+<!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -259,15 +201,15 @@
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Projects and neighborhoods</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our work</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Our Work In and Around Mooresville</h2>
+<h2 class="wp-block-heading">Our Work in Mooresville</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>We renovate and build on the Mooresville side of the lake, in town and in the waterfront neighborhoods outside it.</p>
+<p>Most of our Mooresville projects are renovations. Lakeview Shores has professional photos; the others are shown in photos our team took on site.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->
@@ -277,11 +219,69 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>An interior renovation with a new kitchen, flooring and powder room.</p>
+<p>A whole-house interior renovation with a new kitchen, flooring and powder room.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
 <p class="is-style-arrow-link"><a href="/projects/lakeview-shores/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Basement Renovation with Tiled Shower</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A finished basement with a new tiled shower.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/basement-renovation-with-tiled-shower-mooresville/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Exterior Renovation &amp; New Deck</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Exterior updates and a new deck.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/exterior-renovation-new-deck-mooresville/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Water Damage Restoration</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Repairs after water damage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/water-damage-restoration-mooresville/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns nhh-link-row" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Bath &amp; Window Renovation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A bathroom and new windows.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/bath-window-renovation-mooresville/">See the project</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -330,136 +330,58 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">How We Guide You From First Call to Move-In</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Clear guidance and support from your first meeting to our collaborative celebration.</p>
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we work</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->
-<ol class="wp-block-list nhh-steps"><!-- wp:list-item -->
-<li><strong>Share Your Vision With Us</strong><br>Meet with us to discuss your goals, budget, style, and ideal home features.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Design &amp; Discovery Phase</strong><br>We refine your ideas into detailed plans, specifications, and material selections that suit your needs.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Sign Construction Agreement</strong><br>Review and approve the final scope, timeline, and budget to officially kick off your project.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Secure Permits &amp; Approvals</strong><br>We handle all local permits, engineering reviews, and HOA approvals to keep things moving smoothly.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Build</strong><br>Our expert team brings your vision to life with high-quality craftsmanship and regular progress updates.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Certificate of Occupancy</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Celebrate Beginnings</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Design &amp; Discovery: Plans and Numbers Before Construction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Design &amp; Discovery is a separate agreement that comes before construction. We study the property and its rules, work with you and our project manager, architect, drafter and interior designer on the plan and selections, and price the work with our subcontractors and suppliers. At the end we present a Construction Agreement, and you decide whether to build.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="https://nexthorizonhomes.com/wp-content/uploads/2026/05/7-Steps-Next-Horizon-Homes.pdf">Read &amp; print the 7 steps to your successful build</a>: your free guide to a no-surprises construction experience.</p>
+<p class="is-style-arrow-link"><a href="/process/">How our process works</a></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Find the Right Starting Point for Your Custom Home</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Explore home plans designed for the way you want to live in the Lake Norman to Lake Hickory area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere from Lake Norman to Lake Hickory, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Free Land Evaluation</h2>
-<!-- /wp:heading -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Claim Your Free Land Evaluation</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Distinctive Design and Development from Lake Norman to Lake Hickory</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Next Horizon Homes builds custom homes, renovations and additions from Lake Norman to Lake Hickory, with experience on both waterfront and inland lots. Our office is in Denver.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="/contact-us/">Send us a message</a><br>NC GC LICENSE #82063</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Mooresville, NC Questions We Hear Most</h2>
+<h2 class="wp-block-heading">Mooresville, NC: Questions We Hear</h2>
 <!-- /wp:heading -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Who issues building permits in Mooresville, NC?</summary><!-- wp:paragraph -->
-<p>It depends on where the property is. Inside the Town of Mooresville and its extraterritorial area, the town’s Building Permitting &amp; Inspections department at One Mooresville Center issues permits. Outside the town, Iredell County Building Standards does. We confirm the jurisdiction for your parcel first.</p>
+<details class="wp-block-details"><summary>Who issues building permits in Mooresville?</summary><!-- wp:paragraph -->
+<p>It depends on the parcel: the Town of Mooresville inside the town and its extraterritorial area, Iredell County outside it.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Is my Mooresville address inside the town limits?</summary><!-- wp:paragraph -->
-<p>Not necessarily. Many lake properties with a Mooresville mailing address are in unincorporated Iredell County. The town points residents to Iredell County’s GIS map to check, and we can look it up for you.</p>
+<p>Not necessarily. Many lake properties with a Mooresville address are in unincorporated Iredell County. The county GIS map shows it.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Which school district serves my Mooresville home?</summary><!-- wp:paragraph -->
-<p>Either Mooresville Graded School District or Iredell-Statesville Schools. Mooresville Graded’s boundaries do not expand when the town annexes land, so check your address with both districts before you buy.</p>
+<details class="wp-block-details"><summary>Which school district serves my home?</summary><!-- wp:paragraph -->
+<p>Mooresville Graded or Iredell-Statesville, depending on the address; annexation doesn’t change it.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Does my lot have town water and sewer?</summary><!-- wp:paragraph -->
-<p>Inside the town limits, the town’s engineering department can confirm availability for your lot. Outside the town, many lake lots use a private well and a septic system permitted by Iredell County.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Can I build a dock on Lake Norman in Mooresville?</summary><!-- wp:paragraph -->
-<p>Often, yes, with a permit from Duke Energy Lake Services, which reviews the shoreline classification for your lot and its Shoreline Management Plan. We plan the house and dock together.</p>
+<details class="wp-block-details"><summary>Who handles septic for a Mooresville house?</summary><!-- wp:paragraph -->
+<p>Iredell County, even for projects inside the town.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>Do you renovate as well as build in Mooresville?</summary><!-- wp:paragraph -->
-<p>Yes. Our Mooresville work includes whole-house interior renovations, kitchens and bathrooms, as well as custom homes and additions.</p>
+<p>Yes. Most of our Mooresville work is renovation.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --></div>
@@ -489,13 +411,13 @@
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="https://ncdoj.gov/?p=9071" target="_blank" rel="noopener">NC Attorney General opinion on Mooresville Graded School District boundaries</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://www.duke-energy.com/community/lakes/services/permits-shoreline-activities" target="_blank" rel="noopener">Duke Energy Lake Services: permits for shoreline activities</a></li>
+<li><a href="https://ncpedia.org/gazetteer/search/Mooresville" target="_blank" rel="noopener">NCpedia gazetteer: Mooresville</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://www.duke-energy.com/community/lakes/services/cw-shoreline-management-plan" target="_blank" rel="noopener">Duke Energy: Catawba-Wateree Shoreline Management Plan</a></li>
+<li><a href="https://hpo.nc.gov/media/581/open" target="_blank" rel="noopener">NC State Historic Preservation Office: Mooresville historic district report</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://mooresvillenc.gov/government/departments/parks___recreation/parks/liberty_park.php" target="_blank" rel="noopener">Town of Mooresville: Liberty Park</a></li>
+<li><a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-02B-0614" target="_blank" rel="noopener">15A NCAC 02B .0614: Catawba River buffer rule</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><a href="https://www.mooresvillenc.gov/government/departments/parks___recreation/parks/mazeppa_park.php" target="_blank" rel="noopener">Town of Mooresville: Mazeppa Park</a></li>
+<li><a href="https://www.duke-energy.com/community/lakes/services/permits-shoreline-activities" target="_blank" rel="noopener">Duke Energy Lake Services: shoreline permits</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group --></div>
@@ -515,7 +437,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home in Mooresville, renovating the home you have, or weighing a lake lot inside or outside the town limits, our team can check the rules for your property and help you plan the next step.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us the address or neighborhood, whether you’re renovating or building, and where you are in the process.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->

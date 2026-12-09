@@ -24,3 +24,8 @@ Dropped from the live Denver page: "the oldest camp meeting in North Carolina" (
 - Lake Hickory: each county's own lake setback beyond the state buffer; Alexander, Caldwell and Burke permit offices.
 - Re-check the facts yearly (sources listed on each page, checked December 2026).
 - Remaining 12 locations: write in batches after the pilots go live.
+
+## Batch 1 (theme 0.6.40, core 0.6.35): Sherrills Ford, Mooresville, Iron Station, Lincolnton
+Approved 2026-12-09. Same generator (town_pilots.py); Sherrills Ford and Mooresville keep their local maps.
+Yoast titles and descriptions set once by core 0.6.35 (option `nhh_batch1_towns_seo_1`).
+Open: a Lincolnton project or firsthand note from Matt.

@@ -366,7 +366,8 @@ MOORESVILLE = dict(
 
 
 # Denver moved to town_pilots.py (0.6.37).
-for t in ((SHERRILLS, MOORESVILLE) if __name__ == '__main__' else ()):
+# Sherrills Ford and Mooresville moved to town_pilots.py (batch 1, 0.6.40); their maps and sources are reused there.
+for t in ():
     town = t['town']
     sections = [t['header'], glance(town, t['glance']), t['history'], t['living'], t['know'], t['map'], t['work']] + shared(town) + [
         split('Distinctive Design and Development from Lake Norman to Lake Hickory', [E('Next Horizon Homes builds custom homes, renovations and additions from Lake Norman to Lake Hickory, with experience on both waterfront and inland lots. Our office is in Denver.'), CONTACT], warm=True),

@@ -3,7 +3,7 @@
  * Title: Lincolnton town page
  * Slug: nhh/town-lincolnton-nc
  * Categories: nhh-pages
- * Description: The Lincolnton, NC service area page, with the current site copy.
+ * Description: The Lincolnton, NC service area page, with local research (see docs/town-pages-local.md).
  *
  * @package NHH_Theme
  */
@@ -14,28 +14,28 @@
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes &amp; renovations in Lincolnton</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Renovations and custom homes · Lincolnton, NC</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Build in Lincolnton, NC</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Renovating and Building in Lincolnton, NC</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">More space, small-town charm, and room to build a home that fits your lifestyle</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Lincolnton, established in 1785, is the county seat, and its housing shows that long history: older homes near the courthouse square, mid-century neighborhoods, and newer homes on county land outside the city.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Lincolnton offers the kind of balance many Lake Norman buyers are looking for small town appeal, outdoor recreation, and easy proximity to Charlotte. It is one of the most desirable places in the region to build a custom home, and it is also a great place to invest in renovating or improving an existing property.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you’re renovating in town or building outside it, the first step is the same: find out whether the property is inside the city or its extraterritorial area, and whether it sits in the historic district. That decides which approvals come before the building permit.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Discuss your project</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+17049660510">Call 704-966-0510</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
@@ -62,187 +62,231 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">Discover What Makes Lincolnton a Great Place to Call Home</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Lincolnton offers a unique mix of small-town charm, everyday convenience, and long-term value. With a historic downtown, strong schools, outdoor recreation, and an easy drive to Charlotte, it gives homeowners the chance to build or improve a home in a setting that feels both connected and relaxed. For buyers looking for more space, affordability, and a true sense of community, Lincolnton stands out as a smart place to invest.</p>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Lincolnton history</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Small-Town Charm</h3>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A County Seat Named for a General</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Historic downtown, local shops, community events, and a welcoming atmosphere give Lincolnton a strong sense of identity and connection.</p>
+<p>Lincolnton was established in 1785 and named, like the county, for Gen. Benjamin Lincoln of the Revolutionary War. Its downtown grew around the courthouse square, and the Lincolnton Commercial Historic District has been on the National Register since 2005.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Older houses near downtown are a big part of the city’s character, and they are where renovation questions get the most specific.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Start here</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Inside the City or Outside It</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true,"className":"nhh-know"} -->
+<ol class="wp-block-list nhh-know"><!-- wp:list-item -->
+<li><strong>Inside the city or its extraterritorial area:</strong> you need a City of Lincolnton zoning permit from the city’s planning office on W. Sycamore Street before Lincoln County will take the building permit. The county’s GIS map shows city limits in light green and the extraterritorial area in pink.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>In the historic overlay district:</strong> exterior changes, additions, new construction and demolition need a certificate of appropriateness from the city’s Historic District Commission before work starts.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Outside the city:</strong> Lincoln County Planning &amp; Inspections handles zoning and building permits, and well and septic go through Environmental Health.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Water and sewer:</strong> the city’s rules call for city water and sewer on new subdivision lots inside the city limits; outside, many properties use a well and septic.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you set the scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Renovating an Older Lincolnton Home</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>Historic district first.</strong> If the house is in the overlay, the certificate of appropriateness sets what the exterior can become; plan the design around it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>What’s behind the walls.</strong> Older homes often need structure, wiring and plumbing work that changes the budget; we check before the scope is fixed.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Homes built before 1978:</strong> work that disturbs painted surfaces follows the EPA lead-safe rule.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you buy or design</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building a Custom Home Around Lincolnton</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>County land:</strong> soil evaluation and septic permit before plans; well placement with it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>City lots:</strong> city zoning first, then the county permit; city water and sewer connections.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Infill in town:</strong> how the new house fits next to older neighbors, and whether historic review applies.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Our Work Near Lincolnton</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Our nearest projects are in Iron Station and Denver, both in Lincoln County.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns nhh-link-row" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">NC-27</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A custom home in Iron Station built around the kitchen and living room.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/nc-27/">See the project</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Convenient Location</h3>
+<h3 class="wp-block-heading has-title-font-size">Denver Spec Home (2025)</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Lincolnton offers a quieter pace of life while still being about a 40 minute drive from Uptown Charlotte for work, dining, and entertainment.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
+<p>A new home in Denver, from rebar to finish.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Outdoor Recreation</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>From hiking and kayaking to parks and green space, Lincolnton gives homeowners easy access to outdoor activities close to home.</p>
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/denver-spec-home-2025-denver/">See the project</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Affordability and Value</h3>
+<h3 class="wp-block-heading has-title-font-size">Renovations</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>With spacious lots, lower taxes, and strong real estate value compared to nearby towns, Lincolnton offers room to build with long-term potential.</p>
+<p>Whole-home renovations, additions and new layouts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/renovations/">Our renovation work</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">How We Guide You From First Call to Move-In</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Clear guidance and support from your first meeting to our collaborative celebration.</p>
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we work</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->
-<ol class="wp-block-list nhh-steps"><!-- wp:list-item -->
-<li><strong>Share Your Vision With Us</strong><br>Meet with us to discuss your goals, budget, style, and ideal home features.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Design &amp; Discovery Phase</strong><br>We refine your ideas into detailed plans, specifications, and material selections that suit your needs.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Sign Construction Agreement</strong><br>Review and approve the final scope, timeline, and budget to officially kick off your project.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Secure Permits &amp; Approvals</strong><br>We handle all local permits, engineering reviews, and HOA approvals to keep things moving smoothly.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Build</strong><br>Our expert team brings your vision to life with high-quality craftsmanship and regular progress updates.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Certificate of Occupancy</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Celebrate Beginnings</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Design &amp; Discovery: Plans and Numbers Before Construction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Design &amp; Discovery is a separate agreement that comes before construction. We study the property and its rules, work with you and our project manager, architect, drafter and interior designer on the plan and selections, and price the work with our subcontractors and suppliers. At the end we present a Construction Agreement, and you decide whether to build.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="https://nexthorizonhomes.com/wp-content/uploads/2026/05/7-Steps-Next-Horizon-Homes.pdf">Read &amp; print the 7 steps to your successful build</a>: your free guide to a no-surprises construction experience.</p>
+<p class="is-style-arrow-link"><a href="/process/">How our process works</a></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Find the Right Starting Point for Your Custom Home</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Explore home plans designed for the way you want to live in the Lake Norman to Lake Hickory area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere from Lake Norman to Lake Hickory, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Free Land Evaluation</h2>
-<!-- /wp:heading -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Claim Your Free Land Evaluation</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Distinctive Design and Development from Lake Norman to Lake Hickory</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Next Horizon Homes proudly builds throughout the Lake Norman to Lake Hickory area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="/contact-us/">Send us a message</a><br>NC GC LICENSE #82063</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Lincolnton, NC FAQs</h2>
+<h2 class="wp-block-heading">Lincolnton, NC: Questions We Hear</h2>
 <!-- /wp:heading -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>How long does it take to build a custom home?</summary><!-- wp:paragraph -->
-<p>Our custom home builders typically complete a new home in 8 to 12 months. Each custom home building timeline depends on your project scope, site conditions, and seasonal delays—but our home builder team keeps everything on track.</p>
+<details class="wp-block-details"><summary>Is my property inside Lincolnton’s city limits?</summary><!-- wp:paragraph -->
+<p>Check the Lincoln County GIS map: city limits show in light green, and the city’s extraterritorial area in pink. The city and county planning offices can confirm it.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Can I make changes to the floor plan during the build?</summary><!-- wp:paragraph -->
-<p>We allow design changes during key phases of construction. We align those updates with your vision, budget, and build schedule to keep your project on course.</p>
+<details class="wp-block-details"><summary>Who issues building permits in Lincolnton?</summary><!-- wp:paragraph -->
+<p>Lincoln County, after the city’s zoning approval for properties in the city or its extraterritorial area.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>What type of warranty do you offer?</summary><!-- wp:paragraph -->
-<p>Every custom home comes with a builder-backed warranty that covers structural and finish details. It’s part of our long-term commitment to craftsmanship, pride, and protecting your family’s investment in their future house.</p>
+<details class="wp-block-details"><summary>Do I need historic approval to renovate?</summary><!-- wp:paragraph -->
+<p>Only if the property is in the historic overlay district or is a designated landmark. Then exterior changes need a certificate of appropriateness first.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Do you help with land selection?</summary><!-- wp:paragraph -->
-<p>Absolutely. We assist clients in selecting lots that suit your style, utility needs, and custom home layout. From zoning to walk-throughs, we guide you before building begins.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Are your homes energy-efficient?</summary><!-- wp:paragraph -->
-<p>Yes. We use high-efficiency HVAC systems, insulation, and construction practices that support modern home improvement goals. You get comfort, performance, and savings—without sacrificing design or quality.</p>
+<details class="wp-block-details"><summary>Does a Lincolnton lot have city water and sewer?</summary><!-- wp:paragraph -->
+<p>Inside the city limits, usually yes. Outside, check whether a line reaches; otherwise plan for a well and septic.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"32px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:32px;padding-bottom:48px"><!-- wp:group {"className":"nhh-sources","layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group nhh-sources"><!-- wp:heading {"level":2,"fontSize":"title"} -->
+<h2 class="wp-block-heading has-title-font-size">Sources</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We checked the local facts on this page against these sources in December 2026. Rules and fees change, so we confirm them for your lot before design starts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://ncpedia.org/gazetteer/search/Lincolnton" target="_blank" rel="noopener">NCpedia gazetteer: Lincolnton</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.lincolncountync.gov/DocumentCenter/View/7022" target="_blank" rel="noopener">Lincoln County residential building permit application (city zoning permit step)</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://lincolntonnc.org/m/faq?cat=19" target="_blank" rel="noopener">City of Lincolnton FAQs (city limits and extraterritorial area)</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://codelibrary.amlegal.com/codes/lincolnton/latest/lincolnton_nc/0-0-0-7408" target="_blank" rel="noopener">City of Lincolnton code: Historic Overlay District</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://codelibrary.amlegal.com/codes/lincolnton/latest/lincolnton_nc/0-0-0-9137" target="_blank" rel="noopener">City of Lincolnton code: subdivision water and sewer</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.lincolncountync.gov/DocumentCenter/View/18656/Reinhardt_Building_Landmark_Report_November_2015" target="_blank" rel="noopener">Lincoln County Historic Preservation Commission: landmark report (Lincolnton Commercial Historic District)</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.epa.gov/lead/renovation-repair-and-painting-program" target="_blank" rel="noopener">U.S. EPA Renovation, Repair and Painting Program</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
@@ -260,7 +304,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home, renovation, remodel, or addition in Lincolnton, NC, Next Horizon Homes is here to help you move forward with clarity and confidence. As a team that understands the area well, we can help you think through your property, your goals, and what makes the most sense for your next step.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us the address if you have one, whether you’re renovating in town or building outside it, and where you are in the process.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
