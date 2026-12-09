@@ -1,4 +1,7 @@
-# Community (neighborhood) pages, Communities hub and Service Areas hub
+# Community (neighborhood) pages, Neighborhoods hub and Service Areas hub
+
+Renamed 2026-12-09 (theme 0.6.43, core 0.6.38): menu, footer, breadcrumb and hub say "Neighborhoods"; the address stays /communities/. Plan for rewriting the nine pages and adding new ones: the planning doc, section "Neighborhood pages".
+
 
 Built in 0.5.6 from the live pages' copy (captured 2026-12-07). Same addresses as today:
 /sailview/, /sailview-south/, /sailview-east-harbor-oaks/, /the-peninsula/, /the-point/,

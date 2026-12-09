@@ -661,3 +661,18 @@ add_action(
 		update_option( 'nhh_batch3_towns_seo_1', 1, false );
 	}
 );
+
+// The Communities hub is now called Neighborhoods (menu, footer, breadcrumbs). The /communities/ address stays.
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_neighborhoods_rename_1' ) ) {
+			return;
+		}
+		$page = get_page_by_path( 'communities' );
+		if ( $page && 'Communities' === $page->post_title ) {
+			wp_update_post( array( 'ID' => $page->ID, 'post_title' => 'Neighborhoods' ) );
+		}
+		update_option( 'nhh_neighborhoods_rename_1', 1, false );
+	}
+);

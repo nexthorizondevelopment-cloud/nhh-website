@@ -12,15 +12,15 @@
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Communities</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Neighborhoods</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Communities we build and renovate in</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Neighborhoods we build and renovate in</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your community to see how we can help with a renovation, addition or new home.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your neighborhood to see how we can help with a renovation, addition or new home.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

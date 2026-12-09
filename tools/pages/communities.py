@@ -93,8 +93,8 @@ for slug, name in COMMUNITIES:
 # ---------------------------------------------------------------- Communities hub
 links = ', '.join(f'<a href="/{s}/">{E(n)}</a>' for s, n in COMMUNITIES[:-1]) + f' and <a href="/{COMMUNITIES[-1][0]}/">{E(COMMUNITIES[-1][1])}</a>'
 hub = [
-    header('Communities', 'Communities we build and renovate in', [
-        'Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your community to see how we can help with a renovation, addition or new home.'],
+    header('Neighborhoods', 'Neighborhoods we build and renovate in', [
+        'Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your neighborhood to see how we can help with a renovation, addition or new home.'],
         [('Start a conversation', '#inquiry'), ('View projects', '/projects/')]),
     hood_map_section(),
     items('Neighborhoods', '', [(n, f'<a href="/{s}/">{E(n)} Neighborhood Home Renovations</a>') for s, n in COMMUNITIES], warm=True, per_row=3),
