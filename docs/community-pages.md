@@ -42,3 +42,8 @@ Approved 2026-12-09. Pebble Bay has a Denver mailing address but Catawba County 
 Catawba County guide and rules. Harbor Oaks keeps the /sailview-east-harbor-oaks/ address; core 0.6.40 retitles the
 WordPress page "Harbor Oaks" once (option `nhh_hoods_batch2_1`, which also sets the Yoast titles). Verdict Ridge keeps
 Matt's YouTube video. All nine neighborhood pages are now on the researched format; communities.py writes only the hub.
+
+## Neighborhoods batch 3: new pages (theme 0.6.47, core 0.6.41): Trilogy Lake Norman, Lakeview Shores, The Harbour at the Pointe, Birkdale
+Approved 2026-12-09. Core 0.6.41 creates the four pages once as DRAFTS (option `nhh_hoods_batch3_1`, which also sets Yoast
+titles). Matt reviews and publishes them; after that, add them to COMMUNITIES (hub) and service_map.py in a later release.
+Matt confirmed the Patio & Four-Season Room project is inside Trilogy, so the Trilogy page names it.

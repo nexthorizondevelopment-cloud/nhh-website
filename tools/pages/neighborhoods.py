@@ -364,3 +364,162 @@ write('sailview-east-harbor-oaks', 'Harbor Oaks', [
         MLS, LINCOLN_APP, LINCOLN_PI, BUFFER, DUKE,
     ]),
 ], 'Tell us your street, whether you’re building on a lot or updating a home, and where you are in the process.')
+
+
+# ================================================================== Batch 3: new pages (approved 2026-12-09)
+MECK = ('Mecklenburg County Code Enforcement: residential permitting', 'https://code.mecknc.gov/permitting')
+
+# ------------------------------------------------------------------ Trilogy Lake Norman
+write('trilogy-lake-norman', 'Trilogy Lake Norman', [
+    header('Renovations and outdoor living · Trilogy Lake Norman, Denver', 'Sunrooms, Porches and Updates in Trilogy Lake Norman', [
+        E('Trilogy Lake Norman’s homes are newer and built for easy living. What owners ask us for is usually more space to enjoy it: a sunroom or screened porch, a covered patio, a kitchen or bath update, or changes that keep a home comfortable for years.'),
+        E('In Trilogy, the community’s architectural review comes before Lincoln County’s permit.')], BTNS),
+    text_band('Trilogy Lake Norman', 'A 55+ Community Since 2016', [
+        E('Shea Homes began Trilogy Lake Norman in 2015 as a gated 55+ community in eastern Lincoln County, and the first home sale closed in October 2016.'),
+        E('It now has more than 1,100 single-family homes, with county water and sewer.')]),
+    checklist_band('Start here', 'What to Check First in Trilogy', None, [
+        ('Architectural review.', E('Exterior changes, such as porches, sunrooms, patios and fences, need the association’s approval. Ask for the current design guidelines and submission schedule.')),
+        ('Lot size and setbacks.', E('Many lots are small, so the setbacks and easements decide how far a porch or sunroom can extend.')),
+        ('Matching the house.', E('Roofline, materials and colors usually need to match the original home.')),
+        ('Lincoln County.', E('Building permits for the work.')),
+    ], warm=True, ordered=True),
+    checklist_band('What owners ask for', 'What Owners Ask Us for in Trilogy', None, [
+        ('Sunrooms and screened porches', E('that extend the main living space.')),
+        ('Covered patios and outdoor kitchens:', E('more room outside without a full addition.')),
+        ('Kitchen and bath updates,', E('including walk-in showers and blocking for grab bars.')),
+        ('Easier living:', E('wider doorways, lever hardware, better lighting and step-free entries.')),
+    ]),
+    work_band('Our Work in Trilogy', 'Our Patio & Four-Season Room project is in Trilogy Lake Norman.', [
+        ('Patio & Four-Season Room', 'A new patio and four-season room in Trilogy Lake Norman.', '/projects/patio-four-season-room-stanley/', 'See the project'),
+        ('Walk-In Shower Bathroom Remodel', 'A bath rebuilt around a walk-in shower.', '/projects/walk-in-shower-bathroom-remodel/', 'See the project'),
+        ('Outdoor living', 'Covered porches, decks and outdoor rooms.', '/outdoor-living/', 'Our outdoor living work'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction',
+                 E('In Trilogy, Design & Discovery includes the drawings and details the architectural review asks for, so the submission goes in complete.')),
+    faq('Trilogy Lake Norman: Questions We Hear', [
+        ('Do I need approval for a sunroom or screened porch in Trilogy?', E('Yes. Exterior changes go through the community’s architectural review before the county permit.')),
+        ('Who issues building permits?', E('Lincoln County Planning & Inspections.')),
+        ('Can you match my home’s exterior?', E('That’s the goal, and usually a review requirement: roofline, siding and colors that look original.')),
+        ('Have you worked in Trilogy?', E('Yes. Our Patio & Four-Season Room project is in Trilogy Lake Norman.')),
+    ]),
+    sources([
+        ('55places: Trilogy Lake Norman', 'https://www.55places.com/north-carolina/communities/trilogy-lake-norman/floorplans/balsam'),
+        ('Business North Carolina: Shea Homes’ 55-plus property near Lake Norman', 'https://businessnc.com/shea-homes-55-plus-property-near-lake-norman-is-aging-gracefully/'),
+        ('Shea Homes: Trilogy Lake Norman', 'https://sheahomes.com/new-homes/north-carolina/charlotte-area/denver/trilogy-lake-norman/'),
+        MLS, LINCOLN_PI,
+    ]),
+], 'Tell us what you’d like to add or update, and whether the architectural review has seen any plans yet.')
+
+# ------------------------------------------------------------------ Lakeview Shores
+write('lakeview-shores', 'Lakeview Shores', [
+    header('Renovations and custom homes · Lakeview Shores, Mooresville', 'Renovating and Rebuilding in Lakeview Shores, Mooresville', [
+        E('Lakeview Shores is one of the older waterfront neighborhoods on the Mooresville side of Lake Norman, with homes from the 1980s alongside newer houses.'),
+        E('On lots like these, the question is often whether to renovate, add on or rebuild, and the answer starts with the septic system and the shoreline. We’ve built here, so we know the ground.')], BTNS),
+    text_band('Lakeview Shores', 'An Older Lake Neighborhood Off Langtree', [
+        E('Lakeview Shores dates to about 1980, on the Langtree peninsula. Lots run from under half an acre to more than an acre, many on the water.'),
+        E('Some listings note no HOA, and others a small annual fee.')]),
+    checklist_band('Start here', 'What to Check First in Lakeview Shores', None, [
+        ('Septic.', E('Many lots have septic systems. The permit sets the bedroom count, and the drain field and repair area limit where additions can go.')),
+        ('The shoreline.', E('The state’s 50-foot Catawba River buffer, and Duke Energy permits for docks, boathouses and shoreline work.')),
+        ('Town or county.', E('Permits come from the Town of Mooresville inside town limits and from Iredell County outside them.')),
+        ('Covenants.', E('Some sections have recorded restrictions and some have none. Check for your lot.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you set the scope', 'Renovate, Add On or Rebuild?', None, [
+        ('Older homes:', E('original systems, windows and layouts in 1980s and 1990s houses often need work together.')),
+        ('Additions:', E('usually go away from the water, around the septic area.')),
+        ('Rebuilding:', E('on a good waterfront lot, a new house can sometimes keep the position of the old one. We price both paths when it’s close.')),
+    ]),
+    work_band('Our Work in Lakeview Shores', 'We’ve built in Lakeview Shores.', [
+        ('Lakeview Shores', 'Our project in Lakeview Shores.', '/projects/lakeview-shores/', 'See the project'),
+        ('Exterior Renovation & New Deck', 'An exterior renovation and a new deck in Mooresville.', '/projects/exterior-renovation-new-deck-mooresville/', 'See the project'),
+        ('Mooresville, NC', 'Town or county, then the renovation.', '/mooresville-nc/', 'Our Mooresville page'),
+    ]),
+    process_band('Design & Discovery: Decide With Real Plans and Real Numbers',
+                 E('For a renovate-or-rebuild decision, Design & Discovery is where it gets settled: we check the septic permit, the shoreline and the house, and price both paths when it’s close.')),
+    faq('Lakeview Shores: Questions We Hear', [
+        ('Is there an HOA in Lakeview Shores?', E('It depends on the section; some lots have none. Check the recorded covenants for yours.')),
+        ('Can I add a bedroom on septic?', E('Only if the system is approved for it; the county Environmental Health office reviews it.')),
+        ('Can I replace my dock or build a boathouse?', E('With a Duke Energy permit, and within the shoreline buffer rules.')),
+        ('Have you worked in Lakeview Shores?', E('Yes. See our Lakeview Shores project.')),
+    ]),
+    sources([
+        ('Neighborhoods.com: Lakeview Shores (dates to 1980)', 'https://www.neighborhoods.com/lakeview-shores-mooresville-nc'),
+        MLS, MOORESVILLE_PERMITS, IREDELL, BUFFER, DUKE,
+    ]),
+], 'Tell us your street, whether you’re renovating, adding on or thinking about rebuilding, and what you know about the septic system.')
+
+# ------------------------------------------------------------------ The Harbour at the Pointe
+write('the-harbour-at-the-pointe', 'The Harbour at the Pointe', [
+    header('Renovations · The Harbour at the Pointe, Mooresville', 'Renovating in The Harbour at the Pointe, Mooresville', [
+        E('The Harbour at the Pointe is a lake community on the Brawley School Road peninsula, next to The Point, and most of its homes were built in the late 1990s.'),
+        E('Many are now ready for the second round of updates: kitchens, baths, windows, porches and sometimes an addition.')], BTNS),
+    text_band('The Harbour at the Pointe', 'A Boating Community From the 1990s', [
+        E('Homes here were built from 1995 to the early 2010s. Some are on the water; many others have deeded slips, and the community has a boat ramp, clubhouse, pool and courts.'),
+        E('Unlike The Point next door, there’s no country club membership tied to the neighborhood.')]),
+    checklist_band('Start here', 'What to Check First in The Harbour', None, [
+        ('The HOA.', E('Exterior changes, additions and pools go to the association. Homes with deeded slips may also belong to a separate slip association.')),
+        ('Septic.', E('Many homes are on septic, which sets the bedroom count and limits where additions and pools can go.')),
+        ('Town or county.', E('The Town of Mooresville inside town limits and Iredell County outside them.')),
+        ('Waterfront lots.', E('The state’s 50-foot buffer, and Duke Energy for private docks.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you set the scope', 'Updating a Harbour Home', None, [
+        ('Kitchens and primary baths', E('in late-1990s layouts.')),
+        ('Windows, roofs and HVAC:', E('often due together at this age. Plan them with the remodel.')),
+        ('Porches and additions,', E('planned around the septic area and approved by the HOA.')),
+    ]),
+    work_band('Our Work Near The Harbour', 'We work across the Mooresville side of the lake.', [
+        ('Lakeview Shores', 'Our project in Lakeview Shores.', '/projects/lakeview-shores/', 'See the project'),
+        ('Exterior Renovation & New Deck', 'An exterior renovation and a new deck in Mooresville.', '/projects/exterior-renovation-new-deck-mooresville/', 'See the project'),
+        ('The Point', 'Renovating and adding on next door.', '/the-point/', 'Our page on The Point'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('The Harbour at the Pointe: Questions We Hear', [
+        ('Is The Harbour part of The Point?', E('No. It’s a separate neighborhood next to it, with its own HOA and no country club requirement.')),
+        ('Is my home on septic?', E('Many are. Your permit records will show it, and we check before design.')),
+        ('Who issues building permits?', E('The Town of Mooresville inside town limits; Iredell County outside them.')),
+    ]),
+    sources([
+        ('Livability: The Harbour at The Pointe', 'https://livability.com/nc/mooresville/neighborhoods/the-harbour-at-the-pointe/'),
+        ('Homes by Marco: The Harbour at the Pointe (built 1995 to 2013)', 'https://www.homesbymarco.com/subdivisions/the-harbour-at-the-pointe-in-mooresville-nc'),
+        ('Real Geeks: Harbour at The Pointe (deeded slips, amenities)', 'https://findahomecarolina.realgeeks.com/harbour-pointe/'),
+        MLS, MOORESVILLE_PERMITS, IREDELL, BUFFER, DUKE,
+    ]),
+], 'Tell us your street, what you want to update, and whether you know if the house is on septic.')
+
+# ------------------------------------------------------------------ Birkdale
+write('birkdale', 'Birkdale', [
+    header('Renovations and outdoor living · Birkdale, Huntersville', 'Renovating in Birkdale, Huntersville', [
+        E('Birkdale’s homes were built around its golf course in the late 1990s and early 2000s, and many are due for a second round of updates. Owners come to us for kitchens, baths, finished spaces and porches that face the course.'),
+        E('In Birkdale, the HOA’s review comes first, then the Town of Huntersville’s zoning and Mecklenburg County’s permit.')], BTNS),
+    text_band('Birkdale', 'A Golf Neighborhood Beside Birkdale Village', [
+        E('Birkdale has about 860 homes built around the Arnold Palmer-designed Birkdale Golf Club, across Sam Furr Road from Birkdale Village.'),
+        E('Homes range from compact patio homes to larger golf-course houses, many with brick.')]),
+    checklist_band('Start here', 'What to Check First in Birkdale', None, [
+        ('The HOA.', E('Exterior changes, fences and additions go to the association.')),
+        ('Town of Huntersville.', E('Zoning and setbacks. Check whether your lot is in a watershed overlay, which limits added impervious area; our Huntersville page explains the overlays.')),
+        ('Mecklenburg County.', E('Building permits and inspections.')),
+        ('Golf-course lots.', E('Easements and drainage toward the course shape decks, porches and fences.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you set the scope', 'Updating a Birkdale Home', None, [
+        ('Kitchens and primary baths', E('in homes from around 2000.')),
+        ('Windows, roofs and HVAC', E('that are reaching the end of their life.')),
+        ('Screened porches and covered decks', E('facing the course.')),
+    ]),
+    work_band('Our Work Near Birkdale', 'Our Huntersville deck project is nearby.', [
+        ('Covered Backyard Deck', 'A covered deck in Huntersville.', '/projects/covered-backyard-deck-huntersville/', 'See the project'),
+        ('Huntersville, NC', 'Two lakes, two watershed overlays.', '/huntersville-nc/', 'Our Huntersville page'),
+        ('Renovations', 'Whole-home renovations, additions and new layouts.', '/renovations/', 'Our renovation work'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Birkdale: Questions We Hear', [
+        ('Do I need HOA approval for a screened porch in Birkdale?', E('Usually, yes. Exterior changes go to the association.')),
+        ('Who issues building permits in Birkdale?', E('Mecklenburg County, after the Town of Huntersville’s zoning approval.')),
+        ('Does the watershed overlay affect my project?', E('It can, if you’re adding roof or paved area. Check your lot’s overlay first.')),
+    ]),
+    sources([
+        ('Livability: Birkdale, Huntersville', 'https://livability.com/nc/huntersville/neighborhoods/birkdale/'),
+        ('ActiveRain: Birkdale real estate report (about 860 homes, Arnold Palmer course)', 'https://activerain.com/blogsview/5877915/huntersville-s-birkdale-golf-neighborhood-real-estate-report--2024'),
+        ('Palmetto Park Realty: Birkdale', 'https://www.palmettopark.com/huntersville/birkdale'),
+        MLS, MECK,
+    ]),
+], 'Tell us your street, what you want to update, and whether the HOA has seen any plans.')

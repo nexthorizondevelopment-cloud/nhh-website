@@ -368,6 +368,7 @@ GUIDE_FOR = {
     # Neighborhood pages (0.6.44)
     'the-peninsula': 'mecklenburg', 'westport': 'lincoln', 'sailview': 'lincoln', 'the-point': 'iredell',
     'the-farms': 'iredell', 'verdict-ridge': 'lincoln', 'pebble-bay': 'catawba', 'sailview-east-harbor-oaks': 'lincoln',
+    'trilogy-lake-norman': 'lincoln', 'lakeview-shores': 'iredell', 'the-harbour-at-the-pointe': 'iredell', 'birkdale': 'mecklenburg',
 }
 GUIDE_AREA = {'lincoln': 'Lincoln County', 'catawba': 'Catawba County', 'iredell': 'Iredell County',
               'mecklenburg': 'Mecklenburg County', 'lake-hickory': 'Lake Hickory'}

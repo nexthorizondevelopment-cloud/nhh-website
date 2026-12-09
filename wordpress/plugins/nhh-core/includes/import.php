@@ -743,3 +743,40 @@ add_action(
 		update_option( 'nhh_hoods_batch2_1', 1, false );
 	}
 );
+
+// Neighborhood pages batch 3 (0.6.41): four new pages created once as DRAFTS for Matt to review and
+// publish. They join the Neighborhoods hub and map in a later release, after they are published.
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_hoods_batch3_1' ) ) {
+			return;
+		}
+		$pages = array(
+			'trilogy-lake-norman'       => array( 'Trilogy Lake Norman', 'Sunrooms, Porches & Updates in Trilogy Lake Norman | Next Horizon Homes', 'Adding a sunroom, screened porch or updates to a Trilogy Lake Norman home? Architectural review, small lots, Lincoln County permits and what to check first.', 'Trilogy Lake Norman sunroom' ),
+			'lakeview-shores'           => array( 'Lakeview Shores', 'Renovate or Rebuild in Lakeview Shores, Mooresville | Next Horizon Homes', 'Renovating, adding on or rebuilding on the water in Lakeview Shores? Septic, shoreline buffer and docks, Iredell County or Mooresville permits, and our work here.', 'Lakeview Shores Mooresville renovation' ),
+			'the-harbour-at-the-pointe' => array( 'The Harbour at the Pointe', 'Renovating in The Harbour at the Pointe, Mooresville | Next Horizon Homes', 'Updating a 1990s home in The Harbour at the Pointe? HOA review, septic, deeded slips, Iredell County or Mooresville permits and what to check first.', 'Harbour at the Pointe renovation' ),
+			'birkdale'                  => array( 'Birkdale', 'Renovating in Birkdale, Huntersville | Next Horizon Homes', 'Updating a Birkdale home in Huntersville? HOA review, Town of Huntersville zoning, Mecklenburg County permits and outdoor living on golf-course lots.', 'Birkdale Huntersville renovation' ),
+		);
+		foreach ( $pages as $slug => $meta ) {
+			$page = get_page_by_path( $slug );
+			$id   = $page ? (int) $page->ID : (int) wp_insert_post(
+				array(
+					'post_type'     => 'page',
+					'post_status'   => 'draft',
+					'post_title'    => $meta[0],
+					'post_name'     => $slug,
+					'post_content'  => '<!-- wp:pattern {"slug":"nhh/community-' . $slug . '"} /-->',
+					'page_template' => 'page-full',
+				)
+			);
+			if ( ! $id ) {
+				continue;
+			}
+			update_post_meta( $id, '_yoast_wpseo_title', $meta[1] );
+			update_post_meta( $id, '_yoast_wpseo_metadesc', $meta[2] );
+			update_post_meta( $id, '_yoast_wpseo_focuskw', $meta[3] );
+		}
+		update_option( 'nhh_hoods_batch3_1', 1, false );
+	}
+);
