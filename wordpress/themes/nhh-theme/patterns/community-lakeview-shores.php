@@ -69,11 +69,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">An Older Lake Neighborhood Off Langtree</h2>
+<h2 class="wp-block-heading">An Older Lake Neighborhood in Mooresville</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Lakeview Shores dates to about 1980, on the Langtree peninsula. Lots run from under half an acre to more than an acre, many on the water.</p>
+<p>Lakeview Shores dates to about 1980, on the Mooresville side of Lake Norman. Lots run from under half an acre to more than an acre, many on the water.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->

@@ -47,3 +47,4 @@ Matt's YouTube video. All nine neighborhood pages are now on the researched form
 Approved 2026-12-09. Core 0.6.41 creates the four pages once as DRAFTS (option `nhh_hoods_batch3_1`, which also sets Yoast
 titles). Matt reviews and publishes them; after that, add them to COMMUNITIES (hub) and service_map.py in a later release.
 Matt confirmed the Patio & Four-Season Room project is inside Trilogy, so the Trilogy page names it.
+Published by Matt 2026-12-09; theme 0.6.48 adds them to the hub list and map. Lakeview Shores wording changed from "Langtree peninsula" to "Mooresville side of Lake Norman" (sources disagreed on the location). Core 0.6.42 fixes the hub's stored Yoast title (option `nhh_hub_seo_1`).

@@ -31,8 +31,13 @@ HOODS = [
     ('The Peninsula', [('the-peninsula', 'The Peninsula')], 35.4693, -80.9160, 'Cornelius · Lake Norman'),
     ('The Point', [('the-point', 'The Point')], 35.5332, -80.9201, 'Mooresville · Brawley School Rd peninsula'),
     ('The Farms', [('the-farms', 'The Farms')], 35.5650, -80.9300, 'Mooresville · Brawley School Rd peninsula'),
+    # Batch 3 (published by Matt 2026-12-09); coordinates from Google Places.
+    ('Trilogy Lake Norman', [('trilogy-lake-norman', 'Trilogy Lake Norman')], 35.4440, -81.0199, 'Denver · 55+ community'),
+    ('Lakeview Shores', [('lakeview-shores', 'Lakeview Shores')], 35.5734, -80.9464, 'Mooresville · Lake Norman'),
+    ('The Harbour at the Pointe', [('the-harbour-at-the-pointe', 'The Harbour at the Pointe')], 35.5457, -80.9284, 'Mooresville · Brawley School Rd peninsula'),
+    ('Birkdale', [('birkdale', 'Birkdale')], 35.4411, -80.8820, 'Huntersville · golf community'),
 ]
-LEFT = {'Cornelius', 'Denver', 'Lincolnton', 'Huntersville', 'Westport', 'The Peninsula', 'Hickory', 'Conover'}
+LEFT = {'Cornelius', 'Denver', 'Lincolnton', 'Huntersville', 'Westport', 'The Peninsula', 'Hickory', 'Conover', 'Lakeview Shores', 'The Harbour at the Pointe', 'Trilogy Lake Norman'}
 OFFICE = (35.4586, -80.9958)
 
 

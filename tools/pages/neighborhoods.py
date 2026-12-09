@@ -415,8 +415,8 @@ write('lakeview-shores', 'Lakeview Shores', [
     header('Renovations and custom homes · Lakeview Shores, Mooresville', 'Renovating and Rebuilding in Lakeview Shores, Mooresville', [
         E('Lakeview Shores is one of the older waterfront neighborhoods on the Mooresville side of Lake Norman, with homes from the 1980s alongside newer houses.'),
         E('On lots like these, the question is often whether to renovate, add on or rebuild, and the answer starts with the septic system and the shoreline. We’ve built here, so we know the ground.')], BTNS),
-    text_band('Lakeview Shores', 'An Older Lake Neighborhood Off Langtree', [
-        E('Lakeview Shores dates to about 1980, on the Langtree peninsula. Lots run from under half an acre to more than an acre, many on the water.'),
+    text_band('Lakeview Shores', 'An Older Lake Neighborhood in Mooresville', [
+        E('Lakeview Shores dates to about 1980, on the Mooresville side of Lake Norman. Lots run from under half an acre to more than an acre, many on the water.'),
         E('Some listings note no HOA, and others a small annual fee.')]),
     checklist_band('Start here', 'What to Check First in Lakeview Shores', None, [
         ('Septic.', E('Many lots have septic systems. The permit sets the bedroom count, and the drain field and repair area limit where additions can go.')),

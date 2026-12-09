@@ -62,6 +62,10 @@
 <li class="nhh-map__item" data-kind="hood" data-name="The Peninsula" data-lat="35.4693" data-lng="-80.916" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show The Peninsula on the map"></button><span class="nhh-map__text"><a href="/the-peninsula/">The Peninsula</a><span class="nhh-map__note">Cornelius · Lake Norman</span></span></li>
 <li class="nhh-map__item" data-kind="hood" data-name="The Point" data-lat="35.5332" data-lng="-80.9201"><button type="button" class="nhh-map__locate" aria-label="Show The Point on the map"></button><span class="nhh-map__text"><a href="/the-point/">The Point</a><span class="nhh-map__note">Mooresville · Brawley School Rd peninsula</span></span></li>
 <li class="nhh-map__item" data-kind="hood" data-name="The Farms" data-lat="35.565" data-lng="-80.93"><button type="button" class="nhh-map__locate" aria-label="Show The Farms on the map"></button><span class="nhh-map__text"><a href="/the-farms/">The Farms</a><span class="nhh-map__note">Mooresville · Brawley School Rd peninsula</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Trilogy Lake Norman" data-lat="35.444" data-lng="-81.0199" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show Trilogy Lake Norman on the map"></button><span class="nhh-map__text"><a href="/trilogy-lake-norman/">Trilogy Lake Norman</a><span class="nhh-map__note">Denver · 55+ community</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Lakeview Shores" data-lat="35.5734" data-lng="-80.9464" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show Lakeview Shores on the map"></button><span class="nhh-map__text"><a href="/lakeview-shores/">Lakeview Shores</a><span class="nhh-map__note">Mooresville · Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="The Harbour at the Pointe" data-lat="35.5457" data-lng="-80.9284" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show The Harbour at the Pointe on the map"></button><span class="nhh-map__text"><a href="/the-harbour-at-the-pointe/">The Harbour at the Pointe</a><span class="nhh-map__note">Mooresville · Brawley School Rd peninsula</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Birkdale" data-lat="35.4411" data-lng="-80.882"><button type="button" class="nhh-map__locate" aria-label="Show Birkdale on the map"></button><span class="nhh-map__text"><a href="/birkdale/">Birkdale</a><span class="nhh-map__note">Huntersville · golf community</span></span></li>
 </ul></div>
 <ul class="nhh-map__list nhh-map__list--office"><li class="nhh-map__item nhh-map__item--office" data-kind="office" data-name="Our office" data-lat="35.4586" data-lng="-80.9958"><span class="nhh-map__text"><strong>Our office</strong><span class="nhh-map__note">7680 Townsend Dr., Denver, NC 28037</span></span></li></ul>
 </div>
@@ -160,7 +164,45 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"></div>
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Trilogy Lake Norman</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/trilogy-lake-norman/">Trilogy Lake Norman Neighborhood Home Renovations</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Lakeview Shores</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/lakeview-shores/">Lakeview Shores Neighborhood Home Renovations</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">The Harbour at the Pointe</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/the-harbour-at-the-pointe/">The Harbour at the Pointe Neighborhood Home Renovations</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Birkdale</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="/birkdale/">Birkdale Neighborhood Home Renovations</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->

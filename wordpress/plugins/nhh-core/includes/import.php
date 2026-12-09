@@ -780,3 +780,24 @@ add_action(
 		update_option( 'nhh_hoods_batch3_1', 1, false );
 	}
 );
+
+// Neighborhoods hub search title (0.6.42): the stored Yoast title still said "Communities".
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_hub_seo_1' ) ) {
+			return;
+		}
+		$page = get_page_by_path( 'communities' );
+		if ( $page ) {
+			$title = 'Lake Norman Neighborhoods We Build and Renovate In | Next Horizon Homes';
+			$desc  = 'Lake Norman neighborhoods where we build and renovate, with what to know about each one before you buy a lot, renovate or start a build.';
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $title );
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $desc );
+			if ( function_exists( 'nhh_seo_update_indexable' ) ) {
+				nhh_seo_update_indexable( $page->ID, array( 'title' => $title, 'description' => $desc ) );
+			}
+		}
+		update_option( 'nhh_hub_seo_1', 1, false );
+	}
+);

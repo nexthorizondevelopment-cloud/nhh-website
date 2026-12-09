@@ -16,6 +16,8 @@ COMMUNITIES = [
     ('sailview-east-harbor-oaks', 'Harbor Oaks'), ('the-peninsula', 'The Peninsula'),
     ('the-point', 'The Point'), ('verdict-ridge', 'Verdict Ridge'), ('westport', 'Westport'),
     ('pebble-bay', 'Pebble Bay'), ('the-farms', 'The Farms'),
+    ('trilogy-lake-norman', 'Trilogy Lake Norman'), ('lakeview-shores', 'Lakeview Shores'),
+    ('the-harbour-at-the-pointe', 'The Harbour at the Pointe'), ('birkdale', 'Birkdale'),
 ]
 
 VIMEO = 'https://vimeo.com/1034470138'
