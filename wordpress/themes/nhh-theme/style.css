@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.36
+Version: 0.6.37
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1126,3 +1126,7 @@ ol.nhh-next-steps li::before {
 	.nhh-lp .nhh-proof__item { font-size: 11.5px; }
 }
 .nhh-lp .nhh-lp-hero .wp-block-cover__inner-container { position: relative; z-index: 2; }
+/* 0.6.37: check lists on the pilot location pages. */
+.nhh-checks { list-style: none; padding-left: 0; margin-top: 24px; }
+.nhh-checks > li { position: relative; padding: 0 0 18px 34px; margin: 0; line-height: 1.65; }
+.nhh-checks > li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 8px; height: 14px; border: solid var(--wp--preset--color--horizon-blue); border-width: 0 2px 2px 0; transform: rotate(45deg); }

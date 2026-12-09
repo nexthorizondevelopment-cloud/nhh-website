@@ -3,7 +3,7 @@
  * Title: Lake Hickory town page
  * Slug: nhh/town-lake-hickory
  * Categories: nhh-pages
- * Description: The Lake Hickory, NC service area page, with the current site copy.
+ * Description: The Lake Hickory, NC service area page, with local research (see docs/town-pages-local.md).
  *
  * @package NHH_Theme
  */
@@ -12,176 +12,292 @@
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes &amp; renovations in Lake Hickory</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Lake homes and renovations · Lake Hickory, NC</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Build in Lake Hickory, NC</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Building and Renovating on Lake Hickory</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Lake Hickory offers wide open water, a slower pace, and room to build a custom home designed around the lake lifestyle</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Lake Hickory isn’t a town. It is a lake with shoreline in four counties, and a lot on it can answer to a county, a city or town, the state and Duke Energy all at once.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Lake Hickory offers a different kind of pace for buyers who want space, water access, and room to breathe without leaving the region behind. It is a strong option for a custom home designed around lake views and outdoor living, and it is also a great setting for renovating or expanding a property you already love.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Before you buy a lot, design a home or plan a lake-house renovation, the first job is to sort out who governs the property and the shoreline. Here is how we do that, and what to check next.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Discuss your lake project</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+17049660510">Call 704-966-0510</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">Discover What Makes Lake Hickory Great</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Lake Hickory, NC offers wide open water, scenic surroundings, and a more relaxed pace than the busier parts of the region, while still giving homeowners room to build a home that fits their lifestyle. With larger homesites, lake access, and a strong sense of getaway living, Lake Hickory has become an appealing choice for both custom homes and thoughtful renovations.</p>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Lake Hickory history</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Lake Lifestyle</h3>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A Lake Built for Power, Named for a City</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Enjoy wide open water, scenic views, and the kind of outdoor living that makes Lake Hickory a favorite for buyers seeking a true lake retreat.</p>
+<p>Duke Power built Oxford Dam on the Catawba River in 1928 and formed Lake Hickory, named for the City of Hickory along its southern side. The lake covers about 4,100 acres, with Alexander and Caldwell counties on its north shore and Burke and Catawba counties on the south.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The lake was built for hydroelectric power and later became a home for lake neighborhoods. It is also classified by the state as a water-supply water below its 935-foot level. Those two facts, power and drinking water, are why the shoreline carries more rules than an ordinary lot.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Start here</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Who Governs Your Lot and Shoreline</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Work through these in order:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true,"className":"nhh-know"} -->
+<ol class="wp-block-list nhh-know"><!-- wp:list-item -->
+<li><strong>The county.</strong> Your county decides building permits, septic and well permits, and zoning outside town limits. The four lakeside counties are Catawba, Alexander, Caldwell and Burke, and each runs its own permit office.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>City or town limits.</strong> If the lot is inside the City of Hickory or another municipality, or in its extraterritorial area, the city’s zoning applies, and city water and sewer may reach it. A mailing address doesn’t tell you this; the county’s parcel map does.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The watershed.</strong> Because the lake is a water supply, the local government’s watershed rules can limit how much of the lot is covered by roofs, drives and patios. Each county and town administers its own.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The state shoreline buffer.</strong> North Carolina’s Catawba River buffer rule protects the first 50 feet of shoreline on Lake Hickory, measured from full pond: 30 feet largely undisturbed, then 20 more feet with limited uses.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Duke Energy.</strong> Duke Energy Lake Services permits docks, piers, boat lifts and shoreline stabilization under its Shoreline Management Plan, separately from the building permit.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you buy or design</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building a Lake Home on Lake Hickory</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Before you buy a lot or commit to plans:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>Confirm the jurisdiction</strong> with the county parcel map, then get the zoning and setbacks from that office.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Find the buildable area</strong> after the 50-foot buffer, the local setbacks and any watershed limit. On a steep lot, how the land falls decides where a basement or walk-out level can go.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Check water and sewer.</strong> Many lake lots outside city service rely on a well and septic system, and the soil evaluation can decide where the house sits.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Plan the dock and shoreline early.</strong> Duke Energy’s review runs on its own schedule.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Think about the view and the trees together.</strong> The buffer limits clearing near the water, so the house placement and the view corridor are decided at the same time.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you set the scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Renovating a Lake Hickory Home</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Before you fix a scope:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>An addition toward the water</strong> usually runs into the buffer and the local lake setback. Up, back or to the side is often what works.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Bedrooms and septic.</strong> If the house is on septic, added bedrooms mean the system has to be reviewed.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Existing conditions.</strong> Lake homes that have been enlarged over the years often hide surprises in structure, wiring and moisture. We check before the budget is fixed.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Renovate or rebuild.</strong> If an older house sits closer to the water than today’s rules allow, keeping part of it may preserve a position a new house couldn’t have. We check the local nonconformity rules before you decide.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Our Work Near Lake Hickory</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Near Lake Hickory in Granite Falls, in Caldwell County, we are building a five-bedroom, ranch-style home on a homesite that joins two lots. The house is placed so its basement sits into the natural slope, with trees cleared to open the view. Site work and grading are underway.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns nhh-link-row" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Lake Pointe Estate</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A ranch-style custom home near Lake Hickory, under construction.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/lake-pointe-estate-lake-hickory/">Follow the build</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Space to Build</h3>
+<h3 class="wp-block-heading has-title-font-size">Build on your lot</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Lake Hickory offers larger homesites and the flexibility to design a custom home built around water views and outdoor living.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
+<p>How we build a custom home on land you already own.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Relaxed Setting</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>With a slower pace and more distance from the busier parts of the region, Lake Hickory appeals to homeowners looking for privacy and a getaway feel.</p>
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/custom-homes/build-on-your-lot/">Building on your lot</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Long Term Value</h3>
+<h3 class="wp-block-heading has-title-font-size">Hickory, NC</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>As more buyers discover Lake Hickory’s appeal, homeowners benefit from strong lifestyle value along with solid long term investment potential.</p>
+<p>Building and renovating inside the city.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/hickory-nc/">Our Hickory page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">How We Guide You From First Call to Move-In</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Clear guidance and support from your first meeting to our collaborative celebration.</p>
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we work</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->
-<ol class="wp-block-list nhh-steps"><!-- wp:list-item -->
-<li><strong>Share Your Vision With Us</strong><br>Meet with us to discuss your goals, budget, style, and ideal home features.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Design &amp; Discovery Phase</strong><br>We refine your ideas into detailed plans, specifications, and material selections that suit your needs.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Sign Construction Agreement</strong><br>Review and approve the final scope, timeline, and budget to officially kick off your project.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Secure Permits &amp; Approvals</strong><br>We handle all local permits, engineering reviews, and HOA approvals to keep things moving smoothly.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Build</strong><br>Our expert team brings your vision to life with high-quality craftsmanship and regular progress updates.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Certificate of Occupancy</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Celebrate Beginnings</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Design &amp; Discovery: Sort Out the Rules Before the Design</h2>
+<!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="https://nexthorizonhomes.com/wp-content/uploads/2026/05/7-Steps-Next-Horizon-Homes.pdf">Read &amp; print the 7 steps to your successful build</a>: your free guide to a no-surprises construction experience.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Find the Right Starting Point for Your Custom Home</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Explore home plans designed for the way you want to live in the Lake Norman to Lake Hickory area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.</p>
+<!-- wp:paragraph -->
+<p>On a lake lot, Design &amp; Discovery starts with the property: jurisdiction, buffers, setbacks, septic and shoreline.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere from Lake Norman to Lake Hickory, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.</p>
+<p>Design &amp; Discovery is a separate agreement that comes before construction. We study the property and its rules, work with you and our project manager, architect, drafter and interior designer on the plan and selections, and price the work with our subcontractors and suppliers. At the end we present a Construction Agreement, and you decide whether to build.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Free Land Evaluation</h2>
-<!-- /wp:heading -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Claim Your Free Land Evaluation</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/process/">How our process works</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Distinctive Design and Development from Lake Norman to Lake Hickory</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->
+<div class="wp-block-group"><!-- wp:heading -->
+<h2 class="wp-block-heading">Lake Hickory: Questions We Hear</h2>
+<!-- /wp:heading -->
 
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Next Horizon Homes proudly builds throughout the Lake Norman to Lake Hickory area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.</p>
-<!-- /wp:paragraph -->
+<!-- wp:details -->
+<details class="wp-block-details"><summary>What county is my Lake Hickory lot in?</summary><!-- wp:paragraph -->
+<p>Alexander or Caldwell if it is on the north shore, Burke or Catawba if it is on the south. Check the county parcel map, which also shows whether the lot is inside a city or town.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>How close to Lake Hickory can I build?</summary><!-- wp:paragraph -->
+<p>At least 50 feet from full pond for most work, under the state’s Catawba River buffer rule. The county or town may add its own setback, so the final line depends on where the lot is.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can I build a dock on Lake Hickory?</summary><!-- wp:paragraph -->
+<p>Usually, with a permit from Duke Energy Lake Services. Duke reviews the lot against its Shoreline Management Plan before approving a dock, pier or shoreline work.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Is Lake Hickory a drinking-water source?</summary><!-- wp:paragraph -->
+<p>Yes. The state classifies the lake as a water-supply water, so local watershed rules can limit built-upon area on lots that drain to it.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Is building on Lake Hickory different from building in Hickory?</summary><!-- wp:paragraph -->
+<p>Yes. Inside the City of Hickory, city zoning and services apply. Around much of the lake, a county governs instead, and the shoreline adds the buffer and Duke Energy’s rules. See our <a href="/hickory-nc/">Hickory page</a> for in-town projects.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"32px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:32px;padding-bottom:48px"><!-- wp:group {"className":"nhh-sources","layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group nhh-sources"><!-- wp:heading {"level":2,"fontSize":"title"} -->
+<h2 class="wp-block-heading has-title-font-size">Sources</h2>
+<!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="/contact-us/">Send us a message</a><br>NC GC LICENSE #82063</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<p>We checked the local facts on this page against these sources in December 2026. Rules and fees change, so we confirm them for your lot before design starts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://ncpedia.org/gazetteer/browse/All?page=1035" target="_blank" rel="noopener">NCpedia gazetteer: Lake Hickory</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.deq.nc.gov/catawba-river-basin-alphabetical-order-updated-11132026/open" target="_blank" rel="noopener">NC DEQ: Catawba River Basin classifications (Lake Hickory below elevation 935)</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-02B-0614" target="_blank" rel="noopener">15A NCAC 02B .0614: Catawba River buffer rule</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://deq.nc.gov/media/19154/download?attachment" target="_blank" rel="noopener">NC DEQ: Understanding the Catawba buffer rules</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://deq.nc.gov/media/3914/download" target="_blank" rel="noopener">NC DEQ: Catawba River Basin Plan, chain of lakes</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.duke-energy.com/community/lakes/services/permits-shoreline-activities" target="_blank" rel="noopener">Duke Energy Lake Services: shoreline permits</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.duke-energy.com/community/lakes/services/cw-shoreline-management-plan" target="_blank" rel="noopener">Duke Energy: Catawba-Wateree Shoreline Management Plan</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://granitefallsnc.gov/vertical/Sites/%7B4576E5AF-4719-425A-8B42-427EECA78B10%7D/uploads/Watershed_Ordinance.pdf" target="_blank" rel="noopener">Town of Granite Falls: watershed ordinance</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://catawbacountync.gov/county-services/utilities-and-engineering/building-services/permit-services/permit-information/" target="_blank" rel="noopener">Catawba County Permit Center</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
@@ -198,7 +314,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home, renovation, remodel, or addition around Lake Hickory, Next Horizon Homes is here to help you move forward with clarity and confidence. As a team that knows the Lake Hickory area well, we can help you think through your property, your goals, and what makes the most sense for your next step.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us the address or which shore you’re on, whether you’re building or renovating, and where you are in the process. We’ll help you sort out who governs the lot first.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->

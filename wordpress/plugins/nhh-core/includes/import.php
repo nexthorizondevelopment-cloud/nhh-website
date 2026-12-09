@@ -537,3 +537,34 @@ add_action(
 		update_option( 'nhh_local_towns_seo_1', 1, false );
 	}
 );
+
+/**
+ * One-time setup (0.6.32): search titles and descriptions for the three pilot location pages
+ * (Denver, Cornelius, Lake Hickory), approved by Matt on 2026-12-09.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_pilot_towns_seo_1' ) ) {
+			return;
+		}
+		$pages = array(
+			'denver-nc'    => array( 'Custom Homes & Renovations in Denver, NC | Next Horizon Homes', 'Building or renovating in Denver, NC? Lake lot, HOA neighborhood or acreage: what to check first, from a Denver-based general contractor since 2003.', 'custom home builder Denver NC' ),
+			'cornelius-nc' => array( 'Renovations, Additions & Custom Homes in Cornelius, NC | Next Horizon Homes', 'Renovate, add on or rebuild in Cornelius? The lake setback, the Town\'s infill rules and what to check before you design, from a general contractor since 2003.', 'home renovation Cornelius NC' ),
+			'lake-hickory' => array( 'Building & Renovating on Lake Hickory, NC | Next Horizon Homes', 'Lake Hickory touches four counties. Who governs your lot and shoreline, what to check before you buy or build, and how we plan lake homes and renovations.', 'Lake Hickory home builder' ),
+		);
+		foreach ( $pages as $slug => $meta ) {
+			$page = get_page_by_path( $slug );
+			if ( ! $page ) {
+				continue;
+			}
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $meta[0] );
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $meta[1] );
+			update_post_meta( $page->ID, '_yoast_wpseo_focuskw', $meta[2] );
+			if ( function_exists( 'nhh_seo_update_indexable' ) ) {
+				nhh_seo_update_indexable( $page->ID, array( 'title' => $meta[0], 'description' => $meta[1] ) );
+			}
+		}
+		update_option( 'nhh_pilot_towns_seo_1', 1, false );
+	}
+);

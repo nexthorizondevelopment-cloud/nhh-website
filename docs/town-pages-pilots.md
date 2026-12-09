@@ -1,0 +1,26 @@
+# Pilot location pages: Denver, Cornelius, Lake Hickory (theme 0.6.37, core 0.6.32)
+
+Approved by Matt on 2026-12-09 from the doc "NHH Service Area Pages: Plan and Pilot Pages"
+(https://claude.ai/artifact/XWuYt8bzCuwATqeg1BPFJD), which holds the planning table for all 15
+locations, the full copy, and the source list for each page.
+
+Generator: `tools/pages/town_pilots.py` → `patterns/town-denver-nc.php`, `town-cornelius-nc.php`,
+`town-lake-hickory.php`. towns.py and town_local.py now skip these three slugs.
+
+Each page answers one local question:
+- Denver: what the property lets you build (lake, HOA, acreage, older in-town home).
+- Cornelius: renovate, add on or rebuild under the Town's 50-ft lake setback (760' contour, all
+  structures), nonconformity rules and the January 2026 infill front-setback rule.
+- Lake Hickory: who governs the lot and shoreline (four counties, towns, watershed, state buffer, Duke).
+
+The template sections (seven steps, home plans, land evaluation, area paragraph) are gone from these
+three pages; Design & Discovery replaces them. FAQPage markup comes from the FAQ blocks automatically.
+Yoast titles and descriptions are set once by core 0.6.32 (option `nhh_pilot_towns_seo_1`).
+
+Dropped from the live Denver page: "the oldest camp meeting in North Carolina" (not supported by NCpedia).
+
+## Open
+- Professional hero photos for all three (only job-site photos exist).
+- Lake Hickory: each county's own lake setback beyond the state buffer; Alexander, Caldwell and Burke permit offices.
+- Re-check the facts yearly (sources listed on each page, checked December 2026).
+- Remaining 12 locations: write in batches after the pilots go live.

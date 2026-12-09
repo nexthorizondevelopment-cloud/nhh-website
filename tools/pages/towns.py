@@ -229,8 +229,8 @@ TOWNS = [
 ]
 
 
-# These three are built by town_local.py with local research.
-LOCAL = {'denver-nc', 'sherrills-ford-nc', 'mooresville-nc'}
+# Built by town_local.py (Sherrills Ford, Mooresville) and town_pilots.py (Denver, Cornelius, Lake Hickory).
+LOCAL = {'denver-nc', 'sherrills-ford-nc', 'mooresville-nc', 'cornelius-nc', 'lake-hickory'}
 
 for t in (TOWNS if __name__ == '__main__' else []):
     town, slug = t['town'], t['slug']
