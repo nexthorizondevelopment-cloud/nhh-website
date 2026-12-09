@@ -465,12 +465,29 @@
 			"name": "footer",
 			"title": "Footer",
 			"area": "footer"
+		},
+		{
+			"name": "header-landing",
+			"area": "header",
+			"title": "Landing header"
+		},
+		{
+			"name": "footer-landing",
+			"area": "footer",
+			"title": "Landing footer"
 		}
 	],
 	"customTemplates": [
 		{
 			"name": "page-full",
 			"title": "Full width, no title band",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-landing",
+			"title": "Landing page (logo and phone only)",
 			"postTypes": [
 				"page"
 			]

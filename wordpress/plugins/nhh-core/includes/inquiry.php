@@ -347,7 +347,8 @@ function nhh_jobtread_lead_payload( array $in ): array {
 	$name    = trim( $in['first'] . ' ' . $in['last'] );
 	$notes   = array_filter(
 		array(
-			$is_land ? 'Website land submission' : 'Website inquiry: ' . ( $in['type'] ?: 'not given' ),
+			! empty( $in['label'] ) ? $in['label'] : ( $is_land ? 'Website land submission' : 'Website inquiry: ' . ( $in['type'] ?: 'not given' ) ),
+			! empty( $in['extra'] ) ? implode( "\n", array_filter( (array) $in['extra'] ) ) : '',
 			$in['location'] ? 'Property: ' . $in['location'] : '',
 			! empty( $in['acreage'] ) ? 'Acreage: ' . $in['acreage'] : '',
 			$in['lot'] ? 'Owns lot: ' . $in['lot'] : '',

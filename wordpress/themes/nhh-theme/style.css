@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.31
+Version: 0.6.32
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -981,3 +981,44 @@ ol.nhh-next-steps li::before {
 	.nhh-journey__cols { grid-template-columns: 1fr; gap: 18px; }
 	.nhh-journey__title { font-size: 26px; }
 }
+
+/* ---------------------------------------------------------------- landing pages (0.6.32) */
+.nhh-lp-header { background: var(--wp--preset--color--surface-page); }
+.nhh-lp-header__phone { margin: 0; font-weight: 600; letter-spacing: .02em; }
+.nhh-lp-header__phone a { text-decoration: none; color: var(--wp--preset--color--horizon-blue); font-size: 17px; }
+.nhh-lp-header__phone a:hover { text-decoration: underline; }
+.nhh-lp #inquiry, .nhh-lp .nhh-lp-form-card { scroll-margin-top: 16px; }
+.nhh-lp-cta { text-align: center; }
+.nhh-lp-cta .nhh-measure { margin-left: auto !important; margin-right: auto !important; }
+.nhh-lp-next { padding-left: 1.2em; }
+.nhh-lp-next li { margin-bottom: .6em; line-height: 1.6; }
+.nhh-lp-book { font-size: 15px; color: var(--wp--preset--color--muted); }
+.nhh-lp-call a { font-weight: 600; }
+.nhh-lp-form-card { background: var(--wp--preset--color--surface-warm); border-radius: 6px; padding: clamp(24px, 4vw, 44px); }
+.nhh-lp-form-card .gform_wrapper .gform_title { display: none; }
+.nhh-lp-form-fallback { font-size: 20px; }
+.wp-block-group.nhh-lp-sticky { display: none; }
+.nhh-lp-footer a { color: inherit; text-decoration: underline; }
+.nhh-lp-cta p { text-align: center; }
+@media (max-width: 781px) {
+	.wp-block-group.nhh-lp-sticky {
+		display: flex !important; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; gap: 0 !important;
+		background: var(--wp--preset--color--surface-page); border-top: 1px solid var(--wp--preset--color--hairline);
+		padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(35, 31, 32, .08);
+	}
+	.nhh-lp-sticky p { flex: 1; margin: 0 !important; }
+	.nhh-lp-sticky a {
+		display: block; text-align: center; text-decoration: none; padding: 13px 8px; border-radius: 4px;
+		font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+	}
+	.nhh-lp-sticky__call a { color: var(--wp--preset--color--horizon-blue); border: 1px solid var(--wp--preset--color--horizon-blue); margin-right: 6px; }
+	.nhh-lp-sticky__inquire a { color: #fff; background: var(--wp--preset--color--horizon-blue); margin-left: 6px; }
+	.nhh-lp-footer { padding-bottom: 110px !important; }
+	.nhh-lp .nhh-page-hero { min-height: 88vh !important; padding-top: 96px !important; padding-bottom: 48px !important; }
+	.nhh-lp .nhh-page-hero .wp-block-buttons { flex-direction: column; align-items: stretch; }
+	.nhh-lp .nhh-page-hero .wp-block-button { width: 100%; }
+	.nhh-lp .nhh-page-hero .wp-block-button__link { width: 100%; text-align: center; }
+}
+.nhh-arrow-link { font-weight: 600; text-decoration: none; letter-spacing: .02em; }
+.nhh-arrow-link::after { content: " \2192"; }
+.nhh-arrow-link:hover { text-decoration: underline; }
