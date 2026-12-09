@@ -710,3 +710,36 @@ add_action(
 		update_option( 'nhh_hoods_batch1_1', 1, false );
 	}
 );
+
+// Neighborhood pages batch 2 (0.6.40): Yoast titles once, and the Sailview East / Harbor Oaks page
+// retitled Harbor Oaks (its /sailview-east-harbor-oaks/ address stays).
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_hoods_batch2_1' ) ) {
+			return;
+		}
+		$pages = array(
+			'the-farms'                 => array( 'Renovations & Outdoor Living in The Farms, Mooresville | Next Horizon Homes', 'Updating a home in The Farms on the Brawley School Road peninsula? HOA review, Iredell County or Mooresville permits, septic checks and our Cider Mill project.', 'The Farms Mooresville renovation' ),
+			'verdict-ridge'             => array( 'Renovating in Verdict Ridge, Denver NC | Next Horizon Homes', 'Updating a Verdict Ridge home? Owners association review, Lincoln County permits, basements and outdoor living on golf-course lots, and what to check first.', 'Verdict Ridge Denver NC renovation' ),
+			'pebble-bay'                => array( 'Custom Homes & Renovations in Pebble Bay | Next Horizon Homes', 'Building or renovating in Pebble Bay on Lake Norman? A Denver address with Catawba County permits, septic and community well, HOA review and lake rules.', 'Pebble Bay Lake Norman custom home' ),
+			'sailview-east-harbor-oaks' => array( 'Custom Homes & Renovations in Harbor Oaks, Denver NC | Next Horizon Homes', 'Building or renovating in Harbor Oaks on Lake Norman? Large gated homesites, HOA review, Lincoln County permits and lake setbacks.', 'Harbor Oaks Denver NC custom home' ),
+		);
+		foreach ( $pages as $slug => $meta ) {
+			$page = get_page_by_path( $slug );
+			if ( ! $page ) {
+				continue;
+			}
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $meta[0] );
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $meta[1] );
+			update_post_meta( $page->ID, '_yoast_wpseo_focuskw', $meta[2] );
+			if ( function_exists( 'nhh_seo_update_indexable' ) ) {
+				nhh_seo_update_indexable( $page->ID, array( 'title' => $meta[0], 'description' => $meta[1] ) );
+			}
+			if ( 'sailview-east-harbor-oaks' === $slug && 'Harbor Oaks' !== $page->post_title ) {
+				wp_update_post( array( 'ID' => $page->ID, 'post_title' => 'Harbor Oaks' ) );
+			}
+		}
+		update_option( 'nhh_hoods_batch2_1', 1, false );
+	}
+);

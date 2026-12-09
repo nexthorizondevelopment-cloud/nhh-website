@@ -205,3 +205,162 @@ write('sailview', 'Sailview', [
         MLS, LINCOLN_APP, LINCOLN_PI, BUFFER, DUKE,
     ]),
 ], 'Tell us your street, what you want to change, and whether the HOA has already seen your plans.')
+
+
+# ================================================================== Batch 2 (approved 2026-12-09)
+IREDELL = ('Iredell County Building Standards', 'https://www.iredellcountync.gov/169/Building-Standards')
+MOORESVILLE_PERMITS = ('Town of Mooresville Building Permitting & Inspections', 'https://mooresvillenc.gov/government/departments/building_permitting___inspections/')
+CATAWBA_BLDG = ('Catawba County Building Services', 'https://catawbacountync.gov/departments/utilities-and-engineering/building-services/')
+CATAWBA_PROC = ('Catawba County: procedure for residential dwellings, additions and remodels', 'https://www.catawbacountync.gov/site/assets/files/5316/procedu_for_res_dwell.pdf')
+
+# ------------------------------------------------------------------ The Farms
+write('the-farms', 'The Farms', [
+    header('Renovations and outdoor living · The Farms, Mooresville', 'Renovating and Adding On in The Farms, Mooresville', [
+        E('The Farms is a neighborhood of large lots and big homes from the 2000s, on the Brawley School Road peninsula a short drive from Lake Norman.'),
+        E('The work owners bring us here is mostly outdoor living, pools, kitchens and primary suites, and we’ve built here before.')], BTNS),
+    text_band('The Farms', 'Large Lots Near the Lake', [
+        E('The Farms dates from 2003, with most homes finished by the early 2010s. Homesites are larger than in most Mooresville subdivisions, with mature trees and a full set of community amenities, including boat storage.'),
+        E('The public Hager Creek access area nearby gives residents a way onto Lake Norman.')]),
+    checklist_band('Start here', 'What to Check First in The Farms', None, [
+        ('Lake rights.', E('A home in The Farms doesn’t come with a dock, slip or private lake rights. Check each property.')),
+        ('The HOA.', E('Exterior changes, pools and additions go to the association before permits.')),
+        ('Town or county.', E('Permits come from the Town of Mooresville inside town limits and from Iredell County outside them.')),
+        ('Septic or sewer.', E('Check your permit records before planning a pool or addition, because a drain field limits where they can go.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you set the scope', 'Updating a Home in The Farms', None, [
+        ('Outdoor living:', E('screened porches, covered patios, outdoor kitchens and pools on the larger lots.')),
+        ('Kitchens and primary suites', E('in homes from the 2000s.')),
+        ('Additions:', E('setbacks, the septic area if there is one, and HOA review.')),
+    ]),
+    work_band('Our Work in The Farms', 'Our Cider Mill project is in The Farms.', [
+        ('Cider Mill', 'Our project in The Farms, Mooresville.', '/projects/cider-mill/', 'See the project'),
+        ('Lakeview Shores', 'A Mooresville lake project.', '/projects/lakeview-shores/', 'See the project'),
+        ('Mooresville, NC', 'Town or county, then the renovation.', '/mooresville-nc/', 'Our Mooresville page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('The Farms: Questions We Hear', [
+        ('Does my home in The Farms come with lake access?', E('Not by itself. Docks and slips belong to individual properties, and the public Hager Creek access area is nearby.')),
+        ('Do I need HOA approval for a pool or porch?', E('Usually, yes, for exterior changes.')),
+        ('Who issues building permits?', E('The Town of Mooresville inside town limits; Iredell County outside them.')),
+        ('Have you worked in The Farms?', E('Yes. Our Cider Mill project is here.')),
+    ]),
+    sources([
+        ('Livability: The Farms, Mooresville', 'https://livability.com/nc/mooresville/neighborhoods/the-farms/'),
+        ('Palmetto Park Realty: The Farms', 'https://www.palmettopark.com/mooresville/the-farms'),
+        ('Neighborhoods.com: The Farms (dates from 2003)', 'https://neighborhoods.com/the-farms-mooresville-nc'),
+        ('Real Geeks: The Farms (boat storage, Hager Creek)', 'https://findahomecarolina.realgeeks.com/the-farms/'),
+        MLS, MOORESVILLE_PERMITS, IREDELL,
+    ]),
+], 'Tell us your street, what you want to add or update, and whether you know if the house is on septic.')
+
+# ------------------------------------------------------------------ Verdict Ridge
+write('verdict-ridge', 'Verdict Ridge', [
+    header('Renovations and custom homes · Verdict Ridge, Denver', 'Renovating and Building in Verdict Ridge, Denver', [
+        E('Verdict Ridge is Denver’s golf-course neighborhood, with patio homes and custom homes set along the fairways.'),
+        E('Many homes date from the first years after the course opened, and owners now come to us for kitchens, baths, finished basements and porches that face the course.')], BTNS),
+    text_band('Verdict Ridge', 'A Golf Community Since 1998', [
+        E('The Verdict Ridge golf course opened in 1998. Homes have been built from 1999 to today, from patio homes to custom homes on and off the course.'),
+        E('Club amenities are a separate membership.')]),
+    checklist_band('Start here', 'What to Check First in Verdict Ridge', None, [
+        ('The owners association.', E('Exterior changes go to the Verdict Ridge Owners Association. Some sections also have their own association.')),
+        ('Lincoln County.', E('Zoning and building permits for unincorporated Denver.')),
+        ('Golf-course lots.', E('Easements, drainage toward the course and what’s visible from the fairway shape decks, porches and fences.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you set the scope', 'Updating a Verdict Ridge Home', None, [
+        ('Kitchens and primary baths', E('in homes from the late 1990s and 2000s.')),
+        ('Finished basements', E('on sloped lots, with egress, moisture control and permits.')),
+        ('Outdoor living:', E('screened porches and covered decks facing the course, with association approval.')),
+        ('Utilities:', E('many homes are on public sewer and city water, so a bedroom addition isn’t a septic question. Confirm for your lot.')),
+    ]),
+    work_band('Our Work Near Verdict Ridge', 'Our Denver projects are a few minutes away.', [
+        ('Denver Room Renovation', 'A new sliding door, flooring, drywall and paint.', '/projects/denver-room-renovation-denver/', 'See the project'),
+        ('Barndominium with Basement', 'A new barndominium with a full basement in Denver.', '/projects/barndominium-with-basement-denver/', 'See the project'),
+        ('Outdoor living', 'Covered porches, decks and outdoor rooms.', '/outdoor-living/', 'Our outdoor living work'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Verdict Ridge: Questions We Hear', [
+        ('Do I need approval for a screened porch in Verdict Ridge?', E('Usually, yes. Exterior changes go to the owners association.')),
+        ('Can I finish my basement?', E('Usually, with a permit, egress where bedrooms go and a plan for moisture.')),
+        ('Who issues building permits?', E('Lincoln County Planning & Inspections.')),
+    ]),
+    sources([
+        ('GolfLink: Verdict Ridge Golf & Country Club (opened 1998)', 'https://www.golflink.com/golf-courses/nc/denver/verdict-ridge-golf-country-club'),
+        ('Homes by Marco: Verdict Ridge (built 1999 onward)', 'https://www.homesbymarco.com/golf-courses/verdict-ridge-golf--country-club-in-denver-nc'),
+        ('Lake Norman Mike: Verdict Ridge (patio and custom homes)', 'https://www.lakenormanmike.com/denver-nc/verdict-ridge-homes/'),
+        MLS, LINCOLN_PI,
+    ]),
+], 'Tell us your street, what you want to change, and whether the owners association has seen your plans.')
+
+# ------------------------------------------------------------------ Pebble Bay (Denver address, Catawba County)
+write('pebble-bay', 'Pebble Bay', [
+    header('Custom homes and renovations · Pebble Bay, Lake Norman', 'Building and Renovating in Pebble Bay', [
+        E('Pebble Bay is a gated custom-home community on large wooded lots at the south end of Lake Norman.'),
+        E('It has a Denver mailing address, but the lots are in Catawba County, so Catawba County’s permits and rules apply. Most homes use a septic system and the community well.')], BTNS),
+    text_band('Pebble Bay', 'Custom Homes on Wooded Acreage', [
+        E('Pebble Bay was built in phases as a custom-home community, with homesites from about 0.6 to 2.65 acres.'),
+        E('Some homes are on the water; the rest share a community boat ramp, day slips and gated boat storage.')]),
+    checklist_band('Start here', 'What to Check First in Pebble Bay', None, [
+        ('The county.', E('Catawba County zoning (R-30) and building permits, despite the Denver address.')),
+        ('Septic.', E('The system is sized by bedrooms, and pools, additions and driveways have to stay off the drain field and repair area. Adding a bedroom needs Health Department approval.')),
+        ('The HOA.', E('Exterior changes go to the association.')),
+        ('Waterfront lots.', E('The state’s 50-foot shoreline buffer, and Duke Energy for private docks and lifts.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you buy or design', 'Building or Adding On in Pebble Bay', None, [
+        ('New homes on remaining lots:', E('the soil evaluation and septic layout come first. They decide where the house can sit.')),
+        ('Additions and pools:', E('planned around the drain field, with HOA approval.')),
+        ('Propane and well water:', E('many homes use propane, and the community well serves the neighborhood.')),
+    ]),
+    work_band('Our Work Near Pebble Bay', 'Our nearest work is across the county line in Sherrills Ford.', [
+        ('Lake Norman Remodel and Addition', 'A remodel and addition in Sherrills Ford, Catawba County.', '/projects/lake-norman-remodel-addition-sherrills-ford/', 'See the project'),
+        ('Lake Norman Boathouse', 'A boathouse on Lake Norman in Sherrills Ford.', '/projects/lake-norman-boathouse-sherrills-ford/', 'See the project'),
+        ('Sherrills Ford, NC', 'Lake homes and renovations in eastern Catawba County.', '/sherrills-ford-nc/', 'Our Sherrills Ford page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Pebble Bay: Questions We Hear', [
+        ('Is Pebble Bay in Lincoln or Catawba County?', E('Catawba County, despite the Denver mailing address.')),
+        ('Can I add a bedroom in Pebble Bay?', E('Only if the septic system is approved for it; the Health Department reviews it.')),
+        ('Do non-waterfront homes have lake access?', E('Yes. The community has a boat ramp, day slips and boat storage.')),
+    ]),
+    sources([
+        ('ActiveRain: Pebble Bay (custom-home community, homesite sizes)', 'https://www.activerain.com/blogsview/1360152/pebble-bay---denver-nc---gated-communities---luxury-real-estate---luxury-homes---lake-norman'),
+        ('Palmetto Park Realty: Pebble Bay (gated, ramp, day slips, storage)', 'https://www.palmettopark.com/denver/pebble-bay'),
+        MLS, CATAWBA_BLDG, CATAWBA_PROC, BUFFER, DUKE,
+    ]),
+], 'Tell us your street, whether you’re building or adding on, and where the septic system sits if you know.')
+
+# ------------------------------------------------------------------ Harbor Oaks (address /sailview-east-harbor-oaks/ kept)
+write('sailview-east-harbor-oaks', 'Harbor Oaks', [
+    header('Custom homes and renovations · Harbor Oaks, Denver', 'Building and Renovating in Harbor Oaks, Denver', [
+        E('Harbor Oaks is a gated neighborhood on the west side of Lake Norman, with custom homes on one- to five-acre homesites and a good share of lots on the water.'),
+        E('Some lots are still being built on, and the earliest homes are now more than 15 years old.')], BTNS),
+    text_band('Harbor Oaks', 'Gated, Large Lots, Newer Homes', [
+        E('Homes in Harbor Oaks have been built from 2008 to today, many on more than an acre.'),
+        E('Waterfront lots range from coves to main-channel views.')]),
+    checklist_band('Start here', 'What to Check First in Harbor Oaks', None, [
+        ('The HOA.', E('New homes and exterior changes go to the Harbor Oaks Homeowners Association.')),
+        ('Lincoln County.', E('Zoning and building permits for unincorporated Denver.')),
+        ('Waterfront lots.', E('On lots created after June 30, 2001, a 50-foot setback from the 760-foot full-pond line, the state buffer, and Duke Energy for docks.')),
+        ('Septic or sewer.', E('Check before planning a pool, addition or guest suite.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you buy or design', 'Building or Adding On in Harbor Oaks', None, [
+        ('New homes on remaining lots:', E('the survey, setbacks and HOA guidelines first.')),
+        ('Outdoor living and pools', E('on large lots.')),
+        ('Updates', E('to homes from the late 2000s and 2010s.')),
+    ]),
+    work_band('Our Work Near Harbor Oaks', 'Our Denver custom homes are a few minutes away.', [
+        ('Denver Custom Home', 'A custom home in Denver, from plans to finish.', '/projects/denver-custom-home-denver/', 'See the project'),
+        ('Denver Spec Home (2026)', 'A new home in Denver.', '/projects/denver-spec-home-2026-denver/', 'See the project'),
+        ('Denver, NC', 'What the property lets you build, from our home base.', '/denver-nc/', 'Our Denver page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Harbor Oaks: Questions We Hear', [
+        ('Can I build on a remaining lot in Harbor Oaks?', E('Yes, with HOA approval of the plans and Lincoln County permits.')),
+        ('How close to the lake can I build?', E('On lots created after June 30, 2001, 50 feet from the 760-foot full-pond line.')),
+        ('Who issues building permits?', E('Lincoln County Planning & Inspections.')),
+    ]),
+    sources([
+        ('Palmetto Park Realty: Harbor Oaks (gated, one- to five-acre homesites)', 'https://www.palmettopark.com/denver/harbor-oaks'),
+        ('Homes by Marco: Harbor Oaks (built 2008 onward, Lincoln County)', 'https://www.homesbymarco.com/subdivisions/harbor-oaks-in-denver-nc'),
+        MLS, LINCOLN_APP, LINCOLN_PI, BUFFER, DUKE,
+    ]),
+], 'Tell us your street, whether you’re building on a lot or updating a home, and where you are in the process.')

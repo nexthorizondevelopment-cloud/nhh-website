@@ -55,10 +55,10 @@
 <div data-group="hood"><h3 class="nhh-map__heading">Lake Norman neighborhoods</h3>
 <ul class="nhh-map__list">
 <li class="nhh-map__item" data-kind="hood" data-name="Sailview" data-lat="35.5248" data-lng="-80.9713"><button type="button" class="nhh-map__locate" aria-label="Show Sailview on the map"></button><span class="nhh-map__text"><a href="/sailview/">Sailview</a><span class="nhh-map__note">Denver · Lake Norman</span></span></li>
-<li class="nhh-map__item" data-kind="hood" data-name="Sailview East / Harbor Oaks" data-lat="35.5369" data-lng="-80.9992"><button type="button" class="nhh-map__locate" aria-label="Show Sailview East / Harbor Oaks on the map"></button><span class="nhh-map__text"><a href="/sailview-east-harbor-oaks/">Sailview East / Harbor Oaks</a><span class="nhh-map__note">Denver · Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Harbor Oaks" data-lat="35.5369" data-lng="-80.9992"><button type="button" class="nhh-map__locate" aria-label="Show Harbor Oaks on the map"></button><span class="nhh-map__text"><a href="/sailview-east-harbor-oaks/">Harbor Oaks</a><span class="nhh-map__note">Denver · Lake Norman</span></span></li>
 <li class="nhh-map__item" data-kind="hood" data-name="Westport" data-lat="35.504" data-lng="-80.9875" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show Westport on the map"></button><span class="nhh-map__text"><a href="/westport/">Westport</a><span class="nhh-map__note">Denver · Lake Norman</span></span></li>
 <li class="nhh-map__item" data-kind="hood" data-name="Verdict Ridge" data-lat="35.4814" data-lng="-81.032"><button type="button" class="nhh-map__locate" aria-label="Show Verdict Ridge on the map"></button><span class="nhh-map__text"><a href="/verdict-ridge/">Verdict Ridge</a><span class="nhh-map__note">Denver · golf community</span></span></li>
-<li class="nhh-map__item" data-kind="hood" data-name="Pebble Bay" data-lat="35.563" data-lng="-81.0205"><button type="button" class="nhh-map__locate" aria-label="Show Pebble Bay on the map"></button><span class="nhh-map__text"><a href="/pebble-bay/">Pebble Bay</a><span class="nhh-map__note">Denver · Lake Norman</span></span></li>
+<li class="nhh-map__item" data-kind="hood" data-name="Pebble Bay" data-lat="35.563" data-lng="-81.0205"><button type="button" class="nhh-map__locate" aria-label="Show Pebble Bay on the map"></button><span class="nhh-map__text"><a href="/pebble-bay/">Pebble Bay</a><span class="nhh-map__note">Denver address · Catawba County</span></span></li>
 <li class="nhh-map__item" data-kind="hood" data-name="The Peninsula" data-lat="35.4693" data-lng="-80.916" data-label="left"><button type="button" class="nhh-map__locate" aria-label="Show The Peninsula on the map"></button><span class="nhh-map__text"><a href="/the-peninsula/">The Peninsula</a><span class="nhh-map__note">Cornelius · Lake Norman</span></span></li>
 <li class="nhh-map__item" data-kind="hood" data-name="The Point" data-lat="35.5332" data-lng="-80.9201"><button type="button" class="nhh-map__locate" aria-label="Show The Point on the map"></button><span class="nhh-map__text"><a href="/the-point/">The Point</a><span class="nhh-map__note">Mooresville · Brawley School Rd peninsula</span></span></li>
 <li class="nhh-map__item" data-kind="hood" data-name="The Farms" data-lat="35.565" data-lng="-80.93"><button type="button" class="nhh-map__locate" aria-label="Show The Farms on the map"></button><span class="nhh-map__text"><a href="/the-farms/">The Farms</a><span class="nhh-map__note">Mooresville · Brawley School Rd peninsula</span></span></li>
@@ -87,11 +87,11 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Sailview East / Harbor Oaks</h3>
+<h3 class="wp-block-heading has-title-font-size">Harbor Oaks</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><a href="/sailview-east-harbor-oaks/">Sailview East / Harbor Oaks Neighborhood Home Renovations</a></p>
+<p><a href="/sailview-east-harbor-oaks/">Harbor Oaks Neighborhood Home Renovations</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

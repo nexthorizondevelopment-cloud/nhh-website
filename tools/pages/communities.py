@@ -13,7 +13,7 @@ OUT = os.path.join(os.path.dirname(__file__), '../../wordpress/themes/nhh-theme/
 
 COMMUNITIES = [
     ('sailview', 'Sailview'),
-    ('sailview-east-harbor-oaks', 'Sailview East / Harbor Oaks'), ('the-peninsula', 'The Peninsula'),
+    ('sailview-east-harbor-oaks', 'Harbor Oaks'), ('the-peninsula', 'The Peninsula'),
     ('the-point', 'The Point'), ('verdict-ridge', 'Verdict Ridge'), ('westport', 'Westport'),
     ('pebble-bay', 'Pebble Bay'), ('the-farms', 'The Farms'),
 ]

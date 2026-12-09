@@ -36,3 +36,9 @@ Open: photos for all four; Matt's OK to mention our Westport job; Harbor Oaks pa
 Matt Phillips is a veteran (confirmed 2026-12-09). The mark (assets/images/badges/veteran-owned.webp, 480 px from Matt's file)
 is in the footer credentials (white chip) and on the About page. "Builder of the Year 2025/2026" badges are on hold until
 Matt sends the awarding organization or a certificate.
+
+## Neighborhoods batch 2 (theme 0.6.46, core 0.6.40): The Farms, Verdict Ridge, Pebble Bay, Harbor Oaks
+Approved 2026-12-09. Pebble Bay has a Denver mailing address but Catawba County parcels (R-30 zoning, Catawba schools):
+Catawba County guide and rules. Harbor Oaks keeps the /sailview-east-harbor-oaks/ address; core 0.6.40 retitles the
+WordPress page "Harbor Oaks" once (option `nhh_hoods_batch2_1`, which also sets the Yoast titles). Verdict Ridge keeps
+Matt's YouTube video. All nine neighborhood pages are now on the researched format; communities.py writes only the hub.
