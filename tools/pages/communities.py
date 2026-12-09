@@ -12,7 +12,7 @@ from service_map import map_section, hood_map_section
 OUT = os.path.join(os.path.dirname(__file__), '../../wordpress/themes/nhh-theme/patterns')
 
 COMMUNITIES = [
-    ('sailview', 'Sailview'), ('sailview-south', 'Sailview South'),
+    ('sailview', 'Sailview'),
     ('sailview-east-harbor-oaks', 'Sailview East / Harbor Oaks'), ('the-peninsula', 'The Peninsula'),
     ('the-point', 'The Point'), ('verdict-ridge', 'Verdict Ridge'), ('westport', 'Westport'),
     ('pebble-bay', 'Pebble Bay'), ('the-farms', 'The Farms'),
@@ -71,7 +71,11 @@ def head(title, slug, desc):
 """
 
 
+from neighborhoods_list import REWRITTEN, MERGED
+
 for slug, name in COMMUNITIES:
+    if slug in REWRITTEN or slug in MERGED:  # researched pages come from neighborhoods.py
+        continue
     sections = [
         header(f'{name} neighborhood', f'{name} Neighborhood Home Renovations', [
             E(f'If you live in the {name} neighborhood and are planning a kitchen renovation, primary suite upgrade, whole home update, or structural redesign in 2026, now is the time to start. Design and planning slots fill early.')],

@@ -676,3 +676,37 @@ add_action(
 		update_option( 'nhh_neighborhoods_rename_1', 1, false );
 	}
 );
+
+// Neighborhood pages batch 1 (0.6.39): Yoast titles and descriptions once, and Sailview South
+// merged into Sailview (the page goes to draft, so its old address 301s to /sailview/).
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_hoods_batch1_1' ) ) {
+			return;
+		}
+		$pages = array(
+			'the-peninsula' => array( 'Renovating in The Peninsula, Cornelius | Next Horizon Homes', 'Renovating, adding on or rebuilding in The Peninsula on Lake Norman? Architectural review, Cornelius\'s 50-foot lake setback and what to check first.', 'renovation The Peninsula Cornelius' ),
+			'westport'      => array( 'Renovating & Building in Westport, Denver NC | Next Horizon Homes', 'Renovating an older Westport lake home or building new? Lincoln County lake setbacks, septic or sewer, HOA or no HOA, and what to check first.', 'Westport Denver NC renovation' ),
+			'the-point'     => array( 'Renovations & Additions in The Point, Mooresville | Next Horizon Homes', 'Renovating or adding on in The Point on Lake Norman? Architectural and landscape review, septic and well, Iredell County or Mooresville permits.', 'The Point Mooresville renovation' ),
+			'sailview'      => array( 'Renovating & Building in Sailview, Denver NC | Next Horizon Homes', 'Updating a Sailview home on Lake Norman? HOA approval, Lincoln County permits and lake setbacks, deeded slips and what to check first.', 'Sailview Denver NC renovation' ),
+		);
+		foreach ( $pages as $slug => $meta ) {
+			$page = get_page_by_path( $slug );
+			if ( ! $page ) {
+				continue;
+			}
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $meta[0] );
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $meta[1] );
+			update_post_meta( $page->ID, '_yoast_wpseo_focuskw', $meta[2] );
+			if ( function_exists( 'nhh_seo_update_indexable' ) ) {
+				nhh_seo_update_indexable( $page->ID, array( 'title' => $meta[0], 'description' => $meta[1] ) );
+			}
+		}
+		$south = get_page_by_path( 'sailview-south' );
+		if ( $south && 'publish' === $south->post_status ) {
+			wp_update_post( array( 'ID' => $south->ID, 'post_status' => 'draft' ) );
+		}
+		update_option( 'nhh_hoods_batch1_1', 1, false );
+	}
+);

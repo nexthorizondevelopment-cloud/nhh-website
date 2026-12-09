@@ -77,7 +77,11 @@
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Veteran-owned and locally run</li>
 <!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
+<!-- /wp:list -->
+
+<!-- wp:image {"width":"240px","sizeSlug":"full","className":"nhh-veteran-badge"} -->
+<figure class="wp-block-image size-full is-resized nhh-veteran-badge"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/badges/veteran-owned.webp' ) ); ?>" alt="Veteran-owned small business" width="480" height="68" style="width:240px"/></figure>
+<!-- /wp:image --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"verticalAlignment":"center","width":"52%"} -->

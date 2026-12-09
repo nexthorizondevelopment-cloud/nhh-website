@@ -22,3 +22,16 @@ intro, founder video (Vimeo 1034470138, the same video as today), "23 Years…" 
 - Westport: a leftover template block ("Don't hesitate to contact us", Lorem ipsum, a Jakarta address) is left out.
 - Service Areas: "Lincoln, NC" is corrected to "Lincolnton, NC"; each town name links to its town page with a short link line ("Building and renovating in …"), which is new wording; the photo (image6-4, 1024 px) is left out because it is too small for the page width; the "Free Land Evaluation" and renovation buttons go to the form on the same page instead of /contact-us/.
 - Communities hub: new page, so its two sentences of intro are new wording.
+
+## Neighborhoods batch 1 (theme 0.6.44, core 0.6.39): The Peninsula, Westport, The Point, Sailview
+Approved 2026-12-09. Generator: `tools/pages/neighborhoods.py` (slugs in `neighborhoods_list.py`; communities.py skips them).
+Each page: county guide card beside the header, local angle, checklists, FAQ, sources, inquiry form.
+Sailview South merged into Sailview: core 0.6.39 sets the sailview-south page to draft once (option `nhh_hoods_batch1_1`)
+and the redirect map sends /sailview-south/ to /sailview/ (301). Yoast titles set by the same option.
+Facts from public sources and Canopy MLS listing fields (counts only, no addresses or individual sales on the site).
+Open: photos for all four; Matt's OK to mention our Westport job; Harbor Oaks page (rename of Sailview East / Harbor Oaks).
+
+## Veteran-owned mark (theme 0.6.44)
+Matt Phillips is a veteran (confirmed 2026-12-09). The mark (assets/images/badges/veteran-owned.webp, 480 px from Matt's file)
+is in the footer credentials (white chip) and on the About page. "Builder of the Year 2025/2026" badges are on hold until
+Matt sends the awarding organization or a certificate.

@@ -246,10 +246,12 @@ def mosaic(h2, text, images, eyebrow_text=None, link=('See all of our projects',
     return band([top, grid, more])
 
 
-def lifestyle_split(img, alt, h2, paras, checks=None, eyebrow_text=None, btns=None, reverse=False, warm=False, ratio='4/3'):
+def lifestyle_split(img, alt, h2, paras, checks=None, eyebrow_text=None, btns=None, reverse=False, warm=False, ratio='4/3', extra=None):
     text = ([eyebrow(eyebrow_text)] if eyebrow_text else []) + [h(2, h2)] + [p(x) for x in paras]
     if checks:
         text.append(checklist(checks))
+    if extra:
+        text.append(extra)
     if btns:
         text.append(buttons(btns))
     img_col = '<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%">' + theme_img(img, alt, ratio, 'nhh-rounded') + '</div>\n<!-- /wp:column -->'
@@ -363,6 +365,8 @@ GUIDE_FOR = {
     'cornelius-nc': 'mecklenburg', 'huntersville-nc': 'mecklenburg', 'davidsonnc': 'mecklenburg',
     'mooresville-nc': 'iredell', 'troutman-nc': 'iredell', 'statesville-nc': 'iredell',
     'lake-hickory': 'lake-hickory',
+    # Neighborhood pages (0.6.44)
+    'the-peninsula': 'mecklenburg', 'westport': 'lincoln', 'sailview': 'lincoln', 'the-point': 'iredell',
 }
 GUIDE_AREA = {'lincoln': 'Lincoln County', 'catawba': 'Catawba County', 'iredell': 'Iredell County',
               'mecklenburg': 'Mecklenburg County', 'lake-hickory': 'Lake Hickory'}
@@ -429,3 +433,10 @@ def hero_with_guide(header_html, slug, town):
             '<div id="guide" class="wp-block-column is-vertically-aligned-center nhh-lp-form-card nhh-hero-guide__card" style="flex-basis:44%">' + card + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
     return ('<!-- wp:group {"className":"nhh-hero-guide-wrap","style":{"spacing":{"padding":{"top":"40px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->\n'
             '<div class="wp-block-group nhh-hero-guide-wrap" style="padding-top:40px;padding-bottom:48px">' + cols + '</div>\n<!-- /wp:group -->')
+
+
+def veteran_badge(width=240):
+    """The veteran-owned small business mark (Matt Phillips is a veteran; confirmed 2026-12-09)."""
+    return ('<!-- wp:image {"width":"' + str(width) + 'px","sizeSlug":"full","className":"nhh-veteran-badge"} -->\n'
+            '<figure class="wp-block-image size-full is-resized nhh-veteran-badge"><img src="<?php echo esc_url( get_theme_file_uri( \'assets/images/badges/veteran-owned.webp\' ) ); ?>" '
+            f'alt="Veteran-owned small business" width="480" height="68" style="width:{width}px"/></figure>\n<!-- /wp:image -->')

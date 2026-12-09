@@ -334,6 +334,8 @@ function nhh_old_redirects(): array {
 		'we-build-on-your-lot-draft'                         => $boyl,
 		'build-on-your-own-lot-lake-norman'                  => '/build-on-your-own-land/',
 		'custom-built-home-cost-lake-norman'                 => '/custom-built-home-cost/',
+		// Sailview South merged into Sailview (0.6.39).
+		'sailview-south'                                     => '/sailview/',
 	);
 	return apply_filters( 'nhh_old_redirects', $map );
 }

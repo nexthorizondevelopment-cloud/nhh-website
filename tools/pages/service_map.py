@@ -23,11 +23,11 @@ TOWNS = [
 ]
 # (name shown, [(slug, link text)], lat, lng, note)
 HOODS = [
-    ('Sailview', [('sailview', 'Sailview'), ('sailview-south', 'Sailview South')], 35.5248, -80.9713, 'Denver · Lake Norman'),
+    ('Sailview', [('sailview', 'Sailview')], 35.5248, -80.9713, 'Denver · Lake Norman'),
     ('Sailview East / Harbor Oaks', [('sailview-east-harbor-oaks', 'Sailview East / Harbor Oaks')], 35.5369, -80.9992, 'Denver · Lake Norman'),
     ('Westport', [('westport', 'Westport')], 35.5040, -80.9875, 'Denver · Lake Norman'),
     ('Verdict Ridge', [('verdict-ridge', 'Verdict Ridge')], 35.4814, -81.0320, 'Denver · golf community'),
-    ('Pebble Bay', [('pebble-bay', 'Pebble Bay')], 35.5630, -81.0205, 'Sherrills Ford area · Lake Norman'),
+    ('Pebble Bay', [('pebble-bay', 'Pebble Bay')], 35.5630, -81.0205, 'Denver · Lake Norman'),
     ('The Peninsula', [('the-peninsula', 'The Peninsula')], 35.4693, -80.9160, 'Cornelius · Lake Norman'),
     ('The Point', [('the-point', 'The Point')], 35.5332, -80.9201, 'Mooresville · Brawley School Rd peninsula'),
     ('The Farms', [('the-farms', 'The Farms')], 35.5650, -80.9300, 'Mooresville · Brawley School Rd peninsula'),
