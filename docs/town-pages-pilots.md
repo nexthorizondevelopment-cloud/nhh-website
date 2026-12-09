@@ -34,3 +34,9 @@ Open: a Lincolnton project or firsthand note from Matt.
 Approved 2026-12-09. Yoast titles set once by core 0.6.36 (option `nhh_batch2_towns_seo_1`).
 Open: projects or firsthand notes for Davidson and Statesville; a larger Huntersville project.
 Replace the third-party Huntersville ordinance link and the News of Davidson link with the towns' own pages when found.
+
+## Batch 3 (theme 0.6.42, core 0.6.37): Hickory, Newton, Conover, Maiden
+Approved 2026-12-09. All four use the Catawba County guide. Yoast titles set once by core 0.6.37 (option `nhh_batch3_towns_seo_1`).
+All 15 location pages are now on the local-research format; towns.py no longer generates any of them.
+Left out on purpose: Hickory's incorporation year (NCpedia says 1863, the city says 1870; the page uses the 1873 renaming and 1889 city status) and Newton's zoning phone (county documents disagree).
+Open: a project, photo or firsthand note for any of the four (none exist; pages link to Lake Pointe Estate, Sherrills Ford and Denver work).

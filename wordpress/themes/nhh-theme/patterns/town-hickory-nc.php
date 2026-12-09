@@ -3,7 +3,7 @@
  * Title: Hickory town page
  * Slug: nhh/town-hickory-nc
  * Categories: nhh-pages
- * Description: The Hickory, NC service area page, with the current site copy.
+ * Description: The Hickory, NC service area page, with local research (see docs/town-pages-local.md).
  *
  * @package NHH_Theme
  */
@@ -14,32 +14,28 @@
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes &amp; renovations in Hickory</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes and renovations · Hickory, NC</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Build in Hickory, NC</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Building and Renovating in Hickory, NC</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Hickory gives homeowners city convenience, established neighborhoods, and Lake Hickory close by.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Hickory’s older neighborhoods and its newer edges ask different questions. On an infill lot or an older house near downtown, the first thing to check is whether the property is in one of the city’s local historic districts.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Hickory is the largest city in Catawba County, with established neighborhoods, a busy downtown, and Lake Hickory just to the north. It suits buyers who want a custom home with everyday convenience close at hand, and homeowners ready to renovate or expand a house in a neighborhood they already love.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes builds and renovates across Catawba County, and we know the permitting and site questions that come with land in and around Hickory. Whether you are starting on a new lot, rebuilding, or updating the home you have, our team guides you through each step with a clear process and steady communication.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Anywhere in the city, a new home needs the city’s own zoning and grading permit before Catawba County issues the building permit.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Discuss your project</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+17049660510">Call 704-966-0510</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
@@ -66,150 +62,234 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">Discover What Makes Hickory a Great Place to Build</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Hickory offers a strong mix of city services, established neighborhoods, and access to the water on Lake Hickory. From in-town lots to larger homesites on the edges of the city, it gives homeowners room to build or renovate a home that fits the way they live.</p>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Hickory history</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">City Convenience</h3>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Named for a Tavern</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Shopping, dining, healthcare and everyday services are close by, with a downtown that keeps the city lively.</p>
+<p>Hickory takes its name from a log tavern built at the site in the 1850s. The town was renamed Hickory in 1873 and became a city in 1889.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Its older grid of streets around downtown is where the historic districts are today.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Start here</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Historic Districts and Your Project</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true,"className":"nhh-know"} -->
+<ol class="wp-block-list nhh-know"><!-- wp:list-item -->
+<li><strong>Three local historic districts:</strong> Oakwood, Kenworth and Claremont, about 160 locally designated properties in all. Exterior changes and additions, except ordinary maintenance and repair, need a Certificate of Appropriateness from the Historic Preservation Commission.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Four National Register districts:</strong> Claremont High School, Kenworth, Oakwood and Southwest Downtown. The commission reviews only locally designated districts and landmarks, so National Register listing alone doesn’t bring design review.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Check first:</strong> the city publishes a map of each local district and landmark.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Permits</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Permits for a New Home in Hickory</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>City of Hickory Planning:</strong> residential zoning and grading permit.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Catawba County Building Services:</strong> building permits and inspections (the county took over inspections in Hickory in 2003).</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Erosion control:</strong> an affidavit to the city, or a plan to the county, depending on the site.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Utilities:</strong> city water and sewer taps, or a county well and septic permit where public service doesn’t reach.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you set the scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Renovating in Hickory</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>In a local district,</strong> plan time for the commission’s review before the building permit.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Adding a bedroom</strong> needs Catawba County Health Department approval where the house is on septic, along with zoning approval and the building permit.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Our Work Near Hickory</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Our nearest project is Lake Pointe Estate, a custom home on Lake Hickory.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns nhh-link-row" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Lake Pointe Estate</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A ranch-style custom home near Lake Hickory, under construction.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/lake-pointe-estate-lake-hickory/">Follow the build</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Lake Hickory Nearby</h3>
+<h3 class="wp-block-heading has-title-font-size">Lake Hickory</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Lake Hickory sits just north of the city for boating, waterfront living and weekends on the water.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
+<p>Who governs a lake lot and its shoreline across four counties.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Established Neighborhoods</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Mature trees and settled streets make Hickory a good fit for renovations, additions and infill custom homes.</p>
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/lake-hickory/">Our Lake Hickory page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Connected by I-40</h3>
+<h3 class="wp-block-heading has-title-font-size">Renovations</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Interstate 40 links Hickory with Conover, Newton and the rest of the region.</p>
+<p>Whole-home renovations, additions and new layouts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/renovations/">Our renovation work</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">How We Guide You From First Call to Move-In</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Clear guidance and support from your first meeting to our collaborative celebration.</p>
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we work</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->
-<ol class="wp-block-list nhh-steps"><!-- wp:list-item -->
-<li><strong>Share Your Vision With Us</strong><br>Meet with us to discuss your goals, budget, style, and ideal home features.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Design &amp; Discovery Phase</strong><br>We refine your ideas into detailed plans, specifications, and material selections that suit your needs.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Sign Construction Agreement</strong><br>Review and approve the final scope, timeline, and budget to officially kick off your project.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Secure Permits &amp; Approvals</strong><br>We handle all local permits, engineering reviews, and HOA approvals to keep things moving smoothly.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Build</strong><br>Our expert team brings your vision to life with high-quality craftsmanship and regular progress updates.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Certificate of Occupancy</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Celebrate Beginnings</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Design &amp; Discovery: Plans and Numbers Before Construction</h2>
+<!-- /wp:heading -->
 
-<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="https://nexthorizonhomes.com/wp-content/uploads/2026/05/7-Steps-Next-Horizon-Homes.pdf">Read &amp; print the 7 steps to your successful build</a>: your free guide to a no-surprises construction experience.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Find the Right Starting Point for Your Custom Home</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Explore home plans designed for the way you want to live in the Lake Norman to Lake Hickory area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.</p>
+<!-- wp:paragraph -->
+<p>In a local historic district, Design &amp; Discovery includes the design review: we plan the exterior to the guidelines before the plans are final.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere from Lake Norman to Lake Hickory, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.</p>
+<p>Design &amp; Discovery is a separate agreement that comes before construction. We study the property and its rules, work with you and our project manager, architect, drafter and interior designer on the plan and selections, and price the work with our subcontractors and suppliers. At the end we present a Construction Agreement, and you decide whether to build.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Free Land Evaluation</h2>
-<!-- /wp:heading -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Claim Your Free Land Evaluation</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/process/">How our process works</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Distinctive Design and Development from Lake Norman to Lake Hickory</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->
+<div class="wp-block-group"><!-- wp:heading -->
+<h2 class="wp-block-heading">Hickory, NC: Questions We Hear</h2>
+<!-- /wp:heading -->
 
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Next Horizon Homes proudly builds throughout the Lake Norman to Lake Hickory area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.</p>
-<!-- /wp:paragraph -->
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Is my house in a Hickory historic district?</summary><!-- wp:paragraph -->
+<p>Check the city’s local historic district maps. Only the local districts (Oakwood, Kenworth, Claremont) have design review.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Who issues building permits in Hickory?</summary><!-- wp:paragraph -->
+<p>Catawba County Building Services, after the city’s zoning and grading permit.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Do I need approval for an addition on a historic home?</summary><!-- wp:paragraph -->
+<p>In a local district, yes: exterior changes and additions need a Certificate of Appropriateness.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Is this the same as building on Lake Hickory?</summary><!-- wp:paragraph -->
+<p>No. Lakefront lots follow shoreline rules and can fall in other counties; see our Lake Hickory page.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"32px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:32px;padding-bottom:48px"><!-- wp:group {"className":"nhh-sources","layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group nhh-sources"><!-- wp:heading {"level":2,"fontSize":"title"} -->
+<h2 class="wp-block-heading has-title-font-size">Sources</h2>
+<!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="/contact-us/">Send us a message</a><br>NC GC LICENSE #82063</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<p>We checked the local facts on this page against these sources in December 2026. Rules and fees change, so we confirm them for your lot before design starts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://ncpedia.org/gazetteer/browse/h?page=55" target="_blank" rel="noopener">NCpedia gazetteer: Hickory</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.hickorync.gov/about-city" target="_blank" rel="noopener">City of Hickory: about the city</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://hickorync.gov/local-historic-districts" target="_blank" rel="noopener">City of Hickory: local historic districts</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://hickorync.gov/national-register-historic-places" target="_blank" rel="noopener">City of Hickory: National Register historic districts</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.hickorync.gov/single-family-and-duplex-construction" target="_blank" rel="noopener">City of Hickory: single-family and duplex construction</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.hickorync.gov/occupancy-existing-buildings" target="_blank" rel="noopener">City of Hickory: occupancy of existing buildings (county inspections since 2003)</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.catawbacountync.gov/site/assets/files/5316/procedu_for_res_dwell.pdf" target="_blank" rel="noopener">Catawba County: procedure for residential dwellings, additions and remodels</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
@@ -226,7 +306,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home in Hickory, renovating a house you already own, or looking at land near Lake Hickory, Next Horizon Homes is here to help. We bring local experience, trusted craftsmanship and a clear process to help you move forward with confidence.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us the address or neighborhood, whether it may be in a historic district, and where you are in the process.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->

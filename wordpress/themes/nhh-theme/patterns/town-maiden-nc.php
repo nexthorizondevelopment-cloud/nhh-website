@@ -3,7 +3,7 @@
  * Title: Maiden town page
  * Slug: nhh/town-maiden-nc
  * Categories: nhh-pages
- * Description: The Maiden, NC service area page, with the current site copy.
+ * Description: The Maiden, NC service area page, with local research (see docs/town-pages-local.md).
  *
  * @package NHH_Theme
  */
@@ -14,32 +14,28 @@
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes &amp; renovations in Maiden</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Custom homes and renovations · Maiden, NC</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Build in Maiden, NC</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Building and Renovating in Maiden, NC</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Maiden offers small-town warmth, spacious living, and an easy connection to both Lake Norman and the greater Charlotte area.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Maiden is mostly in Catawba County, with a small part in Lincoln County.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Maiden gives homeowners the chance to enjoy a quieter pace, more space, and a strong sense of community without feeling disconnected from nearby cities and everyday convenience. From open land and larger homesites to family-friendly neighborhoods and outdoor recreation nearby, it offers the kind of setting many buyers are looking for when planning a custom home.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">At Next Horizon Homes, we understand what makes Maiden special because we know the area, its permitting process, and the local land opportunities that shape each project. Whether you are starting fresh on open land or planning a forever home, our team helps you move forward with personal service, expert craftsmanship, and a process designed to make the next step feel clear from the start.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Before planning a new home or an addition, confirm which county the parcel is in and whether it’s inside town limits. That decides who approves the zoning and which county’s rules apply.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Discuss your project</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+17049660510">Call 704-966-0510</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->
@@ -66,187 +62,217 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">Discover What Makes Maiden a Great Place to Call Home</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Maiden offers a strong blend of small-town character, everyday convenience, and long-term value. With a welcoming community, larger lots, nearby outdoor recreation, and quick access to Hickory and Charlotte, it gives homeowners the opportunity to build in a place that feels both connected and relaxed.</p>
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Maiden history</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Downtown Maiden Charm</h3>
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Built Around a Cotton Mill</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Historic storefronts, local businesses, and community events give Maiden a strong hometown feel and a sense of connection.</p>
+<p>Maiden grew up around the Maiden Cotton Mills, founded about 1880, and was incorporated on March 7, 1883 as a mill site and trading center.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Before that, only a few farm families lived on the land that became the town.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Start here</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Two Counties, One Town</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true,"className":"nhh-know"} -->
+<ol class="wp-block-list nhh-know"><!-- wp:list-item -->
+<li><strong>Check the county:</strong> the Catawba–Lincoln line was re-established on February 2, 2025 after a state survey. Some parcels moved between counties; town limits didn’t change.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Inside town limits:</strong> zoning approval from the Town of Maiden.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Building permit:</strong> Catawba County Building Services inspects for the Town of Maiden. For a parcel on the Lincoln County side, confirm with both counties before applying.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you buy or design</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building a Custom Home Around Maiden</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>In town:</strong> town zoning and utilities.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>County land:</strong> soil evaluation, well and septic before plans.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before you set the scope</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Renovating in Maiden</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>Additions and remodels</strong> need zoning approval and a county building permit.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Adding a bedroom</strong> needs Catawba County Health Department approval where the house is on septic, along with zoning approval and the building permit.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Our Work Near Maiden</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We don’t have a Maiden project yet. Our nearest work is in Denver and Sherrills Ford.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns nhh-link-row" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Denver Room Renovation</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A room renovation in Denver, Lincoln County.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/denver-room-renovation-denver/">See the project</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Close to Hickory and Charlotte</h3>
+<h3 class="wp-block-heading has-title-font-size">Denver, NC</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Enjoy a more peaceful home setting while staying within reach of nearby employment, shopping, and entertainment hubs.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
+<p>What the property lets you build, from our home base.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Great Schools and Family Resources</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Families appreciate Maiden’s schools, youth programs, sports, and community resources that support everyday life.</p>
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/denver-nc/">Our Denver page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Affordable, Spacious Living</h3>
+<h3 class="wp-block-heading has-title-font-size">Sherrills Ford, NC</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>With larger lots, more square footage, and a lower cost of living than many surrounding areas, Maiden offers strong long-term value.</p>
+<p>Lake homes and renovations in eastern Catawba County.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/sherrills-ford-nc/">Our Sherrills Ford page</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:heading -->
-<h2 class="wp-block-heading">How We Guide You From First Call to Move-In</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Clear guidance and support from your first meeting to our collaborative celebration.</p>
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we work</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->
-<ol class="wp-block-list nhh-steps"><!-- wp:list-item -->
-<li><strong>Share Your Vision With Us</strong><br>Meet with us to discuss your goals, budget, style, and ideal home features.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Design &amp; Discovery Phase</strong><br>We refine your ideas into detailed plans, specifications, and material selections that suit your needs.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Sign Construction Agreement</strong><br>Review and approve the final scope, timeline, and budget to officially kick off your project.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Secure Permits &amp; Approvals</strong><br>We handle all local permits, engineering reviews, and HOA approvals to keep things moving smoothly.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>We Build</strong><br>Our expert team brings your vision to life with high-quality craftsmanship and regular progress updates.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Certificate of Occupancy</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Celebrate Beginnings</strong><br>We pass final inspections and ensure your home meets all code and safety requirements for move-in.</li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Design &amp; Discovery: Plans and Numbers Before Construction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Design &amp; Discovery is a separate agreement that comes before construction. We study the property and its rules, work with you and our project manager, architect, drafter and interior designer on the plan and selections, and price the work with our subcontractors and suppliers. At the end we present a Construction Agreement, and you decide whether to build.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="https://nexthorizonhomes.com/wp-content/uploads/2026/05/7-Steps-Next-Horizon-Homes.pdf">Read &amp; print the 7 steps to your successful build</a>: your free guide to a no-surprises construction experience.</p>
+<p class="is-style-arrow-link"><a href="/process/">How our process works</a></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Find the Right Starting Point for Your Custom Home</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Explore home plans designed for the way you want to live in the Lake Norman to Lake Hickory area. From homes under 2,000 square feet to larger plans over 3,000 square feet, each option gives you a strong foundation to start from while still allowing room for customization.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Whether you are building in Sherrills Ford, Denver, Iron Station, Maiden, or elsewhere from Lake Norman to Lake Hickory, our plans are organized by square footage to make the search process easier. If you already have plans or found something online that inspires you, our team can tailor the design to better match your property, style, and vision.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-home-plans/">Browse home plans</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Free Land Evaluation</h2>
-<!-- /wp:heading -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#inquiry">Claim Your Free Land Evaluation</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:heading -->
-<h2 class="wp-block-heading">Distinctive Design and Development from Lake Norman to Lake Hickory</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Next Horizon Homes proudly builds throughout the Lake Norman to Lake Hickory area, serving communities including Denver, Iron Station, Maiden, Lincolnton, and Sherrills Ford. We focus on custom home building, renovations, and land development throughout this growing region of North Carolina, with experience in both waterfront and inland properties.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>7680 Townsend Dr. Denver NC. 28037<br><a href="tel:+17049660510">(704) 966-0510</a><br><a href="/contact-us/">Send us a message</a><br>NC GC LICENSE #82063</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->
 <div class="wp-block-group"><!-- wp:heading -->
-<h2 class="wp-block-heading">Maiden, NC FAQs</h2>
+<h2 class="wp-block-heading">Maiden, NC: Questions We Hear</h2>
 <!-- /wp:heading -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Do you help secure building permits in Maiden?</summary><!-- wp:paragraph -->
-<p>Yes, we handle all permitting and coordinate with local authorities to ensure your custom home meets North Carolina building codes—avoiding delays and protecting your project.</p>
+<details class="wp-block-details"><summary>Is my property in Catawba or Lincoln County?</summary><!-- wp:paragraph -->
+<p>Check the county’s boundary map; the line was re-established in 2025.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Can I use my own floor plan?</summary><!-- wp:paragraph -->
-<p>Absolutely. Whether you bring existing blueprints or sketches, we’ll help tailor the custom home building process to suit your property, style, and lifestyle—so your home is built your way.</p>
+<details class="wp-block-details"><summary>Who issues building permits in Maiden?</summary><!-- wp:paragraph -->
+<p>Catawba County Building Services, after zoning approval from the Town of Maiden.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 
 <!-- wp:details -->
-<details class="wp-block-details"><summary>Do you offer energy-efficient home options?</summary><!-- wp:paragraph -->
-<p>Yes. We build modern, energy-smart homes using high-quality insulation, HVAC systems, and construction practices that add long-term value and reduce utility costs—without compromising comfort or design.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>What kind of support do you offer during design?</summary><!-- wp:paragraph -->
-<p>Our team provides expert guidance throughout every phase. From choosing finishes to adjusting layouts, we help you create a home that reflects your vision, needs, and life—with clarity and confidence.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>What makes Next Horizon different from other builders?</summary><!-- wp:paragraph -->
-<p>We’re a local, veteran-led builder who brings integrity, expertise, and pride to every job. Unlike large firms, we stay personally involved in every home we build.</p>
+<details class="wp-block-details"><summary>Did the county line change move town limits?</summary><!-- wp:paragraph -->
+<p>No. Municipal boundaries stayed the same.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"32px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:32px;padding-bottom:48px"><!-- wp:group {"className":"nhh-sources","layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group nhh-sources"><!-- wp:heading {"level":2,"fontSize":"title"} -->
+<h2 class="wp-block-heading has-title-font-size">Sources</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We checked the local facts on this page against these sources in December 2026. Rules and fees change, so we confirm them for your lot before design starts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://www.ncgenweb.us/maiden/history.htm" target="_blank" rel="noopener">NCGenWeb: History of the Town of Maiden (citing Preslar, A History of Catawba County, 1954)</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.ncgenweb.us/maiden/stories-earlyhistory.htm" target="_blank" rel="noopener">NCGenWeb: early history of Maiden</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://catawbacountync.gov/news/catawba-lincoln-boundary-line-re-established-february-2-2025/" target="_blank" rel="noopener">Catawba County: Catawba–Lincoln boundary line re-established</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://catawbacountync.gov/county-government/county-boundary" target="_blank" rel="noopener">Catawba County: county boundary FAQ</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://catawbacountync.gov/departments/utilities-and-engineering/building-services/" target="_blank" rel="noopener">Catawba County Building Services</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.catawbacountync.gov/site/assets/files/5316/procedu_for_res_dwell.pdf" target="_blank" rel="noopener">Catawba County: procedure for residential dwellings, additions and remodels</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
@@ -264,7 +290,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Whether you are planning a custom home in Maiden, exploring land, or starting to think through the right layout for your property, Next Horizon Homes is here to help. We bring local insight, trusted craftsmanship, and a clear process to help you move forward with confidence from the very beginning.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">Tell us the address, which county it’s in if you know, and where you are in the process.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->

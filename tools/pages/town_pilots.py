@@ -640,3 +640,193 @@ statesville = [
 ]
 write('statesville-nc', 'Statesville', statesville,
       'Tell us the address, whether the house is in a historic district if you know, and where you are in the process.')
+
+# ================================================================== Batch 3 (approved 2026-12-09)
+CATAWBA_PROC = ('Catawba County: procedure for residential dwellings, additions and remodels', 'https://www.catawbacountync.gov/site/assets/files/5316/procedu_for_res_dwell.pdf')
+CATAWBA_BLDG = ('Catawba County Building Services', 'https://catawbacountync.gov/departments/utilities-and-engineering/building-services/')
+SF_CARDS = [
+    ('Lake Norman Remodel and Addition', 'A remodel and addition in Sherrills Ford, eastern Catawba County.', '/projects/lake-norman-remodel-addition-sherrills-ford/', 'See the project'),
+    ('Sherrills Ford, NC', 'Lake homes and renovations in eastern Catawba County.', '/sherrills-ford-nc/', 'Our Sherrills Ford page'),
+]
+BEDROOM = ('Adding a bedroom', E('needs Catawba County Health Department approval where the house is on septic, along with zoning approval and the building permit.'))
+
+# ------------------------------------------------------------------ Hickory
+hickory = [
+    header('Custom homes and renovations · Hickory, NC', 'Building and Renovating in Hickory, NC', [
+        E('Hickory’s older neighborhoods and its newer edges ask different questions. On an infill lot or an older house near downtown, the first thing to check is whether the property is in one of the city’s local historic districts.'),
+        E('Anywhere in the city, a new home needs the city’s own zoning and grading permit before Catawba County issues the building permit.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Hickory history', 'Named for a Tavern', [
+        E('Hickory takes its name from a log tavern built at the site in the 1850s. The town was renamed Hickory in 1873 and became a city in 1889.'),
+        E('Its older grid of streets around downtown is where the historic districts are today.')]),
+    checklist_band('Start here', 'Historic Districts and Your Project', None, [
+        ('Three local historic districts:', E('Oakwood, Kenworth and Claremont, about 160 locally designated properties in all. Exterior changes and additions, except ordinary maintenance and repair, need a Certificate of Appropriateness from the Historic Preservation Commission.')),
+        ('Four National Register districts:', E('Claremont High School, Kenworth, Oakwood and Southwest Downtown. The commission reviews only locally designated districts and landmarks, so National Register listing alone doesn’t bring design review.')),
+        ('Check first:', E('the city publishes a map of each local district and landmark.')),
+    ], warm=True, ordered=True),
+    checklist_band('Permits', 'Permits for a New Home in Hickory', None, [
+        ('City of Hickory Planning:', E('residential zoning and grading permit.')),
+        ('Catawba County Building Services:', E('building permits and inspections (the county took over inspections in Hickory in 2003).')),
+        ('Erosion control:', E('an affidavit to the city, or a plan to the county, depending on the site.')),
+        ('Utilities:', E('city water and sewer taps, or a county well and septic permit where public service doesn’t reach.')),
+    ]),
+    checklist_band('Before you set the scope', 'Renovating in Hickory', None, [
+        ('In a local district,', E('plan time for the commission’s review before the building permit.')),
+        BEDROOM,
+    ], warm=True),
+    work_band('Our Work Near Hickory', 'Our nearest project is Lake Pointe Estate, a custom home on Lake Hickory.', [
+        ('Lake Pointe Estate', 'A ranch-style custom home near Lake Hickory, under construction.', '/projects/lake-pointe-estate-lake-hickory/', 'Follow the build'),
+        ('Lake Hickory', 'Who governs a lake lot and its shoreline across four counties.', '/lake-hickory/', 'Our Lake Hickory page'),
+        ('Renovations', 'Whole-home renovations, additions and new layouts.', '/renovations/', 'Our renovation work'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction',
+                 E('In a local historic district, Design & Discovery includes the design review: we plan the exterior to the guidelines before the plans are final.')),
+    faq('Hickory, NC: Questions We Hear', [
+        ('Is my house in a Hickory historic district?', E('Check the city’s local historic district maps. Only the local districts (Oakwood, Kenworth, Claremont) have design review.')),
+        ('Who issues building permits in Hickory?', E('Catawba County Building Services, after the city’s zoning and grading permit.')),
+        ('Do I need approval for an addition on a historic home?', E('In a local district, yes: exterior changes and additions need a Certificate of Appropriateness.')),
+        ('Is this the same as building on Lake Hickory?', E('No. Lakefront lots follow shoreline rules and can fall in other counties; see our Lake Hickory page.')),
+    ]),
+    sources([
+        ('NCpedia gazetteer: Hickory', 'https://ncpedia.org/gazetteer/browse/h?page=55'),
+        ('City of Hickory: about the city', 'https://www.hickorync.gov/about-city'),
+        ('City of Hickory: local historic districts', 'https://hickorync.gov/local-historic-districts'),
+        ('City of Hickory: National Register historic districts', 'https://hickorync.gov/national-register-historic-places'),
+        ('City of Hickory: single-family and duplex construction', 'https://www.hickorync.gov/single-family-and-duplex-construction'),
+        ('City of Hickory: occupancy of existing buildings (county inspections since 2003)', 'https://www.hickorync.gov/occupancy-existing-buildings'),
+        CATAWBA_PROC,
+    ]),
+]
+write('hickory-nc', 'Hickory', hickory,
+      'Tell us the address or neighborhood, whether it may be in a historic district, and where you are in the process.')
+
+# ------------------------------------------------------------------ Newton
+newton = [
+    header('Renovations and custom homes · Newton, NC', 'Renovating and Building in Newton, NC', [
+        E('Newton is the seat of Catawba County, and the county’s permit center is right here in town.'),
+        E('Whether you’re renovating an older home near downtown or building on land outside the city, the order is the same: zoning approval first, from the city or the county depending on where the property sits, then the county building permit.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Newton history', 'The Heart of the County Since 1845', [
+        E('Newton was laid out in 1845 as the seat of the new Catawba County and incorporated in 1855. It was named for Isaac Newton Wilson, son of Nathaniel Wilson, a member of the General Assembly.'),
+        E('Downtown is listed on the National Register as the Newton Downtown Historic District.')]),
+    checklist_band('Start here', 'Who Handles What in Newton', None, [
+        ('Inside the city:', E('zoning approval from the City of Newton.')),
+        ('Outside the city:', E('Catawba County Planning handles zoning.')),
+        ('Then the building permit:', E('the Catawba County Permit Center, at the Government Center on Government Drive, issues it after zoning approval, and Building Services inspects.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you set the scope', 'Renovating in Newton', None, [
+        ('Additions and remodels', E('need zoning approval and a building permit application before the county issues a permit.')),
+        BEDROOM,
+        ('Homes built before 1978:', E('renovation work that disturbs painted surfaces follows the EPA lead-safe rule.')),
+    ]),
+    checklist_band('Before you buy or design', 'Building a Custom Home Around Newton', None, [
+        ('In town:', E('city water and sewer, and how the house fits its neighbors.')),
+        ('County land:', E('soil evaluation, well and septic before plans.')),
+    ], warm=True),
+    work_band('Our Work Near Newton', 'We don’t have a Newton project yet. Our nearest work is in Sherrills Ford, in eastern Catawba County.', SF_CARDS + [
+        ('Renovations', 'Whole-home renovations, additions and new layouts.', '/renovations/', 'Our renovation work'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Newton, NC: Questions We Hear', [
+        ('Who issues building permits in Newton?', E('Catawba County, through its permit center in Newton, after zoning approval.')),
+        ('Is downtown Newton a historic district?', E('It’s on the National Register. We didn’t find a local district with design review; confirm with the City of Newton Planning Department before exterior work.')),
+        ('Do I need a permit to add a bedroom?', E('Yes, and on septic the Health Department has to approve it too.')),
+    ]),
+    sources([
+        ('NCpedia gazetteer: Newton', 'https://www.ncpedia.org/gazetteer/n?page=20'),
+        ('NC General Assembly: Newton 150th anniversary resolution', 'https://www.ncleg.net/Sessions/2005/Bills/House/PDF/H852v3.pdf'),
+        ('National Park Service: Newton Downtown Historic District', 'https://npgallery.nps.gov/AssetDetail/c4d1edf8-8392-436b-bed4-07201eee98bc'),
+        ('Catawba County: checklist for new construction permits', 'https://www.catawbacountync.gov/site/assets/files/5316/checklist_-_new_construction.pdf'),
+        CATAWBA_PROC, CATAWBA_BLDG, EPA,
+    ]),
+]
+write('newton-nc', 'Newton', newton,
+      'Tell us the address, what you want to change or build, and where you are in the process.')
+
+# ------------------------------------------------------------------ Conover
+conover = [
+    header('Custom homes and renovations · Conover, NC', 'Building and Renovating in Conover, NC', [
+        E('Conover mixes older streets near downtown with newer neighborhoods on its edges.'),
+        E('Whichever you’re working in, the City of Conover’s Planning Department approves the zoning first, for a new home, an addition or a garage, and then Catawba County issues the building permit and inspects.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Conover history', 'A Railroad Junction Town', [
+        E('Conover began in the mid-1800s at a “Y” where two rail lines met. It was settled in 1871 and incorporated in 1877, and its name comes from Canova, the Italian sculptor whose statue of George Washington was lost when the State Capitol burned in 1831.'),
+        E('Furniture shaped the town for a century; the Broyhill plant downtown closed in 2004, and the city bought the site.')]),
+    checklist_band('Start here', 'Permits in Conover', None, [
+        ('City zoning permit:', E('all building construction in the City of Conover needs zoning approval through the Planning Department. The application asks whether the property is in the city or its extraterritorial area, and whether it is in a floodplain.')),
+        ('Driveway:', E('a city or NCDOT driveway permit, depending on the road.')),
+        ('Building permit:', E('Catawba County Building Services issues it and inspects.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you buy or design', 'Building a Custom Home in Conover', None, [
+        ('Infill lots near downtown:', E('setbacks and the fit with older houses on the street.')),
+        ('Newer neighborhoods:', E('the zoning district and any conditions set when the land was rezoned.')),
+    ]),
+    checklist_band('Before you set the scope', 'Renovating in Conover', None, [
+        ('Additions and accessory buildings', E('need a city zoning permit too.')),
+        BEDROOM,
+    ], warm=True),
+    work_band('Our Work Near Conover', 'We don’t have a Conover project yet. Our nearest work is in Sherrills Ford, in eastern Catawba County.', SF_CARDS + [
+        ('Build on your lot', 'How we build a custom home on land you already own.', '/custom-homes/build-on-your-lot/', 'Building on your lot'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Conover, NC: Questions We Hear', [
+        ('Do I need a city permit for an addition in Conover?', E('Yes. All building construction in the city needs zoning approval from the Planning Department, then a county building permit.')),
+        ('Who inspects in Conover?', E('Catawba County Building Services.')),
+        ('My property is just outside the city. Does Conover still zone it?', E('It may, if it’s in the city’s extraterritorial area; the city’s zoning map shows it.')),
+    ]),
+    sources([
+        ('City of Conover: history', 'https://conovernc.gov/286/History'),
+        ('NCpedia gazetteer: Conover', 'https://www.ncpedia.org/es/gazetteer/c?page=141'),
+        ('NC Gazetteer: Conover', 'https://ncgazetteer.org/r6gjb2k9r7828nrhf8xck.html'),
+        ('NC Periodicals Index (ECU): Broyhill site in Conover', 'https://digital.lib.ecu.edu/ncpi/view/30967'),
+        ('City of Conover: zoning, permitting and development review', 'https://conovernc.gov/327/Zoning-Permitting-Development-Review'),
+        ('City of Conover: zoning permit form', 'https://conovernc.gov/DocumentCenter/View/190/Zoning-Permit-PDF'),
+        CATAWBA_BLDG, CATAWBA_PROC,
+    ]),
+]
+write('conover-nc', 'Conover', conover,
+      'Tell us the address or neighborhood, whether you’re building or adding on, and where you are in the process.')
+
+# ------------------------------------------------------------------ Maiden
+maiden = [
+    header('Custom homes and renovations · Maiden, NC', 'Building and Renovating in Maiden, NC', [
+        E('Maiden is mostly in Catawba County, with a small part in Lincoln County.'),
+        E('Before planning a new home or an addition, confirm which county the parcel is in and whether it’s inside town limits. That decides who approves the zoning and which county’s rules apply.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Maiden history', 'Built Around a Cotton Mill', [
+        E('Maiden grew up around the Maiden Cotton Mills, founded about 1880, and was incorporated on March 7, 1883 as a mill site and trading center.'),
+        E('Before that, only a few farm families lived on the land that became the town.')]),
+    checklist_band('Start here', 'Two Counties, One Town', None, [
+        ('Check the county:', E('the Catawba–Lincoln line was re-established on February 2, 2025 after a state survey. Some parcels moved between counties; town limits didn’t change.')),
+        ('Inside town limits:', E('zoning approval from the Town of Maiden.')),
+        ('Building permit:', E('Catawba County Building Services inspects for the Town of Maiden. For a parcel on the Lincoln County side, confirm with both counties before applying.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you buy or design', 'Building a Custom Home Around Maiden', None, [
+        ('In town:', E('town zoning and utilities.')),
+        ('County land:', E('soil evaluation, well and septic before plans.')),
+    ]),
+    checklist_band('Before you set the scope', 'Renovating in Maiden', None, [
+        ('Additions and remodels', E('need zoning approval and a county building permit.')),
+        BEDROOM,
+    ], warm=True),
+    work_band('Our Work Near Maiden', 'We don’t have a Maiden project yet. Our nearest work is in Denver and Sherrills Ford.', [
+        ('Denver Room Renovation', 'A room renovation in Denver, Lincoln County.', '/projects/denver-room-renovation-denver/', 'See the project'),
+        ('Denver, NC', 'What the property lets you build, from our home base.', '/denver-nc/', 'Our Denver page'),
+        ('Sherrills Ford, NC', 'Lake homes and renovations in eastern Catawba County.', '/sherrills-ford-nc/', 'Our Sherrills Ford page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Maiden, NC: Questions We Hear', [
+        ('Is my property in Catawba or Lincoln County?', E('Check the county’s boundary map; the line was re-established in 2025.')),
+        ('Who issues building permits in Maiden?', E('Catawba County Building Services, after zoning approval from the Town of Maiden.')),
+        ('Did the county line change move town limits?', E('No. Municipal boundaries stayed the same.')),
+    ]),
+    sources([
+        ('NCGenWeb: History of the Town of Maiden (citing Preslar, A History of Catawba County, 1954)', 'https://www.ncgenweb.us/maiden/history.htm'),
+        ('NCGenWeb: early history of Maiden', 'https://www.ncgenweb.us/maiden/stories-earlyhistory.htm'),
+        ('Catawba County: Catawba–Lincoln boundary line re-established', 'https://catawbacountync.gov/news/catawba-lincoln-boundary-line-re-established-february-2-2025/'),
+        ('Catawba County: county boundary FAQ', 'https://catawbacountync.gov/county-government/county-boundary'),
+        CATAWBA_BLDG, CATAWBA_PROC,
+    ]),
+]
+write('maiden-nc', 'Maiden', maiden,
+      'Tell us the address, which county it’s in if you know, and where you are in the process.')

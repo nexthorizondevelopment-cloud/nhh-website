@@ -632,3 +632,32 @@ add_action(
 		update_option( 'nhh_batch2_towns_seo_1', 1, false );
 	}
 );
+
+// Batch 3 location pages: Yoast title and description, once.
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_batch3_towns_seo_1' ) ) {
+			return;
+		}
+		$pages = array(
+			'hickory-nc' => array( 'Custom Homes & Renovations in Hickory, NC | Next Horizon Homes', 'Building or renovating in Hickory? Local historic districts, the city\'s zoning and grading permit, Catawba County building permits and what to check first.', 'custom home builder Hickory NC' ),
+			'newton-nc'  => array( 'Renovations & Custom Homes in Newton, NC | Next Horizon Homes', 'Renovating or building in Newton, the Catawba County seat? City zoning, county building permits, septic checks for added bedrooms and what to plan for.', 'home renovation Newton NC' ),
+			'conover-nc' => array( 'Custom Homes & Renovations in Conover, NC | Next Horizon Homes', 'Building or renovating in Conover? City zoning permits, Catawba County building permits, infill lots near downtown and newer neighborhoods.', 'custom home builder Conover NC' ),
+			'maiden-nc'  => array( 'Custom Homes & Renovations in Maiden, NC | Next Horizon Homes', 'Building or renovating in Maiden? Town zoning, Catawba County building permits, the Catawba-Lincoln county line and what to check first.', 'custom home builder Maiden NC' ),
+		);
+		foreach ( $pages as $slug => $meta ) {
+			$page = get_page_by_path( $slug );
+			if ( ! $page ) {
+				continue;
+			}
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $meta[0] );
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $meta[1] );
+			update_post_meta( $page->ID, '_yoast_wpseo_focuskw', $meta[2] );
+			if ( function_exists( 'nhh_seo_update_indexable' ) ) {
+				nhh_seo_update_indexable( $page->ID, array( 'title' => $meta[0], 'description' => $meta[1] ) );
+			}
+		}
+		update_option( 'nhh_batch3_towns_seo_1', 1, false );
+	}
+);

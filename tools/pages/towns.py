@@ -230,7 +230,7 @@ TOWNS = [
 
 
 # Built by town_local.py (Sherrills Ford, Mooresville) and town_pilots.py (Denver, Cornelius, Lake Hickory).
-LOCAL = {'denver-nc', 'sherrills-ford-nc', 'mooresville-nc', 'cornelius-nc', 'lake-hickory', 'iron-station-nc', 'lincolnton-nc', 'huntersville-nc', 'davidsonnc', 'troutman-nc', 'statesville-nc'}
+LOCAL = {'denver-nc', 'sherrills-ford-nc', 'mooresville-nc', 'cornelius-nc', 'lake-hickory', 'iron-station-nc', 'lincolnton-nc', 'huntersville-nc', 'davidsonnc', 'troutman-nc', 'statesville-nc', 'hickory-nc', 'newton-nc', 'conover-nc', 'maiden-nc'}
 
 for t in (TOWNS if __name__ == '__main__' else []):
     town, slug = t['town'], t['slug']
