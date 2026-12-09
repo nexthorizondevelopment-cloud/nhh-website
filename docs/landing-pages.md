@@ -40,3 +40,27 @@ Thank-you message: "Thank you, {first}. We received your inquiry. We will reach 
 - Before-and-after photos: none on file for these projects.
 - What each renovation client wanted to change: not on file; captions describe only what we built.
 - Missing photos: see the review list sent on 2026-12-09.
+
+## 0.6.29 core / 0.6.33 theme: form in the hero, county guides, "Lake Norman to Lake Hickory"
+
+- **Region wording:** headlines, eyebrows, page titles, Yoast titles/descriptions and the proof strip now say
+  "Lake Norman to Lake Hickory". Draft pages get the new title and Yoast meta automatically (only while still drafts).
+  Lines about a specific home on Lake Norman were left as they are, because they are facts about that home.
+- **Inquiry form above the fold:** the form now sits in the hero, beside the headline on desktop, right after the
+  headline on phones (the lead text, call button and guide link are hidden there; the sticky bar has the call).
+  The old form section at the bottom is now "After you reach out" with buttons back up to the form.
+- **County guides:** four PDFs (Lincoln, Catawba, Iredell, Mecklenburg) in the theme at
+  `assets/guides/{county}-county-building-guide.pdf`, built by `tools/guides/build.py` + `render.js`
+  (nhh-report-layout page system). No email address in them. Sources and the as-of date (December 2026) are on the last page.
+  Review the guides each year or when an office moves or a rule changes.
+- **Guide form** ("Guide: County building guide", option `nhh_gf_guide`): name, email, county, privacy.
+  The thank-you shows the download link; the visitor is emailed the link; Matt is notified; the person goes to
+  JobTread as a New Lead customer labeled "Website guide download: {County} County building guide"
+  (no job is created, since there is no project address). `[nhh_guide_form kind="custom|renovation"]`.
+- **GA4:** new event `guide_download` (with `county`). Mark it as a key event if you want to count downloads,
+  separately from `generate_lead`.
+
+### Waiting on Matt
+- Read the four guides for accuracy and tone before the pages go live.
+- Phone numbers for Iredell offices are not in the guide (no official source found); add them if you have them.
+- The visitor email is sent from the site's default "from" address through your SMTP plugin: send a test download.

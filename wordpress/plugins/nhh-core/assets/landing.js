@@ -3,8 +3,8 @@
  *
  * - utm_*, gclid and fbclid from the address are kept for the visit (sessionStorage)
  *   and written into the form's hidden fields, also after Gravity Forms redraws the form.
- * - generate_lead is sent once per successful submission (the thank-you message carries
- *   data-nhh-lead, and the event is only sent the first time it appears).
+ * - generate_lead is sent once per successful inquiry (the thank-you message carries
+ *   data-nhh-lead); guide_download once per guide request (data-nhh-guide, with the county).
  * - phone_call_click is sent for every tap on a tel: link.
  * Both events carry landing_page (custom or renovation). Nothing is sent if GA4 is absent.
  */
@@ -51,15 +51,20 @@
 		} );
 	}
 
-	// One generate_lead per submission: the thank-you message replaces the form once.
-	var sent = false;
+	// One event per submission: each thank-you message replaces its form once.
+	// Inquiry forms send generate_lead; the county guide form sends guide_download.
 	function checkThanks() {
-		var thanks = document.querySelector( '.nhh-thanks[data-nhh-lead]' );
-		if ( thanks && ! sent && ! thanks.hasAttribute( 'data-nhh-counted' ) ) {
-			sent = true;
+		document.querySelectorAll( '.nhh-thanks[data-nhh-lead], .nhh-thanks[data-nhh-guide]' ).forEach( function ( thanks ) {
+			if ( thanks.hasAttribute( 'data-nhh-counted' ) ) {
+				return;
+			}
 			thanks.setAttribute( 'data-nhh-counted', '1' );
-			send( 'generate_lead', { form: thanks.getAttribute( 'data-nhh-lead' ) } );
-		}
+			if ( thanks.hasAttribute( 'data-nhh-guide' ) ) {
+				send( 'guide_download', { county: thanks.getAttribute( 'data-nhh-guide' ) } );
+			} else {
+				send( 'generate_lead', { form: thanks.getAttribute( 'data-nhh-lead' ) } );
+			}
+		} );
 	}
 
 	document.addEventListener( 'DOMContentLoaded', function () {
@@ -83,10 +88,10 @@
 			send( 'phone_call_click', { link_location: a.closest( '.nhh-lp-sticky' ) ? 'sticky_bar' : ( a.closest( 'header' ) ? 'header' : 'page' ) } );
 			return;
 		}
-		if ( href === '#inquiry' ) {
-			// On phones the form sits below the intro text: go straight to the form.
-			var target = document.getElementById( 'inquiry' );
-			if ( target && window.innerWidth < 782 && target.querySelector( '.nhh-lp-form-card' ) ) {
+		if ( href === '#inquiry' || href === '#guide' ) {
+			// Go straight to the form card (on phones the intro text sits above it).
+			var target = document.getElementById( href.slice( 1 ) );
+			if ( target && target.querySelector( '.nhh-lp-form-card' ) && ( href === '#inquiry' || window.innerWidth < 782 ) ) {
 				target = target.querySelector( '.nhh-lp-form-card' );
 			}
 			if ( target ) {
@@ -100,7 +105,7 @@
 					}, reduce ? 0 : 600 );
 				}
 				if ( window.history && window.history.replaceState ) {
-					window.history.replaceState( null, '', '#inquiry' );
+					window.history.replaceState( null, '', href );
 				}
 			}
 		}

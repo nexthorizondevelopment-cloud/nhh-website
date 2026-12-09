@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_LANDING_FORM_REV = 1; // Raise when a form definition below changes.
+const NHH_LANDING_FORM_REV = 2; // Raise when a form definition below changes.
 
 /**
  * The two landing pages.
@@ -27,19 +27,19 @@ function nhh_landing_pages(): array {
 	return array(
 		'custom'     => array(
 			'slug'    => 'luxury-custom-homes',
-			'title'   => 'Luxury Custom Homes in Lake Norman',
+			'title'   => 'Luxury Custom Homes from Lake Norman to Lake Hickory',
 			'pattern' => 'nhh/landing-custom-homes',
 			'service' => 'Luxury custom home',
 			'type'    => 'Custom home',
-			'seo'     => array( 'Luxury Custom Homes in Lake Norman, NC | Next Horizon Homes', 'Luxury custom home builder in Lake Norman. Talk with us before you buy land or hire an architect, and work through the lot, plans and budget first.' ),
+			'seo'     => array( 'Luxury Custom Homes, Lake Norman to Lake Hickory | Next Horizon Homes', 'Luxury custom home builder from Lake Norman to Lake Hickory. Talk with us before you buy land or hire an architect, and work through the lot, plans and budget first.' ),
 		),
 		'renovation' => array(
 			'slug'    => 'luxury-home-renovations',
-			'title'   => 'Luxury Home Renovations in Lake Norman',
+			'title'   => 'Luxury Home Renovations from Lake Norman to Lake Hickory',
 			'pattern' => 'nhh/landing-renovations',
 			'service' => 'Luxury renovation',
 			'type'    => 'Renovation',
-			'seo'     => array( 'Luxury Home Renovations in Lake Norman | Next Horizon Homes', 'Whole-home renovations, major additions and new layouts in Lake Norman. Work through plans, selections and budget with us before construction starts.' ),
+			'seo'     => array( 'Luxury Home Renovations, Lake Norman to Lake Hickory | Next Horizon Homes', 'Whole-home renovations, major additions and new layouts from Lake Norman to Lake Hickory. Work through plans, selections and budget with us before construction starts.' ),
 		),
 	);
 }
@@ -224,7 +224,7 @@ function nhh_landing_form_definition( string $kind ): array {
 	}
 	$page = nhh_landing_pages()[ $kind ];
 	return array(
-		'title'          => 'Landing: ' . $page['title'],
+		'title'          => 'Landing: ' . $page['service'],
 		'description'    => '',
 		'labelPlacement' => 'top_label',
 		'button'         => array( 'type' => 'text', 'text' => $button ),
@@ -415,13 +415,23 @@ add_action(
 add_action(
 	'wp_loaded',
 	static function () {
-		if ( (int) get_option( 'nhh_landing_pages_rev' ) >= 1 ) {
+		$rev = (int) get_option( 'nhh_landing_pages_rev' );
+		if ( $rev >= 2 ) {
 			return;
 		}
 		foreach ( nhh_landing_pages() as $page ) {
-			$existing = get_posts( array( 'post_type' => 'page', 'name' => $page['slug'], 'post_status' => 'any', 'numberposts' => 1 ) );
+			$existing = get_posts( array( 'post_type' => 'page', 'name' => $page['slug'], 'post_status' => array( 'draft', 'pending', 'publish', 'private' ), 'numberposts' => 1 ) );
 			if ( $existing ) {
+				// 0.6.29: new title and Yoast meta (Lake Norman to Lake Hickory), only while still a draft.
+				if ( 'draft' === $existing[0]->post_status ) {
+					wp_update_post( array( 'ID' => $existing[0]->ID, 'post_title' => $page['title'] ) );
+					update_post_meta( $existing[0]->ID, '_yoast_wpseo_title', $page['seo'][0] );
+					update_post_meta( $existing[0]->ID, '_yoast_wpseo_metadesc', $page['seo'][1] );
+				}
 				continue;
+			}
+			if ( $rev >= 1 ) {
+				continue; // Created before and since deleted: leave it gone.
 			}
 			$id = wp_insert_post(
 				array(
@@ -438,7 +448,7 @@ add_action(
 				update_post_meta( $id, '_yoast_wpseo_metadesc', $page['seo'][1] );
 			}
 		}
-		update_option( 'nhh_landing_pages_rev', 1, false );
+		update_option( 'nhh_landing_pages_rev', 2, false );
 	}
 );
 

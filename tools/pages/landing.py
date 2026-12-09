@@ -1,8 +1,8 @@
 """Luxury landing pages (theme 0.6.32): patterns/landing-custom-homes.php and landing-renovations.php.
 
 Built for visitors from Google, ads and referrals: minimal header (template page-landing),
-service + Lake Norman + photo + both calls to action up top, Design & Discovery, three real
-projects with verified details, FAQs, the form with "what happens next", and a sticky
+service + Lake Norman to Lake Hickory + photo + the inquiry form beside the headline (0.6.33) + both calls to action up top, Design & Discovery, three real
+projects with verified details, the free county guide offer (0.6.33), FAQs, "what happens next", and a sticky
 Call / Inquiry bar on phones. No prices, minimums or response times (Matt approves those first).
 
 Facts used here come from tools/projects/build.py (project stories and photo captions),
@@ -37,7 +37,7 @@ def head(title, slug, description):
 
 def proof():
     return proof_strip([('award', 'General contractor since 2003'), ('flag', 'Veteran-owned'),
-                        ('home', 'Based in Denver, NC'), ('waves', 'Lake Norman and surrounding communities')])
+                        ('home', 'Based in Denver, NC'), ('waves', 'Lake Norman to Lake Hickory')])
 
 
 def project(img, alt, where, title, paras, url, reverse=False, warm=False):
@@ -57,26 +57,71 @@ def cta_band(h2_text, text, primary):
     return band([inner], warm=True)
 
 
-def form_section(kind, h2_text, intro, steps):
-    nxt = ''.join(f'<li>{E(s)}</li>' for s in steps)
-    left = [eyebrow('Start here'), h(2, h2_text), p(E(intro)),
-            h(3, 'What happens next', 'title'),
-            f'<!-- wp:list {{"ordered":true,"className":"nhh-lp-next"}} -->\n<ol class="wp-block-list nhh-lp-next">'
-            + ''.join(f'<!-- wp:list-item -->\n<li>{E(s)}</li>\n<!-- /wp:list-item -->' for s in steps)
-            + '</ol>\n<!-- /wp:list -->',
-            p('Every family we meet for a site visit gets a free copy of my book, <em>Building Your Next Horizon</em>.', cls='nhh-lp-book'),
-            p(f'Prefer to talk now? Call <a href="{TEL}">(704) 966-0510</a>.', cls='nhh-lp-call')]
-    form = (f'<!-- wp:shortcode -->\n[nhh_landing_form kind="{kind}"]\n<!-- /wp:shortcode -->')
-    cols = ('<!-- wp:columns {"className":"nhh-lp-form-cols","style":{"spacing":{"blockGap":{"left":"72px","top":"40px"}}}} -->\n<div class="wp-block-columns nhh-lp-form-cols">'
-            '<!-- wp:column {"width":"40%"} -->\n<div class="wp-block-column" style="flex-basis:40%">' + '\n\n'.join(left) + '</div>\n<!-- /wp:column -->\n\n'
-            '<!-- wp:column {"width":"60%","className":"nhh-lp-form-card"} -->\n<div class="wp-block-column nhh-lp-form-card" style="flex-basis:60%">' + form + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
-    return band([cols], anchor='inquiry')
-
-
 def sticky(label):
     return ('<!-- wp:group {"className":"nhh-lp-sticky","layout":{"type":"flex","flexWrap":"nowrap"}} -->\n<div class="wp-block-group nhh-lp-sticky">'
             f'<!-- wp:paragraph {{"className":"nhh-lp-sticky__call"}} -->\n<p class="nhh-lp-sticky__call"><a href="{TEL}">Call Now</a></p>\n<!-- /wp:paragraph -->\n\n'
             f'<!-- wp:paragraph {{"className":"nhh-lp-sticky__inquire"}} -->\n<p class="nhh-lp-sticky__inquire"><a href="#inquiry">{E(label)}</a></p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->')
+
+
+def hero_form(kind, img, alt, eyebrow_text, h1, lead_text, form_title, form_intro, focal=None):
+    """Photo hero with the headline on the left and the inquiry form card on the right (0.6.33).
+
+    On phones the form follows the headline directly (the lead and call button are hidden there;
+    the sticky bar carries the call)."""
+    url = f"<?php echo esc_url( get_theme_file_uri( 'assets/images/{img}' ) ); ?>"
+    grad = 'linear-gradient(90deg, rgba(35,31,32,0.66) 0%, rgba(35,31,32,0.40) 50%, rgba(35,31,32,0.20) 100%)'
+    fp = f',"focalPoint":{{"x":{focal[0]},"y":{focal[1]}}}' if focal else ''
+    pos = f' style="object-position:{int(focal[0]*100)}% {int(focal[1]*100)}%"' if focal else ''
+    left = ('<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"surface-page"} -->\n'
+            f'<p class="is-style-eyebrow has-surface-page-color has-text-color">{E(eyebrow_text)}</p>\n<!-- /wp:paragraph -->\n\n'
+            f'<!-- wp:heading {{"level":1,"textColor":"surface-page"}} -->\n<h1 class="wp-block-heading has-surface-page-color has-text-color">{E(h1)}</h1>\n<!-- /wp:heading -->\n\n'
+            '<!-- wp:paragraph {"className":"nhh-lp-hero-more","textColor":"surface-page","fontSize":"body-lg"} -->\n'
+            f'<p class="nhh-lp-hero-more has-surface-page-color has-text-color has-body-lg-font-size">{E(lead_text)}</p>\n<!-- /wp:paragraph -->\n\n'
+            '<!-- wp:buttons {"className":"nhh-lp-hero-more","style":{"spacing":{"margin":{"top":"28px"}}}} -->\n<div class="wp-block-buttons nhh-lp-hero-more" style="margin-top:28px">'
+            f'<!-- wp:button {{"className":"is-style-outline-light"}} -->\n<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="{TEL}">{E(CALL)}</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n\n'
+            '<!-- wp:paragraph {"className":"nhh-lp-hero-more nhh-lp-guide-link","textColor":"surface-page"} -->\n'
+            '<p class="nhh-lp-hero-more nhh-lp-guide-link has-surface-page-color has-text-color">Not ready to talk yet? <a class="nhh-arrow-link" href="#guide">Get the free building guide for your county</a></p>\n<!-- /wp:paragraph -->')
+    card = (h(2, form_title, 'nhh-lp-form-title') + '\n\n' + p(E(form_intro), cls='nhh-lp-form-intro') + '\n\n'
+            f'<!-- wp:shortcode -->\n[nhh_landing_form kind="{kind}"]\n<!-- /wp:shortcode -->')
+    cols = ('<!-- wp:columns {"className":"nhh-lp-hero-cols","style":{"spacing":{"blockGap":{"left":"64px","top":"28px"}}}} -->\n'
+            '<div class="wp-block-columns nhh-lp-hero-cols">'
+            '<!-- wp:column {"width":"52%","className":"nhh-lp-hero-text"} -->\n<div class="wp-block-column nhh-lp-hero-text" style="flex-basis:52%">' + left + '</div>\n<!-- /wp:column -->\n\n'
+            '<!-- wp:column {"width":"48%","anchor":"inquiry","className":"nhh-lp-form-card nhh-lp-hero-form"} -->\n<div id="inquiry" class="wp-block-column nhh-lp-form-card nhh-lp-hero-form" style="flex-basis:48%">' + card + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
+    return (f'<!-- wp:cover {{"url":"{url}","alt":"{E(alt)}","dimRatio":100,"customGradient":"{grad}","isUserOverlayColor":true,"isDark":true,"align":"full","className":"nhh-page-hero nhh-lp-hero"{fp},"style":{{"spacing":{{"padding":{{"bottom":"64px","top":"64px"}}}}}},"layout":{{"type":"constrained","contentSize":"1240px"}}}} -->\n'
+            f'<div class="wp-block-cover alignfull is-dark nhh-page-hero nhh-lp-hero" style="padding-top:64px;padding-bottom:64px">'
+            f'<img class="wp-block-cover__image-background" alt="{E(alt)}" src="{url}" data-object-fit="cover"{pos}/>'
+            f'<span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:{grad}"></span>'
+            '<div class="wp-block-cover__inner-container">' + cols + '</div></div>\n<!-- /wp:cover -->')
+
+
+def guide_section(kind):
+    """The free county guide offer, with its own short form (0.6.33)."""
+    img = ("<!-- wp:image {\"sizeSlug\":\"full\",\"className\":\"nhh-lp-guide-img\"} -->\n<figure class=\"wp-block-image size-full nhh-lp-guide-img\">"
+           "<img src=\"<?php echo esc_url( get_theme_file_uri( 'assets/images/landing/county-guides.webp' ) ); ?>\" "
+           "alt=\"Covers of the four county building guides: Lincoln, Catawba, Iredell and Mecklenburg\" width=\"1896\" height=\"1066\"/></figure>\n<!-- /wp:image -->")
+    left = [img, eyebrow('Free county guide'), h(2, 'Building or renovating in Lincoln, Catawba, Iredell or Mecklenburg County?'),
+            p('Get our free guide for your county. It’s a short PDF that covers what to check before you buy land, design a home or plan a major renovation.'),
+            checklist(['Which offices issue permits and handle well and septic', 'Lake lot buffers and Duke Energy shoreline permits',
+                       'Septic, additions and older-home rules for renovations', 'Questions to answer before you buy or design'])]
+    card = (h(3, 'Get the free guide', 'nhh-lp-form-title') + '\n\n' + p('Choose your county and we’ll show you the download link and email it to you.', cls='nhh-lp-form-intro') + '\n\n'
+            f'<!-- wp:shortcode -->\n[nhh_guide_form kind="{kind}"]\n<!-- /wp:shortcode -->')
+    cols = ('<!-- wp:columns {"verticalAlignment":"center","className":"nhh-lp-guide-cols","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->\n<div class="wp-block-columns are-vertically-aligned-center nhh-lp-guide-cols">'
+            '<!-- wp:column {"verticalAlignment":"center","width":"55%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%">' + '\n\n'.join(left) + '</div>\n<!-- /wp:column -->\n\n'
+            '<!-- wp:column {"verticalAlignment":"center","width":"45%","className":"nhh-lp-form-card"} -->\n<div class="wp-block-column is-vertically-aligned-center nhh-lp-form-card" style="flex-basis:45%">' + card + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
+    return band([cols], anchor='guide')
+
+
+def next_section(h2_text, steps, primary):
+    """Closing section: what happens after someone reaches out, and a way back to the form."""
+    inner = ('<!-- wp:group {"layout":{"type":"constrained","contentSize":"760px"}} -->\n<div class="wp-block-group nhh-lp-next-wrap">'
+             + eyebrow('What happens next') + '\n\n' + h(2, h2_text) + '\n\n'
+             + '<!-- wp:list {"ordered":true,"className":"nhh-lp-next"} -->\n<ol class="wp-block-list nhh-lp-next">'
+             + ''.join(f'<!-- wp:list-item -->\n<li>{E(x)}</li>\n<!-- /wp:list-item -->' for x in steps)
+             + '</ol>\n<!-- /wp:list -->\n\n'
+             + p('Every family we meet for a site visit gets a free copy of my book, <em>Building Your Next Horizon</em>.', cls='nhh-lp-book') + '\n\n'
+             + buttons([(primary, '#inquiry'), (CALL, TEL)])
+             + '</div>\n<!-- /wp:group -->')
+    return band([inner])
 
 
 def dd_intro():
@@ -86,11 +131,11 @@ def dd_intro():
 
 # ------------------------------------------------------------------ custom homes
 def custom():
-    s = [cover_hero('landing/custom-hero.webp', 'Dark green board-and-batten custom lake home with a three-car garage, Lake Norman beyond',
-                    'Luxury custom home builder · Lake Norman, NC', 'Luxury Custom Homes in Lake Norman',
-                    'Build a home around the way you live, the property you chose, and the details that make it yours. '
-                    'We’ll help you work through the lot, plans, and budget before construction begins.',
-                    [('Discuss Your Custom Home', '#inquiry'), (CALL, TEL)], focal=(0.5, 0.55)),
+    s = [hero_form('custom', 'landing/custom-hero.webp', 'Dark green board-and-batten custom lake home with a three-car garage, Lake Norman beyond',
+                   'Luxury custom home builder · Lake Norman to Lake Hickory', 'Luxury Custom Homes from Lake Norman to Lake Hickory',
+                   'Build a home around the way you live, the property you chose, and the details that make it yours. '
+                   'We’ll help you work through the lot, plans, and budget before construction begins.',
+                   'Discuss your custom home', 'It takes a couple of minutes. You don’t need a lot or plans to start.', focal=(0.5, 0.55)),
          proof()]
     s.append(lifestyle_split(
         'landing/custom-whitewash-exterior.webp', 'White board-and-batten custom home with a covered front porch in Sherrills Ford',
@@ -127,6 +172,7 @@ def custom():
     s.append(cta_band('Have a lot in mind, or still looking?',
                       'Tell us where you are. We’ll talk through the land, the home you want and the next steps. You don’t need plans to start.',
                       'Discuss Your Custom Home'))
+    s.append(guide_section('custom'))
     s.append(faq('Questions we hear from custom home clients', [
         ('Can I talk to a builder before I buy land or hire an architect?',
          'Yes, and it’s often the best time to call. We can look at a property you’re considering, tell you what it will take to build there, and help you set expectations before you’ve committed to land or paid for plans.'),
@@ -137,23 +183,23 @@ def custom():
         ('What happens during Design & Discovery, and when do we decide about construction?',
          'Design &amp; Discovery is a separate agreement that comes before construction. We study the property, finalize your plans and selections, and price the home in detail. At the end we present a Construction Agreement. That’s when you decide whether to move forward.'),
     ]))
-    s.append(form_section('custom', 'Discuss your custom home',
-                          'Tell us about your land and your plans. It takes a couple of minutes, and you don’t need a lot or plans to start.',
+    s.append(next_section('After you reach out',
                           ['We read your inquiry and reach out by email or phone, whichever you choose.',
                            'We talk through your property, the home you want and your timing.',
-                           'If we’re a good fit, we explain what Design & Discovery would include for your home.']))
+                           'If we’re a good fit, we explain what Design & Discovery would include for your home.'],
+                          'Discuss Your Custom Home'))
     s.append(sticky('Discuss Your Custom Home'))
     return head('Landing: Luxury Custom Homes', 'nhh/landing-custom-homes',
-                'Landing page for luxury custom homes in Lake Norman (minimal header, form on the page).') + '\n\n'.join(s) + '\n'
+                'Landing page for luxury custom homes, Lake Norman to Lake Hickory (minimal header, form in the hero, county guide offer).') + '\n\n'.join(s) + '\n'
 
 
 # ------------------------------------------------------------------ renovations
 def renovations():
-    s = [cover_hero('landing/reno-hero.webp', 'Two-story great room with tall arched windows and a horizontal-rail staircase',
-                    'Luxury home renovations · Lake Norman, NC', 'Luxury Home Renovations in Lake Norman',
-                    'Keep the location you love and make your home work better for the way you live. '
-                    'We handle whole-home renovations, major additions, and significant layout changes.',
-                    [('Discuss Your Renovation', '#inquiry'), (CALL, TEL)], focal=(0.5, 0.5)),
+    s = [hero_form('renovation', 'landing/reno-hero.webp', 'Two-story great room with tall arched windows and a horizontal-rail staircase',
+                   'Luxury home renovations · Lake Norman to Lake Hickory', 'Luxury Home Renovations from Lake Norman to Lake Hickory',
+                   'Keep the location you love and make your home work better for the way you live. '
+                   'We handle whole-home renovations, major additions, and significant layout changes.',
+                   'Discuss your renovation', 'Tell us where the home is and what you want to change. A few sentences is plenty.', focal=(0.5, 0.5)),
          proof()]
     s.append(lifestyle_split(
         'landing/reno-waterford-living.webp', 'Living room with a skylight, a fireplace and French doors',
@@ -171,7 +217,7 @@ def renovations():
          ('Your decision', 'We present a detailed Construction Agreement, and you decide whether to move forward. If you do, we schedule the work and prepare for permits.')],
         eyebrow_text='How we work', warm=True))
     s.append(band([eyebrow('Renovations we have completed'), h(2, 'What we built'),
-                   lead('A few recent renovations around Lake Norman, and what changed in each.')], bottom='0'))
+                   lead('A few of our recent renovations, and what changed in each.')], bottom='0'))
     s.append(project('landing/reno-lakeview-kitchen.webp', 'Kitchen with a black island, white quartz countertops and globe pendants',
                      'Mooresville', 'A whole-house interior renovation',
                      ['We renovated the interior of this Mooresville home. The kitchen has new cabinetry and quartz countertops, the house has new flooring, and the powder room was updated.',
@@ -189,6 +235,7 @@ def renovations():
     s.append(cta_band('Thinking about a major renovation?',
                       'Tell us about the house and what you want to change. We’ll talk through what’s possible, what drives the budget and the next steps.',
                       'Discuss Your Renovation'))
+    s.append(guide_section('renovation'))
     s.append(faq('Questions we hear from renovation clients', [
         ('Can we achieve the layout we want within the existing house?',
          'Often, yes. Walls can move, rooms can be combined and openings can get wider, but load-bearing walls, plumbing and HVAC runs and the roof structure set the limits and the cost. We look at those early. If the layout you want needs more room, we can talk about an addition.'),
@@ -199,14 +246,14 @@ def renovations():
         ('How do we work through plans, selections and site conditions before construction?',
          'That’s what Design &amp; Discovery is for. It’s a separate agreement that comes before construction: we study the house and the site, finalize your plans and selections with our design team, and price the work in detail. At the end we present a Construction Agreement, and you decide whether to move forward.'),
     ]))
-    s.append(form_section('renovation', 'Discuss your renovation',
-                          'Tell us where the home is and what you want to change. Several rooms, an addition or the whole house: a few sentences is plenty.',
+    s.append(next_section('After you reach out',
                           ['We read your inquiry and reach out by email or phone, whichever you choose.',
                            'We talk through the house, what you want to change and your timing.',
-                           'If we’re a good fit, we explain what Design & Discovery would include for your renovation.']))
+                           'If we’re a good fit, we explain what Design & Discovery would include for your renovation.'],
+                          'Discuss Your Renovation'))
     s.append(sticky('Discuss Your Renovation'))
     return head('Landing: Luxury Home Renovations', 'nhh/landing-renovations',
-                'Landing page for luxury renovations in Lake Norman (minimal header, form on the page).') + '\n\n'.join(s) + '\n'
+                'Landing page for luxury renovations, Lake Norman to Lake Hickory (minimal header, form in the hero, county guide offer).') + '\n\n'.join(s) + '\n'
 
 
 if __name__ == '__main__':
