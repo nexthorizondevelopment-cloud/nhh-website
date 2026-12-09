@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_GUIDE_FORM_REV = 1; // Raise when the form definition below changes.
+const NHH_GUIDE_FORM_REV = 2; // Raise when the form definition below changes.
 
 /**
  * The counties with a guide: value => label.
@@ -27,7 +27,21 @@ function nhh_guide_counties(): array {
 		'catawba'     => 'Catawba',
 		'iredell'     => 'Iredell',
 		'mecklenburg' => 'Mecklenburg',
+		'lake-hickory' => 'Lake Hickory',
 	);
+}
+
+/**
+ * How a guide is named in text: "Lincoln County", or "Lake Hickory" (0.6.33).
+ *
+ * @param string $county Key from nhh_guide_counties().
+ */
+function nhh_guide_label( string $county ): string {
+	$name = nhh_guide_counties()[ $county ] ?? '';
+	if ( '' === $name ) {
+		return '';
+	}
+	return 'lake-hickory' === $county ? $name : $name . ' County';
 }
 
 /**
@@ -40,7 +54,7 @@ function nhh_guide_url( string $county ): string {
 	if ( ! isset( nhh_guide_counties()[ $county ] ) ) {
 		return '';
 	}
-	$path = 'assets/guides/' . $county . '-county-building-guide.pdf';
+	$path = 'assets/guides/' . $county . ( 'lake-hickory' === $county ? '-building-guide.pdf' : '-county-building-guide.pdf' );
 	return file_exists( get_theme_file_path( $path ) ) ? get_theme_file_uri( $path ) : '';
 }
 
@@ -56,10 +70,12 @@ function nhh_guide_form_definition(): array {
 		array(
 			'type'        => 'select',
 			'id'          => 3,
-			'label'       => 'Which county?',
+			'label'       => 'Which guide?',
 			'isRequired'  => true,
-			'placeholder' => 'Choose a county',
-			'choices'     => array_map( static fn( $v, $l ) => array( 'text' => $l . ' County', 'value' => $v ), array_keys( $counties ), $counties ),
+			'placeholder' => 'Choose a county or Lake Hickory',
+			'allowsPrepopulate' => true,
+			'inputName'   => 'nhh_guide_county',
+			'choices'     => array_map( static fn( $v ) => array( 'text' => nhh_guide_label( $v ), 'value' => $v ), array_keys( $counties ) ),
 		),
 		array( 'type' => 'hidden', 'id' => 5, 'label' => 'Interest', 'allowsPrepopulate' => true, 'inputName' => 'nhh_guide_kind' ),
 		$c['privacy'],
@@ -69,8 +85,8 @@ function nhh_guide_form_definition(): array {
 		$fields[] = array( 'type' => 'turnstile', 'id' => 30, 'label' => 'Spam check' );
 	}
 	$visitor = '<p>Hi {Name (First):1.3},</p>'
-		. '<p>Thanks for requesting our {nhh_guide_county} County building guide. You can download it here:</p>'
-		. '<p><a href="{nhh_guide_link}">Download the {nhh_guide_county} County building guide (PDF)</a></p>'
+		. '<p>Thanks for requesting our {nhh_guide_county} building guide. You can download it here:</p>'
+		. '<p><a href="{nhh_guide_link}">Download the {nhh_guide_county} building guide (PDF)</a></p>'
 		. '<p>It covers who issues permits, what lake lots need, and what to check before you buy, design or renovate. If you would like to talk through a property or a project, call us at (704) 966-0510.</p>'
 		. '<p>Matt Phillips<br>Next Horizon Homes<br>(704) 966-0510 · NextHorizonHomes.com</p>';
 	return array(
@@ -90,7 +106,7 @@ function nhh_guide_form_definition(): array {
 				'toType'   => 'email',
 				'to'       => 'matt@nexthorizonhomes.com,mail@nexthorizonhomes.com',
 				'replyTo'  => '{Email:2}',
-				'subject'  => 'Guide download ({nhh_guide_county} County): {Name (First):1.3} {Name (Last):1.6}',
+				'subject'  => 'Guide download ({nhh_guide_county}): {Name (First):1.3} {Name (Last):1.6}',
 				'message'  => '{all_fields}',
 			),
 			'nhhguide0002' => array(
@@ -102,7 +118,7 @@ function nhh_guide_form_definition(): array {
 				'toField'  => '2',
 				'to'       => '2',
 				'fromName' => 'Next Horizon Homes',
-				'subject'  => 'Your {nhh_guide_county} County building guide',
+				'subject'  => 'Your {nhh_guide_county} building guide',
 				'message'  => $visitor,
 			),
 		),
@@ -113,7 +129,7 @@ function nhh_guide_form_definition(): array {
 				'isDefault' => true,
 				'type'      => 'message',
 				'message'   => '<div class="nhh-thanks" data-nhh-guide="{nhh_guide_county}"><p class="nhh-thanks__title">Thank you, {Name (First):1.3}. Your guide is ready.</p>'
-					. '<p><a class="nhh-guide-download" href="{nhh_guide_link}" target="_blank" rel="noopener">Download the {nhh_guide_county} County guide (PDF)</a></p>'
+					. '<p><a class="nhh-guide-download" href="{nhh_guide_link}" target="_blank" rel="noopener">Download the {nhh_guide_county} guide (PDF)</a></p>'
 					. '<p>We also emailed you the link. Questions about a property or a project? Call <a href="tel:+17049660510">(704) 966-0510</a>.</p></div>',
 			),
 		),
@@ -174,7 +190,7 @@ add_filter(
 			return $text;
 		}
 		$county = sanitize_key( (string) rgar( $entry, '3' ) );
-		$label  = nhh_guide_counties()[ $county ] ?? '';
+		$label  = nhh_guide_label( $county );
 		return str_replace( array( '{nhh_guide_link}', '{nhh_guide_county}' ), array( esc_url( nhh_guide_url( $county ) ?: home_url( '/contact-us/' ) ), esc_html( $label ) ), $text );
 	},
 	10,
@@ -187,10 +203,20 @@ add_filter(
 add_shortcode(
 	'nhh_guide_form',
 	static function ( $atts ) {
-		$kind = sanitize_key( $atts['kind'] ?? '' );
-		$id   = (int) get_option( 'nhh_gf_guide' );
+		$kind   = sanitize_key( $atts['kind'] ?? '' );
+		$county = sanitize_key( $atts['county'] ?? '' );
+		$id     = (int) get_option( 'nhh_gf_guide' );
+		// Campaign fields and the guide_download event also on pages outside the landing template (0.6.33).
+		if ( ! wp_script_is( 'nhh-landing', 'enqueued' ) && defined( 'NHH_CORE_URL' ) ) {
+			wp_enqueue_script( 'nhh-landing', NHH_CORE_URL . 'assets/landing.js', array(), NHH_CORE_VERSION, true );
+			wp_add_inline_script( 'nhh-landing', 'window.nhhLanding=' . wp_json_encode( array( 'page' => (string) get_post_field( 'post_name', get_queried_object_id() ) ) ) . ';', 'before' );
+		}
 		if ( $id && function_exists( 'gravity_form' ) ) {
-			return gravity_form( $id, false, false, false, array( 'nhh_guide_kind' => $kind ), true, 0, false );
+			$values = array( 'nhh_guide_kind' => $kind );
+			if ( isset( nhh_guide_counties()[ $county ] ) ) {
+				$values['nhh_guide_county'] = $county;
+			}
+			return gravity_form( $id, false, false, false, $values, true, 0, false );
 		}
 		/**
 		 * What to show where the guide form goes when Gravity Forms is not active.
@@ -198,7 +224,7 @@ add_shortcode(
 		 * @param string $html Default: the phone number.
 		 * @param string $kind custom|renovation.
 		 */
-		return (string) apply_filters( 'nhh_guide_form_fallback', '<p class="nhh-lp-form-fallback">Call us at <a href="tel:+17049660510">(704) 966-0510</a> and we will send you the guide for your county.</p>', $kind );
+		return (string) apply_filters( 'nhh_guide_form_fallback', '<p class="nhh-lp-form-fallback">Call us at <a href="tel:+17049660510">(704) 966-0510</a> and we will send you the guide for your county.</p>', $kind, $county );
 	}
 );
 
@@ -218,7 +244,7 @@ add_action(
 			return;
 		}
 		$v      = static fn( $k ) => trim( (string) rgar( $entry, (string) $k ) );
-		$county = nhh_guide_counties()[ sanitize_key( $v( 3 ) ) ] ?? $v( 3 );
+		$county = nhh_guide_label( sanitize_key( $v( 3 ) ) ) ?: $v( 3 );
 		$kind   = $v( 5 );
 		$types  = array(
 			'custom'     => 'Custom home',
@@ -230,13 +256,13 @@ add_action(
 				$track[] = $key . '=' . $v( $id );
 			}
 		}
-		$extra = array( 'Downloaded the ' . $county . ' County building guide. No project details given yet.' );
+		$extra = array( 'Downloaded the ' . $county . ' building guide. No project details given yet.' );
 		if ( $track ) {
 			$extra[] = 'Campaign: ' . implode( ', ', $track );
 		}
 		$result = nhh_jobtread_send_lead(
 			array(
-				'label'    => 'Website guide download: ' . $county . ' County building guide',
+				'label'    => 'Website guide download: ' . $county . ' building guide',
 				'extra'    => $extra,
 				'first'    => $v( '1.3' ),
 				'last'     => $v( '1.6' ),

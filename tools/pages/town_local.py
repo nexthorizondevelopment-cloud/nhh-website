@@ -137,6 +137,11 @@ def write(slug, town, sections, cta):
  */
 ?>
 """
+    # The free county guide goes before the source list (or at the end).
+    offer = guide_offer(slug, town)
+    if offer:
+        at = next((i for i, x in enumerate(sections) if 'nhh-sources' in x), len(sections))
+        sections = sections[:at] + [offer] + sections[at:]
     body = head + '\n\n'.join(sections) + '\n\n<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->\n\n' + inquiry_for(town, cta)
     open(os.path.join(OUT, f'town-{slug}.php'), 'w').write(body)
     print('wrote', slug)

@@ -188,6 +188,54 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"anchor":"guide","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div id="guide" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-guide-offer","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-guide-offer"><!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-guide-offer__intro","style":{"spacing":{"blockGap":{"left":"32px","top":"20px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-guide-offer__intro"><!-- wp:column {"verticalAlignment":"center","width":"34%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:34%"><!-- wp:image {"sizeSlug":"full","className":"nhh-guide-offer__cover"} -->
+<figure class="wp-block-image size-full nhh-guide-offer__cover"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/iredell-cover.webp' ) ); ?>" alt="Cover of the free Iredell County building guide from Next Horizon Homes" width="612" height="792"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"66%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:66%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Free Iredell County building guide</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building or renovating in Iredell County?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Get our free four-page guide. It covers the offices, rules and early questions for Troutman and the rest of Iredell County, written by a builder who has worked here since 2003.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li>Who issues permits and handles well and septic</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Lake buffers and Duke Energy shoreline permits</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>What to check before you buy, design or renovate</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"42%","className":"nhh-lp-form-card"} -->
+<div class="wp-block-column is-vertically-aligned-center nhh-lp-form-card" style="flex-basis:42%"><!-- wp:paragraph -->
+<p class="nhh-guide-offer__title">Get the free guide</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[nhh_guide_form county="iredell"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
 <!-- wp:group {"anchor":"inquiry","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->

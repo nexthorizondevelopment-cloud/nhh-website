@@ -116,6 +116,31 @@ COUNTIES = {
     reno='Renovations and additions follow the same county process, with town zoning review first. Additions and new square footage need plan review.',
     county_sources=['Mecklenburg County Code Enforcement (code.mecknc.gov) and residential permit guidance', 'Town of Cornelius permits', 'Mecklenburg County Groundwater & Wastewater Services'],
  ),
+ 'lake-hickory': dict(
+    name='Lake Hickory', area='Lake Hickory', h1='Building or Renovating on Lake Hickory, NC', who='Around Lake Hickory', where='around Lake Hickory, NC',
+    cover='cover-lake-hickory.jpg',
+    cap='Cover: a Next Horizon Homes custom home in Sherrills Ford.',
+    towns='Alexander · Burke · Caldwell · Catawba counties · City of Hickory · Granite Falls · Long View',
+    stat4=('4', 'Counties with Lake Hickory shoreline'),
+    intro='Lake Hickory has shoreline in four counties: Alexander and Caldwell on the north side, Burke and Catawba on the south. A lot on the lake answers to its county, or to a city or town if it is inside one, plus the state buffer and Duke Energy. Start by finding which county and which jurisdiction your parcel is in; a mailing address won’t tell you.',
+    offices=[
+      ('Catawba County Permit Center', 'South shore in unincorporated Catawba County. 25 Government Dr., Newton. (828) 465-8399.'),
+      ('Alexander County Planning & Development', 'North shore in Alexander County. Zoning permit first, then Environmental Health and building permits. 151 W. Main Ave., Taylorsville. (828) 632-1000.'),
+      ('Caldwell County Building Inspections', 'North shore in Caldwell County, including the Granite Falls area. 2345 Morganton Blvd. SW, Lenoir. (828) 426-8585.'),
+      ('Burke County Building Inspections', 'The Burke County shoreline on the south side.'),
+      ('City of Hickory and the lakeside towns', 'Zoning, and often water and sewer, inside city or town limits and their extraterritorial areas.'),
+      ('Duke Energy Lake Services', 'Any dock, pier, boat lift, seawall, riprap or excavation along the Lake Hickory shoreline.'),
+    ],
+    custom=[
+      'Find the parcel on the county map: which county, and whether it is inside a city, a town or its extraterritorial area.',
+      'Get the zoning, setbacks and any lake or watershed rules from that office. Because Lake Hickory is a water-supply lake, local watershed rules can limit roofs, drives and patios.',
+      'Confirm water and sewer, or get a septic and well permit from the county’s Environmental Health office.',
+      'Apply for the building permit with the office that has jurisdiction, then follow the inspections through to a certificate of occupancy.',
+    ],
+    lake='Lake Hickory is one of the Catawba River’s mainstem lakes, so the state’s 50-ft buffer applies along its shoreline. The state also classifies the lake as a water-supply water below its 935-ft level, which is why counties and towns around it apply watershed rules on top of zoning.',
+    reno='Renovations, additions and structural changes need a permit from the office that has jurisdiction over the parcel. If the house is on septic and you add a bedroom, the county’s Environmental Health office has to approve the system first.',
+    county_sources=['NCpedia gazetteer: Lake Hickory', 'NC DEQ Catawba River Basin classifications (Lake Hickory below elevation 935)', 'Alexander County Planning & Development (alexandercountync.gov)', 'Caldwell County Building Inspections (caldwellcountync.org)', 'Catawba County Permit Center', 'Burke County Building Inspections (burkenc.org)'],
+ ),
 }
 
 
@@ -131,13 +156,14 @@ def page(body, short, n_class=''):
 
 def build(key, c):
     n = c['name']
-    short = f'{n} County Building Guide'
+    area = c.get('area', f'{n} County')
+    short = f'{area} Building Guide'
     cover = f'''<section class="page" style="counter-increment:pg">
   <div class="band"><img src="logo-oval-400.png" alt="Next Horizon Homes"><div><b>Next Horizon Homes</b>NC General Contractor<br>License # 82063</div></div>
   <img class="hero-img" src="{c['cover']}" alt="">
   <div class="body cover" style="gap:12px">
     <div class="eyebrow">Lake Norman to Lake Hickory Building Guide</div>
-    <h1>Building or Renovating in {n} County, NC</h1>
+    <h1>{c.get('h1', f'Building or Renovating in {n} County, NC')}</h1>
     <p class="subtitle">{c['towns']}</p>
     <dl class="meta">
       <dt>Prepared by:</dt><dd>Matt Phillips, Next Horizon Homes</dd>
@@ -157,7 +183,7 @@ def build(key, c):
 </section>'''
 
     rows = '\n'.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in c['offices'])
-    p2 = f'''    <h2>1. Who Does What in {n} County</h2>
+    p2 = f'''    <h2>1. Who Does What {c.get('who', 'in ' + area)}</h2>
     <p>{c['intro']}</p>
     <table class="tbl"><thead><tr><th>Office</th><th>What they handle</th></tr></thead><tbody>
 {rows}
@@ -211,11 +237,11 @@ def build(key, c):
     <p>We have built and renovated homes around Lake Norman and Lake Hickory since 2003. Through our Design &amp; Discovery process, we look into the lot or the home, line up the design team and pricing, and walk you through the permits before you commit to construction. If you are looking at a property, we can tell you what it will take to build there.</p>
     <div class="contact"><b>Contact Matt Phillips</b> | (704) 966-0510 | NextHorizonHomes.com | 7680 Townsend Dr., Denver, NC 28037 | NC GC License #82063</div>
     <p class="sources"><b>Sources (reviewed December 2026):</b> {srcs}.</p>
-    <p class="disclaimer">This guide is general information about permitting and building in {n} County, NC. It is not legal, engineering or surveying advice, and it is not a substitute for confirming requirements with the offices listed. Rules, fees, contacts and office locations change; confirm what applies to your parcel before you buy, design or build.</p>'''
+    <p class="disclaimer">This guide is general information about permitting and building {c.get('where', 'in ' + area + ', NC')}. It is not legal, engineering or surveying advice, and it is not a substitute for confirming requirements with the offices listed. Rules, fees, contacts and office locations change; confirm what applies to your parcel before you buy, design or build.</p>'''
 
     pages = [cover, page(p2, short), page(p3, short), page(p4, short)]
     head = tpl.split('<body', 1)[0]
-    head = re.sub(r'<title>.*?</title>', f'<title>{n} County Building Guide</title>', head)
+    head = re.sub(r'<title>.*?</title>', f'<title>{area} Building Guide</title>', head)
     head = re.sub(r'<style>.*?</style>', '<style>' + CSS + '</style>', head, flags=re.S)
     html = head + '<body style="counter-reset:pg">\n' + '\n'.join(pages) + '\n</body></html>\n'
     (HERE / f'guide-{key}.html').write_text(html)

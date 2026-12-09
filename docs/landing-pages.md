@@ -74,3 +74,16 @@ Thank-you message: "Thank you, {first}. We received your inquiry. We will reach 
   All "Discuss…" buttons and the sticky bar on phones still jump to it.
 - Quieter, higher-end palette on these two pages: no warm-gray (pink-looking) backgrounds, a dark band for the
   mid-page call to action, white form cards, more space and finer type on the eyebrows and trust strip.
+
+## core 0.6.33 / theme 0.6.38: guide offer on every location page; Lake Hickory guide
+
+- New fifth guide: **Lake Hickory** (`assets/guides/lake-hickory-building-guide.pdf`), covering the four lakeside
+  counties (Catawba, Alexander, Caldwell, Burke), the City of Hickory and the lakeside towns. Cover photo: Whitewash
+  Trail (Sherrills Ford), captioned as such; no finished Lake Hickory photo exists yet.
+- Every location page now has a "Free ... building guide" section (anchor `#guide`) with that county's guide cover
+  and the guide form, preset to the right guide: Lincoln (Denver, Lincolnton, Iron Station), Catawba (Sherrills Ford,
+  Maiden, Newton, Conover, Hickory), Iredell (Mooresville, Troutman, Statesville), Mecklenburg (Cornelius,
+  Huntersville, Davidson) and Lake Hickory. Mapping: `GUIDE_FOR` in tools/pages/blocks.py.
+- The guide form's county field is now "Which guide?" and includes Lake Hickory; `[nhh_guide_form county="..."]`
+  preselects it. The form enqueues landing.js wherever it appears, so campaign fields and `guide_download` work on
+  the location pages too.

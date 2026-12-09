@@ -353,3 +353,46 @@ def book_section(warm=False):
             '<!-- wp:column {"verticalAlignment":"center","width":"32%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:32%">' + book_cover() + '</div>\n<!-- /wp:column -->\n\n'
             '<!-- wp:column {"verticalAlignment":"center","width":"68%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:68%">' + '\n\n'.join(text) + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
     return band([cols], warm, anchor='book')
+
+
+# ---------------------------------------------------------------- county guide offer (0.6.38)
+# Which free building guide each location page offers (theme assets/guides/{key}-county-building-guide.pdf).
+GUIDE_FOR = {
+    'denver-nc': 'lincoln', 'lincolnton-nc': 'lincoln', 'iron-station-nc': 'lincoln',
+    'sherrills-ford-nc': 'catawba', 'maiden-nc': 'catawba', 'newton-nc': 'catawba', 'conover-nc': 'catawba', 'hickory-nc': 'catawba',
+    'cornelius-nc': 'mecklenburg', 'huntersville-nc': 'mecklenburg', 'davidsonnc': 'mecklenburg',
+    'mooresville-nc': 'iredell', 'troutman-nc': 'iredell', 'statesville-nc': 'iredell',
+    'lake-hickory': 'lake-hickory',
+}
+GUIDE_AREA = {'lincoln': 'Lincoln County', 'catawba': 'Catawba County', 'iredell': 'Iredell County',
+              'mecklenburg': 'Mecklenburg County', 'lake-hickory': 'Lake Hickory'}
+
+
+def guide_offer(slug, town):
+    """The free building guide for the page's county (or Lake Hickory), with a short form."""
+    key = GUIDE_FOR.get(slug)
+    if not key:
+        return ''
+    area = GUIDE_AREA[key]
+    where = 'on Lake Hickory' if key == 'lake-hickory' else f'in {area}'
+    scope = ('the four counties around the lake' if key == 'lake-hickory' else f'{town} and the rest of {area}')
+    img = ('<!-- wp:image {"sizeSlug":"full","className":"nhh-guide-offer__cover"} -->\n<figure class="wp-block-image size-full nhh-guide-offer__cover">'
+           f"<img src=\"<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/{key}-cover.webp' ) ); ?>\" "
+           f'alt="Cover of the free {E(area)} building guide from Next Horizon Homes" width="612" height="792"/></figure>\n<!-- /wp:image -->')
+    lis = ''.join(f'<!-- wp:list-item -->\n<li>{E(x)}</li>\n<!-- /wp:list-item -->' for x in (
+        'Who issues permits and handles well and septic',
+        'Lake buffers and Duke Energy shoreline permits',
+        'What to check before you buy, design or renovate'))
+    text = [eyebrow(f'Free {area} building guide'),
+            h(2, f'Building or renovating {where}?'),
+            p(E(f'Get our free four-page guide. It covers the offices, rules and early questions for {scope}, written by a builder who has worked here since 2003.')),
+            '<!-- wp:list {"className":"nhh-checks"} -->\n<ul class="wp-block-list nhh-checks">' + lis + '</ul>\n<!-- /wp:list -->']
+    left = ('<!-- wp:columns {"verticalAlignment":"center","className":"nhh-guide-offer__intro","style":{"spacing":{"blockGap":{"left":"32px","top":"20px"}}}} -->\n<div class="wp-block-columns are-vertically-aligned-center nhh-guide-offer__intro">'
+            '<!-- wp:column {"verticalAlignment":"center","width":"34%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:34%">' + img + '</div>\n<!-- /wp:column -->\n\n'
+            '<!-- wp:column {"verticalAlignment":"center","width":"66%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:66%">' + '\n\n'.join(text) + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
+    card = (p('Get the free guide', cls='nhh-guide-offer__title') + '\n\n'
+            + f'<!-- wp:shortcode -->\n[nhh_guide_form county="{key}"]\n<!-- /wp:shortcode -->')
+    cols = ('<!-- wp:columns {"verticalAlignment":"center","className":"nhh-guide-offer","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->\n<div class="wp-block-columns are-vertically-aligned-center nhh-guide-offer">'
+            '<!-- wp:column {"verticalAlignment":"center","width":"58%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">' + left + '</div>\n<!-- /wp:column -->\n\n'
+            '<!-- wp:column {"verticalAlignment":"center","width":"42%","className":"nhh-lp-form-card"} -->\n<div class="wp-block-column is-vertically-aligned-center nhh-lp-form-card" style="flex-basis:42%">' + card + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
+    return band([cols], warm=True, anchor='guide')
