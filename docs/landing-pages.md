@@ -64,3 +64,13 @@ Thank-you message: "Thank you, {first}. We received your inquiry. We will reach 
 - Read the four guides for accuracy and tone before the pages go live.
 - Phone numbers for Iredell offices are not in the guide (no official source found); add them if you have them.
 - The visitor email is sent from the site's default "from" address through your SMTP plugin: send a test download.
+
+## 0.6.36 theme: guide offer up top, refined look
+
+- The free county guide is now the offer above the fold: headline on the left, a white card on the right with the
+  guide covers, three "what's inside" points and the short guide form (name, email, county). On phones the card
+  follows the headline. The hero also links to the inquiry form ("Ready to talk?") and the phone number.
+- The full inquiry form moved to the end of the page ("Start the conversation"), beside "What happens next".
+  All "Discuss…" buttons and the sticky bar on phones still jump to it.
+- Quieter, higher-end palette on these two pages: no warm-gray (pink-looking) backgrounds, a dark band for the
+  mid-page call to action, white form cards, more space and finer type on the eyebrows and trust strip.

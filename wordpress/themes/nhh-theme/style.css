@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.35
+Version: 0.6.36
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1072,3 +1072,57 @@ ol.nhh-next-steps li::before {
 	.nhh-lp-guide-badge span { font-size: 22px; }
 	.nhh-lp-guide-card { position: static; }
 }
+
+/* ---------- 0.6.36: landing pages, refined (guide offer in the hero, quieter palette) ---------- */
+.nhh-lp { --nhh-lp-ink: #1E1C1D; --nhh-lp-mist: #F5F6F7; }
+.nhh-lp .has-surface-warm-background-color { background-color: var(--nhh-lp-mist) !important; }
+.nhh-lp-header { border-bottom: 1px solid rgba(35, 31, 32, .08); }
+/* Hero */
+.nhh-lp .nhh-lp-hero { min-height: max(680px, calc(100vh - 124px)) !important; display: flex; align-items: center; }
+.nhh-lp .nhh-lp-hero .nhh-lp-hero-text { position: static; padding-top: 0; align-self: center; }
+.nhh-lp .nhh-lp-hero .is-style-eyebrow { letter-spacing: .22em; font-size: 12px; opacity: .9; margin-bottom: 18px; }
+.nhh-lp .nhh-lp-hero h1 { font-size: clamp(40px, 4.3vw, 64px); line-height: 1.04; letter-spacing: -.01em; font-weight: 400; margin: 0; }
+.nhh-lp .nhh-lp-hero-lead { font-size: 19px; line-height: 1.65; font-weight: 300; max-width: 30em; margin-top: 26px !important; opacity: .95; }
+.nhh-lp .nhh-lp-hero-talk { margin-top: 30px !important; font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.nhh-lp .nhh-lp-hero-talk a { color: #fff !important; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.6); padding-bottom: 2px; }
+.nhh-lp .nhh-lp-hero-talk a:hover { border-bottom-color: #fff; }
+.nhh-lp .nhh-lp-hero-sep { opacity: .7; font-size: 14px; }
+/* Hero guide card */
+.nhh-lp .nhh-lp-hero-form { background: #fff; border: 0; border-radius: 4px; padding: 26px 34px 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); color: var(--wp--preset--color--charcoal); }
+.nhh-lp .nhh-lp-hero-form > * { margin-top: 0; }
+.nhh-lp-guide-kicker { margin: 0 0 4px !important; font-size: 11.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue); }
+.nhh-lp .nhh-lp-hero-form .nhh-lp-guide-img { margin: 6px -8px 10px !important; }
+.nhh-lp .nhh-lp-hero-form .nhh-lp-guide-img img { width: 100%; height: auto; max-height: 150px; object-fit: contain; }
+.nhh-lp .nhh-lp-hero-form h2.nhh-lp-form-title { font-size: clamp(22px, 1.9vw, 27px) !important; line-height: 1.2; margin: 0 0 10px !important; color: var(--nhh-lp-ink) !important; }
+.nhh-lp-guide-list { list-style: none; padding: 0 !important; margin: 0 0 16px !important; font-size: 14.5px; line-height: 1.45; }
+.nhh-lp-guide-list li { position: relative; padding-left: 24px; margin: 0 0 5px; }
+.nhh-lp-guide-list li::before { content: ""; position: absolute; width: 7px; height: 12px; background: none; border: solid var(--wp--preset--color--horizon-blue); border-width: 0 2px 2px 0; transform: rotate(45deg); left: 4px; top: 3px; }
+.nhh-lp .nhh-lp-hero-form .gform_wrapper.gravity-theme .gform_fields { grid-row-gap: 12px; }
+.nhh-lp .nhh-lp-hero-form .gform_wrapper.gravity-theme .gfield_label { font-size: 14px; margin-bottom: 4px; }
+.nhh-lp .nhh-lp-hero-form .gform_wrapper.gravity-theme .gform_footer { margin-top: 10px; padding-top: 0; }
+.nhh-lp .nhh-lp-hero-form .gform_wrapper .gform_button, .nhh-lp .nhh-lp-hero-form .gform_wrapper input[type=submit] { width: 100%; }
+.nhh-lp .nhh-lp-hero-form .nhh-lp-guide-fine { margin: 12px 0 0 !important; font-size: 12px; color: var(--wp--preset--color--muted); text-align: center; letter-spacing: .02em; }
+/* Proof strip */
+.nhh-lp .nhh-proof { border-bottom: 1px solid rgba(35, 31, 32, .08); background: #fff; }
+.nhh-lp .nhh-proof__item { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+/* Dark CTA band */
+.nhh-lp-dark { background: var(--nhh-lp-ink); color: #fff; padding: clamp(72px, 9vw, 120px) 24px !important; margin-top: 0 !important; }
+.nhh-lp-dark h2.nhh-lp-cta__h { color: #fff; font-size: clamp(32px, 3.4vw, 48px); font-weight: 400; }
+.nhh-lp-dark .nhh-lp-cta__p { color: rgba(255,255,255,.82); font-size: 18px; line-height: 1.65; font-weight: 300; text-align: center; max-width: 36em; margin: 18px auto 0 !important; }
+.nhh-lp-dark .wp-block-buttons { margin-top: 34px !important; }
+.nhh-lp-dark .is-style-outline .wp-block-button__link { color: #fff !important; border-color: rgba(255,255,255,.7) !important; background: transparent !important; }
+/* Inquiry section */
+.nhh-lp #inquiry { border-top: 1px solid rgba(35, 31, 32, .08); }
+.nhh-lp h2.nhh-lp-inq-h { font-size: clamp(32px, 3vw, 44px); font-weight: 400; margin-top: 10px; }
+.nhh-lp .nhh-lp-inq-p { font-size: 17px; line-height: 1.65; }
+.nhh-lp h3.nhh-lp-next-h { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-family: inherit; color: var(--wp--preset--color--horizon-blue); margin-top: 34px; }
+.nhh-lp .nhh-lp-inq-cols .nhh-lp-form-card { box-shadow: 0 24px 60px rgba(35, 31, 32, .10); border: 1px solid rgba(35, 31, 32, .06); border-radius: 4px; }
+@media (min-width: 782px) { .nhh-lp .nhh-lp-inq-text { position: sticky; top: 32px; align-self: flex-start; } }
+@media (max-width: 781px) {
+	.nhh-lp .nhh-lp-hero { min-height: 0 !important; }
+	.nhh-lp .nhh-lp-hero h1 { font-size: clamp(32px, 9vw, 40px); }
+	.nhh-lp .nhh-lp-hero-form { padding: 22px 20px 20px; }
+	.nhh-lp .nhh-lp-hero-form .nhh-lp-guide-img img { max-height: 150px; }
+	.nhh-lp .nhh-proof__item { font-size: 11.5px; }
+}
+.nhh-lp .nhh-lp-hero .wp-block-cover__inner-container { position: relative; z-index: 2; }
