@@ -29,3 +29,8 @@ Dropped from the live Denver page: "the oldest camp meeting in North Carolina" (
 Approved 2026-12-09. Same generator (town_pilots.py); Sherrills Ford and Mooresville keep their local maps.
 Yoast titles and descriptions set once by core 0.6.35 (option `nhh_batch1_towns_seo_1`).
 Open: a Lincolnton project or firsthand note from Matt.
+
+## Batch 2 (theme 0.6.41, core 0.6.36): Huntersville, Davidson, Troutman, Statesville
+Approved 2026-12-09. Yoast titles set once by core 0.6.36 (option `nhh_batch2_towns_seo_1`).
+Open: projects or firsthand notes for Davidson and Statesville; a larger Huntersville project.
+Replace the third-party Huntersville ordinance link and the News of Davidson link with the towns' own pages when found.

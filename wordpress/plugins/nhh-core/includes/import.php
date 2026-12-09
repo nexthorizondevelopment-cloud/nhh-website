@@ -600,3 +600,35 @@ add_action(
 		update_option( 'nhh_batch1_towns_seo_1', 1, false );
 	}
 );
+
+/**
+ * One-time setup (0.6.36): search titles and descriptions for batch 2 of the location pages
+ * (Huntersville, Davidson, Troutman, Statesville), approved by Matt on 2026-12-09.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_batch2_towns_seo_1' ) ) {
+			return;
+		}
+		$pages = array(
+			'huntersville-nc' => array( 'Custom Homes & Renovations in Huntersville, NC | Next Horizon Homes', 'Building or adding on in Huntersville? Town zoning, the Lake Norman and Mountain Island Lake watershed overlays, county permits and what to check first.', 'custom home builder Huntersville NC' ),
+			'davidsonnc'      => array( 'Renovations & Custom Homes in Davidson, NC | Next Horizon Homes', 'Renovating or adding on to a Davidson home? The local historic district, design review, watershed rules and what to check before you design.', 'home renovation Davidson NC' ),
+			'troutman-nc'     => array( 'Custom Homes in Troutman, NC, Near Lake Norman State Park | Next Horizon Homes', 'Building a custom home in Troutman? Town zoning clearance, Iredell County permits, well and septic, and what to check before you buy, from the builder of LKN State Park Estate.', 'custom home builder Troutman NC' ),
+			'statesville-nc'  => array( 'Renovations & Custom Homes in Statesville, NC | Next Horizon Homes', 'Renovating an older Statesville home or building nearby? Local historic districts, city zoning clearance, Iredell County permits and what to check first.', 'home renovation Statesville NC' ),
+		);
+		foreach ( $pages as $slug => $meta ) {
+			$page = get_page_by_path( $slug );
+			if ( ! $page ) {
+				continue;
+			}
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $meta[0] );
+			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $meta[1] );
+			update_post_meta( $page->ID, '_yoast_wpseo_focuskw', $meta[2] );
+			if ( function_exists( 'nhh_seo_update_indexable' ) ) {
+				nhh_seo_update_indexable( $page->ID, array( 'title' => $meta[0], 'description' => $meta[1] ) );
+			}
+		}
+		update_option( 'nhh_batch2_towns_seo_1', 1, false );
+	}
+);

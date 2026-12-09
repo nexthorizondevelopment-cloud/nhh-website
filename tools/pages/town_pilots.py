@@ -445,3 +445,198 @@ lincolnton = [
 ]
 write('lincolnton-nc', 'Lincolnton', lincolnton,
       'Tell us the address if you have one, whether you’re renovating in town or building outside it, and where you are in the process.')
+
+
+# ================================================================== Batch 2 (approved 2026-12-09)
+MECK_PERMITS = ('Mecklenburg County Code Enforcement: residential permitting', 'https://code.mecknc.gov/permitting')
+SHPO_LOCAL = ('NC State Historic Preservation Office: local historic designations', 'https://www.dncr.nc.gov/about/history/division-historical-resources/state-historic-preservation-office/local-historic-preservation-commissions-and-clgs/about-local-historic-preservation-commissions/local-historic-property-designations-north-carolina')
+EPA = ('U.S. EPA Renovation, Repair and Painting Program', 'https://www.epa.gov/lead/renovation-repair-and-painting-program')
+IREDELL = ('Iredell County Building Standards', 'https://www.co.iredell.nc.us/')
+
+# ------------------------------------------------------------------ Huntersville
+huntersville = [
+    header('Custom homes and renovations · Huntersville, NC', 'Building and Renovating in Huntersville, NC', [
+        E('Huntersville runs from the south end of Lake Norman to the edge of Mountain Island Lake, and both lakes supply drinking water. That is why the town zones much of its land under watershed overlays, which can limit how much of a lot is covered by roofs, drives and patios.'),
+        E('Before you design a new home or an addition here, we find out which overlay the lot is in and what it allows.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Huntersville history', 'From Craighead to Huntersville', [
+        E('The settlement grew up along the railroad and was first called Craighead, after the Rev. Alexander Craighead. It was incorporated in 1873 and renamed for the Hunter family, local landowners.'),
+        E('The old town center along Main Street is now surrounded by neighborhoods that reach both lakes.')]),
+    checklist_band('Start here', 'Two Lakes, Two Watershed Overlays', None, [
+        ('Lake Norman and Mountain Island Lake overlays.', E('The town’s zoning ordinance applies both, with limits on development and built-upon area for land that drains to each lake.')),
+        ('Buffers.', E('Watershed buffers apply along the lakes and perennial streams in the protected areas, and the state’s Catawba River buffer covers the first 50 feet of shoreline on Lake Norman.')),
+        ('Permits.', E('The Town of Huntersville reviews zoning; Mecklenburg County Code Enforcement issues building permits and inspects, with separate building, electrical, mechanical and plumbing permits.')),
+        ('Duke Energy', E('permits docks and shoreline work on Lake Norman.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you buy or design', 'Building a Custom Home in Huntersville', None, [
+        ('Find the overlay first,', E('then the built-upon limit for the lot.')),
+        ('Check the plat:', E('some subdivisions recorded a built-upon allowance for each lot.')),
+        ('Utilities:', E('Charlotte Water serves Huntersville; confirm the connection for your lot.')),
+    ]),
+    checklist_band('Before you set the scope', 'Renovating or Adding On in Huntersville', None, [
+        ('Additions, patios and driveways all count', E('toward built-upon area in the overlays. Plan them together.')),
+        ('HOA review', E('comes before the permit in many neighborhoods.')),
+    ], warm=True),
+    work_band('Our Work in Huntersville', 'In Huntersville we built a covered backyard deck; the project page shows it in photos our team took on site.', [
+        ('Covered Backyard Deck', 'A covered deck for outdoor living.', '/projects/covered-backyard-deck-huntersville/', 'See the project'),
+        ('Outdoor living', 'Covered porches, decks and outdoor rooms.', '/outdoor-living/', 'Our outdoor living work'),
+        ('Cornelius, NC', 'Renovating, adding on or rebuilding next door in Cornelius.', '/cornelius-nc/', 'Our Cornelius page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Huntersville, NC: Questions We Hear', [
+        ('Is my lot in a watershed overlay?', E('Much of Huntersville is, in either the Lake Norman or the Mountain Island Lake overlay. The town’s zoning map shows which.')),
+        ('Who issues building permits in Huntersville?', E('Mecklenburg County Code Enforcement, after the town’s zoning review.')),
+        ('Does a patio or driveway count against my lot?', E('In the overlays, paved and roofed areas count as built-upon area. Some materials and slatted decks are treated differently, so we check before design.')),
+        ('Can I build a dock on Lake Norman in Huntersville?', E('Usually, with a Duke Energy Lake Services permit.')),
+    ]),
+    sources([
+        ('NCpedia gazetteer: Huntersville', 'https://ncpedia.org/gazetteer/search/Huntersville/0'),
+        ('Mecklenburg Historic Landmarks Commission: Bank of Huntersville', 'https://hl.mecknc.gov/Properties/Designated-Historic-Landmarks/huntersville/bank-huntersville'),
+        ('Huntersville Zoning Ordinance: overlay districts', 'https://www.zoneomics.com/code/huntersville-NC/chapter_3'),
+        ('Mecklenburg County watershed buffer guidelines', 'https://localdocs.charlotte.edu/StormWater_Svcs/Reports_Studies/WatershedAppendixA.pdf'),
+        ('NC DEQ model watershed ordinance (built-upon area)', 'https://deq.nc.gov/energy-mineral-and-land-resources/stormwater/water-supply-watershed/2023-water-supply-watershed-protection-ordinance/open'),
+        MECK_PERMITS,
+        ('Charlotte Water: service area', 'https://www.charlottenc.gov/Growth-and-Development/Projects/type/Water'),
+        BUFFER, DUKE,
+    ]),
+]
+write('huntersville-nc', 'Huntersville', huntersville,
+      'Tell us the address or neighborhood, whether you’re building or adding on, and where you are in the process.')
+
+# ------------------------------------------------------------------ Davidson
+davidson = [
+    header('Renovations and custom homes · Davidson, NC', 'Renovating and Building in Davidson, NC', [
+        E('Davidson grew up around its college, and many of its older homes sit within walking distance of Main Street. If you’re renovating or adding on to one of them, the first question is whether it’s in the town’s local historic district, because exterior changes there need design review before work starts.'),
+        E('Outside the district, the lake, the watershed and the town’s own planning rules shape the work instead.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Davidson history', 'A Town That Grew Around a College', [
+        E('Davidson College opened in 1837, named for Gen. William Lee Davidson, the Revolutionary War officer killed at the Battle of Cowan’s Ford. The town was incorporated in 1879 as Davidson College and took its shorter name in 1891.'),
+        E('The college still anchors the north end of Main Street, and the older neighborhoods around it are why Davidson has historic districts today.')]),
+    checklist_band('Start here', 'The Historic District and Your Project', None, [
+        ('The local historic district.', E('First adopted in 1989 for two or three blocks of downtown, then expanded in 2020 with the North Main Street district, adding almost 40 acres. Exterior changes, additions and new construction there need a certificate of appropriateness from the Historic Preservation Commission.')),
+        ('The National Register district.', E('About 300 acres of “old Davidson” were listed in 2009. National Register listing by itself doesn’t require local design review; the local district does.')),
+        ('Plan the design around the review.', E('Materials, rooflines, windows and where an addition sits on the lot are what the commission looks at. Designing to the guidelines from the start saves rounds of revision.')),
+    ], warm=True, ordered=True),
+    checklist_band('Elsewhere in town', 'Building or Renovating Elsewhere in Davidson', None, [
+        ('Watershed:', E('the town’s planning ordinance has a watershed protection overlay for land draining to Lake Norman.')),
+        ('Permits:', E('town zoning review, then Mecklenburg County Code Enforcement for building permits. Part of Davidson lies in Iredell County, so confirm the county for your parcel.')),
+        ('Older homes:', E('structure, wiring and plumbing; and the EPA lead-safe rule for homes built before 1978.')),
+    ]),
+    work_band('Our Work Near Davidson', 'Our nearest project is a second-floor renovation in Cornelius, next door.', [
+        ('Second-Floor Renovation', 'A new upstairs foyer floor and railing, reworked closets and updated rooms in Cornelius.', '/projects/second-floor-renovation-cornelius/', 'See the project'),
+        ('Renovations', 'Whole-home renovations, additions and new layouts.', '/renovations/', 'Our renovation work'),
+        ('Cornelius, NC', 'Renovating, adding on or rebuilding in Cornelius.', '/cornelius-nc/', 'Our Cornelius page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction',
+                 E('In a historic district, Design & Discovery includes the design review: we plan the exterior to the guidelines before the plans are final.')),
+    faq('Davidson, NC: Questions We Hear', [
+        ('Is my house in Davidson’s historic district?', E('Check the town’s historic district map. The local district covers downtown and, since 2020, the North Main Street area.')),
+        ('Do I need approval to renovate a historic Davidson home?', E('Exterior changes, additions and new construction in the local district need a certificate of appropriateness first. Interior work usually doesn’t.')),
+        ('Does the National Register listing limit what I can do?', E('Not by itself. The local district designation is what brings design review.')),
+        ('Who issues building permits in Davidson?', E('Mecklenburg County Code Enforcement, after the town’s zoning review, for the Mecklenburg part of town.')),
+    ]),
+    sources([
+        ('NCpedia gazetteer: Davidson', 'https://www.ncpedia.org/gazetteer/search/davidson/0'),
+        ('NC Department of Natural and Cultural Resources: marker L-9, Davidson College', 'https://www.dncr.nc.gov/blog/2024/01/11/davidson-college-l-9'),
+        ('News of Davidson: Davidson’s historic preservation timeline', 'https://newsofdavidson.org/?p=26181'),
+        ('Charlotte-Mecklenburg stormwater regulations (Davidson Planning Ordinance, Watershed Protection Overlay)', 'https://www.charlottenc.gov/Services/Stormwater/Stormwater-Regulations'),
+        SHPO_LOCAL, MECK_PERMITS, EPA,
+    ]),
+]
+write('davidsonnc', 'Davidson', davidson,
+      'Tell us the address, whether the house is in the historic district if you know, what you want to change, and where you are in the process.')
+
+# ------------------------------------------------------------------ Troutman
+troutman = [
+    header('Custom homes · Troutman, NC', 'Building a Custom Home in Troutman, NC', [
+        E('Troutman sits at the quiet north end of Lake Norman, next to Lake Norman State Park, with larger lots and more room than the busier south end of the lake. Our LKN State Park Estate custom home is here.'),
+        E('Before you buy land or design, one step comes first in Troutman: the town grants zoning clearance, and Iredell County issues the building permit, so knowing which rules apply to your lot sets the order of everything else.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Troutman history', 'A Wagon Shop at Hickory Crossing', [
+        E('The area was known as Hickory Crossing before Annie Troutman and her sons, Jacob and Sidney, settled there and opened a wagon shop. The town that took their name was incorporated in 1905.'),
+        E('It stayed small for most of the next century and has grown quickly since, expanding its boundaries.')]),
+    checklist_band('Start here', 'Who Governs Your Troutman Lot', None, [
+        ('Town zoning clearance first.', E('In the Town of Troutman, zoning clearance is a separate application granted by the town.')),
+        ('Iredell County for the building permit.', E('The county reviews and issues building permits and does the inspections.')),
+        ('The extraterritorial area.', E('Land just outside town limits can still be under the town’s zoning; the town’s maps show it.')),
+        ('Well, septic and erosion control', E('go through Iredell County.')),
+    ], warm=True, ordered=True),
+    checklist_band('Before you buy or design', 'Building a Custom Home in Troutman', None, [
+        ('Confirm the jurisdiction,', E('then zoning and setbacks.')),
+        ('Water and sewer:', E('town service in parts of town; many larger lots outside use a well and septic, and the soil evaluation decides where the house goes.')),
+        ('Lake lots:', E('the state’s 50-foot Catawba River buffer and Duke Energy for docks apply on the north end of the lake too.')),
+    ]),
+    checklist_band('Before you set the scope', 'Renovating in Troutman', None, [
+        ('Bedrooms and septic', E('go together on a septic lot.')),
+        ('Older homes near US 21:', E('structure, wiring and moisture before the layout.')),
+    ], warm=True),
+    work_band('Our Work in Troutman', 'Our LKN State Park Estate project page shows the build in photos our team took on site.', [
+        ('LKN State Park Estate', 'A custom home in Troutman, near Lake Norman State Park.', '/projects/lkn-state-park-estate-troutman/', 'See the project'),
+        ('Build on your lot', 'How we build a custom home on land you already own.', '/custom-homes/build-on-your-lot/', 'Building on your lot'),
+        ('Mooresville, NC', 'Town or county, then the renovation, just south of Troutman.', '/mooresville-nc/', 'Our Mooresville page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction'),
+    faq('Troutman, NC: Questions We Hear', [
+        ('Who issues building permits in Troutman?', E('Iredell County, after the Town of Troutman grants zoning clearance for lots in the town or its extraterritorial area.')),
+        ('Is my lot in Troutman’s jurisdiction?', E('Check the town’s zoning map or the county GIS map; the extraterritorial area extends past town limits.')),
+        ('Will I need a septic system?', E('Many larger lots do. Iredell County handles septic and well permits.')),
+        ('Can I build near Lake Norman State Park?', E('Yes, on private land around it; the park itself is state land.')),
+    ]),
+    sources([
+        ('NCpedia gazetteer: Troutman', 'https://ncpedia.org/gazetteer/search/troutman/0'),
+        ('NC General Assembly: 2005 resolution on Troutman’s centennial', 'https://www.ncleg.gov/Sessions/2005/Bills/House/PDF/H1019v1.pdf'),
+        ('Town of Troutman: zoning permits and building permits', 'https://troutmannc.gov/wp-content/uploads/2024/09/January_2022.pdf'),
+        ('Town of Troutman Unified Development Ordinance', 'https://troutmannc.gov/wp-content/uploads/2024/09/Troutman-UDO-Amended-8-08-2024.pdf'),
+        ('Town of Troutman Strategic Master Plan', 'https://troutmannc.gov/wp-content/uploads/2024/09/Strategic-Plan-Dec-13-2018.pdf'),
+        BUFFER, DUKE,
+    ]),
+]
+write('troutman-nc', 'Troutman', troutman,
+      'Tell us where the land is, whether you own it yet, and where you are in the process. You don’t need plans to start.')
+
+# ------------------------------------------------------------------ Statesville
+statesville = [
+    header('Renovations and custom homes · Statesville, NC', 'Renovating and Building in Statesville, NC', [
+        E('Statesville has some of the oldest neighborhoods in the region, and the city protects many of them. If you’re renovating, adding on or building on an infill lot near downtown, the first question is whether the property is in one of the city’s local historic districts, because exterior work there needs approval before the building permit.'),
+        E('Outside the districts and the city, the county process takes over.')],
+        [('Discuss your project', '#inquiry'), ('Call 704-966-0510', 'tel:+17049660510')]),
+    text_band('Statesville history', 'Laid Out in 1789', [
+        E('Statesville was authorized as the county seat of the new Iredell County in 1789 and incorporated in 1847. Its name probably honors North Carolina’s approval of the federal Constitution a few weeks earlier.'),
+        E('The older neighborhoods around downtown, such as Academy Hill, are why the city has both National Register and local historic districts today.')]),
+    checklist_band('Start here', 'Historic Districts and Your Project', None, [
+        ('Four local historic districts.', E('Properties in them follow guidelines adopted by City Council, and exterior changes, additions and new homes need a certificate of appropriateness from the Historic Preservation Commission. The city’s map shows whether a property is in one.')),
+        ('Six National Register districts,', E('including Academy Hill and the downtown commercial district. National Register listing alone doesn’t require local review, but it can open state and federal rehabilitation tax credits.')),
+        ('Windows and materials', E('come up often in the commission’s recent agendas; ask before replacing original windows.')),
+    ], warm=True, ordered=True),
+    checklist_band('Permits', 'Permits In and Around Statesville', None, [
+        ('Inside the city:', E('zoning clearance from the City of Statesville first.')),
+        ('Then Iredell County:', E('the Building Standards Center on N. Center Street issues the building permit and inspects.')),
+        ('Outside the city:', E('Iredell County zoning and permits; well and septic where public service doesn’t reach.')),
+    ]),
+    checklist_band('Before you buy or design', 'Building a Custom Home Around Statesville', None, [
+        ('Infill lots in town:', E('historic review if the lot is in a local district; how the new house fits its older neighbors.')),
+        ('County land:', E('soil evaluation, well and septic before plans.')),
+        ('Homes built before 1978:', E('renovation work that disturbs painted surfaces follows the EPA lead-safe rule.')),
+    ], warm=True),
+    work_band('Our Work Near Statesville', 'Our nearest project is LKN State Park Estate in Troutman, just south of Statesville.', [
+        ('LKN State Park Estate', 'A custom home in Troutman.', '/projects/lkn-state-park-estate-troutman/', 'See the project'),
+        ('Renovations', 'Whole-home renovations, additions and new layouts.', '/renovations/', 'Our renovation work'),
+        ('Troutman, NC', 'Town zoning clearance and county permits, just south.', '/troutman-nc/', 'Our Troutman page'),
+    ]),
+    process_band('Design & Discovery: Plans and Numbers Before Construction',
+                 E('In a historic district, Design & Discovery includes the design review: we plan the exterior to the city’s guidelines before the plans are final.')),
+    faq('Statesville, NC: Questions We Hear', [
+        ('Is my house in a Statesville historic district?', E('Check the city’s historic district map. The local districts are the ones with design review.')),
+        ('Do I need approval to replace windows on a historic home?', E('In a local historic district, usually yes; exterior changes need a certificate of appropriateness.')),
+        ('Who issues building permits in Statesville?', E('Iredell County, after the city’s zoning clearance for properties inside the city.')),
+        ('Can tax credits help with a historic renovation?', E('Possibly, for properties in National Register districts. The State Historic Preservation Office explains the programs.')),
+    ]),
+    sources([
+        ('NCpedia gazetteer: Statesville', 'https://ncpedia.org/gazetteer/search/Statesville'),
+        ('City of Statesville: National and Local Historic Districts', 'https://www.statesvillenc.net/historic-districts/?page=5'),
+        ('NC State Historic Preservation Office: Garfield and Green Streets Historic District nomination', 'https://www.hpo.nc.gov/nr-nominations//ID1870/open'),
+        SHPO_LOCAL, EPA,
+    ]),
+]
+write('statesville-nc', 'Statesville', statesville,
+      'Tell us the address, whether the house is in a historic district if you know, and where you are in the process.')
