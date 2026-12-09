@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.38
+Version: 0.6.39
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1136,3 +1136,30 @@ ol.nhh-next-steps li::before {
 .nhh-guide-offer .nhh-lp-form-card { box-shadow: 0 24px 60px rgba(35, 31, 32, .10); border-radius: 4px; }
 .nhh-guide-offer__title { margin: 0 0 12px !important; font-family: var(--wp--preset--font-family--garamond); font-size: clamp(22px, 2vw, 27px); color: var(--wp--preset--color--horizon-blue); }
 @media (max-width: 781px) { .nhh-guide-offer__cover img { max-width: 160px; margin: 0 auto; display: block; } }
+/* 0.6.39: guide card beside the header on the location pages; brand buttons in the short forms. */
+.nhh-hero-guide__card { padding: 28px 32px 26px !important; box-shadow: 0 24px 60px rgba(35, 31, 32, .12); border-radius: 4px; }
+.nhh-hero-guide__top { gap: 18px; margin-bottom: 14px; }
+.nhh-hero-guide__cover { margin: 0 !important; flex: 0 0 84px; }
+.nhh-hero-guide__cover img { width: 84px; height: auto; border: 1px solid rgba(35, 31, 32, .08); box-shadow: 0 8px 18px rgba(35, 31, 32, .18); transform: rotate(-3deg); }
+.nhh-hero-guide__top .nhh-guide-offer__title { margin: 2px 0 4px !important; }
+.nhh-hero-guide__sub { margin: 0 !important; font-size: 14px; line-height: 1.45; color: var(--wp--preset--color--muted); }
+.nhh-hero-guide__card .gform_wrapper.gravity-theme .gform_fields { grid-row-gap: 12px; }
+.nhh-hero-guide__card .gform_wrapper .gform_footer { margin-top: 8px; padding-top: 0; }
+.nhh-landing-form_wrapper, .nhh-guide-form_wrapper { --gf-color-primary: #1D75A3; --gf-color-primary-rgb: 29, 117, 163; --gf-color-primary-darker: #165F86; --gf-ctrl-btn-bg-color-primary: #1D75A3; }
+.nhh-landing-form_wrapper .gform_footer input[type=submit], .nhh-landing-form_wrapper .gform_footer button,
+.nhh-guide-form_wrapper .gform_footer input[type=submit], .nhh-guide-form_wrapper .gform_footer button {
+	background: var(--wp--preset--color--horizon-blue, #1D75A3) !important; border: 0 !important; border-radius: 2px !important; color: #fff !important;
+	font-size: 13px !important; font-weight: 600 !important; letter-spacing: .12em !important; text-transform: uppercase !important; padding: 15px 28px !important;
+}
+.nhh-landing-form_wrapper .gform_footer input[type=submit]:hover, .nhh-guide-form_wrapper .gform_footer input[type=submit]:hover { background: #165F86 !important; }
+@media (max-width: 781px) { .nhh-hero-guide__card { padding: 22px 20px !important; } }
+/* Phones: breadcrumb, eyebrow and headline, then the guide card, then the intro and buttons. */
+@media (max-width: 781px) {
+	.nhh-hero-guide { flex-direction: column; flex-wrap: nowrap !important; gap: 0 !important; }
+	.nhh-hero-guide > .wp-block-column:first-child { display: contents; }
+	.nhh-hero-guide > .wp-block-column:first-child > *,
+	.nhh-hero-guide > .nhh-hero-guide__card { order: 3; width: 100%; max-width: 100%; box-sizing: border-box; flex: 0 0 auto !important; align-self: stretch !important; }
+	.nhh-hero-guide > .wp-block-column:first-child > h1,
+	.nhh-hero-guide > .wp-block-column:first-child > *:has(~ h1) { order: 1; }
+	.nhh-hero-guide > .nhh-hero-guide__card { order: 2; margin: 24px 0 8px; }
+}

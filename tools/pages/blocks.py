@@ -396,3 +396,36 @@ def guide_offer(slug, town):
             '<!-- wp:column {"verticalAlignment":"center","width":"58%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">' + left + '</div>\n<!-- /wp:column -->\n\n'
             '<!-- wp:column {"verticalAlignment":"center","width":"42%","className":"nhh-lp-form-card"} -->\n<div class="wp-block-column is-vertically-aligned-center nhh-lp-form-card" style="flex-basis:42%">' + card + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
     return band([cols], warm=True, anchor='guide')
+
+
+def hero_with_guide(header_html, slug, town):
+    """Page header with the free guide card beside it, above the fold (0.6.39).
+
+    Takes the header() group and puts its content in a left column; the right column is a compact
+    card with the guide cover and the guide form, preset to the page's guide."""
+    key = GUIDE_FOR.get(slug)
+    if not key:
+        return header_html
+    area = GUIDE_AREA[key]
+    start = header_html.index('<div class="wp-block-group"')
+    start = header_html.index('>', start) + 1
+    end = header_html.rindex('</div>\n<!-- /wp:group -->')
+    inner = header_html[start:end]
+    img = ('<!-- wp:image {"sizeSlug":"full","className":"nhh-hero-guide__cover"} -->\n<figure class="wp-block-image size-full nhh-hero-guide__cover">'
+           f"<img src=\"<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/{key}-cover.webp' ) ); ?>\" "
+           f'alt="Cover of the free {E(area)} building guide from Next Horizon Homes" width="612" height="792"/></figure>\n<!-- /wp:image -->')
+    top = ('<!-- wp:group {"className":"nhh-hero-guide__top","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->\n'
+           '<div class="wp-block-group nhh-hero-guide__top">' + img
+           + '<!-- wp:group {"layout":{"type":"default"}} -->\n<div class="wp-block-group">'
+           + p(E(f'Free {area} building guide'), cls='nhh-lp-guide-kicker')
+           + p('Get the free guide', cls='nhh-guide-offer__title')
+           + p(E('Permits, septic, lake rules and what to check first. Four pages, free.'), cls='nhh-hero-guide__sub')
+           + '</div>\n<!-- /wp:group --></div>\n<!-- /wp:group -->')
+    card = top + '\n\n' + f'<!-- wp:shortcode -->\n[nhh_guide_form county="{key}"]\n<!-- /wp:shortcode -->'
+    cols = ('<!-- wp:columns {"verticalAlignment":"center","className":"nhh-hero-guide","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->\n'
+            '<div class="wp-block-columns are-vertically-aligned-center nhh-hero-guide">'
+            '<!-- wp:column {"verticalAlignment":"center","width":"56%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%">' + inner + '</div>\n<!-- /wp:column -->\n\n'
+            '<!-- wp:column {"verticalAlignment":"center","width":"44%","anchor":"guide","className":"nhh-lp-form-card nhh-hero-guide__card"} -->\n'
+            '<div id="guide" class="wp-block-column is-vertically-aligned-center nhh-lp-form-card nhh-hero-guide__card" style="flex-basis:44%">' + card + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
+    return ('<!-- wp:group {"className":"nhh-hero-guide-wrap","style":{"spacing":{"padding":{"top":"40px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->\n'
+            '<div class="wp-block-group nhh-hero-guide-wrap" style="padding-top:40px;padding-bottom:48px">' + cols + '</div>\n<!-- /wp:group -->')

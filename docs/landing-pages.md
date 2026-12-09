@@ -87,3 +87,11 @@ Thank-you message: "Thank you, {first}. We received your inquiry. We will reach 
 - The guide form's county field is now "Which guide?" and includes Lake Hickory; `[nhh_guide_form county="..."]`
   preselects it. The form enqueues landing.js wherever it appears, so campaign fields and `guide_download` work on
   the location pages too.
+
+## core 0.6.34 / theme 0.6.39: the guide moved to the top of every location page
+
+- The guide card now sits beside the page header (right column on desktop; right after the headline on phones,
+  before the intro), so it is above the fold. The separate guide section lower on the page is gone; each page
+  has one guide form. Helper: `hero_with_guide()` in tools/pages/blocks.py.
+- "Which guide?" is hidden when the page has already chosen the guide (it still submits the page's guide).
+- Gravity Forms buttons in the landing and guide forms now use the brand blue and the site's button style.

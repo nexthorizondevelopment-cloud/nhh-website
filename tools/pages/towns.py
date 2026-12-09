@@ -254,7 +254,7 @@ for t in (TOWNS if __name__ == '__main__' else []):
     ]
     if t['faqs']:
         sections.append(faq(t.get('faq_title', 'Frequently Asked Questions'), [(q, E(a)) for q, a in t['faqs']]))
-    sections.append(guide_offer(slug, town))
+    sections[0] = hero_with_guide(sections[0], slug, town)
     head = f"""<?php
 /**
  * Title: {town} town page

@@ -8,8 +8,10 @@
  * @package NHH_Theme
  */
 ?>
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
-<div class="wp-block-group" style="padding-top:48px;padding-bottom:48px"><!-- wp:nhh/breadcrumbs /-->
+<!-- wp:group {"className":"nhh-hero-guide-wrap","style":{"spacing":{"padding":{"top":"40px","bottom":"48px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group nhh-hero-guide-wrap" style="padding-top:40px;padding-bottom:48px"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-hero-guide","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-hero-guide"><!-- wp:column {"verticalAlignment":"center","width":"56%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%"><!-- wp:nhh/breadcrumbs /-->
 
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">Lake homes and renovations · Lake Hickory, NC</p>
@@ -36,6 +38,28 @@
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+17049660510">Call 704-966-0510</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"44%","anchor":"guide","className":"nhh-lp-form-card nhh-hero-guide__card"} -->
+<div id="guide" class="wp-block-column is-vertically-aligned-center nhh-lp-form-card nhh-hero-guide__card" style="flex-basis:44%"><!-- wp:group {"className":"nhh-hero-guide__top","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group nhh-hero-guide__top"><!-- wp:image {"sizeSlug":"full","className":"nhh-hero-guide__cover"} -->
+<figure class="wp-block-image size-full nhh-hero-guide__cover"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/lake-hickory-cover.webp' ) ); ?>" alt="Cover of the free Lake Hickory building guide from Next Horizon Homes" width="612" height="792"/></figure>
+<!-- /wp:image --><!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:paragraph -->
+<p class="nhh-lp-guide-kicker">Free Lake Hickory building guide</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p class="nhh-guide-offer__title">Get the free guide</p>
+<!-- /wp:paragraph --><!-- wp:paragraph -->
+<p class="nhh-hero-guide__sub">Permits, septic, lake rules and what to check first. Four pages, free.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:shortcode -->
+[nhh_guide_form county="lake-hickory"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
@@ -264,54 +288,6 @@
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"anchor":"guide","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div id="guide" class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-guide-offer","style":{"spacing":{"blockGap":{"left":"64px","top":"32px"}}}} -->
-<div class="wp-block-columns are-vertically-aligned-center nhh-guide-offer"><!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-guide-offer__intro","style":{"spacing":{"blockGap":{"left":"32px","top":"20px"}}}} -->
-<div class="wp-block-columns are-vertically-aligned-center nhh-guide-offer__intro"><!-- wp:column {"verticalAlignment":"center","width":"34%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:34%"><!-- wp:image {"sizeSlug":"full","className":"nhh-guide-offer__cover"} -->
-<figure class="wp-block-image size-full nhh-guide-offer__cover"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/lake-hickory-cover.webp' ) ); ?>" alt="Cover of the free Lake Hickory building guide from Next Horizon Homes" width="612" height="792"/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center","width":"66%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:66%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Free Lake Hickory building guide</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Building or renovating on Lake Hickory?</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Get our free four-page guide. It covers the offices, rules and early questions for the four counties around the lake, written by a builder who has worked here since 2003.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list {"className":"nhh-checks"} -->
-<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
-<li>Who issues permits and handles well and septic</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li>Lake buffers and Duke Energy shoreline permits</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li>What to check before you buy, design or renovate</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center","width":"42%","className":"nhh-lp-form-card"} -->
-<div class="wp-block-column is-vertically-aligned-center nhh-lp-form-card" style="flex-basis:42%"><!-- wp:paragraph -->
-<p class="nhh-guide-offer__title">Get the free guide</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:shortcode -->
-[nhh_guide_form county="lake-hickory"]
-<!-- /wp:shortcode --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"32px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->

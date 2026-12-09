@@ -215,8 +215,11 @@ add_shortcode(
 			$values = array( 'nhh_guide_kind' => $kind );
 			if ( isset( nhh_guide_counties()[ $county ] ) ) {
 				$values['nhh_guide_county'] = $county;
+				$GLOBALS['nhh_guide_preset'] = true; // Hide "Which guide?" when the page has already chosen it.
 			}
-			return gravity_form( $id, false, false, false, $values, true, 0, false );
+			$html = gravity_form( $id, false, false, false, $values, true, 0, false );
+			unset( $GLOBALS['nhh_guide_preset'] );
+			return $html;
 		}
 		/**
 		 * What to show where the guide form goes when Gravity Forms is not active.
@@ -225,6 +228,24 @@ add_shortcode(
 		 * @param string $kind custom|renovation.
 		 */
 		return (string) apply_filters( 'nhh_guide_form_fallback', '<p class="nhh-lp-form-fallback">Call us at <a href="tel:+17049660510">(704) 966-0510</a> and we will send you the guide for your county.</p>', $kind, $county );
+	}
+);
+
+/**
+ * When a location page has preset the guide, keep "Which guide?" in the form but hidden (0.6.34).
+ */
+add_filter(
+	'gform_pre_render',
+	static function ( $form ) {
+		if ( empty( $GLOBALS['nhh_guide_preset'] ) || ! nhh_is_guide_form( $form ) ) {
+			return $form;
+		}
+		foreach ( $form['fields'] as $field ) {
+			if ( 3 === (int) $field->id ) {
+				$field->visibility = 'hidden';
+			}
+		}
+		return $form;
 	}
 );
 
