@@ -355,6 +355,10 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
+<!-- wp:shortcode -->
+[nhh_google_reviews]
+<!-- /wp:shortcode -->
+
 <!-- wp:group {"anchor":"inquiry","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div id="inquiry" class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"className":"nhh-lp-inq-cols","style":{"spacing":{"blockGap":{"left":"80px","top":"40px"}}}} -->
 <div class="wp-block-columns nhh-lp-inq-cols"><!-- wp:column {"width":"40%","className":"nhh-lp-inq-text"} -->
