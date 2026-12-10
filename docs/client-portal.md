@@ -66,6 +66,25 @@ Client data is private: mockups stay local, never published or committed with re
 - **Wording:** for a warranty issue, clients are sent to the Warranty tab first; they call a trade directly for routine service.
 - **Cummings pilot:** Plumbing Pros LLC, Leaptrott Electric Inc. (PO pending), Henson HVAC Services (Healthy Mechanical Systems), Duke Energy. The other utilities aren't recorded yet.
 
+## JobTread job fields (created Dec 9, 2026, approved by Matt)
+
+| Field | Type | Id |
+|---|---|---|
+| Superintendent | option (Mike Palmer, Todd Crane, Brandon Evans, Matt Phillips) | 22PjZZRKasPk |
+| Assistant Superintendent | option (same list) | 22PjZZRZsPXd |
+| Electric Provider | text | 22PjZZRnR79p |
+| Water & Sewer Provider | text | 22PjZZS24erZ |
+| Gas or Propane Provider | text | 22PjZZSCxpi2 |
+| Internet Provider | text | 22PjZZSPnDKe |
+| Trash & Recycling Provider | text | 22PjZZSb3hRK |
+| Warranty Start Date | date | 22PjZZSp86F9 |
+
+Existing fields the portal also reads:
+- Project Manager (22PEBLqXfKMS);
+- Job Type (22PPMjU4bFcy): New Construction means the custom-home warranty route; Reno, Project and the other types mean the renovation route. Confirm this mapping with Matt.
+
+Source of truth: everything about the job lives in JobTread. WordPress holds only the portal logins, the job link for each user, the warranty and contact overrides, and the welcome note. Utilities are text fields in JobTread, e.g. "Duke Energy · 800-…".
+
 ## Open decisions
 
 - Draw #2 status, and whether draws paid through the lender need a JobTread field.
