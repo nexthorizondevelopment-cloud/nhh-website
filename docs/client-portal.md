@@ -70,7 +70,7 @@ Client data is private: mockups stay local, never published or committed with re
 
 | Field | Type | Id |
 |---|---|---|
-| Superintendent | option (Mike Palmer, Todd Crane, Brandon Evans, Matt Phillips) | 22PjZZRKasPk |
+| Superintendent | option (Todd Crane, Brandon Evans, Caleb) | 22PjZZRKasPk |
 | Assistant Superintendent | option (same list) | 22PjZZRZsPXd |
 | Electric Provider | text | 22PjZZRnR79p |
 | Water & Sewer Provider | text | 22PjZZS24erZ |
