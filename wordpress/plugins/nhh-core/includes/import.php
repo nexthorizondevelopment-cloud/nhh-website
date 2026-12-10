@@ -876,6 +876,60 @@ add_action(
 	}
 );
 
+// Rank Math follow-up (0.6.50, Dec 10, 2026): keywords on 16 older Denver and Iron Station posts now
+// match their titles and descriptions word for word; 5 of those descriptions reworded to match; invisible
+// characters removed from every focus keyword; a description for the privacy policy.
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_rm_posts_2' ) ) {
+			return;
+		}
+		$set = array(
+			'land-development-iron-station-nc' => array( 'land development in Iron Station NC', '' ),
+			'custom-home-design-iron-station-nc' => array( 'custom home design in Iron Station NC', '' ),
+			'home-rebuild-iron-station-nc' => array( 'home rebuilds in Iron Station NC', 'Home rebuilds in Iron Station, NC: from demolition to a new custom home, with Next Horizon Homes\' no-surprises approach to rebuilding.' ),
+			'luxury-custom-homes-iron-station-nc' => array( 'luxury custom homes in Iron Station NC', '' ),
+			'outdoor-living-spaces-iron-station-nc' => array( 'outdoor living space in Iron Station NC', 'Outdoor living space in Iron Station, NC: custom patios, decks and outdoor kitchens designed and built by Next Horizon Homes.' ),
+			'custom-adu-iron-station-nc' => array( 'custom ADU in Iron Station NC', '' ),
+			'toy-barns-iron-station-nc' => array( 'custom toy barn in Iron Station NC', 'A custom toy barn in Iron Station, NC: functional storage designed and built by Next Horizon Homes to match your home.' ),
+			'remodeling-iron-station-nc' => array( 'Iron Station home', 'Remodeling your Iron Station home? Next Horizon Homes handles everything from kitchen updates to full-home renovations in Iron Station, NC.' ),
+			'land-development-denver-nc' => array( 'land development in Denver NC', '' ),
+			'custom-home-design-denver-nc' => array( 'custom home design in Denver NC', '' ),
+			'home-rebuild-denver-nc' => array( 'home rebuild in Denver NC', '' ),
+			'luxury-custom-homes-denver-nc' => array( 'luxury custom homes in Denver NC', '' ),
+			'outdoor-living-spaces-denver-nc' => array( 'outdoor living space in Denver NC', 'Outdoor living space in Denver, NC: pergolas, patios and outdoor kitchens designed and built by Next Horizon Homes.' ),
+			'custom-adu-builder-denver-nc' => array( 'custom ADU builder in Denver NC', '' ),
+			'toy-barns-denver-nc' => array( 'custom toy barn in Denver NC', 'A custom toy barn in Denver, NC: storage buildings designed and built by Next Horizon Homes to match your home.' ),
+			'remodel-denver-nc-home-renovation-experts' => array( 'Denver NC home', '' ),
+		);
+		foreach ( $set as $slug => $v ) {
+			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			if ( ! $post ) {
+				continue;
+			}
+			update_post_meta( $post->ID, 'rank_math_focus_keyword', $v[0] );
+			if ( '' !== $v[1] ) {
+				update_post_meta( $post->ID, 'rank_math_description', $v[1] );
+			}
+		}
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$rows = $wpdb->get_results( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = 'rank_math_focus_keyword' AND meta_value <> ''" );
+		foreach ( (array) $rows as $r ) {
+			$clean = trim( preg_replace( '/[\x{200B}-\x{200D}\x{FEFF}\x{00A0}]/u', '', (string) $r->meta_value ) );
+			if ( $clean !== $r->meta_value ) {
+				update_post_meta( (int) $r->post_id, 'rank_math_focus_keyword', $clean );
+			}
+		}
+		$privacy = (int) get_option( 'wp_page_for_privacy_policy' );
+		if ( $privacy && '' === (string) get_post_meta( $privacy, 'rank_math_description', true ) ) {
+			update_post_meta( $privacy, 'rank_math_description', 'How Next Horizon Homes collects, uses and protects the information you share through this website and our forms.' );
+		}
+		update_option( 'nhh_rm_posts_2', 1, false );
+	}
+);
+
 // Neighborhood pages batch 1 (0.6.39): Yoast titles and descriptions once, and Sailview South
 // merged into Sailview (the page goes to draft, so its old address 301s to /sailview/).
 add_action(

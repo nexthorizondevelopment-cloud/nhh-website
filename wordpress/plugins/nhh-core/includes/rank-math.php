@@ -175,3 +175,21 @@ add_filter(
 	},
 	99
 );
+
+/**
+ * Any description still over 160 characters (several project pages carry long imported ones):
+ * cut at a word boundary so Google shows a whole thought, not a mid-word cut (0.6.50).
+ */
+add_filter(
+	'rank_math/frontend/description',
+	static function ( $desc ) {
+		$desc = trim( (string) $desc );
+		if ( mb_strlen( $desc ) <= 160 ) {
+			return $desc;
+		}
+		$cut = mb_substr( $desc, 0, 156 );
+		$cut = preg_replace( '/\s+\S*$/u', '', $cut );
+		return rtrim( $cut, " ,.;:–-" ) . '…';
+	},
+	99
+);
