@@ -374,6 +374,16 @@ GUIDE_AREA = {'lincoln': 'Lincoln County', 'catawba': 'Catawba County', 'iredell
               'mecklenburg': 'Mecklenburg County', 'lake-hickory': 'Lake Hickory'}
 
 
+def guide_place(slug, town, key):
+    """Where the guide cover's alt text says the homes are: "in Conover, NC", "in Sailview", "on Lake Hickory".
+    Names the page's place so Rank Math finds the focus keyword in an image alt (0.6.54)."""
+    if key == 'lake-hickory' and slug == 'lake-hickory':
+        return 'on Lake Hickory'
+    if slug.endswith('-nc') or slug == 'davidsonnc':
+        return f'in {town}, NC'
+    return f'in {town}'
+
+
 def guide_offer(slug, town):
     """The free building guide for the page's county (or Lake Hickory), with a short form."""
     key = GUIDE_FOR.get(slug)
@@ -384,7 +394,7 @@ def guide_offer(slug, town):
     scope = ('the four counties around the lake' if key == 'lake-hickory' else f'{town} and the rest of {area}')
     img = ('<!-- wp:image {"sizeSlug":"full","className":"nhh-guide-offer__cover"} -->\n<figure class="wp-block-image size-full nhh-guide-offer__cover">'
            f"<img src=\"<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/{key}-cover.webp' ) ); ?>\" "
-           f'alt="Cover of the free {E(area)} building guide from Next Horizon Homes" width="612" height="792"/></figure>\n<!-- /wp:image -->')
+           f'alt="Cover of the free {E(area)} building guide for homes {E(guide_place(slug, town, key))}" width="612" height="792"/></figure>\n<!-- /wp:image -->')
     lis = ''.join(f'<!-- wp:list-item -->\n<li>{E(x)}</li>\n<!-- /wp:list-item -->' for x in (
         'Who issues permits and handles well and septic',
         'Lake buffers and Duke Energy shoreline permits',
@@ -419,7 +429,7 @@ def hero_with_guide(header_html, slug, town):
     inner = header_html[start:end]
     img = ('<!-- wp:image {"sizeSlug":"full","className":"nhh-hero-guide__cover"} -->\n<figure class="wp-block-image size-full nhh-hero-guide__cover">'
            f"<img src=\"<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/{key}-cover.webp' ) ); ?>\" "
-           f'alt="Cover of the free {E(area)} building guide from Next Horizon Homes" width="612" height="792"/></figure>\n<!-- /wp:image -->')
+           f'alt="Cover of the free {E(area)} building guide for homes {E(guide_place(slug, town, key))}" width="612" height="792"/></figure>\n<!-- /wp:image -->')
     top = ('<!-- wp:group {"className":"nhh-hero-guide__top","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->\n'
            '<div class="wp-block-group nhh-hero-guide__top">' + img
            + '<!-- wp:group {"layout":{"type":"default"}} -->\n<div class="wp-block-group">'

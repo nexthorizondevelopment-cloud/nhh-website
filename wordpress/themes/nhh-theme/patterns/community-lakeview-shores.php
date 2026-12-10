@@ -43,7 +43,7 @@
 <!-- wp:column {"verticalAlignment":"center","width":"44%","anchor":"guide","className":"nhh-lp-form-card nhh-hero-guide__card"} -->
 <div id="guide" class="wp-block-column is-vertically-aligned-center nhh-lp-form-card nhh-hero-guide__card" style="flex-basis:44%"><!-- wp:group {"className":"nhh-hero-guide__top","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group nhh-hero-guide__top"><!-- wp:image {"sizeSlug":"full","className":"nhh-hero-guide__cover"} -->
-<figure class="wp-block-image size-full nhh-hero-guide__cover"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/iredell-cover.webp' ) ); ?>" alt="Cover of the free Iredell County building guide from Next Horizon Homes" width="612" height="792"/></figure>
+<figure class="wp-block-image size-full nhh-hero-guide__cover"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/guides/iredell-cover.webp' ) ); ?>" alt="Cover of the free Iredell County building guide for homes in Lakeview Shores" width="612" height="792"/></figure>
 <!-- /wp:image --><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph -->
 <p class="nhh-lp-guide-kicker">Free Iredell County building guide</p>

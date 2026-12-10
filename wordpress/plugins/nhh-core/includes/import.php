@@ -710,6 +710,172 @@ add_action(
 	}
 );
 
+// Rank Math focus keywords and descriptions (0.6.49, Dec 10, 2026). Keywords now match how each page
+// is written (e.g. "Conover NC", "Sailview"); descriptions name the place and stay within 160 characters.
+// See docs/rank-math.md for the before/after list.
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_rm_meta_3' ) ) {
+			return;
+		}
+		$set = array(
+		'' => array( 'Lake Norman', '' ),
+		'about-us' => array( 'Next Horizon Homes', '' ),
+		'accessory-dwelling-units' => array( 'ADU', '' ),
+		'accessory-dwelling-units/plans' => array( 'ADU plans', 'Browse ADU plans and guest house plans we can build on your lot in the Lake Norman area, then make them your own.' ),
+		'birkdale' => array( 'Birkdale', '' ),
+		'build-on-your-lot-homes' => array( '', 'Build on your lot homes throughout the Lake Norman area: how to choose the right home plan for your property, and how we build it.' ),
+		'build-on-your-own-land' => array( 'build on your own land', 'Want to build on your own land near Lake Norman, NC? We check if it\'s buildable (access, septic, perc, zoning, shoreline rules), then design and build.' ),
+		'built-custom-homes' => array( '', 'Built custom homes across the Lake Norman area from Next Horizon Homes, with quality craftsmanship, clear communication and no surprises.' ),
+		'conover-nc' => array( 'Conover NC', 'Building or renovating in Conover, NC? City zoning permits, Catawba County building permits, infill lots near downtown and newer neighborhoods.' ),
+		'cornelius-nc' => array( 'Cornelius NC', 'Renovate, add on or rebuild in Cornelius, NC? The lake setback, the Town\'s infill rules and what to check first, from a general contractor since 2003.' ),
+		'custom-home-plans' => array( 'home plans', '' ),
+		'custom-homes' => array( 'custom homes', '' ),
+		'custom-homes/build-on-your-lot' => array( 'build on your lot', 'Own land, or about to? We evaluate the site, design the home and build on your lot across Lake Norman and Lake Hickory. Start with a site visit.' ),
+		'davidsonnc' => array( 'Davidson NC', 'Renovating or adding on to a home in Davidson, NC? The local historic district, design review, watershed rules and what to check before you design.' ),
+		'denver-nc' => array( 'Denver NC', '' ),
+		'ground-up-construction' => array( 'ground up construction', '' ),
+		'hickory-nc' => array( 'Hickory NC', 'Building or renovating in Hickory, NC? Local historic districts, the city\'s zoning and grading permit, Catawba County building permits and what to check.' ),
+		'huntersville-nc' => array( 'Huntersville NC', 'Building or adding on in Huntersville, NC? Town zoning, the Lake Norman and Mountain Island Lake watershed overlays, county permits and what to check.' ),
+		'iron-station-nc' => array( 'Iron Station NC', '' ),
+		'lake-hickory' => array( 'Lake Hickory', '' ),
+		'lakeview-shores' => array( 'Lakeview Shores', 'Renovating, adding on or rebuilding in Lakeview Shores? Septic, shoreline buffer and docks, Iredell County or Mooresville permits, and our work here.' ),
+		'land-acquisition-development' => array( 'land acquisition', 'Land acquisition and development in the Lake Norman area: tell us about your property and we will look at what could be built and your options.' ),
+		'lincolnton-nc' => array( 'Lincolnton NC', 'Renovating an older home in Lincolnton, NC, or building outside the city? City zoning, the historic district, Lincoln County permits and what to check.' ),
+		'luxury-custom-homes' => array( 'luxury custom homes', 'Luxury custom homes from Lake Norman to Lake Hickory. Talk with us before you buy land or hire an architect, and work through the lot, plans and budget.' ),
+		'luxury-home-renovations' => array( 'luxury home renovations', 'Luxury home renovations from Lake Norman to Lake Hickory: whole-home updates, major additions and new layouts, with plans and budget set before work starts.' ),
+		'maiden-nc' => array( 'Maiden NC', 'Building or renovating in Maiden, NC? Town zoning, Catawba County building permits, the Catawba-Lincoln county line and what to check first.' ),
+		'mooresville-nc' => array( 'Mooresville NC', 'Town of Mooresville or Iredell County? Who permits your project, water and sewer, school lines and what to check before you build in Mooresville, NC.' ),
+		'neighborhoods' => array( 'Lake Norman neighborhoods', '' ),
+		'newton-nc' => array( 'Newton NC', 'Renovating or building in Newton, NC, the Catawba County seat? City zoning, county building permits, septic checks for added bedrooms and more.' ),
+		'our-team' => array( 'team', 'Meet the team who design, manage and build Next Horizon Homes projects across the Lake Norman and Lake Hickory area.' ),
+		'outdoor-living' => array( 'outdoor living', 'Outdoor living spaces in Lake Norman, NC: covered porches, outdoor kitchens and lakeside living built for the weather and the way you entertain.' ),
+		'pebble-bay' => array( 'Pebble Bay', '' ),
+		'process' => array( 'process', 'Our process takes your custom home or renovation from first conversation through design and discovery, construction and warranty.' ),
+		'renovations' => array( 'renovations', '' ),
+		'sailview' => array( 'Sailview', '' ),
+		'sailview-east-harbor-oaks' => array( 'Harbor Oaks', '' ),
+		'service-areas' => array( 'Lake Norman to Lake Hickory', '' ),
+		'sherrills-ford-nc' => array( 'Sherrills Ford NC', 'Building on a Sherrills Ford, NC lake lot? Septic, Catawba County buffers and what to check first, from the builder behind Water Edge and Whitewash Trail.' ),
+		'statesville-nc' => array( 'Statesville NC', 'Renovating an older home in Statesville, NC, or building nearby? Local historic districts, city zoning clearance, Iredell County permits and what to check.' ),
+		'the-farms' => array( 'The Farms', '' ),
+		'the-harbour-at-the-pointe' => array( 'The Harbour at the Pointe', '' ),
+		'the-peninsula' => array( 'The Peninsula', '' ),
+		'the-point' => array( 'The Point', '' ),
+		'top-custom-home-builders' => array( '', 'Comparing top custom home builders near Lake Norman? Here\'s what actually separates them, and the questions worth asking before you sign.' ),
+		'trilogy-lake-norman' => array( 'Trilogy Lake Norman', '' ),
+		'troutman-nc' => array( 'Troutman NC', 'Building a custom home in Troutman, NC? Town zoning clearance, Iredell County permits, well and septic, from the builder of LKN State Park Estate.' ),
+		'verdict-ridge' => array( 'Verdict Ridge', '' ),
+		'warranty' => array( 'warranty', '' ),
+		'westport' => array( 'Westport', '' ),
+		);
+		foreach ( $set as $path => $v ) {
+			$page = '' === $path ? get_post( (int) get_option( 'page_on_front' ) ) : get_page_by_path( $path );
+			if ( ! $page ) {
+				continue;
+			}
+			if ( '' !== $v[0] ) {
+				update_post_meta( $page->ID, 'rank_math_focus_keyword', $v[0] );
+				update_post_meta( $page->ID, '_yoast_wpseo_focuskw', $v[0] );
+			}
+			if ( '' !== $v[1] ) {
+				update_post_meta( $page->ID, 'rank_math_description', $v[1] );
+				update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $v[1] );
+			}
+		}
+		update_option( 'nhh_rm_meta_3', 1, false );
+	}
+);
+
+// Journal: shorter Rank Math descriptions (45 posts that ran past 160 characters) and focus keywords for
+// 16 posts that had none (0.6.49, Dec 10, 2026). Only Rank Math's fields change: the article summaries on
+// the site read Yoast's description field and stay as they are.
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_rm_posts_1' ) ) {
+			return;
+		}
+		$desc = array(
+			18336 => 'Factors that affect custom built home cost near Lake Norman: lot conditions, sitework, design and finishes, from 22+ years of local builds.',
+			16623 => 'Build on your lot homes in Lake Norman: a home designed around your property and the way you live, not a preset list of plans and finishes.',
+			16477 => 'What top custom home builders in Lake Norman have in common, and how to find the right one when you\'re building in North Carolina.',
+			15011 => 'Timeless bathroom design that still works 10 years from now: planning for real use, future needs and materials that age well.',
+			15007 => 'The early phases of a custom home decide how smooth the build feels and how well the home works. What to get right before construction.',
+			15003 => 'What sets an experienced custom builder in Lake Norman apart: local site, permit and lake knowledge, not just craftsmanship.',
+			14971 => 'Winter house maintenance tips for Lake Norman homeowners: what to prioritize, what to avoid, and how to protect your home in the cold months.',
+			14151 => 'Bathroom remodel waterproofing done right: why it matters most in the room you use most, and how to avoid leaks, mold and costly repairs.',
+			13821 => 'What material your flooring should be: hardwood, tile and vinyl compared on cost, durability and upkeep, in a practical guide for homeowners.',
+			13687 => 'Full home renovation: what to expect, how to plan the work and budget, and why updating an aging home can be worth it.',
+			12722 => 'Land grading is the first step to a safer custom home or major renovation in the Lake Norman area. Why it matters and what it involves.',
+			12717 => 'Realtor partnership with a custom home developer and land specialist: what to do when no listing fits your clients\' needs.',
+			12665 => 'Floor plan customization can save thousands on your new home. How we help families build their vision without blowing the budget.',
+			12518 => 'Riprap for waterfront property: why it\'s one of the best long-term shoreline protection options around Lake Norman and North Carolina.',
+			12330 => 'Retaining walls for waterfront homes protect against erosion, keep the ground stable and improve how your outdoor space looks.',
+			12238 => 'Planning your custom home with Next Horizon Homes: every step from choosing the right lot to designing a home that fits your lifestyle.',
+			12170 => 'Cabinet door design suggestions for kitchen and bathroom remodels: styles, materials and finishes, so the choice isn\'t overwhelming.',
+			12057 => 'Land evaluation before building a new home: the step that can make or break your project, before you design floor plans or pick finishes.',
+			12046 => 'Best countertop material for your kitchen or bathroom remodel: how the options compare on daily use, upkeep, looks and resale value.',
+			12040 => 'Building a new home in the Lake Norman area: water views, outdoor activities and a welcoming community, and what to know before you build.',
+			11977 => 'Land development in Iron Station, NC: site analysis, permitting and site preparation for your custom home site, from Next Horizon Homes.',
+			11968 => 'Custom home design in Iron Station, NC: our design process takes your home from first concept to completed plans with Next Horizon Homes.',
+			11964 => 'Waterproofing your bathroom remodel: 10 materials that prevent water damage, mold and costly repairs, from contractors who\'ve seen it all.',
+			11958 => 'Home rebuild in Iron Station, NC: from demolition to a new custom home, with Next Horizon Homes\' no-surprises approach to rebuilding.',
+			11951 => 'Luxury custom homes in Iron Station, NC from Next Horizon Homes, with a 7-step process from first concept to completion.',
+			11942 => 'A bathroom plumbing upgrade is one of the most important parts of a bathroom remodel. What to plan before you pick tile and fixtures.',
+			11934 => 'Lakefront home building tips: the planning, design and contractor choices that matter when you build your home on the water.',
+			11932 => 'Outdoor living spaces in Iron Station, NC: custom patios, decks and outdoor kitchens designed and built by Next Horizon Homes.',
+			11927 => 'Full home renovation: what you need to know to plan it, update every room and add value to your home.',
+			11923 => 'Building a custom ADU in Iron Station, NC? What to know about designing and building an accessory dwelling unit with Next Horizon Homes.',
+			11919 => 'Converting to an open floor plan: how joining the kitchen, dining and living areas works, and what to plan before you remodel.',
+			11913 => 'A portico remodel can transform your front entrance. How to plan one that fits your home and complements your landscaping.',
+			11914 => 'Custom toy barns in Iron Station, NC: functional storage buildings designed and built by Next Horizon Homes to match your home.',
+			11903 => '10 questions to ask a contractor before a home remodel, so you hire a skilled professional for your home improvement project.',
+			11901 => 'Remodel your Iron Station, NC home with Next Horizon Homes, from kitchen updates to full-home renovations.',
+			11849 => 'Small remodels, big impact: updates that transform your home without the price tag or timeline of a full gut renovation.',
+			11824 => 'Choosing the right flooring material for your home: how flooring affects the look, feel and function of every room in a remodel.',
+			11571 => 'Land development in Denver, NC: guidance on preparing your site for a custom home, from Next Horizon Homes.',
+			11558 => 'Custom home design in Denver, NC: our design process takes your home from first concept to completed plans with Next Horizon Homes.',
+			11508 => 'Home rebuild in Denver, NC: rebuild your home with Next Horizon Homes and our 7-step process.',
+			11501 => 'Luxury custom homes in Denver, NC, from lakefront homes to modern designs, built by Next Horizon Homes with our 7-step process.',
+			11487 => 'Outdoor living spaces in Denver, NC: pergolas, patios and outdoor kitchens designed and built by Next Horizon Homes.',
+			11480 => 'Custom ADU builder in Denver, NC: accessory dwelling units designed and built by Next Horizon Homes for your property.',
+			11473 => 'Custom toy barns in Denver, NC: storage buildings designed and built by Next Horizon Homes to match your home.',
+			11465 => 'Remodel your Denver, NC home with Next Horizon Homes, from kitchen updates to full-home renovations.',
+		);
+		$kw   = array(
+			18313 => 'layered lighting',
+			18312 => 'home design trends',
+			18310 => 'custom home office',
+			18311 => 'luxury kitchens',
+			18308 => 'kitchen and bath remodels',
+			18307 => 'smart home features',
+			14574 => 'renovation ROI',
+			14159 => 'cozy',
+			13910 => 'major home renovation',
+			18306 => 'lifestyle',
+			13825 => 'custom home building tips',
+			18305 => 'architectural styles',
+			18314 => 'natural light',
+			18315 => 'location',
+			11951 => 'luxury custom homes Iron Station NC',
+			11824 => 'flooring material',
+		);
+		foreach ( $desc as $id => $v ) {
+			if ( 'post' === get_post_type( $id ) ) {
+				update_post_meta( $id, 'rank_math_description', $v );
+			}
+		}
+		foreach ( $kw as $id => $v ) {
+			if ( 'post' === get_post_type( $id ) && '' === (string) get_post_meta( $id, 'rank_math_focus_keyword', true ) ) {
+				update_post_meta( $id, 'rank_math_focus_keyword', $v );
+			}
+		}
+		update_option( 'nhh_rm_posts_1', 1, false );
+	}
+);
+
 // Neighborhood pages batch 1 (0.6.39): Yoast titles and descriptions once, and Sailview South
 // merged into Sailview (the page goes to draft, so its old address 301s to /sailview/).
 add_action(
