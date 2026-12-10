@@ -18,7 +18,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","textColor":"surface-page","fontSize":"body-lg","style":{"spacing":{"margin":{"top":"24px"}},"typography":{"fontWeight":"300","lineHeight":"1.6"}}} -->
-<p class="nhh-measure has-surface-page-color has-text-color has-body-lg-font-size" style="margin-top:24px;font-weight:300;line-height:1.6">One team from the first walk of your lot or house to move-in. Matt Phillips, building here since 2003, is involved in every project.</p>
+<p class="nhh-measure has-surface-page-color has-text-color has-body-lg-font-size" style="margin-top:24px;font-weight:300;line-height:1.6">One team from the first walk of your lot or house to move-in, building around the lake since 2003.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"40px"},"blockGap":"16px"}}} -->

@@ -16,7 +16,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">A few details about your land, your home or your plans is all we need to start. Every inquiry is reviewed by our team, and Matt is involved in every project.</p>
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">A few details about your land, your home or your plans is all we need to start. Every inquiry is reviewed by our team.</p>
 <!-- /wp:paragraph -->
 
 <?php if ( ! empty( $nhh_inquiry_fit ) ) : ?>
