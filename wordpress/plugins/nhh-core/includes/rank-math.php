@@ -161,7 +161,9 @@ add_filter(
 		foreach ( (array) $data as $k => $entity ) {
 			$type = (array) ( $entity['@type'] ?? array() );
 			if ( 'publisher' === $k || array_intersect( $type, array( 'Organization', 'LocalBusiness', 'HomeAndConstructionBusiness' ) ) ) {
-				$data[ $k ] = array_merge( (array) $entity, nhh_business_schema( false ) );
+				$extra = nhh_business_schema( false );
+				unset( $extra['@type'], $extra['@id'] ); // Rank Math's business type (set to match Google) wins.
+				$data[ $k ] = array_merge( (array) $entity, $extra );
 				if ( ! empty( $entity['@id'] ) ) {
 					$data[ $k ]['@id'] = $entity['@id'];
 				}
