@@ -110,6 +110,36 @@ Source of truth: everything about the job lives in JobTread. WordPress holds onl
 - Warranty: who gets new requests assigned, which statuses to show, and where the NHH warranty document lives.
 - Later: create the account automatically when a JobTread job reaches a stage.
 
-## Not yet approved
+## Build (nhh-core 0.6.45, Dec 10, 2026)
 
-Building the portal on local or staging WordPress. That needs Matt's go-ahead after the open decisions.
+Approved by Matt on Dec 10. Decisions:
+- every daily-log photo is shared; files are shared with a "Client" file tag in JobTread (created, id 22PjbSreC8M2);
+- lender draws are recorded as payments in JobTread;
+- the Payments tab shows the contract total and remaining balance;
+- warranty requests are assigned to the job's Project Manager.
+
+Code, in `nhh-core/includes/portal/`:
+- `data.php`: JobTread queries and shaping. Cached 10 min. Internal-looking tasks (orders, draws, bids, vendor, personal) are hidden. Phases come from task groups.
+- `accounts.php`: the Client role, states, password and one-time email-link sign-in, lockout, no wp-admin for clients, and the My Project page (created as a draft, noindex, not cached).
+- `admin.php`: the Client Portal screen (add a client, invite, state, preview, per-job options, refresh).
+- `warranty.php`: requests become JobTread to-dos with photos (upload requests), assigned to the PM, with PWSC routing from year 3 for custom-home structural items.
+- `view.php`: the [nhh_portal] page with 8 tabs and the NWS weather card.
+
+Local test (stand-in JobTread answers; real Cummings data shapes):
+- sign-in: password, wrong password, turned-off account, email link (works once), lockout messages;
+- clients can't reach wp-admin; a client can't open another job;
+- internal tasks hidden; tabs and phone layout fit with no sideways scroll;
+- a warranty request creates a to-do with the photo, assigned to the PM;
+- the admin screen and staff preview work.
+
+Not testable locally: real JobTread reads (no key on the test site), real photo and file links, NWS weather (blocked here) and email delivery.
+
+## Before the pilot (Matt)
+- Install nhh-core 0.6.45. Nothing shows to the public: the My Project page stays a draft.
+- On the Cummings job in JobTread:
+  - group tasks into phases (task groups);
+  - fill in Project Manager, Superintendent and the utility fields;
+  - tag the files to share with "Client";
+  - record the lender draws as payments, with "Draw" or "Lender" in the description;
+  - check off the past selection tasks.
+- Client Portal → Preview as client to review it, then publish My Project and invite Chris and Michele.
