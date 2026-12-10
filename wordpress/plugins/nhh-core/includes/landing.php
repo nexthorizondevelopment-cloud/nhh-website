@@ -498,3 +498,20 @@ add_action(
 		wp_add_inline_script( 'nhh-landing', 'window.nhhLanding=' . wp_json_encode( array( 'page' => $kind ?: get_post_field( 'post_name', get_queried_object_id() ) ) ) . ';', 'before' );
 	}
 );
+
+
+/**
+ * The landing pages keep saved copies of their content, so the sticky call button
+ * still says "Call Now" there. Show the number itself, so call tracking can find it.
+ */
+add_filter(
+	'render_block',
+	static function ( string $html, array $block ): string {
+		if ( 'core/paragraph' !== ( $block['blockName'] ?? '' ) || false === strpos( $html, 'nhh-lp-sticky__call' ) ) {
+			return $html;
+		}
+		return str_replace( '>Call Now</a>', '>(704) 966-0510</a>', $html );
+	},
+	10,
+	2
+);

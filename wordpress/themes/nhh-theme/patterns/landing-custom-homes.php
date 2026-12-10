@@ -411,7 +411,7 @@
 
 <!-- wp:group {"className":"nhh-lp-sticky","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group nhh-lp-sticky"><!-- wp:paragraph {"className":"nhh-lp-sticky__call"} -->
-<p class="nhh-lp-sticky__call"><a href="tel:+17049660510">Call Now</a></p>
+<p class="nhh-lp-sticky__call"><a href="tel:+17049660510">(704) 966-0510</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-lp-sticky__inquire"} -->
