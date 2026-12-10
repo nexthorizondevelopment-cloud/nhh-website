@@ -50,8 +50,17 @@ Client data is private: mockups stay local, never published or committed with re
 
 - **Renovations:** requests come to NHH. The form creates a to-do on the job in JobTread.
 - **Custom homes:** requests go to PWSC, the warranty administrator. The portal will give the PWSC claim instructions from the client's warranty document and will not invent a PWSC link or phone number.
-- **To reconcile:** the website's warranty page (patterns/warranty.php) says NHH remains responsible during years 1–2, including structural, and that PWSC/Zurich backing starts in year 3. Confirm with Matt whether year 1–2 custom-home requests go to NHH or to PWSC, and whether NHH should get a copy of every PWSC request.
+- **Decided (Matt, Dec 9):** custom homes in years 1–2 send requests to NHH. In years 3–10, structural requests go to PWSC and NHH gets a copy.
+- **Background:** the website's warranty page (patterns/warranty.php) says NHH remains responsible during years 1–2, including structural, and that PWSC/Zurich backing starts in year 3. Confirm with Matt whether year 1–2 custom-home requests go to NHH or to PWSC, and whether NHH should get a copy of every PWSC request.
 - **Waiting on:** the warranty document from Matt.
+
+## Home contacts (planned, Matt Dec 9, 2026)
+
+- A tab listing utility providers (electricity, water and sewer, gas or propane, internet, trash) and the plumber, electrician and HVAC company.
+- **Trades:** taken from the job's vendors in JobTread. Business names and business phone numbers only; no names or cell numbers of individuals.
+- **Utilities:** stored on the job in JobTread (custom fields). The storage method is still to be decided.
+- **Wording:** for a warranty issue, clients are sent to the Warranty tab first; they call a trade directly for routine service.
+- **Cummings pilot:** Plumbing Pros LLC, Leaptrott Electric Inc. (PO pending), Henson HVAC Services (Healthy Mechanical Systems), Duke Energy. The other utilities aren't recorded yet.
 
 ## Open decisions
 
