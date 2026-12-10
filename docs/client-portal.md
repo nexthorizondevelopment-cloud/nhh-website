@@ -85,9 +85,24 @@ Existing fields the portal also reads:
 
 Source of truth: everything about the job lives in JobTread. WordPress holds only the portal logins, the job link for each user, the warranty and contact overrides, and the welcome note. Utilities are text fields in JobTread, e.g. "Duke Energy · 800-…".
 
+## Payments: lender draws (Matt, Dec 10, 2026)
+
+- **Two sources of payments:**
+  - homeowners pay deposits and change orders directly (JobTread invoices);
+  - the construction lender funds the rest through draws. Cummings' lender uses a Built draw management report.
+- **Exception:** the $95,000 square-footage change order (#17) is the one change order not paid directly by the homeowner.
+- **Draw schedule:** the lender funds by budget line after inspection, not on the 11-draw schedule in JobTread's "Progress Draw" tasks. The portal shows the lender's funded draws and the released-but-not-drawn amount, not fixed draw dates.
+- **Cummings as of the Dec 2, 2026 report:**
+  - budget $1,512,940.79;
+  - funded $205,436.98 (Draws 1, 5, 7, 8, 9);
+  - released and ready to draw $55,205.43;
+  - lender's percent complete 17%.
+  - Combined with $114,104.85 paid by the homeowners, $319,541.83 has been paid to date.
+- **Lender report data:** the report contains the borrower's address and phone. It stays private and is never committed or published.
+- **Open:** how lender draws get into the portal. Options: record each funded draw in JobTread, or upload the lender report on the WordPress Client Portal screen after each draw. Whether Built has an API is unverified.
+
 ## Open decisions
 
-- Draw #2 status, and whether draws paid through the lender need a JobTread field.
 - How logs and files get shared with clients: a share checkbox or a shared folder.
 - Whether to show the contract total and remaining balance.
 - Phase names and grouping.
