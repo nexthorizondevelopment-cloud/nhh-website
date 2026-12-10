@@ -46,6 +46,13 @@ Client data is private: mockups stay local, never published or committed with re
 - Warranty documents: the NHH warranty plus manufacturer warranties and manuals, from a shared JobTread folder.
 - The warranty terms and coverage periods shown must come from the NHH warranty document. Nothing is stated on the page without it.
 
+### Routing (Matt, Dec 9, 2026)
+
+- **Renovations:** requests come to NHH. The form creates a to-do on the job in JobTread.
+- **Custom homes:** requests go to PWSC, the warranty administrator. The portal will give the PWSC claim instructions from the client's warranty document and will not invent a PWSC link or phone number.
+- **To reconcile:** the website's warranty page (patterns/warranty.php) says NHH remains responsible during years 1–2, including structural, and that PWSC/Zurich backing starts in year 3. Confirm with Matt whether year 1–2 custom-home requests go to NHH or to PWSC, and whether NHH should get a copy of every PWSC request.
+- **Waiting on:** the warranty document from Matt.
+
 ## Open decisions
 
 - Draw #2 status, and whether draws paid through the lender need a JobTread field.
