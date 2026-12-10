@@ -10,6 +10,7 @@ Client data is private: mockups stay local, never published or committed with re
 | Where accounts live | WordPress user accounts, managed by NHH staff in WP admin |
 | Sign-in | Both: password (client sets their own from an invite link) **and** one-time email sign-in link |
 | After hand-off | Account stays on, **read-only**, so clients keep files and warranty info |
+| Warranty requests | Clients can submit and track warranty requests in the portal, during warranty (read-only) state too |
 | Accounts per job | One login per person (e.g. both spouses), each linked to the same JobTread job |
 
 ## Planned design
@@ -31,6 +32,20 @@ Client data is private: mockups stay local, never published or committed with re
   - the JobTread key stays server-side only.
 - **Email delivery:** uses the site's SMTP plugin (one of the two SMTP plugins is due for removal; keep the one that works).
 
+## Warranty requests (planned)
+
+- A Warranty tab with a form:
+  - category: plumbing, electrical, heating & air, roof/exterior, windows & doors, drywall & paint, flooring & tile, cabinets & countertops, appliances, other;
+  - where in the home;
+  - description;
+  - date first noticed;
+  - photos or video;
+  - best times to visit.
+- The form shows an emergency note that sends clients to the phone number (704) 966-0510. It does not promise response times.
+- Each submission creates a to-do on the client's JobTread job with the files attached. The assignee is to be decided. Status (Received / Scheduled / Resolved) shows back in the portal, and the client gets an email when it changes. The JobTread API calls for this still need confirming before the build.
+- Warranty documents: the NHH warranty plus manufacturer warranties and manuals, from a shared JobTread folder.
+- The warranty terms and coverage periods shown must come from the NHH warranty document. Nothing is stated on the page without it.
+
 ## Open decisions
 
 - Draw #2 status, and whether draws paid through the lender need a JobTread field.
@@ -38,6 +53,7 @@ Client data is private: mockups stay local, never published or committed with re
 - Whether to show the contract total and remaining balance.
 - Phase names and grouping.
 - The six open past-due selection tasks on Cummings.
+- Warranty: who gets new requests assigned, which statuses to show, and where the NHH warranty document lives.
 - Later: create the account automatically when a JobTread job reaches a stage.
 
 ## Not yet approved
