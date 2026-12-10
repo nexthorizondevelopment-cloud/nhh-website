@@ -219,7 +219,11 @@
 
 <!-- wp:paragraph -->
 <p>Most of the neighborhoods on this page have a homeowners association, recorded covenants and an architectural review committee. Before we price an addition, a new roofline or a pool, we read the covenants and the committee’s submission requirements, so your plans go in complete. We prepare the drawings and the submission with you, and once the association signs off, we apply for the building permit.</p>
-<!-- /wp:paragraph --></div>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":18739,"sizeSlug":"full","linkDestination":"none","style":{"spacing":{"margin":{"top":"32px"}}}} -->
+<figure class="wp-block-image size-full" style="margin-top:32px"><img src="/wp-content/uploads/2026/10/10-print-800-Lakeview-Shores-Loop-HDR-029-scaled-1.jpg" alt="Kitchen from a whole-house renovation we completed in Lakeview Shores, one of the Lake Norman neighborhoods we work in" class="wp-image-18739" width="2560" height="1707" loading="lazy"/><figcaption class="wp-element-caption">Kitchen from our whole-house renovation in Lakeview Shores, Mooresville.</figcaption></figure>
+<!-- /wp:image --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

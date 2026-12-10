@@ -693,6 +693,23 @@ add_action(
 	}
 );
 
+// Neighborhoods hub SEO title with the number of neighborhoods (0.6.48, Dec 10, 2026).
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_neighborhoods_title_2' ) ) {
+			return;
+		}
+		$page = get_page_by_path( 'neighborhoods' );
+		if ( $page ) {
+			$t = 'Lake Norman Neighborhoods: 12 We Build & Renovate In | Next Horizon Homes';
+			update_post_meta( $page->ID, '_yoast_wpseo_title', $t ); // Copied to Rank Math by rank-math.php.
+			update_post_meta( $page->ID, 'rank_math_title', $t );
+		}
+		update_option( 'nhh_neighborhoods_title_2', 1, false );
+	}
+);
+
 // Neighborhood pages batch 1 (0.6.39): Yoast titles and descriptions once, and Sailview South
 // merged into Sailview (the page goes to draft, so its old address 301s to /sailview/).
 add_action(

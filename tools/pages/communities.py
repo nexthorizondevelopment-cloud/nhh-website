@@ -84,6 +84,16 @@ for slug, name in COMMUNITIES:
     print('wrote', slug)
 
 # ---------------------------------------------------------------- Communities hub
+# NHH's own photo: kitchen from the whole-house renovation in Lakeview Shores (media 18739, 2560 px,
+# shown at up to 880 px; WordPress adds smaller sizes through srcset). No street address shown.
+HUB_PHOTO = ('<!-- wp:image {"id":18739,"sizeSlug":"full","linkDestination":"none","style":{"spacing":{"margin":{"top":"32px"}}}} -->\n'
+             '<figure class="wp-block-image size-full" style="margin-top:32px"><img src="/wp-content/uploads/2026/10/10-print-800-Lakeview-Shores-Loop-HDR-029-scaled-1.jpg" '
+             'alt="Kitchen from a whole-house renovation we completed in Lakeview Shores, one of the Lake Norman neighborhoods we work in" '
+             'class="wp-image-18739" width="2560" height="1707" loading="lazy"/>'
+             '<figcaption class="wp-element-caption">Kitchen from our whole-house renovation in Lakeview Shores, Mooresville.</figcaption></figure>\n'
+             '<!-- /wp:image -->')
+
+
 def hub_more():
     """Copy added Dec 10, 2026 (approved by Matt in the neighborhoods doc): about 400 words, every
     rule one already sourced on the neighborhood pages."""
@@ -93,7 +103,7 @@ def hub_more():
     return [
         text_band('How we work', 'Building and renovating in an established neighborhood', [
             E('Most of the neighborhoods on this page have a homeowners association, recorded covenants and an architectural review committee. Before we price an addition, a new roofline or a pool, we read the covenants and the committee’s submission requirements, so your plans go in complete. We prepare the drawings and the submission with you, and once the association signs off, we apply for the building permit.'),
-        ]),
+        ], extra=HUB_PHOTO),
         checklist_band('Before design', 'What we check first on a lake or golf-course lot', '', [
             ('Who issues your permit.', E('Neighborhoods a few miles apart answer to different offices: Lincoln County for most Denver neighborhoods, Catawba County for Pebble Bay, the Town of Mooresville and Iredell County on the Mooresville side, and Mecklenburg County for Cornelius and Huntersville.')),
             ('Lake setbacks and the shoreline buffer.', E('Waterfront lots carry the state’s 50-foot Catawba River buffer, and many have a 50-foot setback from Lake Norman’s 760-foot full-pond line. Together they often decide whether an addition can grow toward the water.')),
