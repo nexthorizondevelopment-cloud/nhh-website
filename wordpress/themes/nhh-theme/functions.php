@@ -92,7 +92,7 @@ add_filter(
 			return $html;
 		}
 		$poster = esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) );
-		$mobile = esc_url( get_theme_file_uri( 'assets/video/hero-home-2026-12-mobile.mp4' ) );
+		$mobile = esc_url( get_theme_file_uri( 'assets/video/hero-home-2026-12b-mobile.mp4' ) );
 		$html   = str_replace( '<video ', '<video poster="' . $poster . '" aria-hidden="true" data-nhh-mobile="' . $mobile . '" ', $html );
 		// Phones get a lighter copy of the video (about a third of the size).
 		$script = '<script>(function(){var v=document.querySelector(".nhh-hero-home video[data-nhh-mobile]");if(v&&window.matchMedia("(max-width: 781px)").matches){v.src=v.getAttribute("data-nhh-mobile");}})();</script>';
