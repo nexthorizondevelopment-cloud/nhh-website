@@ -207,6 +207,130 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we work</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building and renovating in an established neighborhood</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Most of the neighborhoods on this page have a homeowners association, recorded covenants and an architectural review committee. Before we price an addition, a new roofline or a pool, we read the covenants and the committee’s submission requirements, so your plans go in complete. We prepare the drawings and the submission with you, and once the association signs off, we apply for the building permit.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Before design</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What we check first on a lake or golf-course lot</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>Who issues your permit.</strong> Neighborhoods a few miles apart answer to different offices: Lincoln County for most Denver neighborhoods, Catawba County for Pebble Bay, the Town of Mooresville and Iredell County on the Mooresville side, and Mecklenburg County for Cornelius and Huntersville.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Lake setbacks and the shoreline buffer.</strong> Waterfront lots carry the state’s 50-foot Catawba River buffer, and many have a 50-foot setback from Lake Norman’s 760-foot full-pond line. Together they often decide whether an addition can grow toward the water.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Docks and shoreline work.</strong> Docks and other shoreline work on Lake Norman need a Duke Energy permit, plus HOA approval where the covenants call for it.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The age of the house.</strong> Renovation in a home built before 1978 follows the EPA’s lead-safe work rule.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>The survey.</strong> Setbacks, easements, slope and the septic or sewer connection decide where new space can go.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">By town</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Neighborhoods by town</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"className":"nhh-checks"} -->
+<ul class="wp-block-list nhh-checks"><!-- wp:list-item -->
+<li><strong>Denver:</strong> <a href="/sailview/">Sailview</a>, <a href="/sailview-east-harbor-oaks/">Harbor Oaks</a>, <a href="/westport/">Westport</a>, <a href="/verdict-ridge/">Verdict Ridge</a> and <a href="/trilogy-lake-norman/">Trilogy Lake Norman</a>. <a href="/pebble-bay/">Pebble Bay</a> has a Denver address but sits in Catawba County. See <a href="/denver-nc/">building in Denver</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Mooresville:</strong> <a href="/the-point/">The Point</a>, <a href="/the-farms/">The Farms</a> and <a href="/the-harbour-at-the-pointe/">The Harbour at the Pointe</a> on the Brawley School Road peninsula, and <a href="/lakeview-shores/">Lakeview Shores</a>. See <a href="/mooresville-nc/">building in Mooresville</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Cornelius:</strong> <a href="/the-peninsula/">The Peninsula</a>. See <a href="/cornelius-nc/">building in Cornelius</a>.</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><strong>Huntersville:</strong> <a href="/birkdale/">Birkdale</a>. See <a href="/huntersville-nc/">building in Huntersville</a>.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->
+<div class="wp-block-group"><!-- wp:heading -->
+<h2 class="wp-block-heading">Questions</h2>
+<!-- /wp:heading -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Don’t see your neighborhood?</summary><!-- wp:paragraph -->
+<p>We work across the Lake Norman to Lake Hickory area, and these pages cover the neighborhoods we’re asked about most. Start a conversation and tell us where your home is.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Do I need HOA approval before the building permit?</summary><!-- wp:paragraph -->
+<p>Where the covenants require architectural review, we get the association’s approval before work starts, and we meet the permit office’s own requirements too.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can I add or replace a dock?</summary><!-- wp:paragraph -->
+<p>On Lake Norman a dock needs a Duke Energy permit, plus HOA approval where the covenants call for it. Tell us about your lot and we’ll talk through it.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"32px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:32px;padding-bottom:48px"><!-- wp:group {"className":"nhh-sources","layout":{"type":"constrained","contentSize":"880px","justifyContent":"left"}} -->
+<div class="wp-block-group nhh-sources"><!-- wp:heading {"level":2,"fontSize":"title"} -->
+<h2 class="wp-block-heading has-title-font-size">Sources</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We checked the local facts on this page against these sources in December 2026. Rules and fees change, so we confirm them for your lot before design starts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><a href="https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-02B-0614" target="_blank" rel="noopener">15A NCAC 02B .0614: Catawba River buffer rule</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.duke-energy.com/community/lakes/services/permits-shoreline-activities" target="_blank" rel="noopener">Duke Energy Lake Services: permits for shoreline activities</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.epa.gov/lead/renovation-repair-and-painting-program" target="_blank" rel="noopener">U.S. EPA Renovation, Repair and Painting Program</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.lincolncountync.gov/DocumentCenter/View/7022" target="_blank" rel="noopener">Lincoln County residential building permit application (lake setback)</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://catawbacountync.gov/departments/utilities-and-engineering/building-services/" target="_blank" rel="noopener">Catawba County Building Services</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://mooresvillenc.gov/government/departments/building_permitting___inspections/" target="_blank" rel="noopener">Town of Mooresville Building Permitting &amp; Inspections</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://www.iredellcountync.gov/169/Building-Standards" target="_blank" rel="noopener">Iredell County Building Standards</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="https://code.mecknc.gov/permitting" target="_blank" rel="noopener">Mecklenburg County Code Enforcement: residential permitting</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
 <!-- wp:pattern {"slug":"nhh/inquiry"} /-->

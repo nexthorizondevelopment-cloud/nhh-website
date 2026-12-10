@@ -60,10 +60,10 @@ def head(title, slug, desc):
 """
 
 
-from neighborhoods_list import REWRITTEN, MERGED
+from neighborhoods_list import REWRITTEN, MERGED, NEW
 
 for slug, name in COMMUNITIES:
-    if slug in REWRITTEN or slug in MERGED:  # researched pages come from neighborhoods.py
+    if slug in REWRITTEN or slug in MERGED or slug in NEW:  # researched pages come from neighborhoods.py
         continue
     sections = [
         header(f'{name} neighborhood', f'{name} Neighborhood Home Renovations', [
@@ -84,6 +84,47 @@ for slug, name in COMMUNITIES:
     print('wrote', slug)
 
 # ---------------------------------------------------------------- Communities hub
+def hub_more():
+    """Copy added Dec 10, 2026 (approved by Matt in the neighborhoods doc): about 400 words, every
+    rule one already sourced on the neighborhood pages."""
+    from town_local import sources
+    from local_helpers import checklist_band, text_band
+    T = lambda slug, name: f'<a href="/{slug}/">{E(name)}</a>'
+    return [
+        text_band('How we work', 'Building and renovating in an established neighborhood', [
+            E('Most of the neighborhoods on this page have a homeowners association, recorded covenants and an architectural review committee. Before we price an addition, a new roofline or a pool, we read the covenants and the committee’s submission requirements, so your plans go in complete. We prepare the drawings and the submission with you, and once the association signs off, we apply for the building permit.'),
+        ]),
+        checklist_band('Before design', 'What we check first on a lake or golf-course lot', '', [
+            ('Who issues your permit.', E('Neighborhoods a few miles apart answer to different offices: Lincoln County for most Denver neighborhoods, Catawba County for Pebble Bay, the Town of Mooresville and Iredell County on the Mooresville side, and Mecklenburg County for Cornelius and Huntersville.')),
+            ('Lake setbacks and the shoreline buffer.', E('Waterfront lots carry the state’s 50-foot Catawba River buffer, and many have a 50-foot setback from Lake Norman’s 760-foot full-pond line. Together they often decide whether an addition can grow toward the water.')),
+            ('Docks and shoreline work.', E('Docks and other shoreline work on Lake Norman need a Duke Energy permit, plus HOA approval where the covenants call for it.')),
+            ('The age of the house.', E('Renovation in a home built before 1978 follows the EPA’s lead-safe work rule.')),
+            ('The survey.', E('Setbacks, easements, slope and the septic or sewer connection decide where new space can go.')),
+        ], warm=True),
+        checklist_band('By town', 'Neighborhoods by town', '', [
+            ('Denver:', T('sailview', 'Sailview') + ', ' + T('sailview-east-harbor-oaks', 'Harbor Oaks') + ', ' + T('westport', 'Westport') + ', ' + T('verdict-ridge', 'Verdict Ridge') + ' and ' + T('trilogy-lake-norman', 'Trilogy Lake Norman') + '. ' + T('pebble-bay', 'Pebble Bay') + ' has a Denver address but sits in Catawba County. See ' + T('denver-nc', 'building in Denver') + '.'),
+            ('Mooresville:', T('the-point', 'The Point') + ', ' + T('the-farms', 'The Farms') + ' and ' + T('the-harbour-at-the-pointe', 'The Harbour at the Pointe') + ' on the Brawley School Road peninsula, and ' + T('lakeview-shores', 'Lakeview Shores') + '. See ' + T('mooresville-nc', 'building in Mooresville') + '.'),
+            ('Cornelius:', T('the-peninsula', 'The Peninsula') + '. See ' + T('cornelius-nc', 'building in Cornelius') + '.'),
+            ('Huntersville:', T('birkdale', 'Birkdale') + '. See ' + T('huntersville-nc', 'building in Huntersville') + '.'),
+        ]),
+        faq('Questions', [
+            ('Don’t see your neighborhood?', E('We work across the Lake Norman to Lake Hickory area, and these pages cover the neighborhoods we’re asked about most. Start a conversation and tell us where your home is.')),
+            ('Do I need HOA approval before the building permit?', E('Where the covenants require architectural review, we get the association’s approval before work starts, and we meet the permit office’s own requirements too.')),
+            ('Can I add or replace a dock?', E('On Lake Norman a dock needs a Duke Energy permit, plus HOA approval where the covenants call for it. Tell us about your lot and we’ll talk through it.')),
+        ]),
+        sources([
+            ('15A NCAC 02B .0614: Catawba River buffer rule', 'https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-02B-0614'),
+            ('Duke Energy Lake Services: permits for shoreline activities', 'https://www.duke-energy.com/community/lakes/services/permits-shoreline-activities'),
+            ('U.S. EPA Renovation, Repair and Painting Program', 'https://www.epa.gov/lead/renovation-repair-and-painting-program'),
+            ('Lincoln County residential building permit application (lake setback)', 'https://www.lincolncountync.gov/DocumentCenter/View/7022'),
+            ('Catawba County Building Services', 'https://catawbacountync.gov/departments/utilities-and-engineering/building-services/'),
+            ('Town of Mooresville Building Permitting & Inspections', 'https://mooresvillenc.gov/government/departments/building_permitting___inspections/'),
+            ('Iredell County Building Standards', 'https://www.iredellcountync.gov/169/Building-Standards'),
+            ('Mecklenburg County Code Enforcement: residential permitting', 'https://code.mecknc.gov/permitting'),
+        ]),
+    ]
+
+
 links = ', '.join(f'<a href="/{s}/">{E(n)}</a>' for s, n in COMMUNITIES[:-1]) + f' and <a href="/{COMMUNITIES[-1][0]}/">{E(COMMUNITIES[-1][1])}</a>'
 hub = [
     header('Neighborhoods', 'Neighborhoods we build and renovate in', [
@@ -91,7 +132,7 @@ hub = [
         [('Start a conversation', '#inquiry'), ('View projects', '/projects/')]),
     hood_map_section(),
     items('Neighborhoods', '', [(n, f'<a href="/{s}/">{E(n)} Neighborhood Home Renovations</a>') for s, n in COMMUNITIES], warm=True, per_row=3),
-]
+] + hub_more()
 open(os.path.join(OUT, 'communities.php'), 'w').write(
     head('Communities hub', 'nhh/communities', 'Lists the neighborhood pages.') + '\n\n'.join(hub)
     + '\n\n<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->\n\n<!-- wp:pattern {"slug":"nhh/inquiry"} /-->\n')

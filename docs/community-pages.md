@@ -48,3 +48,16 @@ Approved 2026-12-09. Core 0.6.41 creates the four pages once as DRAFTS (option `
 titles). Matt reviews and publishes them; after that, add them to COMMUNITIES (hub) and service_map.py in a later release.
 Matt confirmed the Patio & Four-Season Room project is inside Trilogy, so the Trilogy page names it.
 Published by Matt 2026-12-09; theme 0.6.48 adds them to the hub list and map. Lakeview Shores wording changed from "Langtree peninsula" to "Mooresville side of Lake Norman" (sources disagreed on the location). Core 0.6.42 fixes the hub's stored Yoast title (option `nhh_hub_seo_1`).
+
+
+## Neighborhoods hub copy (theme 0.6.52, Dec 10, 2026)
+Rank Math asked for 600+ words on /neighborhoods/ (it counted about 390). Matt approved the added copy in the neighborhoods doc on Dec 10. It adds about 400 words:
+- how we work with HOA architectural review;
+- what we check first on a lake or golf-course lot (permit office, 50-ft buffer and setback, Duke Energy, pre-1978 lead-safe work, the survey);
+- neighborhoods by town;
+- three FAQs;
+- a sources list.
+
+Every rule was already sourced on the neighborhood pages. The page now renders about 950 words in its main content locally.
+
+The generator (tools/pages/communities.py) now also skips the batch 3 pages (NEW). Regenerating had overwritten them with the old template; that was caught and reverted before commit.
