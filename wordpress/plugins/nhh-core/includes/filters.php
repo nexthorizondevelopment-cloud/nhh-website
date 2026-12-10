@@ -71,7 +71,7 @@ add_action(
  * the order stable, so paging never repeats or skips a project.
  */
 function nhh_project_flagships(): array {
-	return array( 'water-edge', 'whitewash-trail', 'lkn-state-park-estate-troutman', 'lake-pointe-estate-lake-hickory', 'waterford', 'nc-27' );
+	return array( 'water-edge', 'whitewash-trail', 'lkn-state-park-estate-troutman', 'lake-pointe-estate-lake-hickory', 'waterford', 'nc-27', 'lakeview-shores', 'cider-mill' );
 }
 
 add_filter(
