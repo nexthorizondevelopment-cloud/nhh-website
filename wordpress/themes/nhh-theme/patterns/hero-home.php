@@ -14,16 +14,20 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide","textColor":"surface-page","style":{"typography":{"fontSize":"var:preset|font-size|display-xl","lineHeight":"1.05","letterSpacing":"-0.02em"}}} -->
-<h1 class="wp-block-heading nhh-measure-wide has-surface-page-color has-text-color" style="font-size:var(--wp--preset--font-size--display-xl);letter-spacing:-0.02em;line-height:1.05">Build the home you want. Renovate the one you have.</h1>
+<h1 class="wp-block-heading nhh-measure-wide has-surface-page-color has-text-color" style="font-size:var(--wp--preset--font-size--display-xl);letter-spacing:-0.02em;line-height:1.05">Custom lake homes and major renovations, planned before we build.</h1>
 <!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","textColor":"surface-page","fontSize":"body-lg","style":{"spacing":{"margin":{"top":"24px"}},"typography":{"fontWeight":"300","lineHeight":"1.6"}}} -->
+<p class="nhh-measure has-surface-page-color has-text-color has-body-lg-font-size" style="margin-top:24px;font-weight:300;line-height:1.6">One team from the first walk of your lot or house to move-in. Matt Phillips, building here since 2003, is involved in every project.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"40px"},"blockGap":"16px"}}} -->
 <div class="wp-block-buttons" style="margin-top:40px"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-homes/">Custom Homes</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/custom-homes/">Plan a custom home</a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline-light"} -->
-<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="/renovations/">Major Renovations</a></div>
+<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="/renovations/">Plan a major renovation</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div></div>
 <!-- /wp:cover -->

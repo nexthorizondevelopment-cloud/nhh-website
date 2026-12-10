@@ -14,7 +14,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide","textColor":"surface-page"} -->
-<h1 class="wp-block-heading nhh-measure-wide has-surface-page-color has-text-color">Renovations for the house you already love</h1>
+<h1 class="wp-block-heading nhh-measure-wide has-surface-page-color has-text-color">Major renovations and additions for the house you already love</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","textColor":"surface-page","fontSize":"body-lg"} -->
@@ -54,7 +54,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Most kitchen renovations take about 6 to 10 weeks. In many cases you can stay in the house while we work in planned phases.</p>
+<p>In many cases you can stay in the house while we work in planned phases.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -279,7 +279,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:nhh/project-grid {"source":"latest","count":3,"columns":3,"type":"renovation"} /--></div>
+<!-- wp:nhh/project-grid {"source":"latest","slugs":"waterford,second-floor-renovation-cornelius,primary-suite-expansion-new-siding-sherrills-ford","count":3,"columns":3,"type":"renovation"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
@@ -328,4 +328,4 @@
 
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
-<!-- wp:pattern {"slug":"nhh/inquiry"} /-->
+<?php $nhh_inquiry_fit = 'Our renovation projects start at $100,000: whole-home renovations, additions, and kitchens and baths rebuilt as part of a larger plan.'; require __DIR__ . '/inquiry.php'; ?>

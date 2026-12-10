@@ -50,7 +50,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>From there, you can bring plans you already have, start from <a href="/custom-home-plans/">one of our home plans</a>, or design from scratch. We handle permits and approvals, and most of our custom homes are finished in about eight months, compared to the 10 to 12 months many builders take.</p>
+<p>From there, you can bring plans you already have, start from <a href="/custom-home-plans/">one of our home plans</a>, or design from scratch. We handle permits and approvals, and most of our custom homes are finished in about eight months.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -194,11 +194,11 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Accessory buildings</h3>
+<h3 class="wp-block-heading has-title-font-size">Bringing your own plans</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Workshops, toy barns, garages, studios and golf simulator spaces. <a href="/accessory-dwelling-units/">See ADUs</a>.</p>
+<p>Already working with an architect, or have a plan you love? We review it against your lot and your budget before you commit, and adapt it where the site calls for it.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
@@ -283,7 +283,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:nhh/project-grid {"source":"latest","count":3,"columns":3,"type":"custom-home"} /--></div>
+<!-- wp:nhh/project-grid {"source":"latest","slugs":"water-edge,whitewash-trail,nc-27","count":3,"columns":3,"type":"custom-home"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
@@ -324,7 +324,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>How long does a custom home take?</summary><!-- wp:paragraph -->
-<p>Most of our custom homes are finished in about eight months from the first consultation, compared to the 10 to 12 months many builders take.</p>
+<p>Most of our custom homes are finished in about eight months from the first consultation.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --></div>
@@ -332,4 +332,4 @@
 
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
-<!-- wp:pattern {"slug":"nhh/inquiry"} /-->
+<?php $nhh_inquiry_fit = 'We build custom homes of $1 million and up in construction, not counting land. If you are still working out the number, we work it out with you during Design &amp; Discovery, before anything is built.'; require __DIR__ . '/inquiry.php'; ?>

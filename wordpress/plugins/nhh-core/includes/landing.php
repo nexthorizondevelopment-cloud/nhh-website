@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_LANDING_FORM_REV = 2; // Raise when a form definition below changes.
+const NHH_LANDING_FORM_REV = 3; // Raise when a form definition below changes.
 
 /**
  * The two landing pages.
@@ -188,6 +188,15 @@ function nhh_landing_form_definition( string $kind ): array {
 					)
 				),
 			),
+			array(
+				'type'        => 'select',
+				'id'          => 13,
+				'label'       => 'Planned construction budget, not counting land',
+				'isRequired'  => true,
+				'placeholder' => 'Choose one',
+				'description' => NHH_BUDGET_HELP,
+				'choices'     => array_map( static fn( $l ) => array( 'text' => $l, 'value' => $l ), nhh_inquiry_budgets( 'custom' ) ),
+			),
 			$c['timeline'],
 			array( 'type' => 'textarea', 'id' => 8, 'label' => 'Tell us about the home you have in mind (optional)', 'description' => 'Views, size, how you live, what matters most. A few sentences is plenty.' ),
 		);
@@ -211,6 +220,15 @@ function nhh_landing_form_definition( string $kind ): array {
 					$labels = array( 'The whole house', 'A major addition', 'The layout of several rooms', 'Kitchen', 'Primary suite', 'Connecting the house to outdoor living', 'Basement', 'Something else' )
 				),
 				'inputs'     => array_map( static fn( $i, $l ) => array( 'id' => '6.' . ( $i + 1 ), 'label' => $l, 'name' => '' ), array_keys( $labels ), $labels ),
+			),
+			array(
+				'type'        => 'select',
+				'id'          => 13,
+				'label'       => 'Planned renovation budget',
+				'isRequired'  => true,
+				'placeholder' => 'Choose one',
+				'description' => NHH_BUDGET_HELP,
+				'choices'     => array_map( static fn( $l ) => array( 'text' => $l, 'value' => $l ), nhh_inquiry_budgets( 'renovation' ) ),
 			),
 			array( 'type' => 'textarea', 'id' => 7, 'label' => 'Tell us more (optional)', 'description' => 'Which rooms, what is not working today, and how you want the house to work.' ),
 			$c['timeline'],
@@ -342,6 +360,9 @@ function nhh_landing_lead_from_entry( array $entry, string $kind ): array {
 		}
 	}
 	$extra = array( 'Callback requested: ' . ( 'Please call me' === $v( 3 ) ? 'yes' : 'no, email is fine' ) );
+	if ( '' !== $v( 13 ) ) {
+		$extra[] = 'Budget: ' . $v( 13 );
+	}
 	if ( 'custom' === $kind ) {
 		$extra[]  = 'Plans: ' . ( $v( 7 ) ?: 'not given' );
 		$location = $v( 6 );

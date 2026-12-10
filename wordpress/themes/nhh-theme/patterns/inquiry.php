@@ -19,6 +19,12 @@
 <p class="has-body-lg-font-size" style="font-weight:300;line-height:1.65">A few details about your land, your home or your plans is all we need to start. Every inquiry is reviewed by our team, and Matt is involved in every project.</p>
 <!-- /wp:paragraph -->
 
+<?php if ( ! empty( $nhh_inquiry_fit ) ) : ?>
+<!-- wp:paragraph {"className":"nhh-inquiry-fit"} -->
+<p class="nhh-inquiry-fit"><?php echo wp_kses_post( $nhh_inquiry_fit ); ?></p>
+<!-- /wp:paragraph -->
+<?php endif; ?>
+
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue","style":{"spacing":{"margin":{"top":"40px"}}}} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color" style="margin-top:40px">What happens next</p>
 <!-- /wp:paragraph -->

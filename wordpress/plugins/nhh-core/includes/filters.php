@@ -59,8 +59,44 @@ add_action(
 			$query->set( 'tax_query', $tax_query );
 		}
 		$query->set( 'posts_per_page', 12 );
-		$query->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
+		$query->set( 'nhh_rank', true );
 	}
+);
+
+/**
+ * Project order used by the archive and the project grids: finished work first,
+ * the flagship projects at the front, then custom homes, additions, renovations
+ * and outdoor work, with spec homes after custom homes. The ID at the end makes
+ * the order stable, so paging never repeats or skips a project.
+ */
+function nhh_project_flagships(): array {
+	return array( 'water-edge', 'whitewash-trail', 'waterford', 'nc-27' );
+}
+
+add_filter(
+	'posts_clauses',
+	static function ( array $clauses, WP_Query $query ): array {
+		if ( ! $query->get( 'nhh_rank' ) ) {
+			return $clauses;
+		}
+		global $wpdb;
+		$p     = $wpdb->posts;
+		$terms = "FROM {$wpdb->term_relationships} tr JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id JOIN {$wpdb->terms} t ON t.term_id = tt.term_id WHERE tr.object_id = {$p}.ID";
+		$flags = implode( ',', array_map( static fn( $slug ) => $wpdb->prepare( '%s', $slug ), nhh_project_flagships() ) );
+		$order = array(
+			"(SELECT COUNT(*) {$terms} AND tt.taxonomy = 'project_status' AND t.slug = 'completed') DESC",
+			"(FIELD({$p}.post_name, {$flags}) = 0) ASC",
+			"FIELD({$p}.post_name, {$flags}) ASC",
+			"(SELECT MIN(CASE t.slug WHEN 'custom-home' THEN 0 WHEN 'addition' THEN 2 WHEN 'renovation' THEN 3 ELSE 4 END) {$terms} AND tt.taxonomy = 'project_type') + ({$p}.post_name LIKE '%spec-home%' OR {$p}.post_name LIKE 'barndominium%') ASC",
+			"{$p}.menu_order ASC",
+			"{$p}.post_date DESC",
+			"{$p}.ID DESC",
+		);
+		$clauses['orderby'] = implode( ', ', $order );
+		return $clauses;
+	},
+	10,
+	2
 );
 
 // Filtered views are useful to people but are near-duplicates for search engines.

@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const NHH_JOBTREAD_ENDPOINT = 'https://api.jobtread.com/pave';
-const NHH_INQUIRY_FORM_REV  = 5; // Raise when the form definition changes.
+const NHH_INQUIRY_FORM_REV  = 6; // Raise when the form definition changes.
 
 /**
  * The texting consent wording (shown on the form and kept with each entry).
@@ -81,6 +81,19 @@ function nhh_inquiry_project_types(): array {
 }
 
 /**
+ * Budget choices shown on the inquiry forms, by project kind. The lowest band is the
+ * minimum project size Matt approved on Dec 10, 2026: $1 million for a custom home
+ * (construction, not counting land) and $100,000 for a renovation.
+ */
+function nhh_inquiry_budgets( string $kind ): array {
+	return 'renovation' === $kind
+		? array( '$100,000 to $200,000', '$200,000 to $400,000', '$400,000 to $750,000', '$750,000 or more', 'Not sure yet' )
+		: array( '$1 million to $1.5 million', '$1.5 million to $2.5 million', '$2.5 million or more', 'Not sure yet' );
+}
+
+const NHH_BUDGET_HELP = 'A range helps us have the right first conversation. It is not a commitment, and "Not sure yet" is a fine answer.';
+
+/**
  * The form definition (field IDs are fixed; the JobTread hand-off relies on them).
  */
 function nhh_inquiry_form_definition(): array {
@@ -110,7 +123,7 @@ function nhh_inquiry_form_definition(): array {
 				),
 			),
 			array( 'type' => 'email', 'id' => 2, 'label' => 'Email', 'isRequired' => true, 'layoutGridColumnSpan' => 6 ),
-			array( 'type' => 'phone', 'id' => 3, 'label' => 'Phone', 'isRequired' => false, 'phoneFormat' => 'standard', 'layoutGridColumnSpan' => 6 ),
+			array( 'type' => 'phone', 'id' => 3, 'label' => 'Phone', 'isRequired' => true, 'phoneFormat' => 'standard', 'layoutGridColumnSpan' => 6 ),
 			array(
 				'type'        => 'select',
 				'id'          => 4,
@@ -130,6 +143,46 @@ function nhh_inquiry_form_definition(): array {
 					'actionType' => 'show',
 					'logicType'  => 'any',
 					'rules'      => array_map( static fn( $v ) => array( 'fieldId' => 4, 'operator' => 'is', 'value' => $v ), $build ),
+				),
+			),
+			array(
+				'type'             => 'select',
+				'id'               => 16,
+				'label'            => 'Do you own the home?',
+				'placeholder'      => 'Choose one',
+				'choices'          => $choices( array( 'Yes', 'Under contract', 'Thinking about buying it' ) ),
+				'conditionalLogic' => array(
+					'actionType' => 'show',
+					'logicType'  => 'any',
+					'rules'      => array( array( 'fieldId' => 4, 'operator' => 'is', 'value' => 'Renovation' ) ),
+				),
+			),
+			array(
+				'type'             => 'select',
+				'id'               => 14,
+				'label'            => 'Planned construction budget, not counting land',
+				'isRequired'       => true,
+				'placeholder'      => 'Choose one',
+				'description'      => NHH_BUDGET_HELP,
+				'choices'          => $choices( nhh_inquiry_budgets( 'custom' ) ),
+				'conditionalLogic' => array(
+					'actionType' => 'show',
+					'logicType'  => 'any',
+					'rules'      => array_map( static fn( $v ) => array( 'fieldId' => 4, 'operator' => 'is', 'value' => $v ), array( 'Custom home', 'Build on my lot', 'One of your home plans' ) ),
+				),
+			),
+			array(
+				'type'             => 'select',
+				'id'               => 15,
+				'label'            => 'Planned renovation budget',
+				'isRequired'       => true,
+				'placeholder'      => 'Choose one',
+				'description'      => NHH_BUDGET_HELP,
+				'choices'          => $choices( nhh_inquiry_budgets( 'renovation' ) ),
+				'conditionalLogic' => array(
+					'actionType' => 'show',
+					'logicType'  => 'any',
+					'rules'      => array( array( 'fieldId' => 4, 'operator' => 'is', 'value' => 'Renovation' ) ),
 				),
 			),
 			array(
@@ -521,6 +574,12 @@ function nhh_inquiry_from_entry( array $entry ): array {
 		'page'     => $v( 9 ),
 		'url'      => $v( 10 ),
 		'sms'      => '' !== $v( '12.1' ),
+		'extra'    => array_filter(
+			array(
+				'' !== ( $v( 14 ) . $v( 15 ) ) ? 'Budget: ' . ( $v( 14 ) ?: $v( 15 ) ) : '',
+				'' !== $v( 16 ) ? 'Owns the home: ' . $v( 16 ) : '',
+			)
+		),
 	);
 }
 

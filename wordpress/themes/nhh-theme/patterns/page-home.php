@@ -20,7 +20,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-proof__item nhh-icon--calendar"} -->
-<p class="nhh-proof__item nhh-icon--calendar">22+ years building</p>
+<p class="nhh-proof__item nhh-icon--calendar">Building since 2003</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"nhh-proof__item nhh-icon--award"} -->
@@ -53,7 +53,7 @@
 
 <!-- wp:group {"align":"wide","className":"nhh-mosaic","style":{"spacing":{"margin":{"top":"48px"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide nhh-mosaic" style="margin-top:48px"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/services/renovations.webp' ) ); ?>" alt="Two-story great room with arched windows after a renovation in Mooresville"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/water-edge-lake-room.webp' ) ); ?>" alt="Windows on two walls put Lake Norman in view at the Water Edge custom home"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug": "full", "linkDestination": "none"} -->
@@ -368,11 +368,11 @@
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"32px","top":"24px"},"margin":{"top":"32px"}}}} -->
 <div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(40px, 5vw, 64px)","fontWeight":"300","lineHeight":"1"}},"textColor":"horizon-blue"} -->
-<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">22+</p>
+<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">2003</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">Years building</p>
+<p class="has-muted-color has-text-color has-caption-font-size">Building here since</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -388,11 +388,11 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(40px, 5vw, 64px)","fontWeight":"300","lineHeight":"1"}},"textColor":"horizon-blue"} -->
-<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">10</p>
+<p class="has-horizon-blue-color has-text-color" style="font-size:clamp(40px, 5vw, 64px);font-weight:300;line-height:1">14</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"muted","fontSize":"caption"} -->
-<p class="has-muted-color has-text-color has-caption-font-size">Towns we serve</p>
+<p class="has-muted-color has-text-color has-caption-font-size">Towns we build in</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -450,31 +450,79 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:group {"style":{"spacing":{"margin":{"bottom":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
-<div class="wp-block-group" style="margin-bottom:40px"><!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Available house designs</p>
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we work</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Luxury plans to start from</h2>
+<h2 class="wp-block-heading">Design &amp; Discovery: plans and numbers before construction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Design &amp; Discovery is a separate agreement that comes before construction. It gives us time to understand what you want, study the property and price the work accurately, so you decide about construction with real plans and real numbers in front of you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"40px"},"margin":{"top":"40px"}}}} -->
+<div class="wp-block-columns" style="margin-top:40px"><!-- wp:column {"className":"nhh-step"} -->
+<div class="wp-block-column nhh-step"><!-- wp:paragraph {"className":"nhh-step__num"} -->
+<p class="nhh-step__num">01</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">The property</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Proven designs we can build on your lot and adapt to your views, your site and your list of must-haves.</p>
+<p>We check zoning, setbacks, easements and any HOA or architectural review rules, line up utilities and tap fees, and arrange the soil evaluation and site work needed to study the lot.</p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
+<!-- /wp:column -->
 
-<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/custom-home-plans/">Browse all home plans</a></p>
+<!-- wp:column {"className":"nhh-step"} -->
+<div class="wp-block-column nhh-step"><!-- wp:paragraph {"className":"nhh-step__num"} -->
+<p class="nhh-step__num">02</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">The design</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>You work with our project manager, architect, drafter and interior designer to finalize the floor plan, exterior and selections. Engineers handle any structural changes.</p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group -->
+<!-- /wp:column -->
 
-<!-- wp:nhh/plan-grid {"postType":"property","collection":"luxury","count":3,"useFilters":false} /-->
+<!-- wp:column {"className":"nhh-step"} -->
+<div class="wp-block-column nhh-step"><!-- wp:paragraph {"className":"nhh-step__num"} -->
+<p class="nhh-step__num">03</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"nhh-plan-credit"} -->
-<p class="nhh-plan-credit">Plan designs and images are by The House Designers and shown with their permission. They are not homes we have built.</p>
+<!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">The budget</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We price your plans with our subcontractors and suppliers, review allowances and finish selections with you, and build a detailed construction budget.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"className":"nhh-step"} -->
+<div class="wp-block-column nhh-step"><!-- wp:paragraph {"className":"nhh-step__num"} -->
+<p class="nhh-step__num">04</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Your decision</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We present a detailed Construction Agreement, and you decide whether to move forward. If you do, we schedule construction and prepare for permits.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"32px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:32px"><a href="/process/">See all seven steps of our process</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

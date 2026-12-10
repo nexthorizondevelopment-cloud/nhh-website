@@ -19,5 +19,5 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:nhh/project-grid {"source":"featured","count":3,"columns":3,"layout":"feature"} /--></div>
+<!-- wp:nhh/project-grid {"source":"featured","slugs":"water-edge,whitewash-trail,waterford","count":3,"columns":3,"layout":"feature"} /--></div>
 <!-- /wp:group -->

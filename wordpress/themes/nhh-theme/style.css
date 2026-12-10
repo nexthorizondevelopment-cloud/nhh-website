@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.54
+Version: 0.6.55
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -335,6 +335,23 @@ Text Domain: nhh-theme
 	.nhh-hero-home .wp-block-cover__background {
 		background: linear-gradient(180deg, rgba(35,31,32,0.45) 0%, rgba(35,31,32,0.08) 18%, rgba(35,31,32,0.5) 40%, rgba(35,31,32,0.78) 100%) !important;
 	}
+	/* Keep the headline, the line under it and both buttons clear of the header on a phone. */
+	.nhh-hero-home.wp-block-cover {
+		padding-bottom: 40px !important;
+	}
+	.nhh-hero-home .is-style-eyebrow {
+		display: none;
+	}
+	.nhh-hero-home h1.wp-block-heading {
+		font-size: 40px !important;
+	}
+	.nhh-hero-home .wp-block-cover__inner-container > p.nhh-measure {
+		font-size: 17px;
+		margin-top: 16px !important;
+	}
+	.nhh-hero-home .wp-block-buttons {
+		margin-top: 28px !important;
+	}
 }
 
 /* Home header video: still frame behind it; visitors who turn off motion see only the still. */
@@ -622,6 +639,16 @@ h1, h2, h3, .wp-block-post-title {
 }
 
 /* Inquiry: what happens next */
+/* The investment level for this service, above the inquiry form. */
+.nhh-inquiry-fit {
+	margin-top: 24px;
+	padding: 14px 18px;
+	border-left: 3px solid var(--wp--preset--color--horizon-blue);
+	background: var(--wp--preset--color--surface-page);
+	font-size: 16px;
+	line-height: 1.6;
+}
+
 ol.nhh-next-steps {
 	list-style: none;
 	counter-reset: nhh-step;

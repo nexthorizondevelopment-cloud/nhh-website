@@ -35,6 +35,7 @@ function nhh_register_blocks(): void {
 				'columns' => array( 'type' => 'integer', 'default' => 3 ),
 				'layout'  => array( 'type' => 'string', 'default' => 'grid' ), // grid | feature (first card large).
 				'type'    => array( 'type' => 'string', 'default' => '' ), // project_type slug, for latest/featured.
+				'slugs'   => array( 'type' => 'string', 'default' => '' ), // Comma-separated project slugs, shown in this order.
 			),
 		),
 		'project-filters' => array( 'render' => 'nhh_render_project_filters', 'attributes' => array() ),
@@ -140,6 +141,15 @@ function nhh_render_project_grid( array $attributes, string $content = '', $bloc
 			if ( $type && ! is_wp_error( $type ) ) {
 				$args['tax_query'] = array( array( 'taxonomy' => 'project_type', 'terms' => $type ) );
 			}
+		}
+		$slugs = array_filter( array_map( 'sanitize_title', explode( ',', (string) ( $attributes['slugs'] ?? '' ) ) ) );
+		if ( $slugs && 'related' !== $source ) {
+			unset( $args['meta_query'], $args['tax_query'] );
+			$args['post_name__in'] = array_values( $slugs );
+			$args['orderby']       = 'post_name__in';
+		} else {
+			$args['nhh_rank']         = true;
+			$args['suppress_filters'] = false;
 		}
 		$posts = get_posts( $args );
 		$total = count( $posts );
