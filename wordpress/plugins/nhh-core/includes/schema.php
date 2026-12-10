@@ -31,39 +31,51 @@ function nhh_business_details(): array {
 	);
 }
 
+/**
+ * The business as schema.org data.
+ *
+ * @param bool $context Include @context (for a standalone block).
+ */
+function nhh_business_schema( bool $context = true ): array {
+	$b    = nhh_business_details();
+	$data = array(
+		'@type'      => 'HomeAndConstructionBusiness',
+		'@id'        => home_url( '/#business' ),
+		'name'       => $b['name'],
+		'url'        => home_url( '/' ),
+		'telephone'  => $b['telephone'],
+		'address'    => array(
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => $b['street'],
+			'addressLocality' => $b['city'],
+			'addressRegion'   => $b['region'],
+			'postalCode'      => $b['postcode'],
+			'addressCountry'  => 'US',
+		),
+		'areaServed' => array_map(
+			static fn( $area ) => array( '@type' => 'Place', 'name' => $area . ', NC' ),
+			$b['areas']
+		),
+	);
+	$logo = get_theme_mod( 'custom_logo' );
+	if ( $logo ) {
+		$data['logo'] = wp_get_attachment_image_url( (int) $logo, 'full' );
+	}
+	return $context ? array( '@context' => 'https://schema.org' ) + $data : $data;
+}
+
+/**
+ * Home page: a standalone block, unless Rank Math already carries the business (rank-math.php).
+ */
 add_action(
 	'wp_head',
 	static function () {
-		if ( ! is_front_page() ) {
+		if ( ! is_front_page() || ! empty( $GLOBALS['nhh_rm_business_done'] ) ) {
 			return;
 		}
-		$b    = nhh_business_details();
-		$data = array(
-			'@context'   => 'https://schema.org',
-			'@type'      => 'HomeAndConstructionBusiness',
-			'@id'        => home_url( '/#business' ),
-			'name'       => $b['name'],
-			'url'        => home_url( '/' ),
-			'telephone'  => $b['telephone'],
-			'address'    => array(
-				'@type'           => 'PostalAddress',
-				'streetAddress'   => $b['street'],
-				'addressLocality' => $b['city'],
-				'addressRegion'   => $b['region'],
-				'postalCode'      => $b['postcode'],
-				'addressCountry'  => 'US',
-			),
-			'areaServed' => array_map(
-				static fn( $area ) => array( '@type' => 'Place', 'name' => $area . ', NC' ),
-				$b['areas']
-			),
-		);
-		$logo = get_theme_mod( 'custom_logo' );
-		if ( $logo ) {
-			$data['logo'] = wp_get_attachment_image_url( (int) $logo, 'full' );
-		}
-		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
-	}
+		echo '<script type="application/ld+json">' . wp_json_encode( nhh_business_schema(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	},
+	20
 );
 
 /**

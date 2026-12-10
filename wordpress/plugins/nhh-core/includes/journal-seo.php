@@ -52,6 +52,7 @@ function nhh_journal_service_for( int $post_id ): ?array {
  */
 function nhh_journal_summary( int $post_id ): string {
 	$desc = trim( (string) get_post_meta( $post_id, '_yoast_wpseo_metadesc', true ) );
+	$desc = (string) apply_filters( 'nhh_journal_summary_meta', $desc, $post_id );
 	if ( '' === $desc ) {
 		$desc = trim( (string) get_post_field( 'post_excerpt', $post_id ) );
 	}
