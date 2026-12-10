@@ -64,13 +64,14 @@ add_action(
 );
 
 /**
- * Project order used by the archive and the project grids: finished work first,
- * the flagship projects at the front, then custom homes, additions, renovations
+ * Project order used by the archive and the project grids: the flagship projects
+ * at the front in the order listed (two estates still being built sit right after the
+ * professionally photographed custom homes), then finished work, then custom homes, additions, renovations
  * and outdoor work, with spec homes after custom homes. The ID at the end makes
  * the order stable, so paging never repeats or skips a project.
  */
 function nhh_project_flagships(): array {
-	return array( 'water-edge', 'whitewash-trail', 'waterford', 'nc-27' );
+	return array( 'water-edge', 'whitewash-trail', 'lkn-state-park-estate-troutman', 'lake-pointe-estate-lake-hickory', 'waterford', 'nc-27' );
 }
 
 add_filter(
@@ -84,9 +85,9 @@ add_filter(
 		$terms = "FROM {$wpdb->term_relationships} tr JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id JOIN {$wpdb->terms} t ON t.term_id = tt.term_id WHERE tr.object_id = {$p}.ID";
 		$flags = implode( ',', array_map( static fn( $slug ) => $wpdb->prepare( '%s', $slug ), nhh_project_flagships() ) );
 		$order = array(
-			"(SELECT COUNT(*) {$terms} AND tt.taxonomy = 'project_status' AND t.slug = 'completed') DESC",
 			"(FIELD({$p}.post_name, {$flags}) = 0) ASC",
 			"FIELD({$p}.post_name, {$flags}) ASC",
+			"(SELECT COUNT(*) {$terms} AND tt.taxonomy = 'project_status' AND t.slug = 'completed') DESC",
 			"(SELECT MIN(CASE t.slug WHEN 'custom-home' THEN 0 WHEN 'addition' THEN 2 WHEN 'renovation' THEN 3 ELSE 4 END) {$terms} AND tt.taxonomy = 'project_type') + ({$p}.post_name LIKE '%spec-home%' OR {$p}.post_name LIKE 'barndominium%') ASC",
 			"{$p}.menu_order ASC",
 			"{$p}.post_date DESC",
