@@ -10,7 +10,8 @@
  * - [nhh_google_reviews] prints the band anywhere.
  * - The band also appears automatically just before the "Where we build" strip
  *   (nhh/service-areas-strip): home, town, neighborhood and Neighborhoods hub pages.
- * - The two luxury landing pages include [nhh_google_reviews] above their inquiry form.
+ * - The two luxury landing pages show it just above their inquiry form (the group with anchor
+ *   "inquiry"). This works even when a page's content is a saved copy and not the theme pattern.
  * - Without Trustindex installed and connected, the band prints nothing at all.
  *
  * FTC rule on consumer reviews (16 CFR 465.7): showing only 5-star reviews is allowed as long as the
@@ -85,6 +86,13 @@ add_filter(
 	static function ( $html, $block ) {
 		if ( 'core/pattern' === ( $block['blockName'] ?? '' )
 			&& 'nhh/service-areas-strip' === ( $block['attrs']['slug'] ?? '' ) ) {
+			return nhh_google_reviews_band() . $html;
+		}
+		// Luxury landing pages: just above the inquiry form, whether the page uses the theme
+		// pattern or a saved copy of it.
+		if ( 'core/group' === ( $block['blockName'] ?? '' )
+			&& 'inquiry' === ( $block['attrs']['anchor'] ?? '' )
+			&& 'page-landing' === get_page_template_slug() ) {
 			return nhh_google_reviews_band() . $html;
 		}
 		return $html;

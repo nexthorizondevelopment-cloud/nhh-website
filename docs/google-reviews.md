@@ -1,6 +1,6 @@
 # Google reviews on the website
 
-Status: built locally (theme 0.6.50, nhh-core 0.6.43). Not live until Matt installs Trustindex and the new theme and plugin versions.
+Status: theme 0.6.50 and nhh-core 0.6.43 are live (Dec 10, 2026); 0.6.44 adds the landing-page fix. Not live until Matt installs Trustindex and the new theme and plugin versions.
 
 ## What it does
 
@@ -10,7 +10,7 @@ Status: built locally (theme 0.6.50, nhh-core 0.6.43). Not live until Matt insta
   - a "See all our reviews on Google" link.
 - **Where it appears:**
   - automatically, just before the "Where we build" strip: home, all town pages, all neighborhood pages and the Neighborhoods hub;
-  - on both luxury landing pages, just above the inquiry form.
+  - on both luxury landing pages, just above the inquiry form. The live pages hold saved copies of their content, so nhh-core 0.6.44 attaches the band to the inquiry group (anchor "inquiry") in code.
 - **Without the plugin:** with Trustindex not installed or not connected, the band prints nothing. The pages look exactly as they do today.
 - Printed at most once per page.
 
