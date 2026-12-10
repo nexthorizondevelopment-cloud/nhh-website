@@ -16,11 +16,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"nhh-measure-wide"} -->
-<h1 class="wp-block-heading nhh-measure-wide">Neighborhoods we build and renovate in</h1>
+<h1 class="wp-block-heading nhh-measure-wide">Some of the neighborhoods we work in</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your neighborhood to see how we can help with a renovation, addition or new home.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. These are some of them. Choose yours to see how we can help with a renovation, addition or new home, or ask us about a neighborhood not listed here.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->

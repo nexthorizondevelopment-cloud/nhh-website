@@ -137,8 +137,8 @@ def hub_more():
 
 links = ', '.join(f'<a href="/{s}/">{E(n)}</a>' for s, n in COMMUNITIES[:-1]) + f' and <a href="/{COMMUNITIES[-1][0]}/">{E(COMMUNITIES[-1][1])}</a>'
 hub = [
-    header('Neighborhoods', 'Neighborhoods we build and renovate in', [
-        'Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. Choose your neighborhood to see how we can help with a renovation, addition or new home.'],
+    header('Neighborhoods', 'Some of the neighborhoods we work in', [
+        'Next Horizon Homes works with homeowners in neighborhoods across the Lake Norman to Lake Hickory area. These are some of them. Choose yours to see how we can help with a renovation, addition or new home, or ask us about a neighborhood not listed here.'],
         [('Start a conversation', '#inquiry'), ('View projects', '/projects/')]),
     hood_map_section(),
     items('Neighborhoods', '', [(n, f'<a href="/{s}/">{E(n)} Neighborhood Home Renovations</a>') for s, n in COMMUNITIES], warm=True, per_row=3),
