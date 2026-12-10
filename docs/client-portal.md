@@ -1,0 +1,45 @@
+# Client portal: decisions and plan
+
+Status: mockup reviewed (Cummings pilot, Dec 9, 2026). Not built. Nothing on the live site.
+Client data is private: mockups stay local, never published or committed with real job data.
+
+## Decisions (Matt, Dec 9, 2026)
+
+| Topic | Decision |
+|---|---|
+| Where accounts live | WordPress user accounts, managed by NHH staff in WP admin |
+| Sign-in | Both: password (client sets their own from an invite link) **and** one-time email sign-in link |
+| After hand-off | Account stays on, **read-only**, so clients keep files and warranty info |
+| Accounts per job | One login per person (e.g. both spouses), each linked to the same JobTread job |
+
+## Planned design
+
+- **Role:** a custom `nhh_client` role with no wp-admin access, no admin bar and no editing. On sign-in clients go straight to `/my-project/`.
+- **Job link:** user meta holds one or more JobTread job ids, and the portal shows only those jobs. Every request checks the signed-in user against the job id on the server.
+- **States:** `active` (full portal), `warranty` (read-only: files, photos, schedule history, payments history, warranty contacts; no selections or question box), `disabled`.
+- **Admin screen:** "Client Portal" in WP admin. Add a client (name, email, job), send the invite, resend the invite, change the state, see the last sign-in.
+- **Invite:** WordPress set-password email. NHH never sees or sets client passwords.
+- **Email link sign-in:**
+  - single-use, expires after 15 minutes, tied to the account's email;
+  - the request form gives the same reply whether or not the email exists, so it doesn't reveal which emails have accounts.
+- **Password reset:** standard WordPress "Forgot password?".
+- **Security:**
+  - lock out sign-in after repeated failed attempts;
+  - two-step sign-in required for staff and admin accounts, optional for clients;
+  - sign-in and invite log;
+  - portal pages are `noindex` and excluded from the page cache (Rocket.net, WP Rocket);
+  - the JobTread key stays server-side only.
+- **Email delivery:** uses the site's SMTP plugin (one of the two SMTP plugins is due for removal; keep the one that works).
+
+## Open decisions
+
+- Draw #2 status, and whether draws paid through the lender need a JobTread field.
+- How logs and files get shared with clients: a share checkbox or a shared folder.
+- Whether to show the contract total and remaining balance.
+- Phase names and grouping.
+- The six open past-due selection tasks on Cummings.
+- Later: create the account automatically when a JobTread job reaches a stage.
+
+## Not yet approved
+
+Building the portal on local or staging WordPress. That needs Matt's go-ahead after the open decisions.
