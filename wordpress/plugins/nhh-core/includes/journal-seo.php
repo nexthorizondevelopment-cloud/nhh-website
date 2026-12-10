@@ -34,7 +34,7 @@ function nhh_journal_service_for( int $post_id ): ?array {
 		'renovations'            => array( 'Renovations', '/renovations/', 'Kitchens, baths, additions and whole-home renovations from Lake Norman to Lake Hickory.' ),
 		'outdoor-living-adus'    => array( 'Outdoor Living', '/outdoor-living/', 'Porches, sunrooms, decks, outdoor kitchens and guest houses built for life on the lake.' ),
 		'costs-planning'         => array( 'Our Process', '/process/', 'Seven clear steps from the first conversation to the day we hand you the keys, with itemized pricing up front.' ),
-		'lake-norman-living'     => array( 'Neighborhoods we build in', '/communities/', 'The Lake Norman neighborhoods and towns where we build and renovate.' ),
+		'lake-norman-living'     => array( 'Neighborhoods we build in', '/neighborhoods/', 'The Lake Norman neighborhoods and towns where we build and renovate.' ),
 		'custom-homes'           => array( 'Custom Homes', '/custom-homes/', 'Custom homes designed around your land and the way you live.' ),
 	);
 	foreach ( wp_get_post_categories( $post_id, array( 'fields' => 'slugs' ) ) as $slug ) {
@@ -251,7 +251,7 @@ add_action(
 			'',
 			'## Where we build',
 			'- [Service Areas](' . $u( '/service-areas/' ) . ')',
-			'- [Neighborhoods](' . $u( '/communities/' ) . ')',
+			'- [Neighborhoods](' . $u( '/neighborhoods/' ) . ')',
 		);
 		foreach ( get_pages( array( 'sort_column' => 'menu_order,post_title' ) ) as $page ) {
 			if ( preg_match( '/-nc$|^lake-hickory$/', $page->post_name ) && 'publish' === $page->post_status ) {
@@ -337,6 +337,8 @@ function nhh_old_redirects(): array {
 		'custom-built-home-cost-lake-norman'                 => '/custom-built-home-cost/',
 		// Sailview South merged into Sailview (0.6.39).
 		'sailview-south'                                     => '/sailview/',
+		// The Neighborhoods hub moved from /communities/ (0.6.47).
+		'communities'                                        => '/neighborhoods/',
 	);
 	return apply_filters( 'nhh_old_redirects', $map );
 }
@@ -479,7 +481,7 @@ function nhh_journal_topic_service(): string {
 		'renovations'            => array( 'Renovations', '/renovations/' ),
 		'outdoor-living-adus'    => array( 'Outdoor Living', '/outdoor-living/' ),
 		'costs-planning'         => array( 'Our Process', '/process/' ),
-		'lake-norman-living'     => array( 'Neighborhoods', '/communities/' ),
+		'lake-norman-living'     => array( 'Neighborhoods', '/neighborhoods/' ),
 		'custom-homes'           => array( 'Custom Homes', '/custom-homes/' ),
 	);
 	$slug = get_queried_object()->slug;

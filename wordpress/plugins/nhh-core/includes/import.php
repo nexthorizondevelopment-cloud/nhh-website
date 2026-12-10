@@ -491,7 +491,7 @@ add_action(
 		foreach ( $communities as $slug => $title ) {
 			nhh_ensure_pattern_page( $slug, $title, 'nhh/community-' . $slug );
 		}
-		nhh_ensure_pattern_page( 'communities', __( 'Communities', 'nhh-core' ), 'nhh/communities' );
+		nhh_ensure_pattern_page( 'neighborhoods', __( 'Neighborhoods', 'nhh-core' ), 'nhh/communities' );
 		nhh_ensure_pattern_page( 'service-areas', __( 'Service Areas', 'nhh-core' ), 'nhh/service-areas' );
 		update_option( 'nhh_communities_done', 1, false );
 	}
@@ -674,6 +674,22 @@ add_action(
 			wp_update_post( array( 'ID' => $page->ID, 'post_title' => 'Neighborhoods' ) );
 		}
 		update_option( 'nhh_neighborhoods_rename_1', 1, false );
+	}
+);
+
+// The Neighborhoods hub moves from /communities/ to /neighborhoods/ (0.6.47, Matt Dec 10, 2026).
+// The old address redirects (301) through nhh_old_redirects() in journal-seo.php.
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_neighborhoods_slug_1' ) ) {
+			return;
+		}
+		$page = get_page_by_path( 'communities' );
+		if ( $page && ! get_page_by_path( 'neighborhoods' ) ) {
+			wp_update_post( array( 'ID' => $page->ID, 'post_name' => 'neighborhoods' ) );
+		}
+		update_option( 'nhh_neighborhoods_slug_1', 1, false );
 	}
 );
 

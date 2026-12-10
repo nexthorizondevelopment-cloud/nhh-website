@@ -42,7 +42,7 @@
 <!-- wp:navigation-link {"label":"Accessory Dwelling Units","url":"/accessory-dwelling-units/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Land Acquisition & Development","url":"/land-acquisition-development/","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
-<!-- wp:navigation-link {"label":"Neighborhoods","url":"/communities/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Neighborhoods","url":"/neighborhoods/","kind":"custom","isTopLevelLink":true} /-->
 <!-- wp:navigation-link {"label":"Service Areas","url":"/service-areas/","kind":"custom","isTopLevelLink":true} /-->
 <!-- wp:navigation-submenu {"label":"About","url":"/about-us/","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"About Us","url":"/about-us/","kind":"custom"} /-->
@@ -75,7 +75,7 @@
 <!-- wp:navigation-link {"label":"Accessory Dwelling Units","url":"/accessory-dwelling-units/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Land Acquisition & Development","url":"/land-acquisition-development/","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
-<!-- wp:navigation-link {"label":"Neighborhoods","url":"/communities/","kind":"custom","isTopLevelLink":true} /-->
+<!-- wp:navigation-link {"label":"Neighborhoods","url":"/neighborhoods/","kind":"custom","isTopLevelLink":true} /-->
 <!-- wp:navigation-link {"label":"Service Areas","url":"/service-areas/","kind":"custom","isTopLevelLink":true} /-->
 <!-- wp:navigation-submenu {"label":"About","url":"/about-us/","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"About Us","url":"/about-us/","kind":"custom"} /-->
