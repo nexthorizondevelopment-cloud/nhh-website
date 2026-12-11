@@ -29,7 +29,7 @@ function nhh_team_groups(): array {
 			'Construction'               => array(
 				array( 'Todd Crane', 'Superintendent', 'Todd runs our job sites and keeps construction on quality and on schedule.', 'team/todd-crane.webp' ),
 				array( 'Brandon Evans', 'Assistant Superintendent', 'Brandon supports job site coordination and assists with daily construction operations.', 'team/brandon-evans.webp' ),
-				array( 'Caleb Micciche', 'Assistant Superintendent', 'Caleb supports job site coordination and day-to-day construction.', '' ),
+				array( 'Caleb Micciche', 'Assistant Superintendent', 'Caleb supports job site coordination and day-to-day construction.', 'team/caleb-micciche.webp' ),
 			),
 			'Project Management & Design' => array(
 				array( 'Dave Huber', 'Project Manager', 'Dave manages each project’s scope, schedule and budget and keeps homeowners informed.', 'team/dave-huber.webp' ),
