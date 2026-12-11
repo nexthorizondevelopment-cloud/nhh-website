@@ -118,7 +118,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Architect Kharla Dayrit and designer Tara Setzer work directly on each project, designing around the property rather than fitting the property to an existing plan.</p>
+<p>Our architect and designer Tara Setzer work directly on each project, designing around the property rather than fitting the property to an existing plan.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -264,7 +264,7 @@
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Licensed, veteran-owned general contractor</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Architect Kharla Dayrit on every design</li>
+<li>An in-house architect on every design</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Designer Tara Setzer guiding your selections</li>
 <!-- /wp:list-item --><!-- wp:list-item -->

@@ -118,7 +118,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Architect Kharla Dayrit and designer Tara Setzer work directly on each project, designing around the property rather than fitting the property to an existing plan.</p>
+<p>Our architect and designer Tara Setzer work directly on each project, designing around the property rather than fitting the property to an existing plan.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->

@@ -1093,3 +1093,54 @@ add_action(
 	},
 	40
 );
+
+/**
+ * Former team members named in Journal posts (Matt, December 11, 2026): Jim MacDonald and
+ * Chelsea Mills are removed with the sentence or list item that names them; Kharla Dayrit
+ * becomes "our architect" (NHH has an architect on staff).
+ *
+ * @param string $html Post content.
+ */
+function nhh_strip_former_staff( string $html ): string {
+	// List items and whole sentences that name Jim or Chelsea.
+	$html = preg_replace( '/\s*<li>[^<]*(?:Jim MacDonald|Chelsea Mills)[^<]*<\/li>/u', '', $html );
+	$html = preg_replace( '/\s*[^.<>\n]*(?:Jim MacDonald|Chelsea Mills)[^.<>\n]*\./u', '', $html );
+	$html = preg_replace( '/<p>\s*<\/p>/u', '', $html );
+	// Kharla Dayrit: keep the sentence, drop the name.
+	$html = str_replace( 'How Architect Kharla Dayrit Approaches', 'How Our Architect Approaches', $html );
+	$html = str_replace( 'Architect Kharla Dayrit on every design', 'An in-house architect on every design', $html );
+	$html = preg_replace( '/<li>Kharla Dayrit(?: —|,) Architect, /u', '<li>Our architect, ', $html );
+	$html = preg_replace( '/\b(?:[Oo]ur )?[Aa]rchitect Kharla Dayrit\'s/u', 'our architect\'s', $html );
+	$html = preg_replace( '/\b(?:[Oo]ur )?[Aa]rchitect Kharla Dayrit\b/u', 'our architect', $html );
+	$html = preg_replace( '/\bKharla(?: Dayrit)?\b/u', 'our architect', $html );
+	// Capitalize "our architect" where it starts a sentence, a heading, a list item or a line.
+	return preg_replace_callback(
+		'/(^|[.!?:]\s+|>\s*|\n\s*)our architect/u',
+		static fn( $m ) => $m[1] . 'Our architect',
+		$html
+	);
+}
+
+/**
+ * One-time update (0.6.58): remove former team members from Journal posts.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_former_staff_1' ) ) {
+			return;
+		}
+		global $wpdb;
+		$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'post', 'page' ) AND ( post_content LIKE '%Kharla%' OR post_content LIKE '%Jim MacDonald%' OR post_content LIKE '%Chelsea Mills%' )" );
+		foreach ( $ids as $id ) {
+			$old = (string) get_post_field( 'post_content', (int) $id, 'raw' );
+			$new = nhh_strip_former_staff( $old );
+			if ( $new !== $old ) {
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => (int) $id ) );
+				clean_post_cache( (int) $id );
+			}
+		}
+		update_option( 'nhh_former_staff_1', 1, false );
+	},
+	41
+);

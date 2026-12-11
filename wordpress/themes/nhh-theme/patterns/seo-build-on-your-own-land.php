@@ -366,7 +366,7 @@
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Licensed, veteran-owned general contractor</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li>Architect Kharla Dayrit on every design</li>
+<li>An in-house architect on every design</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li>Designer Tara Setzer guiding your selections</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
