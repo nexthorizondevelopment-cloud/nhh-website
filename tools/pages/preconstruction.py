@@ -67,7 +67,7 @@ parts.append(sec(anchor='start')+eyebrow('Where are you starting?')+'\n\n'+h2('C
 # how it starts
 parts.append(sec(True)+eyebrow('How it starts')+'\n\n'+h2('How it starts, and what it costs')+'\n\n'+html_(starthtml)+'\n\n'+p('Design &amp; Discovery is a separate agreement from construction.')+END)
 # team
-parts.append(sec()+eyebrow('Who you work with')+'\n\n'+h2('Your design team')+'\n\n'+p('Your project manager leads Design &amp; Discovery, working with our architect, drafter and interior designers, with engineers as needed.',True)+'\n\n<!-- wp:shortcode -->\n[nhh_team_cards names="Dave Huber,Kathryn Arthur,Tara Setzer"]\n<!-- /wp:shortcode -->\n\n<!-- wp:paragraph {"className":"is-style-arrow-link"} -->\n<p class="is-style-arrow-link"><a href="/our-team/">Meet the whole team</a></p>\n<!-- /wp:paragraph -->'+END)
+parts.append(sec()+eyebrow('Who you work with')+'\n\n'+h2('Your design team')+'\n\n'+p('Your project manager leads Design &amp; Discovery, with our project coordinator keeping selections and paperwork on track, and our architect, drafter and interior designers, with engineers as needed.',True)+'\n\n<!-- wp:shortcode -->\n[nhh_team_cards names="Dave Huber,Christina Geiger,Kathryn Arthur,Tara Setzer"]\n<!-- /wp:shortcode -->\n\n<!-- wp:paragraph {"className":"is-style-arrow-link"} -->\n<p class="is-style-arrow-link"><a href="/our-team/">Meet the whole team</a></p>\n<!-- /wp:paragraph -->'+END)
 # ask
 parts.append(sec(True,'ask')+eyebrow('Ask our designers')+'\n\n'+h2('Ask our designers')+'\n\n'+p('Color, finishes, trends and the decisions that make a home feel finished. Our designers answer the questions homeowners ask them most.',True)+'\n\n<!-- wp:shortcode -->\n[nhh_ask_designers]\n<!-- /wp:shortcode -->'+END)
 # faq

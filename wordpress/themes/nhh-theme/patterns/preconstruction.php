@@ -187,11 +187,11 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
-<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Your project manager leads Design &amp; Discovery, working with our architect, drafter and interior designers, with engineers as needed.</p>
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Your project manager leads Design &amp; Discovery, with our project coordinator keeping selections and paperwork on track, and our architect, drafter and interior designers, with engineers as needed.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:shortcode -->
-[nhh_team_cards names="Dave Huber,Kathryn Arthur,Tara Setzer"]
+[nhh_team_cards names="Dave Huber,Christina Geiger,Kathryn Arthur,Tara Setzer"]
 <!-- /wp:shortcode -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
