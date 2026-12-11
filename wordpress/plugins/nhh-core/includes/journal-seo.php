@@ -339,6 +339,8 @@ function nhh_old_redirects(): array {
 		'sailview-south'                                     => '/sailview/',
 		// The Neighborhoods hub moved from /communities/ (0.6.47).
 		'communities'                                        => '/neighborhoods/',
+		// Design & Discovery lives at /preconstruction/ (0.6.55).
+		'design-discovery'                                   => '/preconstruction/',
 	);
 	return apply_filters( 'nhh_old_redirects', $map );
 }

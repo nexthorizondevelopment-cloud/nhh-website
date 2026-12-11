@@ -39,7 +39,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>A clear next step</strong>, such as a walk of your lot or your home, so you know what is possible before anything is drawn. Every family we meet for a site visit gets a free copy of our founder’s book, <a href="/about-us/#book"><em>Building Your Next Horizon</em></a>.</li>
+<li><strong>A clear next step</strong>, such as a walk of your lot or your home, so you know what is possible before anything is drawn. Most projects then move into <a href="/preconstruction/">Design &amp; Discovery</a>. Every family we meet for a site visit gets a free copy of our founder’s book, <a href="/about-us/#book"><em>Building Your Next Horizon</em></a>.</li>
 <!-- /wp:list-item --></ol>
 <!-- /wp:list -->
 

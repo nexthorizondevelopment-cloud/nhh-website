@@ -622,3 +622,27 @@ div.nhh-video.nhh-video--facade {
 .nhh-updates__grid .nhh-gallery__open { aspect-ratio: 4 / 3; border-radius: 4px; }
 @media (max-width: 781px) { .nhh-updates__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nhh-updates__day { padding-left: 14px; } }
 .nhh-card__updated { display: block; font-size: 13px; color: var(--wp--preset--color--muted); margin-top: 4px; }
+
+/* Compact team cards and "Ask our designers" (0.6.55) */
+.nhh-team--compact { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 40px 28px; margin-top: 32px; }
+.nhh-team--compact .nhh-team__frame { width: 160px; height: 160px; }
+.nhh-ask { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px 56px; margin-top: 16px; align-items: start; }
+.nhh-ask__designers { grid-column: 1; grid-row: 1; margin-top: 0; align-self: start; }
+.nhh-ask__list { grid-column: 1; grid-row: 2; list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(35,31,32,.12); }
+.nhh-ask__item a { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-bottom: 1px solid rgba(35,31,32,.12); text-decoration: none; color: inherit; }
+.nhh-ask__item a:hover .nhh-ask__q { color: var(--wp--preset--color--horizon-blue); }
+.nhh-ask__q { font-size: 18px; font-weight: 600; line-height: 1.35; }
+.nhh-ask__who { font-size: 14px; color: var(--wp--preset--color--muted, #726f70); }
+.nhh-ask__form { grid-column: 2; grid-row: 1 / span 3; background: #fff; padding: 28px 28px 20px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+.nhh-ask__form-title { font-size: 22px; margin: 0 0 8px; }
+.nhh-ask__byline { margin: 0 0 24px; justify-content: start; }
+.nhh-ask__byline .nhh-team__card { display: flex; align-items: center; gap: 16px; text-align: left; }
+.nhh-ask__byline .nhh-team__frame { width: 72px; height: 72px; margin: 0; flex: none; }
+.nhh-ask__byline .nhh-team__name { margin: 0; }
+.nhh-ask__byline .nhh-team__role { margin: 0; }
+.nhh-ask__more { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(35,31,32,.12); font-size: 16px; }
+.nhh-placeholder-note { background: #fff4d6; padding: 10px 14px; border-radius: 4px; font-size: 15px; }
+@media (max-width: 900px) {
+	.nhh-ask { grid-template-columns: 1fr; }
+	.nhh-ask__designers, .nhh-ask__list, .nhh-ask__form { grid-column: 1; grid-row: auto; }
+}

@@ -204,6 +204,32 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"align":"full","className":"nhh-dd-band","backgroundColor":"horizon-blue","textColor":"surface-page","style":{"spacing":{"padding":{"top":"64px","bottom":"64px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<div class="wp-block-group alignfull nhh-dd-band has-surface-page-color has-horizon-blue-background-color has-text-color has-background" style="padding-top:64px;padding-bottom:64px"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"48px","top":"24px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"68%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:68%"><!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p class="is-style-eyebrow">Step one</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"surface-page"} -->
+<h2 class="wp-block-heading has-surface-page-color has-text-color">Every major renovation starts with Design &amp; Discovery</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.6"}}} -->
+<p class="has-body-lg-font-size" style="font-weight:300;line-height:1.6">Before we open a wall, we study the house, design the new spaces and finishes with you, and price the work and the order it happens in. You see the plans and the numbers before you decide about construction.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"32%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:32%"><!-- wp:buttons {"layout":{"type":"flex","justifyContent":"right"}} -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline-light"} -->
+<div class="wp-block-button is-style-outline-light"><a class="wp-block-button__link wp-element-button" href="/preconstruction/?path=renovation">How Design &amp; Discovery works</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our process</p>

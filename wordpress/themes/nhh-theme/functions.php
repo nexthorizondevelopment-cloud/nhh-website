@@ -117,6 +117,20 @@ add_filter(
 	}
 );
 
+// Design & Discovery page: the path chooser and the step-by-step journeys inside it.
+add_filter(
+	'render_block',
+	static function ( string $html ): string {
+		static $done = false;
+		if ( ! $done && false !== strpos( $html, 'class="nhh-paths"' ) ) {
+			$done = true;
+			wp_enqueue_script( 'nhh-journey', get_theme_file_uri( 'assets/js/journey.js' ), array(), NHH_THEME_VERSION, array( 'in_footer' => true ) );
+			wp_enqueue_script( 'nhh-paths', get_theme_file_uri( 'assets/js/paths.js' ), array(), NHH_THEME_VERSION, array( 'in_footer' => true ) );
+		}
+		return $html;
+	}
+);
+
 // Process page: the interactive 7-step journey.
 add_filter(
 	'render_block',

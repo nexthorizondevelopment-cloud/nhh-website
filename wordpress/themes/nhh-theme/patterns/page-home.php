@@ -522,7 +522,7 @@
 <!-- /wp:columns -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"32px"}}}} -->
-<p class="is-style-arrow-link" style="margin-top:32px"><a href="/process/">See all seven steps of our process</a></p>
+<p class="is-style-arrow-link" style="margin-top:32px"><a href="/preconstruction/">How Design &amp; Discovery works</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

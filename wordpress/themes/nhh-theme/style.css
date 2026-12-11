@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.60
+Version: 0.6.61
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1210,3 +1210,74 @@ ol.nhh-next-steps li::before {
 .nhh-reviews__widget{min-height:200px}
 .nhh-reviews__all{margin:24px 0 0}
 .nhh-reviews__link{font-weight:600;color:var(--wp--preset--color--horizon-blue);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Design & Discovery (preconstruction) page, 0.6.61 ---------- */
+.nhh-dd-hero h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.08; margin: 12px 0 20px; }
+.nhh-dd-hero__img img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; box-shadow: 0 24px 60px rgba(35,31,32,.16); }
+/* Where Design & Discovery fits */
+.nhh-dd-flow { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: none; }
+.nhh-dd-flow li { position: relative; padding: 22px 20px 20px; background: #fff; border: 1px solid rgba(35,31,32,.08); display: flex; flex-direction: column; gap: 4px; }
+.nhh-dd-flow li + li { border-left: 0; }
+.nhh-dd-flow li:not(:last-child)::after { content: ""; position: absolute; right: -9px; top: 50%; width: 16px; height: 16px; background: inherit; border-top: 1px solid rgba(35,31,32,.12); border-right: 1px solid rgba(35,31,32,.12); transform: translateY(-50%) rotate(45deg); z-index: 1; }
+.nhh-dd-flow .is-here { background: var(--wp--preset--color--horizon-blue); color: #fff; border-color: var(--wp--preset--color--horizon-blue); }
+.nhh-dd-flow .is-here::after { border-color: var(--wp--preset--color--horizon-blue) !important; }
+.nhh-dd-flow__n { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.nhh-dd-flow__n::before { content: "Step "; }
+.nhh-dd-flow__t { font-size: 19px; font-weight: 600; line-height: 1.25; }
+.nhh-dd-flow__s { font-size: 14px; opacity: .8; }
+/* Design details strip */
+.nhh-dd-strip { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.nhh-dd-strip figure { margin: 0; }
+.nhh-dd-strip img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; display: block; }
+.nhh-dd-strip figcaption { font-size: 14px; line-height: 1.45; margin-top: 10px; color: var(--wp--preset--color--muted, #726f70); }
+/* How it works, with icons */
+.nhh-dd-how { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.nhh-dd-how__item { background: #fff; padding: 28px 24px; border-radius: 6px; border-top: 3px solid var(--wp--preset--color--horizon-blue); }
+.nhh-dd-how__icon svg { width: 48px; height: 48px; fill: none; stroke: var(--wp--preset--color--horizon-blue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nhh-dd-how__title { font-size: 22px; margin: 14px 0 8px; }
+.nhh-dd-how__item p { margin: 0; font-size: 16px; line-height: 1.6; }
+/* Path chooser */
+.nhh-paths { margin-top: 40px; }
+.nhh-paths__choose { display: none; }
+.nhh-paths.is-interactive .nhh-paths__choose { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 8px; }
+.nhh-paths__btn { font: inherit; font-size: 17px; font-weight: 600; padding: 18px 20px; border: 1px solid rgba(35,31,32,.18); background: #fff; border-radius: 6px; cursor: pointer; text-align: left; color: inherit; transition: border-color .2s, background .2s, color .2s; }
+.nhh-paths__btn:hover { border-color: var(--wp--preset--color--horizon-blue); }
+.nhh-paths__btn[aria-selected="true"] { background: var(--wp--preset--color--horizon-blue); border-color: var(--wp--preset--color--horizon-blue); color: #fff; }
+.nhh-paths__btn:focus-visible { outline: 2px solid var(--wp--preset--color--horizon-blue); outline-offset: 3px; }
+.nhh-paths__path + .nhh-paths__path { margin-top: 56px; }
+.nhh-paths.is-interactive .nhh-paths__path + .nhh-paths__path { margin-top: 0; }
+.nhh-paths.is-interactive .nhh-paths__heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.nhh-journey--paths .nhh-journey__nodes { grid-template-columns: repeat(var(--steps), 1fr); }
+.nhh-journey--paths .nhh-journey__track { margin: 22px calc(100% / (2 * var(--steps))) -24px; }
+.nhh-journey--paths .nhh-journey__title { font-size: 26px; }
+.nhh-paths__end { margin-top: 20px; padding: 24px 28px; background: var(--wp--preset--color--horizon-blue-100, #e4f0f7); border-radius: 8px; }
+.nhh-paths__end-title { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue-800, #0f4466); }
+.nhh-paths__checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 24px; }
+.nhh-paths__checks li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.45; }
+.nhh-paths__checks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 9px; border-left: 2px solid var(--wp--preset--color--horizon-blue); border-bottom: 2px solid var(--wp--preset--color--horizon-blue); transform: rotate(-45deg); }
+/* How it starts */
+.nhh-dd-start { list-style: none; margin: 40px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.nhh-dd-start li { position: relative; }
+.nhh-dd-start__n { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--wp--preset--color--horizon-blue); color: var(--wp--preset--color--horizon-blue); font-weight: 600; font-size: 18px; background: #fff; }
+.nhh-dd-start li:not(:last-child)::after { content: ""; position: absolute; top: 24px; left: 60px; right: -16px; height: 2px; background: rgba(26,111,163,.25); }
+.nhh-dd-start h3 { font-size: 20px; margin: 16px 0 6px; }
+.nhh-dd-start p { margin: 0; font-size: 16px; line-height: 1.6; }
+@media (max-width: 900px) {
+	.nhh-dd-flow, .nhh-dd-how, .nhh-dd-start { grid-template-columns: 1fr 1fr; }
+	.nhh-dd-flow li:nth-child(2)::after { display: none; }
+	.nhh-dd-flow li:nth-child(3) { border-left: 1px solid rgba(35,31,32,.08); }
+	.nhh-dd-strip { grid-template-columns: 1fr 1fr; }
+	.nhh-dd-start li:nth-child(2)::after { display: none; }
+	.nhh-paths__checks { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+	.nhh-dd-hero.wp-block-group { padding-top: 120px !important; }
+	.nhh-dd-flow, .nhh-dd-how, .nhh-dd-start, .nhh-paths__checks { grid-template-columns: 1fr; }
+	.nhh-dd-flow li { border-left: 1px solid rgba(35,31,32,.08) !important; }
+	.nhh-dd-flow li + li { border-top: 0; }
+	.nhh-dd-flow li::after { display: none !important; }
+	.nhh-dd-start li::after { display: none; }
+	.nhh-paths.is-interactive .nhh-paths__choose { grid-template-columns: 1fr; }
+	.nhh-paths__btn { padding: 14px 16px; font-size: 16px; }
+	.nhh-journey--paths .nhh-journey__title { font-size: 22px; }
+}

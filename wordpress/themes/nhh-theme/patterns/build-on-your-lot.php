@@ -211,7 +211,7 @@
 <ol class="wp-block-list nhh-steps"><!-- wp:list-item -->
 <li><strong>1. Share your vision</strong><br>We start with a free consultation. Tell us about the land, what you’re thinking for the house, and what your timeline and budget look like. Still out of state? That’s fine — we do this by phone or video all the time.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>2. Design &amp; discovery</strong><br>We evaluate your lot, develop the design direction, work through your selections, and nail down the full project scope. This is the phase that eliminates surprises before construction begins.</li>
+<li><strong>2. Design &amp; discovery</strong><br>We evaluate your lot, develop the design direction, work through your selections, and nail down the full project scope. This is the phase that eliminates surprises before construction begins. <a href="/preconstruction/?path=lot">How Design &amp; Discovery works</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><strong>3. Sign construction agreement</strong><br>Once we’ve got a plan you’re confident in, we formalize it with a construction agreement and an initial deposit (typically $5,000–$30,000 depending on the project).</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
