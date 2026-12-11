@@ -12,7 +12,11 @@
 <!-- wp:group {"align":"full","className":"nhh-dd-hero","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"150px","bottom":"72px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
 <div class="wp-block-group alignfull nhh-dd-hero has-surface-warm-background-color has-background" style="padding-top:150px;padding-bottom:72px"><!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"64px","top":"40px"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:html -->
+<a class="nhh-ask-teaser nhh-ask-teaser--chip" href="#ask"><span class="nhh-ask-teaser__faces"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/team/tara-setzer.webp' ) ); ?>" alt="Tara Setzer" width="56" height="56"/><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/team/kathryn-arthur.webp' ) ); ?>" alt="Kathryn Arthur" width="56" height="56"/></span><span class="nhh-ask-teaser__text"><span class="nhh-ask-teaser__kicker">New</span><strong>Ask our designers</strong><span>Color, finishes and trends</span></span><span class="nhh-ask-teaser__go" aria-hidden="true">&rarr;</span></a>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Luxury home design and preconstruction</p>
 <!-- /wp:paragraph -->
 
@@ -32,11 +36,7 @@
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
 <!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:html -->
-<a class="nhh-ask-teaser" href="#ask"><span class="nhh-ask-teaser__faces"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/team/tara-setzer.webp' ) ); ?>" alt="Tara Setzer" width="56" height="56"/><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/team/kathryn-arthur.webp' ) ); ?>" alt="Kathryn Arthur" width="56" height="56"/></span><span class="nhh-ask-teaser__text"><span class="nhh-ask-teaser__kicker">New</span><strong>Ask our designers</strong><span>Color, finishes and design trends. Tara and Kathryn answer your questions.</span></span><span class="nhh-ask-teaser__go" aria-hidden="true">&rarr;</span></a>
-<!-- /wp:html --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"verticalAlignment":"center","width":"48%"} -->

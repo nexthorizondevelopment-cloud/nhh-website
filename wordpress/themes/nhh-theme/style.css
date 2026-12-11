@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.65
+Version: 0.6.67
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -198,16 +198,30 @@ Text Domain: nhh-theme
 	}
 }
 
-/* Menu: full menu on wide screens, the overlay menu button below 1100px */
-@media (max-width: 1099px) {
+/* Menu: full menu on wide screens, the overlay menu button below 1200px */
+@media (max-width: 1199px) {
 	.nhh-nav-wide {
 		display: none !important;
 	}
 }
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
 	.nhh-nav-compact {
 		display: none !important;
 	}
+}
+/* Keep the full menu on one line on laptop widths (it gained Design & Discovery in 0.6.61). */
+.nhh-nav-wide .wp-block-navigation__container { flex-wrap: nowrap; white-space: nowrap; }
+@media (min-width: 1200px) and (max-width: 1439px) {
+	.nhh-nav-wide { --wp--style--block-gap: 18px; }
+	.nhh-nav-wide .wp-block-navigation__container { gap: 18px !important; }
+	.nhh-nav-wide .wp-block-navigation-item__content { font-size: 15px; }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+	.nhh-header .wp-block-buttons .wp-block-button__link { white-space: nowrap; padding-left: 18px; padding-right: 18px; }
+}
+@media (min-width: 1200px) and (max-width: 1279px) {
+	.nhh-nav-wide .wp-block-navigation__container { gap: 13px !important; }
+	.nhh-nav-wide .wp-block-navigation-item__content { font-size: 14px; }
 }
 
 /* In the header over a photo, the primary button becomes a white outline */
@@ -1302,3 +1316,18 @@ ol.nhh-next-steps li::before {
 	.nhh-ask-teaser__text span:last-child { font-size: 13px; }
 	.nhh-ask-teaser__go { width: 30px; height: 30px; font-size: 16px; }
 }
+/* Compact chip version, at the top of the opening section */
+.nhh-ask-teaser--chip { margin: 0 0 28px; padding: 6px 8px 6px 6px; gap: 10px; max-width: max-content; box-shadow: 0 4px 16px rgba(35,31,32,.08); }
+.nhh-ask-teaser--chip .nhh-ask-teaser__faces img { width: 36px; height: 36px; border-width: 2px; }
+.nhh-ask-teaser--chip .nhh-ask-teaser__faces img + img { margin-left: -10px; }
+.nhh-ask-teaser--chip .nhh-ask-teaser__text { flex-direction: row; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.nhh-ask-teaser--chip .nhh-ask-teaser__text strong { font-size: 15px; }
+.nhh-ask-teaser--chip .nhh-ask-teaser__text span:last-child { font-size: 14px; }
+.nhh-ask-teaser--chip .nhh-ask-teaser__go { width: 28px; height: 28px; font-size: 15px; margin-left: 6px; }
+@media (max-width: 600px) {
+	.nhh-ask-teaser--chip { border-radius: 999px; margin-bottom: 20px; }
+	.nhh-ask-teaser--chip .nhh-ask-teaser__text span:last-child { display: none; }
+	.nhh-ask-teaser--chip .nhh-ask-teaser__faces img { width: 32px; height: 32px; }
+}
+/* The logo keeps its size when the header row is tight. */
+.nhh-header .nhh-logo { flex-shrink: 0; }
