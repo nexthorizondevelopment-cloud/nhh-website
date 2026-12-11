@@ -34,8 +34,8 @@ function nhh_team_groups(): array {
 			'Project Management & Design' => array(
 				array( 'Dave Huber', 'Project Manager', 'Dave manages each project’s scope, schedule and budget and keeps homeowners informed.', 'team/dave-huber.webp' ),
 				array( 'Christina Geiger', 'Project Coordinator', 'Christina coordinates schedules, selections and paperwork so projects keep moving.', 'team/christina-geiger.webp' ),
-				array( 'Kathryn Arthur', 'Designer', 'Kathryn guides homeowners through design decisions, from layout to finishes.', $u . '2026/05/Kathryn-Arthur-Pic.jpg', 1.4, '50% 12%' ),
-				array( 'Tara Setzer', 'Designer', 'Tara guides homeowners through design selections that balance style and function.', $u . '2026/04/68963620797dabf4030afb28-HeadshotPro-scaled-1.webp', 1.15, '50% 18%' ),
+				array( 'Kathryn Arthur', 'Designer', 'Kathryn guides homeowners through design decisions, from layout to finishes.', 'team/kathryn-arthur.webp' ),
+				array( 'Tara Setzer', 'Designer', 'Tara guides homeowners through design selections that balance style and function.', 'team/tara-setzer.webp' ),
 			),
 			'Office, Marketing & Finance' => array(
 				array( 'Kim Beazlie', 'Executive Assistant', 'Kim keeps the office running and supports Matt and the team.', 'team/kim-beazlie.webp' ),
