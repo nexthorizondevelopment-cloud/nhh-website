@@ -1054,3 +1054,42 @@ add_action(
 		update_option( 'nhh_hub_seo_1', 1, false );
 	}
 );
+
+
+/**
+ * One-time update (0.6.56): Kathryn Arthur's title is Designer (Matt, December 11, 2026).
+ * Four Journal posts still called her VP of Operations.
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_kathryn_designer_1' ) ) {
+			return;
+		}
+		$swap = array(
+			'VP of Operations Kathryn Arthur keeps projects organized and on schedule' => 'Designer Kathryn Arthur helps homeowners with design decisions',
+			'with VP of Operations Kathryn Arthur keeping the project organized and on schedule' => 'with designer Kathryn Arthur helping with design decisions',
+			'Kathryn Arthur — VP of Operations, keeping projects organized and on schedule' => 'Kathryn Arthur — Designer, helping homeowners with design decisions',
+			'Kathryn Arthur, VP of Operations, keeping projects organized and on schedule' => 'Kathryn Arthur, Designer, helping homeowners with design decisions',
+			'VP of Operations Kathryn Arthur ensures projects stay organized and on schedule' => 'Designer Kathryn Arthur helps homeowners with design decisions',
+		);
+		$posts = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'any',
+				's'              => 'Kathryn Arthur',
+				'posts_per_page' => -1,
+			)
+		);
+		foreach ( $posts as $p ) {
+			$new = strtr( $p->post_content, $swap );
+			if ( $new !== $p->post_content ) {
+				// Straight to the database, so the post's HTML is not filtered again on a visitor's request.
+				$GLOBALS['wpdb']->update( $GLOBALS['wpdb']->posts, array( 'post_content' => $new ), array( 'ID' => $p->ID ) );
+				clean_post_cache( $p->ID );
+			}
+		}
+		update_option( 'nhh_kathryn_designer_1', 1, false );
+	},
+	40
+);
