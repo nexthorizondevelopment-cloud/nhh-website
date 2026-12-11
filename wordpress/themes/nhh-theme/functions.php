@@ -76,7 +76,7 @@ add_filter(
 			'<div class="wp-block-site-logo%1$s"><a href="%2$s" class="custom-logo-link" rel="home"><img src="%3$s" alt="%4$s" width="480" height="361" class="custom-logo"></a></div>',
 			esc_attr( $class ),
 			esc_url( home_url( '/' ) ),
-			esc_url( get_theme_file_uri( 'assets/images/logo-oval.png' ) ),
+			esc_url( get_theme_file_uri( 'assets/images/logo-oval-320.webp' ) ),
 			esc_attr( get_bloginfo( 'name' ) )
 		);
 	},
@@ -92,7 +92,7 @@ add_filter(
 			return $html;
 		}
 		$poster = esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) );
-		$mobile = esc_url( get_theme_file_uri( 'assets/video/hero-home-2026-12b-mobile.mp4' ) );
+		$mobile = esc_url( get_theme_file_uri( 'assets/video/hero-home-2026-12c-mobile.mp4' ) );
 		$html   = str_replace( '<video ', '<video poster="' . $poster . '" aria-hidden="true" data-nhh-mobile="' . $mobile . '" ', $html );
 		// Phones get a lighter copy of the video (about a third of the size).
 		$script = '<script>(function(){var v=document.querySelector(".nhh-hero-home video[data-nhh-mobile]");if(v&&window.matchMedia("(max-width: 781px)").matches){v.src=v.getAttribute("data-nhh-mobile");}})();</script>';
@@ -142,4 +142,68 @@ add_filter(
 		}
 		return $html;
 	}
+);
+
+
+/**
+ * Theme photos: add width, height and smaller copies (srcset) to every <img> that points at
+ * assets/images, using assets/images/manifest.json (made by tools/images/variants.py).
+ * Width and height stop the page jumping while photos load; srcset lets phones download
+ * an 800- or 1400-pixel copy instead of the full-size file.
+ */
+function nhh_image_manifest(): array {
+	static $m = null;
+	if ( null === $m ) {
+		$file = get_theme_file_path( 'assets/images/manifest.json' );
+		$m    = is_readable( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array();
+	}
+	return $m;
+}
+
+function nhh_responsive_theme_images( string $html ): string {
+	if ( false === strpos( $html, '/assets/images/' ) || false === strpos( $html, '<img' ) ) {
+		return $html;
+	}
+	$base = get_theme_file_uri( 'assets/images/' );
+	return preg_replace_callback(
+		'/<img\b[^>]*>/i',
+		static function ( $m ) use ( $base ) {
+			$tag = $m[0];
+			if ( ! preg_match( '/\ssrc="([^"]+)"/', $tag, $src ) || 0 !== strpos( $src[1], $base ) ) {
+				return $tag;
+			}
+			$rel  = substr( strtok( $src[1], '?' ), strlen( $base ) );
+			$info = nhh_image_manifest()[ $rel ] ?? null;
+			if ( ! $info ) {
+				return $tag;
+			}
+			list( $w, $h, $widths ) = $info;
+			$add = '';
+			if ( ! preg_match( '/\swidth=/', $tag ) && ! preg_match( '/\sheight=/', $tag ) ) {
+				$add .= sprintf( ' width="%d" height="%d"', $w, $h );
+			}
+			if ( $widths && false === strpos( $tag, 'srcset=' ) ) {
+				$dir   = dirname( $src[1] ) . '/';
+				$name  = pathinfo( $rel, PATHINFO_FILENAME );
+				$set   = array_map( static fn( $x ) => $dir . $name . '-' . $x . 'w.webp ' . $x . 'w', $widths );
+				$set[] = strtok( $src[1], '?' ) . ' ' . $w . 'w';
+				$sizes = false !== strpos( $tag, 'wp-block-cover__image-background' ) ? '100vw' : '(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 40vw';
+				$add  .= ' srcset="' . esc_attr( implode( ', ', $set ) ) . '" sizes="' . esc_attr( $sizes ) . '"';
+			}
+			return '' === $add ? $tag : preg_replace( '/^<img\b/i', '<img' . $add, $tag );
+		},
+		$html
+	);
+}
+add_filter( 'render_block', 'nhh_responsive_theme_images', 20 );
+
+// Home page: start loading the header video's still frame right away (it is the largest thing on the first screen).
+add_action(
+	'wp_head',
+	static function () {
+		if ( is_front_page() ) {
+			printf( '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n", esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) ) );
+		}
+	},
+	1
 );

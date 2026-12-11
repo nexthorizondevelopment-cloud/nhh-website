@@ -194,7 +194,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/custom-homes/build-on-your-lot/">Learn more</a></p>
+<p class="is-style-arrow-link"><a href="/custom-homes/build-on-your-lot/">Build on your lot</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -208,7 +208,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/custom-home-plans/">Learn more</a></p>
+<p class="is-style-arrow-link"><a href="/custom-home-plans/">Browse home plans</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -222,7 +222,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/accessory-dwelling-units/">Learn more</a></p>
+<p class="is-style-arrow-link"><a href="/accessory-dwelling-units/">See ADUs and guest houses</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -236,7 +236,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-arrow-link"} -->
-<p class="is-style-arrow-link"><a href="/outdoor-living/">Learn more</a></p>
+<p class="is-style-arrow-link"><a href="/outdoor-living/">See outdoor living</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
