@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.70
+Version: 0.6.71
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -371,6 +371,9 @@ Text Domain: nhh-theme
 /* Home header video: still frame behind it; visitors who turn off motion see only the still. */
 .nhh-hero-home {
 	background: #231f20 url("assets/images/home/hero-video-poster.webp") center / cover no-repeat;
+}
+@media (max-width: 781px) {
+	.nhh-hero-home { background-image: url("assets/images/home/hero-video-poster-mobile.webp"); }
 }
 @media (prefers-reduced-motion: reduce) {
 	.nhh-hero-home .wp-block-cover__video-background {
@@ -1340,3 +1343,13 @@ ol.nhh-next-steps li::before {
 .gform_wrapper a { color: var(--wp--preset--color--horizon-blue-700); }
 /* Photos with width and height keep their proportions; covers still fill their area. */
 :where(img[height]) { height: auto; }
+/* Accessibility (0.6.71): on the warm gray sections and the reviews band, blue text and links use the darker
+   brand blue (#165f86, contrast 6.0) instead of #1d75a3 (4.4, below the 4.5 minimum). */
+.has-surface-warm-background-color :where(a:not(.wp-block-button__link), em, .has-horizon-blue-color:not(.wp-block-button__link)),
+.has-surface-warm-background-color .nhh-team__role,
+.nhh-reviews :where(a:not(.wp-block-button__link), .is-style-eyebrow, .has-horizon-blue-color) { color: var(--wp--preset--color--horizon-blue-700) !important; }
+/* Links inside sentences are underlined, so they are not told apart by color alone. */
+.entry-content p a:not([class]),
+.entry-content .wp-block-list li a:not([class]),
+#inquiry li a:not([class]),
+.nhh-reviews__link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

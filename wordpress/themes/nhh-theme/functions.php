@@ -73,11 +73,13 @@ add_filter(
 		}
 		$class = isset( $block['attrs']['className'] ) ? ' ' . $block['attrs']['className'] : '';
 		return sprintf(
-			'<div class="wp-block-site-logo%1$s"><a href="%2$s" class="custom-logo-link" rel="home"><img src="%3$s" alt="%4$s" width="480" height="361" class="custom-logo"></a></div>',
+			'<div class="wp-block-site-logo%1$s"><a href="%2$s" class="custom-logo-link" rel="home"><img src="%3$s" srcset="%5$s 180w, %3$s 320w" sizes="%6$s" alt="%4$s" width="480" height="361" class="custom-logo"></a></div>',
 			esc_attr( $class ),
 			esc_url( home_url( '/' ) ),
 			esc_url( get_theme_file_uri( 'assets/images/logo-oval-320.webp' ) ),
-			esc_attr( get_bloginfo( 'name' ) )
+			esc_attr( get_bloginfo( 'name' ) ),
+			esc_url( get_theme_file_uri( 'assets/images/logo-oval-180.webp' ) ),
+			false !== strpos( $class, 'footer' ) ? '128px' : '86px'
 		);
 	},
 	10,
@@ -91,11 +93,33 @@ add_filter(
 		if ( empty( $block['attrs']['className'] ) || false === strpos( $block['attrs']['className'], 'nhh-hero-home' ) || false === strpos( $html, '<video' ) ) {
 			return $html;
 		}
-		$poster = esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) );
-		$mobile = esc_url( get_theme_file_uri( 'assets/video/hero-home-2026-12c-mobile.mp4' ) );
-		$html   = str_replace( '<video ', '<video poster="' . $poster . '" aria-hidden="true" data-nhh-mobile="' . $mobile . '" ', $html );
-		// Phones get a lighter copy of the video (about a third of the size).
-		$script = '<script>(function(){var v=document.querySelector(".nhh-hero-home video[data-nhh-mobile]");if(v&&window.matchMedia("(max-width: 781px)").matches){v.src=v.getAttribute("data-nhh-mobile");}})();</script>';
+		$poster  = esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) );
+		$mposter = esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster-mobile.webp' ) );
+		$mobile  = esc_url( get_theme_file_uri( 'assets/video/hero-home-2026-12c-mobile.mp4' ) );
+		// The video's address moves to data-nhh-src, so nothing downloads until the script below picks a copy.
+		$html = preg_replace_callback(
+			'/<video\b[^>]*>/i',
+			static function ( $m ) use ( $poster, $mobile ) {
+				$tag = preg_replace( '/\ssrc="([^"]*)"/', ' data-nhh-src="$1"', $m[0] );
+				$tag = preg_replace( '/\sautoplay(="[^"]*")?/', '', $tag );
+				return str_replace( '<video ', '<video poster="' . $poster . '" preload="none" aria-hidden="true" data-nhh-mobile="' . $mobile . '" ', $tag );
+			},
+			$html,
+			1
+		);
+		// Desktop: the full video starts right away. Phones: show a still sized for a phone, then start the lighter
+		// video (about a sixth of the size) once the page has loaded or the visitor touches or scrolls, so the first
+		// screen appears quickly. No video for visitors who ask for less motion or less data.
+		$script = '<script>(function(){var v=document.querySelector(".nhh-hero-home video[data-nhh-src]");if(!v)return;'
+			. 'var phone=window.matchMedia("(max-width: 781px)").matches,c=navigator.connection||{};'
+			. 'if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+			. 'function go(){if(v.src)return;v.src=v.getAttribute(phone?"data-nhh-mobile":"data-nhh-src");v.autoplay=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}'
+			. 'if(!phone){go();return;}'
+			. 'v.poster=' . wp_json_encode( $mposter ) . ';'
+			. 'if(c.saveData||/2g/.test(c.effectiveType||""))return;'
+			. '["scroll","touchstart","pointerdown","keydown"].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});'
+			. 'function later(){setTimeout(go,2500);}if(document.readyState==="complete")later();else addEventListener("load",later);'
+			. '})();</script>';
 		return $html . $script;
 	},
 	10,
@@ -202,7 +226,8 @@ add_action(
 	'wp_head',
 	static function () {
 		if ( is_front_page() ) {
-			printf( '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n", esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) ) );
+			printf( '<link rel="preload" as="image" href="%s" media="(min-width: 782px)" fetchpriority="high">' . "\n", esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster.webp' ) ) );
+			printf( '<link rel="preload" as="image" href="%s" media="(max-width: 781px)" fetchpriority="high">' . "\n", esc_url( get_theme_file_uri( 'assets/images/home/hero-video-poster-mobile.webp' ) ) );
 		}
 	},
 	1

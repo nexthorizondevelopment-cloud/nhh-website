@@ -1,7 +1,7 @@
 """Make smaller copies of the theme's photos for responsive images, and a manifest.
 
 For every .webp/.jpg/.png photo under assets/images (except icons, badges and social),
-writes NAME-800w.webp and NAME-1400w.webp when the original is wider than that width,
+writes NAME-480w.webp, NAME-800w.webp and NAME-1400w.webp when the original is wider than that width,
 recompresses originals over 260 KB (same pixel size, WebP quality 82, only if smaller),
 and writes assets/images/manifest.json: { "projects/x.webp": [width, height, [800, 1400]] }.
 The theme reads the manifest to add width, height and srcset to <img> tags.
@@ -12,7 +12,7 @@ from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(__file__), '../../wordpress/themes/nhh-theme/assets/images')
 SKIP_DIRS = {'icon', 'badges', 'social'}
-WIDTHS = (800, 1400)
+WIDTHS = (480, 800, 1400)
 manifest = {}
 for dirpath, dirs, files in os.walk(ROOT):
     rel_dir = os.path.relpath(dirpath, ROOT)
