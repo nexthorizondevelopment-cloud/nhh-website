@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_SEO_META_REV = 1; // Raise when the list below changes.
+const NHH_SEO_META_REV = 2; // Raise when the list below changes (2: /preconstruction/, 0.6.62).
 
 /**
  * Search title and description per page path.
