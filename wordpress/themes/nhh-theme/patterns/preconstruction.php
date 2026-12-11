@@ -32,7 +32,11 @@
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#inquiry">Start a conversation</a></div>
 <!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:html -->
+<a class="nhh-ask-teaser" href="#ask"><span class="nhh-ask-teaser__faces"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/team/tara-setzer.webp' ) ); ?>" alt="Tara Setzer" width="56" height="56"/><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/team/kathryn-arthur.webp' ) ); ?>" alt="Kathryn Arthur" width="56" height="56"/></span><span class="nhh-ask-teaser__text"><span class="nhh-ask-teaser__kicker">New</span><strong>Ask our designers</strong><span>Color, finishes and design trends. Tara and Kathryn answer your questions.</span></span><span class="nhh-ask-teaser__go" aria-hidden="true">&rarr;</span></a>
+<!-- /wp:html --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"verticalAlignment":"center","width":"48%"} -->

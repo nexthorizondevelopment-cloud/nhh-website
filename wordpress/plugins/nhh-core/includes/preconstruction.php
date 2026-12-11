@@ -294,3 +294,60 @@ add_action(
 	},
 	30
 );
+
+/**
+ * JobTread memberships of the designers who answer questions (looked up December 11, 2026).
+ */
+function nhh_ask_jobtread_memberships(): array {
+	return (array) apply_filters(
+		'nhh_ask_jobtread_memberships',
+		array(
+			'22PCrp6E4FDZ', // Tara Setzer.
+			'22PLxUhGNrEC', // Kathryn Arthur.
+		)
+	);
+}
+
+/**
+ * Each "Ask our designers" question becomes a JobTread to-do for Tara and Kathryn.
+ * The question is still emailed as before; the result is noted on the entry.
+ */
+add_action(
+	'gform_after_submission',
+	static function ( $entry, $form ) {
+		if ( (int) ( $form['id'] ?? 0 ) !== (int) get_option( 'nhh_gf_ask' ) || ! function_exists( 'nhh_jt_api' ) ) {
+			return;
+		}
+		if ( ! get_option( 'nhh_jobtread_key' ) || ! empty( $entry['status'] ) && 'spam' === $entry['status'] ) {
+			return;
+		}
+		$name     = trim( rgar( $entry, '1.3' ) . ' ' . rgar( $entry, '1.6' ) );
+		$email    = (string) rgar( $entry, '2' );
+		$question = trim( (string) rgar( $entry, '3' ) );
+		$org      = function_exists( 'nhh_jobtread_ids' ) ? nhh_jobtread_ids()['organization'] : NHH_JT_DEFAULT_ORG;
+		$desc     = "A design question from the website's Ask our designers form.\n\n"
+			. "From: {$name}\nEmail: {$email}\n\nQuestion:\n{$question}\n\n"
+			. "Reply to them directly. If it's a question other homeowners ask too, it can become an Ask the designer post in the Journal (we never publish their name or email).";
+		$res = nhh_jt_api(
+			array(
+				'createTask' => array(
+					'$'           => array(
+						'targetType'            => 'organization',
+						'targetId'              => $org,
+						'isToDo'                => true,
+						'name'                  => mb_strimwidth( 'Design question: ' . ( '' !== $name ? $name : $email ), 0, 120, '…' ),
+						'description'           => mb_substr( $desc, 0, 4000 ),
+						'assignedMembershipIds' => nhh_ask_jobtread_memberships(),
+					),
+					'createdTask' => array( 'id' => new stdClass() ),
+				),
+			)
+		);
+		$ok = ! is_wp_error( $res ) && ! empty( $res['createTask']['createdTask']['id'] );
+		if ( class_exists( 'GFAPI' ) ) {
+			GFAPI::add_note( (int) $entry['id'], 0, 'NHH', $ok ? 'JobTread to-do created for Tara and Kathryn.' : 'JobTread to-do failed: ' . ( is_wp_error( $res ) ? $res->get_error_message() : 'no task id' ), 'nhh-jobtread', $ok ? 'success' : 'error' );
+		}
+	},
+	10,
+	2
+);

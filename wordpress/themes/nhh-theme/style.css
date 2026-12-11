@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.64
+Version: 0.6.65
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1280,4 +1280,25 @@ ol.nhh-next-steps li::before {
 	.nhh-paths.is-interactive .nhh-paths__choose { grid-template-columns: 1fr; }
 	.nhh-paths__btn { padding: 14px 16px; font-size: 16px; }
 	.nhh-journey--paths .nhh-journey__title { font-size: 22px; }
+}
+
+/* "Ask our designers" teaser in the Design & Discovery opening section */
+.nhh-ask-teaser { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 14px 20px 14px 14px; max-width: 520px; background: #fff; border-radius: 999px; box-shadow: 0 8px 24px rgba(35,31,32,.08); text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s; }
+.nhh-ask-teaser:hover { box-shadow: 0 12px 30px rgba(35,31,32,.14); transform: translateY(-1px); }
+.nhh-ask-teaser:focus-visible { outline: 2px solid var(--wp--preset--color--horizon-blue); outline-offset: 3px; }
+.nhh-ask-teaser__faces { display: flex; flex: none; }
+.nhh-ask-teaser__faces img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
+.nhh-ask-teaser__faces img + img { margin-left: -16px; }
+.nhh-ask-teaser__text { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.nhh-ask-teaser__kicker { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue); }
+.nhh-ask-teaser__text strong { font-size: 17px; }
+.nhh-ask-teaser__text span:last-child { font-size: 14px; color: var(--wp--preset--color--muted, #726f70); }
+.nhh-ask-teaser__go { margin-left: auto; flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--wp--preset--color--horizon-blue); color: #fff; font-size: 18px; }
+@media (max-width: 600px) {
+	.nhh-ask-teaser { border-radius: 16px; gap: 12px; padding: 12px 14px 12px 12px; }
+	.nhh-ask-teaser__faces img { width: 40px; height: 40px; border-width: 2px; }
+	.nhh-ask-teaser__faces img + img { margin-left: -12px; }
+	.nhh-ask-teaser__text strong { font-size: 16px; }
+	.nhh-ask-teaser__text span:last-child { font-size: 13px; }
+	.nhh-ask-teaser__go { width: 30px; height: 30px; font-size: 16px; }
 }
