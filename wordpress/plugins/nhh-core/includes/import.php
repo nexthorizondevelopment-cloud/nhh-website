@@ -1144,3 +1144,32 @@ add_action(
 	},
 	41
 );
+
+/**
+ * One-time update (0.6.59): Matt served as a medic, not a "flight paramedic" (Matt, December 11, 2026).
+ */
+add_action(
+	'wp_loaded',
+	static function () {
+		if ( get_option( 'nhh_medic_1' ) ) {
+			return;
+		}
+		global $wpdb;
+		$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ( 'post', 'page' ) AND ( post_content LIKE '%flight paramedic%' OR post_excerpt LIKE '%flight paramedic%' )" );
+		foreach ( $ids as $id ) {
+			$p = get_post( (int) $id );
+			$wpdb->update(
+				$wpdb->posts,
+				array(
+					'post_content' => str_replace( 'flight paramedic', 'medic', $p->post_content ),
+					'post_excerpt' => str_replace( 'flight paramedic', 'medic', $p->post_excerpt ),
+				),
+				array( 'ID' => (int) $id )
+			);
+			clean_post_cache( (int) $id );
+		}
+		$wpdb->query( "UPDATE {$wpdb->postmeta} SET meta_value = REPLACE( meta_value, 'flight paramedic', 'medic' ) WHERE meta_key IN ( 'rank_math_description', '_yoast_wpseo_metadesc' ) AND meta_value LIKE '%flight paramedic%'" );
+		update_option( 'nhh_medic_1', 1, false );
+	},
+	42
+);

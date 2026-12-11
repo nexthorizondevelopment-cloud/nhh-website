@@ -112,7 +112,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Before entering the construction industry, Matt served four years in the military as a flight paramedic, where he developed the discipline, attention to detail, and calm-under-pressure mindset that still guides his work today.</p>
+<p>Before entering the construction industry, Matt served four years in the military as a medic, where he developed the discipline, attention to detail, and calm-under-pressure mindset that still guides his work today.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
