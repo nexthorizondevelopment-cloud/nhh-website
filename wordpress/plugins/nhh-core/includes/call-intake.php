@@ -659,13 +659,11 @@ function nhh_intake_send( array $in ) {
 			if ( '' !== $reason[2] ) {
 				$job_fields[ $ids['job_type'] ] = $reason[2];
 			}
-			$base     = trim( $in['last'] . ' ' . $in['first'] );
-			$suffix   = '' !== $reason[1] ? $reason[1] : 'Lead';
-			$job_name = mb_substr( $base, 0, max( 3, 27 - mb_strlen( $suffix ) ) ) . ' - ' . $suffix;
+			$job_name = nhh_jobtread_unique_job_label( nhh_jobtread_job_base( $in['last'] ?: $in['first'], $reason[1] ) );
 			$r        = nhh_jobtread_query(
 				array(
 					'createJob' => array(
-						'$'          => array( 'locationId' => $location_id, 'name' => $job_name, 'description' => $desc, 'customFieldValues' => $job_fields ),
+						'$'          => array( 'locationId' => $location_id, 'name' => $job_name, 'number' => $job_name, 'description' => $desc, 'customFieldValues' => $job_fields ),
 						'createdJob' => array( 'id' => $pv, 'name' => $pv ),
 					),
 				)

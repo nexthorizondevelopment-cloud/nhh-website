@@ -388,6 +388,56 @@ function nhh_jobtread_query( array $query ) {
 }
 
 /**
+ * Job name and number base in NHH's convention, "Last:Type" (Matt, Dec 14, 2026), e.g. "Patterson:Custom".
+ * The surname keeps letters and digits only ("Van Dyke" → "VanDyke", "O'Neil" → "ONeil").
+ */
+function nhh_jobtread_job_base( string $last, string $type ): string {
+	$last = remove_accents( trim( $last ) );
+	$last = preg_replace( '/[^A-Za-z0-9]+/', '', ucwords( strtolower( $last ), " -'" ) );
+	if ( '' === $last ) {
+		$last = 'Lead';
+	}
+	return mb_substr( $last, 0, 24 ) . ':' . ( '' !== $type ? $type : 'Lead' );
+}
+
+/**
+ * The first free label: "Smith:Reno", then "Smith:Reno2", "Smith:Reno3"… checked against every
+ * job's name and number in JobTread. Without a number, JobTread would copy the last job's number
+ * plus one (which is how "Shepherd:Reno10" ended up on website leads).
+ */
+function nhh_jobtread_unique_job_label( string $base ): string {
+	$pv    = new stdClass();
+	$taken = array();
+	$r     = nhh_jobtread_query(
+		array(
+			'organization' => array(
+				'$'    => array( 'id' => nhh_jobtread_ids()['organization'] ),
+				'jobs' => array(
+					'$'     => array(
+						'where' => array( 'or' => array( array( 'name', 'like', $base . '%' ), array( 'number', 'like', $base . '%' ) ) ),
+						'size'  => 100,
+					),
+					'nodes' => array( 'name' => $pv, 'number' => $pv ),
+				),
+			),
+		)
+	);
+	if ( ! is_wp_error( $r ) ) {
+		foreach ( (array) ( $r['organization']['jobs']['nodes'] ?? array() ) as $j ) {
+			$taken[ strtolower( (string) $j['name'] ) ]   = true;
+			$taken[ strtolower( (string) $j['number'] ) ] = true;
+		}
+	}
+	for ( $n = 1; $n < 100; $n++ ) {
+		$label = 1 === $n ? $base : $base . $n;
+		if ( empty( $taken[ strtolower( $label ) ] ) ) {
+			return $label;
+		}
+	}
+	return $base . wp_rand( 100, 999 );
+}
+
+/**
  * Build the JobTread records for one inquiry. Pure: returns the data, sends nothing.
  *
  * @param array $in Normalized inquiry: first, last, email, phone, type, location, lot, timeline, message, page, url.
@@ -430,10 +480,7 @@ function nhh_jobtread_lead_payload( array $in ): array {
 	if ( $type[1] ) {
 		$job_fields[ $ids['job_type'] ] = $type[1];
 	}
-	$job_name = trim( $in['last'] . ' ' . $in['first'] ) . ' - ' . $type[0];
-	if ( function_exists( 'mb_strlen' ) && mb_strlen( $job_name ) > 30 ) {
-		$job_name = rtrim( mb_substr( trim( $in['last'] . ' ' . $in['first'] ), 0, 27 - mb_strlen( $type[0] ) ) ) . ' - ' . $type[0];
-	}
+	$job_name = nhh_jobtread_job_base( $in['last'] ?: $in['first'], $type[0] );
 	return array(
 		'account_name'    => $name,
 		'customer_fields' => $customer,
@@ -540,10 +587,11 @@ function nhh_jobtread_send_lead( array $in ) {
 		}
 		$location_id = $r['createLocation']['createdLocation']['id'] ?? '';
 		$summary[]   = 'location';
+		$job_label   = nhh_jobtread_unique_job_label( $p['job_name'] );
 		$r           = nhh_jobtread_query(
 			array(
 				'createJob' => array(
-					'$'          => array( 'locationId' => $location_id, 'name' => $p['job_name'], 'description' => $p['job_description'], 'customFieldValues' => $p['job_fields'] ),
+					'$'          => array( 'locationId' => $location_id, 'name' => $job_label, 'number' => $job_label, 'description' => $p['job_description'], 'customFieldValues' => $p['job_fields'] ),
 					'createdJob' => array( 'id' => $id, 'name' => $id ),
 				),
 			)
