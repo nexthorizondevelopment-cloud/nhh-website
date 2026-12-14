@@ -23,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_INTAKE_FORM_REV = 1; // Raise when the form definition below changes.
+const NHH_INTAKE_FORM_REV = 2; // Raise when the form definition below changes.
 const NHH_INTAKE_MATT     = '22P95s88xVDA'; // Matt Phillips's JobTread membership (Admin).
 
 /**
@@ -98,7 +98,14 @@ function nhh_intake_form_definition(): array {
 			'placeholder' => 'Choose one',
 			'choices'     => $choices( array_keys( nhh_intake_reasons() ) ),
 		),
-		array( 'type' => 'text', 'id' => 7, 'label' => 'Property address or town', 'description' => 'Where the home or project is.' ),
+		array(
+			'type'             => 'text',
+			'id'               => 7,
+			'label'            => 'Property address or town',
+			'isRequired'       => true,
+			'description'      => 'Where the home or project is. A town is enough if they won\'t give an address. Needed to open the job in JobTread.',
+			'conditionalLogic' => $show_if( 6, array_keys( array_filter( nhh_intake_reasons(), static fn( $r ) => 'other' !== $r[0] ) ) ),
+		),
 		array(
 			'type'             => 'select',
 			'id'               => 8,
