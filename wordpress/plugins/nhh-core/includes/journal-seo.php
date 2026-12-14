@@ -127,7 +127,7 @@ add_filter(
 		}
 
 		$bottom .= '<aside class="nhh-article-about"><p class="nhh-article-about__label">' . esc_html__( 'About Next Horizon Homes', 'nhh-core' ) . '</p>'
-			. '<p>' . esc_html__( 'Next Horizon Homes is a veteran-owned custom home builder and renovation company based in Denver, NC, building from Lake Norman to Lake Hickory for more than 22 years. Our project team leads each build, and founder Matt Phillips is involved in every project and oversees the construction. NC General Contractor License #82063.', 'nhh-core' ) . '</p>'
+			. '<p>' . esc_html__( 'Next Horizon Homes is a veteran-owned custom home builder and renovation company based in Denver, NC, building from Lake Norman to Lake Hickory for more than 22 years. Founded by Matt Phillips, with a project team that leads each build. NC General Contractor License #82063.', 'nhh-core' ) . '</p>'
 			. '<p><a href="' . esc_url( home_url( '/about-us/' ) ) . '">' . esc_html__( 'About us', 'nhh-core' ) . '</a> · <a href="' . esc_url( home_url( '/projects/' ) ) . '">' . esc_html__( 'Our projects', 'nhh-core' ) . '</a></p></aside>';
 
 		$cats    = wp_get_post_categories( $post_id );
@@ -236,7 +236,7 @@ add_action(
 			'',
 			'> Veteran-owned custom home builder and renovation company based in Denver, NC (7680 Townsend Dr., Denver, NC 28037), building and renovating homes from Lake Norman to Lake Hickory for more than 22 years. NC General Contractor License #82063. Phone (704) 966-0510. Contact: ' . $u( '/contact-us/' ),
 			'',
-			'Founder Matt Phillips is involved in every project and oversees the construction; the project team leads each build. Services: custom homes, building on the owner\'s lot, renovations, outdoor living, accessory dwelling units, and land acquisition and development.',
+			'Founded by Matt Phillips; the project team leads each build, starting with Design & Discovery (https://nexthorizonhomes.com/preconstruction/). Services: custom homes, building on the owner\'s lot, renovations, outdoor living, accessory dwelling units, and land acquisition and development.',
 			'',
 			'## Services',
 			'- [Custom Homes](' . $u( '/custom-homes/' ) . ')',

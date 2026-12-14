@@ -24,7 +24,7 @@ function nhh_team_groups(): array {
 		'nhh_team_groups',
 		array(
 			'Leadership'                 => array(
-				array( 'Matt Phillips', 'Owner & Builder', 'Matt leads the company and is involved in every project, from the first site visit to the final walkthrough.', 'team/matt-phillips.webp' ),
+				array( 'Matt Phillips', 'Owner & Builder', 'Matt founded Next Horizon Homes and leads the company.', 'team/matt-phillips.webp' ),
 			),
 			'Construction'               => array(
 				array( 'Todd Crane', 'Superintendent', 'Todd runs our job sites and keeps construction on quality and on schedule.', 'team/todd-crane.webp' ),
