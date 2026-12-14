@@ -23,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_INTAKE_FORM_REV = 2; // Raise when the form definition below changes.
+const NHH_INTAKE_FORM_REV = 3; // Raise when the form definition below changes.
 const NHH_INTAKE_MATT     = '22P95s88xVDA'; // Matt Phillips's JobTread membership (Admin).
 
 /**
@@ -182,7 +182,7 @@ function nhh_intake_form_definition(): array {
 				'name'      => 'Saved',
 				'isDefault' => true,
 				'type'      => 'message',
-				'message'   => '<div class="nhh-thanks"><p class="nhh-thanks__title">Call saved.</p><p>Tell the caller: "Someone from our team will call you back within 1 business day."</p>{nhh_intake_result}<p><a class="wp-element-button" href="' . esc_url( home_url( '/call-intake/' ) ) . '">Log another call</a></p></div>',
+				'message'   => '<div class="nhh-thanks"><p class="nhh-thanks__title">Call saved.</p><p>Tell the caller: "Someone from our team will call you back within 1 business day."</p>{nhh_intake_result}<p><a class="wp-element-button" href="{nhh_intake_again}">Log another call</a></p></div>',
 			),
 		),
 	);
@@ -303,6 +303,75 @@ add_filter(
 		}
 		return $result;
 	}
+);
+
+/* ---------------------------------------------------------------------------------
+ * Page password, checked on the page itself (0.6.68)
+ *
+ * WordPress normally sends page passwords to wp-login.php, which Rocket.net puts behind a
+ * Cloudflare bot check that agents' browsers may not pass. For this page the password box posts
+ * to the page instead. The password is still the one set in the page's Visibility (Password
+ * protected); the cookie holds a keyed hash of it, never the password, and changing the
+ * password logs every browser out. Each visit uses a fresh ?t= address so a cached copy is
+ * never served.
+ * ------------------------------------------------------------------------------- */
+
+const NHH_INTAKE_COOKIE = 'wp-postpass_nhhintake';
+
+function nhh_intake_cookie_value( string $password ): string {
+	return hash_hmac( 'sha256', $password, wp_salt( 'auth' ) . 'nhh-intake' );
+}
+
+add_filter(
+	'post_password_required',
+	static function ( $required, $post ) {
+		$post = get_post( $post );
+		if ( ! $post || (int) $post->ID !== nhh_intake_page_id() || '' === (string) $post->post_password ) {
+			return $required;
+		}
+		$cookie = isset( $_COOKIE[ NHH_INTAKE_COOKIE ] ) ? (string) wp_unslash( $_COOKIE[ NHH_INTAKE_COOKIE ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		return ! ( '' !== $cookie && hash_equals( nhh_intake_cookie_value( (string) $post->post_password ), $cookie ) );
+	},
+	10,
+	2
+);
+
+add_action(
+	'template_redirect',
+	static function () {
+		$pid = nhh_intake_page_id();
+		if ( ! $pid || ! is_page( $pid ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['nhh_intake_pw'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$given = (string) wp_unslash( $_POST['nhh_intake_pw'] ); // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+		$real  = (string) get_post_field( 'post_password', $pid );
+		$url   = get_permalink( $pid );
+		if ( '' !== $real && hash_equals( $real, $given ) ) {
+			setcookie( NHH_INTAKE_COOKIE, nhh_intake_cookie_value( $real ), time() + 30 * DAY_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+			wp_safe_redirect( add_query_arg( 't', time(), $url ) );
+		} else {
+			wp_safe_redirect( add_query_arg( array( 'wrong' => 1, 't' => time() ), $url ) );
+		}
+		exit;
+	},
+	1
+);
+
+add_filter(
+	'the_password_form',
+	static function ( $output, $post = null ) {
+		$post = get_post( $post );
+		if ( ! $post || (int) $post->ID !== nhh_intake_page_id() ) {
+			return $output;
+		}
+		$wrong = isset( $_GET['wrong'] ) ? '<p class="nhh-intake-wrong">That password did not work. Try again.</p>' : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		return '<form class="post-password-form nhh-intake-gate" method="post" action="' . esc_url( add_query_arg( 't', time(), get_permalink( $post ) ) ) . '">'
+			. '<p>Enter the call intake password.</p>' . $wrong
+			. '<p><label for="nhh_intake_pw">Password</label> <input name="nhh_intake_pw" id="nhh_intake_pw" type="password" autocomplete="current-password" spellcheck="false" required> '
+			. '<input type="submit" class="wp-element-button" value="Open the form"></p></form>';
+	},
+	20,
+	2
 );
 
 /* ---------------------------------------------------------------------------------
@@ -661,7 +730,8 @@ add_filter(
 		if ( ! nhh_intake_is_form( $form ) || ! is_string( $confirmation ) ) {
 			return $confirmation;
 		}
-		$text = (string) $GLOBALS['nhh_intake_result'];
+		$text         = (string) $GLOBALS['nhh_intake_result'];
+		$confirmation = str_replace( '{nhh_intake_again}', esc_url( add_query_arg( 't', time(), get_permalink( nhh_intake_page_id() ) ) ), $confirmation );
 		return str_replace( '{nhh_intake_result}', '' !== $text ? '<p class="nhh-intake-result">' . esc_html( $text ) . '</p>' : '', $confirmation );
 	},
 	10,
