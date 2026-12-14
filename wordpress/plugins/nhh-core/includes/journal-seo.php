@@ -341,6 +341,33 @@ function nhh_old_redirects(): array {
 		'communities'                                        => '/neighborhoods/',
 		// Design & Discovery lives at /preconstruction/ (0.6.55).
 		'design-discovery'                                   => '/preconstruction/',
+		// Old addresses Search Console still reported as "Not found (404)" in Dec 2026 (0.6.64).
+		'custom-homes/build-on-your-lotbuild-on-your-lot'    => $boyl,
+		'projects/sherrills-ford-home-addition-sherrills-ford' => '/projects/',
+		'projects/denver-spec-home-2025-denver'              => '/projects/',
+		'projects/denver-spec-home-2026-denver'              => '/projects/',
+		'projects/denver-custom-home-denver'                 => '/projects/',
+		'custom-home-trends-whats-popular-in-2025'           => '/blog/',
+		'custom-home-builder-prices-lake-norman'             => '/custom-built-home-cost/',
+		'process-existing'                                   => '/process/',
+		'faq'                                                => '/process/',
+		'adus'                                               => '/accessory-dwelling-units/',
+		'accessory-buildings'                                => '/accessory-dwelling-units/',
+		'rebuilds'                                           => $boyl,
+		'contact-ty'                                         => '/contact-us/',
+		'moorsville-nc'                                      => '/mooresville-nc/',
+		'custom-home-builder-iron-station-nc'                => '/iron-station-nc/',
+		'iron-station-nc-custom-home-builder/4'              => '/iron-station-nc/',
+		'spec-home-building'                                 => $custom,
+		'finished-basements'                                 => $reno,
+		'attic-conversions'                                  => $reno,
+		'sell-land'                                          => '/land-acquisition-development/',
+		'investors'                                          => '/about-us/',
+		'why'                                                => '/about-us/',
+		'learn'                                              => '/blog/',
+		'commercial'                                         => '/',
+		'wp-content/uploads/2025/05/7-Steps-Next-Horizon-Homes.pdf' => '/process/',
+		'wp-content/uploads/2024/12/7-Steps-To-Your-Successful-Build_web-1.pdf' => '/process/',
 	);
 	return apply_filters( 'nhh_old_redirects', $map );
 }
