@@ -646,3 +646,8 @@ div.nhh-video.nhh-video--facade {
 	.nhh-ask { grid-template-columns: 1fr; }
 	.nhh-ask__designers, .nhh-ask__list, .nhh-ask__form { grid-column: 1; grid-row: auto; }
 }
+/* Call intake (staff page) */
+.nhh-intake-script { background: #e3eef5; border-left: 3px solid #165f86; padding: 14px 18px; margin-bottom: 8px; }
+.nhh-intake-script p { margin: 0 0 6px; }
+.nhh-intake-script p:last-child { margin-bottom: 0; }
+.nhh-intake-result { font-weight: 600; }
