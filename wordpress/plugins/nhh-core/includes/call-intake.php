@@ -23,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_INTAKE_FORM_REV = 3; // Raise when the form definition below changes.
+const NHH_INTAKE_FORM_REV = 4; // Raise when the form definition below changes.
 const NHH_INTAKE_MATT     = '22P95s88xVDA'; // Matt Phillips's JobTread membership (Admin).
 
 /**
@@ -171,7 +171,10 @@ function nhh_intake_form_definition(): array {
 				'isActive' => true,
 				'event'    => 'form_submission',
 				'toType'   => 'email',
+				'from'     => 'website@nexthorizonhomes.com',
+				'fromName' => 'Next Horizon Homes',
 				'to'       => 'matt@nexthorizonhomes.com,mail@nexthorizonhomes.com',
+				'replyTo'  => '{Caller email:5}',
 				'subject'  => '{Urgent:13.1} Call: {Reason for the call:6} – {Caller name (First):3.3} {Caller name (Last):3.6}',
 				'message'  => '{all_fields}',
 			),

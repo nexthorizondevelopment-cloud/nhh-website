@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_LANDING_FORM_REV = 3; // Raise when a form definition below changes.
+const NHH_LANDING_FORM_REV = 4; // Raise when a form definition below changes.
 
 /**
  * The two landing pages.
@@ -256,6 +256,8 @@ function nhh_landing_form_definition( string $kind ): array {
 				'isActive' => true,
 				'event'    => 'form_submission',
 				'toType'   => 'email',
+				'from'     => 'website@nexthorizonhomes.com',
+				'fromName' => 'Next Horizon Homes',
 				'to'       => 'matt@nexthorizonhomes.com,mail@nexthorizonhomes.com',
 				'replyTo'  => '{Email:2}',
 				'subject'  => $page['service'] . ' inquiry: {Name (First):1.3} {Name (Last):1.6}',

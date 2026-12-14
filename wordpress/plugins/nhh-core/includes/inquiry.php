@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 const NHH_JOBTREAD_ENDPOINT = 'https://api.jobtread.com/pave';
-const NHH_INQUIRY_FORM_REV  = 6; // Raise when the form definition changes.
+const NHH_INQUIRY_FORM_REV  = 7; // Raise when the form definition changes.
 
 /**
  * The texting consent wording (shown on the form and kept with each entry).
@@ -227,6 +227,8 @@ function nhh_inquiry_form_definition(): array {
 				'isActive' => true,
 				'event'    => 'form_submission',
 				'toType'   => 'email',
+				'from'     => 'website@nexthorizonhomes.com',
+				'fromName' => 'Next Horizon Homes',
 				'to'       => 'matt@nexthorizonhomes.com,mail@nexthorizonhomes.com',
 				'replyTo'  => '{Email:2}',
 				'subject'  => 'New inquiry: {Name (First):1.3} {Name (Last):1.6}, {What are you planning?:4}',

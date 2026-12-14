@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_GUIDE_FORM_REV = 2; // Raise when the form definition below changes.
+const NHH_GUIDE_FORM_REV = 3; // Raise when the form definition below changes.
 
 /**
  * The counties with a guide: value => label.
@@ -104,6 +104,8 @@ function nhh_guide_form_definition(): array {
 				'isActive' => true,
 				'event'    => 'form_submission',
 				'toType'   => 'email',
+				'from'     => 'website@nexthorizonhomes.com',
+				'fromName' => 'Next Horizon Homes',
 				'to'       => 'matt@nexthorizonhomes.com,mail@nexthorizonhomes.com',
 				'replyTo'  => '{Email:2}',
 				'subject'  => 'Guide download ({nhh_guide_county}): {Name (First):1.3} {Name (Last):1.6}',
@@ -115,6 +117,7 @@ function nhh_guide_form_definition(): array {
 				'isActive' => true,
 				'event'    => 'form_submission',
 				'toType'   => 'field',
+				'from'     => 'website@nexthorizonhomes.com',
 				'toField'  => '2',
 				'to'       => '2',
 				'fromName' => 'Next Horizon Homes',

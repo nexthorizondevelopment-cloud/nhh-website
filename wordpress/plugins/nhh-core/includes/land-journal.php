@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_LAND_FORM_REV = 2; // Raise when the form definition changes.
+const NHH_LAND_FORM_REV = 3; // Raise when the form definition changes.
 
 /**
  * The land form definition.
@@ -82,6 +82,8 @@ function nhh_land_form_definition(): array {
 				'isActive' => true,
 				'event'    => 'form_submission',
 				'toType'   => 'email',
+				'from'     => 'website@nexthorizonhomes.com',
+				'fromName' => 'Next Horizon Homes',
 				'to'       => 'matt@nexthorizonhomes.com,mail@nexthorizonhomes.com',
 				'replyTo'  => '{Email:2}',
 				'subject'  => 'Land submission: {Property address or parcel number:4} ({Approximate acreage:5} acres)',

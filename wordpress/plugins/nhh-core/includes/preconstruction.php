@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const NHH_ASK_FORM_REV = 1; // Raise when the form definition below changes.
+const NHH_ASK_FORM_REV = 2; // Raise when the form definition below changes.
 
 /**
  * The designers who answer questions, by name as listed in nhh_team_groups().
@@ -105,6 +105,8 @@ function nhh_ask_form_definition(): array {
 				'isActive' => true,
 				'event'    => 'form_submission',
 				'toType'   => 'email',
+				'from'     => 'website@nexthorizonhomes.com',
+				'fromName' => 'Next Horizon Homes',
 				'to'       => 'matt@nexthorizonhomes.com,mail@nexthorizonhomes.com',
 				'replyTo'  => '{Email:2}',
 				'subject'  => 'Design question from {Name (First):1.3} {Name (Last):1.6}',
