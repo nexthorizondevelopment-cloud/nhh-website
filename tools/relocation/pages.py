@@ -223,3 +223,22 @@ for _k in (None, 'lake-norman', 'lake-hickory'):
         f"<?php\n/**\n * Title: {_title}\n * Slug: nhh/{_slug}\n * Categories: nhh-sections\n"
         f" * Description: Promo band linking to the relocation guide{'s' if not _k else ''} (0.6.75).\n *\n * @package NHH_Theme\n */\n?>\n" + teaser(_k) + '\n')
 print('teasers ok')
+
+
+# ---------------------------------------------------------------- small teaser card (0.6.76)
+def mini():
+    covers = ''.join(f'<img class="nhh-reloc-mini__cover nhh-reloc-mini__cover--{i}" src="{COVER.replace("-relocation-cover.webp", "-relocation-cover-480w.webp") % k}" alt="" width="480" height="621" loading="lazy"/>'
+                     for i, k in enumerate(['lake-norman', 'lake-hickory']))
+    inner = ('<div class="nhh-reloc-mini"><a class="nhh-reloc-mini__covers" href="/relocation/" aria-hidden="true" tabindex="-1">' + covers + '</a>'
+             '<div class="nhh-reloc-mini__text"><p class="nhh-reloc-mini__kicker">Free relocation guides</p>'
+             '<p class="nhh-reloc-mini__title">Moving to Lake Norman or Lake Hickory?</p>'
+             '<p class="nhh-reloc-mini__sub">Towns, schools, taxes and land, from a local builder.</p></div>'
+             '<div class="nhh-reloc-mini__links"><a href="/relocation/lake-norman/">Lake Norman guide</a><a href="/relocation/lake-hickory/">Lake Hickory guide</a></div></div>')
+    return ('<!-- wp:group {"className":"nhh-reloc-mini-wrap","layout":{"type":"constrained","contentSize":"880px"}} -->\n'
+            '<div class="wp-block-group nhh-reloc-mini-wrap">' + html_(inner) + '</div>\n<!-- /wp:group -->')
+
+
+open(os.path.join(OUT, 'relocation-mini.php'), 'w').write(
+    "<?php\n/**\n * Title: Relocation guides: small card\n * Slug: nhh/relocation-mini\n * Categories: nhh-sections\n"
+    " * Description: Compact card linking to both relocation guides, for pages, projects and Journal posts (0.6.76).\n *\n * @package NHH_Theme\n */\n?>\n" + mini() + '\n')
+print('mini ok')

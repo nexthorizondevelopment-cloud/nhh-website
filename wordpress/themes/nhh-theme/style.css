@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.75
+Version: 0.6.76
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1415,4 +1415,28 @@ ol.nhh-next-steps li::before {
 	.nhh-reloc-teaser__cover { width: 170px; }
 	.nhh-reloc-teaser__cover--0 { left: calc(50% - 170px); }
 	.nhh-reloc-teaser__cover--1 { left: calc(50% - 10px); }
+}
+/* Relocation guides: small card (0.6.76) */
+.nhh-reloc-mini-wrap { padding: 8px 24px 56px; margin-top: 0 !important; }
+.nhh-reloc-mini { display: grid; grid-template-columns: 116px 1fr auto; gap: 24px; align-items: center; background: #F4F1EC; border-left: 3px solid var(--wp--preset--color--horizon-blue, #1D75A3); padding: 18px 26px 18px 18px; border-radius: 2px; }
+.nhh-reloc-mini__covers { position: relative; display: block; height: 96px; }
+.nhh-reloc-mini__cover { position: absolute; top: 0; width: 66px; height: auto; box-shadow: 0 8px 18px rgba(15, 58, 82, .25); border-radius: 1px; transition: transform .2s ease; }
+.nhh-reloc-mini__cover--0 { left: 4px; transform: rotate(-6deg); }
+.nhh-reloc-mini__cover--1 { left: 44px; top: 4px; transform: rotate(5deg); }
+.nhh-reloc-mini:hover .nhh-reloc-mini__cover--0 { transform: rotate(-9deg) translateY(-3px); }
+.nhh-reloc-mini:hover .nhh-reloc-mini__cover--1 { transform: rotate(8deg) translateY(-3px); }
+.nhh-reloc-mini__kicker { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue-700, #165F86); margin: 0 0 4px !important; }
+.nhh-reloc-mini__title { font-family: var(--wp--preset--font-family--garamond); font-size: 23px; line-height: 1.2; color: #0F3A52; margin: 0 0 4px !important; }
+.nhh-reloc-mini__sub { font-size: 15px; color: var(--wp--preset--color--muted, #726F70); margin: 0 !important; }
+.nhh-reloc-mini__links { display: flex; flex-direction: column; gap: 8px; }
+.nhh-reloc-mini__links a { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue-700, #165F86); text-decoration: none; white-space: nowrap; }
+.nhh-reloc-mini__links a::after { content: " \2192"; }
+.nhh-reloc-mini__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 680px) {
+	.nhh-reloc-mini { grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; }
+	.nhh-reloc-mini__links { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+	.nhh-reloc-mini__title { font-size: 20px; }
+	.nhh-reloc-mini__covers { height: 80px; }
+	.nhh-reloc-mini__cover { width: 54px; }
+	.nhh-reloc-mini__cover--1 { left: 36px; }
 }

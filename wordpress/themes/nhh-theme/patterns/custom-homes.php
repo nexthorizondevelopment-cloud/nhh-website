@@ -356,6 +356,8 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
+<!-- wp:pattern {"slug":"nhh/relocation-mini"} /-->
+
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
 <?php $nhh_inquiry_fit = 'We build custom homes of $1 million and up in construction, not counting land. If you are still working out the number, we work it out with you during Design &amp; Discovery, before anything is built.'; require __DIR__ . '/inquiry.php'; ?>

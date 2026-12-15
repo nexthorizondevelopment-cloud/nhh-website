@@ -352,6 +352,8 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
+<!-- wp:pattern {"slug":"nhh/relocation-mini"} /-->
+
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
 <?php $nhh_inquiry_fit = 'Our renovation projects start at $100,000: whole-home renovations, additions, and kitchens and baths rebuilt as part of a larger plan.'; require __DIR__ . '/inquiry.php'; ?>
