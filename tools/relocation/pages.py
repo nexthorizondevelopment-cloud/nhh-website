@@ -20,10 +20,54 @@ def table(head, rows, cls='', caption=''):
     return html_(f'<div class="nhh-reloc-table {cls}"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>{cap}')
 
 
+def wide_photo(file, alt, caption, ratio='21/9'):
+    import json as _j
+    a = {'sizeSlug': 'full', 'linkDestination': 'none', 'align': 'wide', 'aspectRatio': ratio, 'scale': 'cover', 'className': 'nhh-reloc-photo'}
+    url = f"<?php echo esc_url( get_theme_file_uri( 'assets/images/{file}' ) ); ?>"
+    return (f'<!-- wp:image {_j.dumps(a)} -->\n<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="{url}" alt="{E(alt)}" '
+            f'style="aspect-ratio:{ratio};object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">{E(caption)}</figcaption></figure>\n<!-- /wp:image -->')
+
+
+def quote_band(file, alt, quote, facts=(), credit=''):
+    url = f"<?php echo esc_url( get_theme_file_uri( 'assets/images/{file}' ) ); ?>"
+    fx = ''.join(f'<div><strong>{E(a)}</strong><span>{E(b)}</span></div>' for a, b in facts)
+    inner = (f'<!-- wp:paragraph {{"className":"is-style-eyebrow","textColor":"surface-page"}} -->\n<p class="is-style-eyebrow has-surface-page-color has-text-color">Life on the lake</p>\n<!-- /wp:paragraph -->\n\n'
+             f'<!-- wp:paragraph {{"className":"nhh-reloc-quote"}} -->\n<p class="nhh-reloc-quote">{quote}</p>\n<!-- /wp:paragraph -->'
+             + (('\n\n' + html_(f'<div class="nhh-reloc-facts">{fx}</div>')) if facts else '')
+             + (f'\n\n<!-- wp:paragraph {{"className":"nhh-reloc-credit"}} -->\n<p class="nhh-reloc-credit">{E(credit)}</p>\n<!-- /wp:paragraph -->' if credit else ''))
+    grad = 'linear-gradient(180deg,rgba(15,58,82,0.05) 0%,rgba(15,58,82,0.35) 45%,rgba(15,58,82,0.92) 100%)'
+    return (f'<!-- wp:cover {{"url":"{url}","alt":"{E(alt)}","dimRatio":100,"customGradient":"{grad}","isUserOverlayColor":true,"minHeight":80,"minHeightUnit":"vh","contentPosition":"bottom left","isDark":true,"align":"full","className":"nhh-reloc-band","layout":{{"type":"constrained","contentSize":"1100px"}}}} -->\n'
+            f'<div class="wp-block-cover alignfull is-dark nhh-reloc-band has-custom-content-position is-position-bottom-left" style="min-height:80vh">'
+            f'<img class="wp-block-cover__image-background" alt="{E(alt)}" src="{url}" data-object-fit="cover"/>'
+            f'<span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:{grad}"></span>'
+            '<div class="wp-block-cover__inner-container">' + inner + '</div></div>\n<!-- /wp:cover -->')
+
+
+def bars(rows):
+    rows = sorted(rows, key=lambda r: int(r[4].split('about ')[1].split()[0]))
+    out = ''.join(f'<div class="nhh-reloc-bar"><span>{r[0]}</span><i style="--w:{int(r[4].split("about ")[1].split()[0]) / 90 * 100:.0f}%"></i><em>{r[4].split("about ")[1]} · {r[4].split(",")[0]}</em></div>' for r in rows)
+    return html_(f'<div class="nhh-reloc-bars" role="list">{out}</div>')
+
+
+GROUPS = {
+    'lake-norman': [
+        ('The east shore and north Mecklenburg', ('Mooresville', 'Cornelius', 'Davidson', 'Huntersville'), ('towns/mooresville-lakeview-great-room.webp', 'Great room with tall arched windows to the lake', 'Our Lakeview Shores renovation in Mooresville.')),
+        ('The west shore', ('Denver', 'Sherrills Ford', 'Iron Station'), ('landing/custom-whitewash-exterior.webp', 'Whitewash Trail custom home exterior', 'Whitewash Trail, our custom lake home in Sherrills Ford.')),
+        ('North of the lake and inland', ('Troutman', 'Lincolnton', 'Statesville', 'Stanley'), ('home/hero.webp', 'White farmhouse custom home on a wide lawn', 'Our NC-27 custom home in Iron Station.')),
+    ],
+}
+FACTS = {
+    'lake-norman': [('Mountain Creek Park', '606 acres in Sherrills Ford.'), ('Mazeppa Park', '163 acres in Mooresville, with trails for biking.'),
+                    ('Rock Springs Nature Preserve', 'Trails and a playground in Denver.'), ('Lake Norman State Park', 'At the quiet north end of the lake, in Troutman.')],
+    'lake-hickory': [('The SALT Block', 'Hickory Museum of Art, Catawba Science Center and the Western Piedmont Symphony.'),
+                     ('105 miles of shoreline', 'On a lake of nearly 4,223 acres.'), ('Two full hospitals', 'Frye Regional and Catawba Valley, in Hickory.')],
+}
+
+
 def form_card(key, g):
     img = ('<!-- wp:image {"sizeSlug":"full","className":"nhh-hero-guide__cover"} -->\n<figure class="wp-block-image size-full nhh-hero-guide__cover">'
            f'<img src="{COVER % key}" alt="Cover of {E(g["title"])}, the free Next Horizon Homes relocation guide" width="612" height="792"/></figure>\n<!-- /wp:image -->')
-    pages = 7 if key == 'lake-norman' else 5
+    pages = 12 if key == 'lake-norman' else 8
     top = ('<!-- wp:group {"className":"nhh-hero-guide__top","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->\n'
            '<div class="wp-block-group nhh-hero-guide__top">' + img
            + '<!-- wp:group {"layout":{"type":"default"}} -->\n<div class="wp-block-group">'
@@ -44,6 +88,16 @@ def intro_with_form(key, g, paras):
     return band([cols])
 
 
+def items_row(entries, per_row=2):
+    rows = []
+    for i in range(0, len(entries), per_row):
+        cols = ['<!-- wp:column -->\n<div class="wp-block-column">' + h(3, t, 'title') + '\n\n' + p(x) + '</div>\n<!-- /wp:column -->' for t, x in entries[i:i + per_row]]
+        while len(cols) < per_row:
+            cols.append('<!-- wp:column -->\n<div class="wp-block-column"></div>\n<!-- /wp:column -->')
+        rows.append('<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->\n<div class="wp-block-columns" style="margin-top:32px">' + '\n\n'.join(cols) + '</div>\n<!-- /wp:columns -->')
+    return '\n\n'.join(rows)
+
+
 def town_text(name, url, text):
     more = f' <a href="{url}">More about {E(name if name != "The shoreline" else "building on Lake Hickory")}</a>' if url else ''
     return text.replace("'", '&#8217;') + more
@@ -58,36 +112,50 @@ def guide_page(key, g):
                                [('Get the free guide', '#guide'), ('Talk to us about your move', '#inquiry')]))
         secs.append('<!-- wp:group {"layout":{"type":"constrained","contentSize":"1240px"},"style":{"spacing":{"padding":{"top":"24px"}}}} -->\n<div class="wp-block-group" style="padding-top:24px"><!-- wp:nhh/breadcrumbs /--></div>\n<!-- /wp:group -->')
     else:
-        secs.append(header('Relocation guide', g['h1'],
-                           ['A local builder\'s guide to the towns, the lake, the schools and the land, from a team that has built and renovated homes here since 2003.'],
-                           [('Get the free guide', '#guide'), ('Talk to us about your move', '#inquiry')]))
+        secs.append(cover_hero('life/pontoon-lake.webp', 'A pontoon boat on a calm lake', 'Relocation guide', g['h1'],
+                               'A local builder\'s guide to the towns, the lake, the schools and the land, from a team that has built and renovated homes here since 2003.',
+                               [('Get the free guide', '#guide'), ('Talk to us about your move', '#inquiry')]))
+        secs.append('<!-- wp:group {"layout":{"type":"constrained","contentSize":"1240px"},"style":{"spacing":{"padding":{"top":"24px"}}}} -->\n<div class="wp-block-group" style="padding-top:24px"><!-- wp:nhh/breadcrumbs /--></div>\n<!-- /wp:group -->')
     secs.append(intro_with_form(key, g, welcome))
     rows = [list(r) for r in g['glance']]
     secs.append(band([eyebrow('At a glance'), h(2, f'{g["name"]} towns, schools and hospitals'),
                       table(['Town', 'County', 'Public schools', 'Nearest hospital', 'To Charlotte airport'], rows, 'nhh-reloc-table--glance', DRIVE_NOTE)], warm=True))
-    secs.append(items('The towns', None, [(n, town_text(n, u, t)) for n, u, t in g['towns']], eyebrow_text='Where to live', per_row=2))
-    if key == 'lake-norman':
-        secs.append(detail_grid('Homes we\'ve built on the lake', None, [(f, a, a + '.') for f, a in g['photos']], eyebrow_text='Our work'))
+    tw = {t[0]: t for t in g['towns']}
+    if key in GROUPS:
+        for i, (title, names, ph) in enumerate(GROUPS[key], 1):
+            secs.append(band([eyebrow(f'Where to live · {i}'), h(2, title), wide_photo(*ph)]
+                             + [items_row([(n, town_text(*tw[n])) for n in names])], warm=False))
+    else:
+        secs.append(band([eyebrow('Where to live'), h(2, 'The towns'), wide_photo('life/family-dinner-outdoor.webp', 'Friends sharing dinner outdoors', 'Long dinners outside, most of the year.')]
+                         + [items_row([(n, town_text(n, u, t)) for n, u, t in g['towns']])]))
+    secs.append(quote_band('life/family-dock-sunset.webp' if key == 'lake-norman' else 'life/kids-jump-dock.webp', 'Children on a dock at the lake',
+                           ('&#8220;People move here for the water, the space and the drive to Charlotte.&#8221;' if key == 'lake-norman'
+                            else '&#8220;A lake lot can answer to a county, a city or town, the state and Duke Energy all at once.&#8221;'),
+                           FACTS[key], 'Lifestyle photo: licensed stock image.'))
     trows = [[c, TAX[c][0], TAX[c][1], t, f'<a href="{TAX[c][2]}" rel="noopener">{TAX[c][3]}</a>'] for c, t in g['tax']]
     tax = [eyebrow('Taxes and cost of living'), h(2, 'Property, income and sales tax'), p(TAX_INTRO),
            table(['County', '2026-27 rate per $100', 'County tax on a $1,000,000 home', 'Towns in this guide', 'Source'], trows, 'nhh-reloc-table--tax',
                  TAX_TOWN if key == 'lake-norman' else ''),
            p(INCOME)] + ([p(SALES)] if g['sales'] else []) + [p(f'<em>{TAX_NOTE}</em>')]
     secs.append(band(tax, warm=True))
-    secs.append(split('The Charlotte connection', [g['charlotte']] + ROADS, eyebrow_text='Getting around'))
+    secs.append(band([eyebrow('Getting around'), h(2, 'The Charlotte connection'), lead(g['charlotte']), bars(g['glance']),
+                      p('Drive times to the airport terminal without traffic.', cls='nhh-reloc-table__note')] + [p(x) for x in ROADS]))
     land = [eyebrow('Finding land and building'), h(2, 'Check these before you make an offer'), p(LAND_INTRO),
             '<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->\n<ol class="wp-block-list nhh-steps">'
             + ''.join(f'<!-- wp:list-item -->\n<li><strong>{a}</strong> {b}</li>\n<!-- /wp:list-item -->' for a, b in LAND) + '</ol>\n<!-- /wp:list -->',
             p(LAND_MORE),
-            p(OUT_OF_STATE),
-            buttons([('Get the free guide', '#guide'), ('About Design & Discovery', '/preconstruction/')])]
+            ]
     secs.append(band(land, warm=True))
+    secs.append(lifestyle_split('life/grandparents-kitchen.webp' if key == 'lake-norman' else 'life/family-kitchen.webp', 'A family cooking together in a kitchen',
+                                'Building or renovating from out of state?', [OUT_OF_STATE.replace('<b>Building from out of state.</b> ', ''),
+                                'We have built and renovated homes from Lake Norman to Lake Hickory since 2003, and our office is in Denver.'],
+                                eyebrow_text='How we can help', btns=[('Get the free guide', '#guide'), ('About Design & Discovery', '/preconstruction/')]))
     src = ''.join(f'<li><a href="{u}" rel="noopener">{E(t)}</a></li>' if u else f'<li>{E(t)}</li>' for t, u in g['sources'] + COMMON_SOURCES)
     secs.append(band([h(3, 'Sources', 'title'),
                       p(f'Checked {CHECKED}. Tax rate sources are linked in the tax table. Town facts come from our town pages, which list their own sources. Schools, taxes and rules change: confirm them for the exact address.', cls='has-caption-font-size'),
                       html_(f'<ul class="nhh-reloc-sources">{src}</ul>')], top='24px'))
     return pattern(f'Relocation guide: {g["name"]}', f'nhh/relocation-{key}',
-                   f'/relocation/{key}/ (0.6.73): {g["name"]} relocation guide page with the PDF download form. Copy approved by Matt, December 15, 2026.', secs)
+                   f'/relocation/{key}/ (0.6.74): {g["name"]} relocation guide page with the PDF download form. Copy approved by Matt, December 15, 2026.', secs)
 
 
 def hub():
@@ -109,7 +177,7 @@ def hub():
     secs.append(band([h(2, 'Building or renovating from out of state?'), p(OUT_OF_STATE.replace('<b>Building from out of state.</b> ', '')),
                       buttons([('Talk to us about your move', '#inquiry')])]))
     return pattern('Relocation guides hub', 'nhh/relocation',
-                   '/relocation/ (0.6.73): hub linking the Lake Norman and Lake Hickory relocation guides. Copy approved by Matt, December 15, 2026.', secs)
+                   '/relocation/ (0.6.74): hub linking the Lake Norman and Lake Hickory relocation guides. Copy approved by Matt, December 15, 2026.', secs)
 
 
 open(os.path.join(OUT, 'relocation.php'), 'w').write(hub())

@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.73
+Version: 0.6.74
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1376,3 +1376,19 @@ ol.nhh-next-steps li::before {
 	.nhh-reloc-table td:first-child { display: block; font-size: 18px; white-space: normal; border-bottom: 1px solid var(--wp--preset--color--hairline, #DEDCDC); padding-bottom: 8px; margin-bottom: 4px; }
 	.nhh-reloc-table td:first-child::before { content: none; }
 }
+/* Relocation guides, magazine treatment (0.6.74) */
+.nhh-reloc-photo { margin-top: 32px !important; }
+.nhh-reloc-photo img { width: 100%; border-radius: 2px; }
+.nhh-reloc-photo figcaption { font-size: 13px; color: var(--wp--preset--color--muted, #726F70); text-align: left; margin-top: 8px; }
+.nhh-reloc-band .wp-block-cover__inner-container { padding-bottom: 24px; }
+.nhh-reloc-quote { font-family: var(--wp--preset--font-family--garamond); font-style: italic; font-size: clamp(30px, 4.2vw, 56px); line-height: 1.12; color: #fff; max-width: 22ch; margin: 12px 0 32px !important; }
+.nhh-reloc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 32px; }
+.nhh-reloc-facts div { border-top: 1px solid rgba(255, 255, 255, .45); padding-top: 12px; color: rgba(255, 255, 255, .88); font-size: 15px; line-height: 1.45; }
+.nhh-reloc-facts strong { display: block; font-family: var(--wp--preset--font-family--garamond); font-weight: 500; font-size: 22px; color: #fff; margin-bottom: 4px; }
+.nhh-reloc-credit { font-size: 12px; color: rgba(255, 255, 255, .7); margin-top: 28px !important; }
+.nhh-reloc-bars { display: flex; flex-direction: column; gap: 10px; margin: 32px 0 8px; max-width: 900px; }
+.nhh-reloc-bar { display: grid; grid-template-columns: 140px 1fr 150px; align-items: center; gap: 16px; font-size: 14px; }
+.nhh-reloc-bar span { font-family: var(--wp--preset--font-family--garamond); font-size: 19px; color: var(--wp--preset--color--horizon-blue-700, #165F86); }
+.nhh-reloc-bar i { display: block; height: 10px; width: var(--w); background: var(--wp--preset--color--horizon-blue, #1D75A3); border-radius: 0 5px 5px 0; }
+.nhh-reloc-bar em { font-style: normal; color: var(--wp--preset--color--muted, #726F70); text-align: right; }
+@media (max-width: 600px) { .nhh-reloc-bar { grid-template-columns: 100px 1fr; } .nhh-reloc-bar em { grid-column: 2; text-align: left; margin-top: -6px; font-size: 13px; } .nhh-reloc-bar span { font-size: 17px; } }

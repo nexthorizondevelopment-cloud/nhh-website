@@ -3,7 +3,7 @@
  * Title: Relocation guide: Lake Norman
  * Slug: nhh/relocation-lake-norman
  * Categories: nhh-pages
- * Description: /relocation/lake-norman/ (0.6.73): Lake Norman relocation guide page with the PDF download form. Copy approved by Matt, December 15, 2026.
+ * Description: /relocation/lake-norman/ (0.6.74): Lake Norman relocation guide page with the PDF download form. Copy approved by Matt, December 15, 2026.
  *
  * @package NHH_Theme
  */
@@ -66,7 +66,7 @@
 <!-- /wp:paragraph --><!-- wp:paragraph -->
 <p class="nhh-guide-offer__title">Get the full Lake Norman guide</p>
 <!-- /wp:paragraph --><!-- wp:paragraph -->
-<p class="nhh-hero-guide__sub">7 pages on the towns, schools, taxes and land, with a checklist for buying a lot. Free.</p>
+<p class="nhh-hero-guide__sub">12 pages on the towns, schools, taxes and land, with a checklist for buying a lot. Free.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
@@ -94,12 +94,74 @@
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Where to live</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Where to live · 1</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">The towns</h2>
+<h2 class="wp-block-heading">The east shore and north Mecklenburg</h2>
 <!-- /wp:heading -->
+
+<!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "align": "wide", "aspectRatio": "21/9", "scale": "cover", "className": "nhh-reloc-photo"} -->
+<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/towns/mooresville-lakeview-great-room.webp' ) ); ?>" alt="Great room with tall arched windows to the lake" style="aspect-ratio:21/9;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Our Lakeview Shores renovation in Mooresville.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Mooresville</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>On the east side of the lake, with a downtown around Main Street and Liberty Park, and 163-acre Mazeppa Park for biking. A Mooresville address can be inside the town or in unincorporated Iredell County, which changes who issues permits, who supplies water and sewer, and which school district serves the house. Duke Health took over the hospital in April 2025 and renamed it Duke Health Lake Norman Hospital. <a href="/mooresville-nc/">More about Mooresville</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Cornelius</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A lake town in north Mecklenburg with established neighborhoods and older lake homes, many ready for a renovation or a rebuild. Atrium Health Lake Norman opened here on July 1, 2025. <a href="/cornelius-nc/">More about Cornelius</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Davidson</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Grew up around Davidson College, with older homes in walking distance of Main Street. Part of town is a local historic district, where exterior changes need design review. <a href="/davidsonnc/">More about Davidson</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Huntersville</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Runs from the south end of Lake Norman to Mountain Island Lake. Both lakes supply drinking water, so much of the town is under watershed rules that limit how much of a lot can be covered. Novant Health Huntersville Medical Center has served north Mecklenburg since 2004. <a href="/huntersville-nc/">More about Huntersville</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Where to live · 2</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The west shore</h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "align": "wide", "aspectRatio": "21/9", "scale": "cover", "className": "nhh-reloc-photo"} -->
+<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/landing/custom-whitewash-exterior.webp' ) ); ?>" alt="Whitewash Trail custom home exterior" style="aspect-ratio:21/9;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Whitewash Trail, our custom lake home in Sherrills Ford.</figcaption></figure>
+<!-- /wp:image -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
 <div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
@@ -109,50 +171,6 @@
 
 <!-- wp:paragraph -->
 <p>Our office is here, on the west shore of Lake Norman. Choices run from lake lots and HOA neighborhoods to a few acres off NC 16 or NC 73. Rock Springs Nature Preserve has trails and a playground, and Rock Springs Camp Meeting Ground is on the National Register. Lincoln County Schools serves Denver, including East Lincoln High School, and Lincoln Charter has a Denver campus. <a href="/denver-nc/">More about Denver</a></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Mooresville</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>On the east side of the lake, with a downtown around Main Street and Liberty Park, and 163-acre Mazeppa Park for biking. A Mooresville address can be inside the town or in unincorporated Iredell County, which changes who issues permits, who supplies water and sewer, and which school district serves the house. Duke Health took over the hospital in April 2025 and renamed it Duke Health Lake Norman Hospital. <a href="/mooresville-nc/">More about Mooresville</a></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Cornelius</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>A lake town in north Mecklenburg with established neighborhoods and older lake homes, many ready for a renovation or a rebuild. Atrium Health Lake Norman opened here on July 1, 2025. <a href="/cornelius-nc/">More about Cornelius</a></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Davidson</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Grew up around Davidson College, with older homes in walking distance of Main Street. Part of town is a local historic district, where exterior changes need design review. <a href="/davidsonnc/">More about Davidson</a></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Huntersville</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Runs from the south end of Lake Norman to Mountain Island Lake. Both lakes supply drinking water, so much of the town is under watershed rules that limit how much of a lot can be covered. Novant Health Huntersville Medical Center has served north Mecklenburg since 2004. <a href="/huntersville-nc/">More about Huntersville</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -170,55 +188,11 @@
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
 <div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Troutman</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>The quiet north end of the lake, next to Lake Norman State Park, with larger lots and more room. Our LKN State Park Estate custom home is under construction here. <a href="/troutman-nc/">More about Troutman</a></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
 <h3 class="wp-block-heading has-title-font-size">Iron Station</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
 <p>For land: a few acres off NC 27 or NC 73, room for a shop and distance from neighbors. We built our NC-27 home here. On rural land, the septic field, the well and the driveway are planned before the floor plan. <a href="/iron-station-nc/">More about Iron Station</a></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Lincolnton</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>The Lincoln County seat, founded in 1785, with older homes near the courthouse square and newer homes on county land. Atrium Health Lincoln, a 101-bed hospital, is the only acute-care hospital in the county. <a href="/lincolnton-nc/">More about Lincolnton</a></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Statesville</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>Some of the oldest neighborhoods in the region, many protected as local historic districts. Iredell Memorial Hospital is the largest nonprofit hospital in Iredell County. <a href="/statesville-nc/">More about Statesville</a></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns -->
-
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
-<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
-<h3 class="wp-block-heading has-title-font-size">Stanley</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>In Gaston County, and the closest of these towns to the airport, at about 34 minutes. Gaston County Schools serves Stanley. The nearest hospital is CaroMont Regional Medical Center–Belmont, a 54-bed hospital that opened in January 2025.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -230,35 +204,79 @@
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
-<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Our work</p>
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Where to live · 3</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Homes we&#x27;ve built on the lake</h2>
+<h2 class="wp-block-heading">North of the lake and inland</h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"align":"wide","className":"nhh-details","style":{"spacing":{"margin":{"top":"40px"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide nhh-details" style="margin-top:40px"><!-- wp:group {"className":"nhh-detail","layout":{"type":"default"}} -->
-<div class="wp-block-group nhh-detail"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/water-edge-lake-room.webp' ) ); ?>" alt="The lake room at Water Edge, a Next Horizon Homes custom home in Sherrills Ford" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "align": "wide", "aspectRatio": "21/9", "scale": "cover", "className": "nhh-reloc-photo"} -->
+<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/home/hero.webp' ) ); ?>" alt="White farmhouse custom home on a wide lawn" style="aspect-ratio:21/9;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Our NC-27 custom home in Iron Station.</figcaption></figure>
 <!-- /wp:image -->
 
-<!-- wp:paragraph {"className":"nhh-detail__caption"} -->
-<p class="nhh-detail__caption">The lake room at Water Edge, a Next Horizon Homes custom home in Sherrills Ford.</p>
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Troutman</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The quiet north end of the lake, next to Lake Norman State Park, with larger lots and more room. Our LKN State Park Estate custom home is under construction here. <a href="/troutman-nc/">More about Troutman</a></p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Lincolnton</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The Lincoln County seat, founded in 1785, with older homes near the courthouse square and newer homes on county land. Atrium Health Lincoln, a 101-bed hospital, is the only acute-care hospital in the county. <a href="/lincolnton-nc/">More about Lincolnton</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns" style="margin-top:32px"><!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Statesville</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Some of the oldest neighborhoods in the region, many protected as local historic districts. Iredell Memorial Hospital is the largest nonprofit hospital in Iredell County. <a href="/statesville-nc/">More about Statesville</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Stanley</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In Gaston County, and the closest of these towns to the airport, at about 34 minutes. Gaston County Schools serves Stanley. The nearest hospital is CaroMont Regional Medical Center–Belmont, a 54-bed hospital that opened in January 2025.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"nhh-detail","layout":{"type":"default"}} -->
-<div class="wp-block-group nhh-detail"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/5", "scale": "cover"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/whitewash-kitchen.webp' ) ); ?>" alt="The kitchen at Whitewash Trail, a Next Horizon Homes custom lake home in Sherrills Ford" style="aspect-ratio:4/5;object-fit:cover"/></figure>
-<!-- /wp:image -->
+<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/life/family-dock-sunset.webp' ) ); ?>","alt":"Children on a dock at the lake","dimRatio":100,"customGradient":"linear-gradient(180deg,rgba(15,58,82,0.05) 0%,rgba(15,58,82,0.35) 45%,rgba(15,58,82,0.92) 100%)","isUserOverlayColor":true,"minHeight":80,"minHeightUnit":"vh","contentPosition":"bottom left","isDark":true,"align":"full","className":"nhh-reloc-band","layout":{"type":"constrained","contentSize":"1100px"}} -->
+<div class="wp-block-cover alignfull is-dark nhh-reloc-band has-custom-content-position is-position-bottom-left" style="min-height:80vh"><img class="wp-block-cover__image-background" alt="Children on a dock at the lake" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/family-dock-sunset.webp' ) ); ?>" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(180deg,rgba(15,58,82,0.05) 0%,rgba(15,58,82,0.35) 45%,rgba(15,58,82,0.92) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"surface-page"} -->
+<p class="is-style-eyebrow has-surface-page-color has-text-color">Life on the lake</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"nhh-detail__caption"} -->
-<p class="nhh-detail__caption">The kitchen at Whitewash Trail, a Next Horizon Homes custom lake home in Sherrills Ford.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
+<!-- wp:paragraph {"className":"nhh-reloc-quote"} -->
+<p class="nhh-reloc-quote">&#8220;People move here for the water, the space and the drive to Charlotte.&#8221;</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="nhh-reloc-facts"><div><strong>Mountain Creek Park</strong><span>606 acres in Sherrills Ford.</span></div><div><strong>Mazeppa Park</strong><span>163 acres in Mooresville, with trails for biking.</span></div><div><strong>Rock Springs Nature Preserve</strong><span>Trails and a playground in Denver.</span></div><div><strong>Lake Norman State Park</strong><span>At the quiet north end of the lake, in Troutman.</span></div></div>
+<!-- /wp:html -->
+
+<!-- wp:paragraph {"className":"nhh-reloc-credit"} -->
+<p class="nhh-reloc-credit">Lifestyle photo: licensed stock image.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:cover -->
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
@@ -291,20 +309,24 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"24px"}}}} -->
-<div class="wp-block-columns"><!-- wp:column {"width":"38%"} -->
-<div class="wp-block-column" style="flex-basis:38%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Getting around</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
 <h2 class="wp-block-heading">The Charlotte connection</h2>
-<!-- /wp:heading --></div>
-<!-- /wp:column -->
+<!-- /wp:heading -->
 
-<!-- wp:column {"width":"62%"} -->
-<div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph -->
-<p>Charlotte Douglas International Airport is about 30 to 65 minutes from the Lake Norman towns in this guide, without traffic. That is close enough for frequent fliers and for family visits.</p>
+<!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
+<p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Charlotte Douglas International Airport is about 30 to 65 minutes from the Lake Norman towns in this guide, without traffic. That is close enough for frequent fliers and for family visits.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div class="nhh-reloc-bars" role="list"><div class="nhh-reloc-bar"><span>Huntersville</span><i style="--w:36%"></i><em>32 min · 21 mi</em></div><div class="nhh-reloc-bar"><span>Stanley</span><i style="--w:38%"></i><em>34 min · 20 mi</em></div><div class="nhh-reloc-bar"><span>Cornelius</span><i style="--w:44%"></i><em>40 min · 26 mi</em></div><div class="nhh-reloc-bar"><span>Davidson</span><i style="--w:47%"></i><em>42 min · 28 mi</em></div><div class="nhh-reloc-bar"><span>Denver</span><i style="--w:47%"></i><em>42 min · 29 mi</em></div><div class="nhh-reloc-bar"><span>Iron Station</span><i style="--w:51%"></i><em>46 min · 28 mi</em></div><div class="nhh-reloc-bar"><span>Mooresville</span><i style="--w:56%"></i><em>50 min · 33 mi</em></div><div class="nhh-reloc-bar"><span>Lincolnton</span><i style="--w:59%"></i><em>53 min · 37 mi</em></div><div class="nhh-reloc-bar"><span>Sherrills Ford</span><i style="--w:61%"></i><em>55 min · 37 mi</em></div><div class="nhh-reloc-bar"><span>Troutman</span><i style="--w:63%"></i><em>57 min · 41 mi</em></div><div class="nhh-reloc-bar"><span>Statesville</span><i style="--w:71%"></i><em>64 min · 47 mi</em></div></div>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p class="nhh-reloc-table__note">Drive times to the airport terminal without traffic.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -314,8 +336,6 @@
 <!-- wp:paragraph -->
 <p>Charlotte brings professional football, basketball and soccer (the Panthers, the Hornets and Charlotte FC), Uptown dining and arts, and major employers, while the lake towns keep a quieter pace.</p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
@@ -347,10 +367,32 @@
 
 <!-- wp:paragraph -->
 <p>Our free county building guides cover permits, septic and lake rules for each county, and each town page goes deeper.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-split"><!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "4/3", "scale": "cover", "className": "nhh-rounded"} -->
+<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/grandparents-kitchen.webp' ) ); ?>" alt="A family cooking together in a kitchen" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">How we can help</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Building or renovating from out of state?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We walk the lot or the house for you, then meet by video call. In Design &amp; Discovery, our preconstruction phase, we visit you or meet by video call, write a scope of work and a budget range, work out which services the project needs, and then give you an estimate. You make the big decisions before you move.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><b>Building from out of state.</b> We walk the lot or the house for you, then meet by video call. In Design &amp; Discovery, our preconstruction phase, we visit you or meet by video call, write a scope of work and a budget range, work out which services the project needs, and then give you an estimate. You make the big decisions before you move.</p>
+<p>We have built and renovated homes from Lake Norman to Lake Hickory since 2003, and our office is in Denver.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -362,6 +404,8 @@
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/preconstruction/">About Design &amp; Discovery</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"24px","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->

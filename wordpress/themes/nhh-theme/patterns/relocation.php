@@ -3,7 +3,7 @@
  * Title: Relocation guides hub
  * Slug: nhh/relocation
  * Categories: nhh-pages
- * Description: /relocation/ (0.6.73): hub linking the Lake Norman and Lake Hickory relocation guides. Copy approved by Matt, December 15, 2026.
+ * Description: /relocation/ (0.6.74): hub linking the Lake Norman and Lake Hickory relocation guides. Copy approved by Matt, December 15, 2026.
  *
  * @package NHH_Theme
  */
