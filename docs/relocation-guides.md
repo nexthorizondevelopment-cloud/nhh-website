@@ -10,7 +10,12 @@ Built in nhh-core 0.6.71 and nhh-theme 0.6.73 from the approved doc "Relocation 
 - Local favorites: none named.
 - Road list in "The Charlotte connection": published as drafted; Matt to check against his own driving.
 
-## Photos
+## Photos (updated Dec 15, 2026: magazine layout, theme 0.6.74)
+- Place photos: Canva stock (Lake Norman aerial and sunset, Uptown Charlotte, Blue Ridge) checked by name/tags in Canva; Wikimedia Commons photos with credits in tools/relocation/photo_credits.json and on each guide's sources page and web page.
+- Rejected Canva picks (not the named place): "Davidson" (Gettysburg College, PA), "Downtown Mooresville" (Kingston, Ontario), "Downtown Hickory" (Windsor, Ontario), "Lake Hickory" (unidentified NC lake), airport plane (not CLT).
+- Still no Lake Hickory photo; the Lake Hickory cover is a labeled lifestyle stock photo.
+
+### Earlier notes
 - No Lake Hickory photo exists, so the Lake Hickory PDF cover has no photo (blue band only) and the Lake Hickory web page has no photo section. Its PDF shows one Lake Norman interior (Whitewash Trail), captioned as Lake Norman.
 - Needed: a finished Lake Hickory exterior or lake photo, at least 1700 px wide (2400+ ideal), e.g. Lake Pointe Estate when complete.
 

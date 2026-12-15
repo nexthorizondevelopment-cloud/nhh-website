@@ -102,7 +102,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "align": "wide", "aspectRatio": "21/9", "scale": "cover", "className": "nhh-reloc-photo"} -->
-<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/towns/mooresville-lakeview-great-room.webp' ) ); ?>" alt="Great room with tall arched windows to the lake" style="aspect-ratio:21/9;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Our Lakeview Shores renovation in Mooresville.</figcaption></figure>
+<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/relocation/pub-mooresville-main-street.webp' ) ); ?>" alt="Main Street and the historic rail depot in downtown Mooresville" style="aspect-ratio:21/9;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Main Street and the rail depot, Mooresville. Photo: Cdtew, CC BY-SA 3.0, via Wikimedia Commons.</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
@@ -160,7 +160,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "align": "wide", "aspectRatio": "21/9", "scale": "cover", "className": "nhh-reloc-photo"} -->
-<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/landing/custom-whitewash-exterior.webp' ) ); ?>" alt="Whitewash Trail custom home exterior" style="aspect-ratio:21/9;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Whitewash Trail, our custom lake home in Sherrills Ford.</figcaption></figure>
+<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/relocation/pub-lake-norman-governors-island.webp' ) ); ?>" alt="Aerial view of Governors Island on Lake Norman" style="aspect-ratio:21/9;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Governors Island on Lake Norman, Denver. Photo: Christopher Sheridan, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
 <!-- /wp:image -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px","top":"8px"},"margin":{"top":"32px"}}}} -->
@@ -260,8 +260,8 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/life/family-dock-sunset.webp' ) ); ?>","alt":"Children on a dock at the lake","dimRatio":100,"customGradient":"linear-gradient(180deg,rgba(15,58,82,0.05) 0%,rgba(15,58,82,0.35) 45%,rgba(15,58,82,0.92) 100%)","isUserOverlayColor":true,"minHeight":80,"minHeightUnit":"vh","contentPosition":"bottom left","isDark":true,"align":"full","className":"nhh-reloc-band","layout":{"type":"constrained","contentSize":"1100px"}} -->
-<div class="wp-block-cover alignfull is-dark nhh-reloc-band has-custom-content-position is-position-bottom-left" style="min-height:80vh"><img class="wp-block-cover__image-background" alt="Children on a dock at the lake" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/life/family-dock-sunset.webp' ) ); ?>" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(180deg,rgba(15,58,82,0.05) 0%,rgba(15,58,82,0.35) 45%,rgba(15,58,82,0.92) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"surface-page"} -->
+<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/relocation/canva-lake-norman-sunset.webp' ) ); ?>","alt":"Sunset over the lake from a dock","dimRatio":100,"customGradient":"linear-gradient(180deg,rgba(15,58,82,0.05) 0%,rgba(15,58,82,0.35) 45%,rgba(15,58,82,0.92) 100%)","isUserOverlayColor":true,"minHeight":80,"minHeightUnit":"vh","contentPosition":"bottom left","isDark":true,"align":"full","className":"nhh-reloc-band","layout":{"type":"constrained","contentSize":"1100px"}} -->
+<div class="wp-block-cover alignfull is-dark nhh-reloc-band has-custom-content-position is-position-bottom-left" style="min-height:80vh"><img class="wp-block-cover__image-background" alt="Sunset over the lake from a dock" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/relocation/canva-lake-norman-sunset.webp' ) ); ?>" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(180deg,rgba(15,58,82,0.05) 0%,rgba(15,58,82,0.35) 45%,rgba(15,58,82,0.92) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"surface-page"} -->
 <p class="is-style-eyebrow has-surface-page-color has-text-color">Life on the lake</p>
 <!-- /wp:paragraph -->
 
@@ -274,7 +274,7 @@
 <!-- /wp:html -->
 
 <!-- wp:paragraph {"className":"nhh-reloc-credit"} -->
-<p class="nhh-reloc-credit">Lifestyle photo: licensed stock image.</p>
+<p class="nhh-reloc-credit">Lake Norman at sunset. Licensed stock photo via Canva.</p>
 <!-- /wp:paragraph --></div></div>
 <!-- /wp:cover -->
 
@@ -316,6 +316,10 @@
 <!-- wp:heading -->
 <h2 class="wp-block-heading">The Charlotte connection</h2>
 <!-- /wp:heading -->
+
+<!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "align": "wide", "aspectRatio": "21/9", "scale": "cover", "className": "nhh-reloc-photo"} -->
+<figure class="wp-block-image alignwide size-full nhh-reloc-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/relocation/canva-uptown-charlotte.webp' ) ); ?>" alt="Uptown Charlotte skyline at dusk" style="aspect-ratio:21/9;object-fit:cover" loading="lazy"/><figcaption class="wp-element-caption">Uptown Charlotte at dusk. Licensed stock photo via Canva.</figcaption></figure>
+<!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"nhh-measure","fontSize":"body-lg","style":{"typography":{"fontWeight":"300","lineHeight":"1.65"}}} -->
 <p class="nhh-measure has-body-lg-font-size" style="font-weight:300;line-height:1.65">Charlotte Douglas International Airport is about 30 to 65 minutes from the Lake Norman towns in this guide, without traffic. That is close enough for frequent fliers and for family visits.</p>
@@ -419,7 +423,11 @@
 
 <!-- wp:html -->
 <ul class="nhh-reloc-sources"><li><a href="https://www.visitlakenorman.org/about/" rel="noopener">Visit Lake Norman: About Lake Norman (acreage, shoreline)</a></li><li><a href="https://corporate.dukehealth.org/news/duke-health-completes-acquisition-lake-norman-regional-medical-center" rel="noopener">Duke Health: acquisition of Lake Norman Regional Medical Center</a></li><li><a href="https://atriumhealth.org/locations/atrium-health-lake-norman" rel="noopener">Atrium Health Lake Norman</a></li><li><a href="https://www.beckershospitalreview.com/capital/atrium-to-open-new-hospital-july-1/" rel="noopener">Becker&#x27;s: Atrium Health Lake Norman opening July 1</a></li><li><a href="https://www.novanthealth.org/Huntersville-Medical-Center/About-us.aspx" rel="noopener">Novant Health Huntersville Medical Center: about</a></li><li><a href="https://atriumhealth.org/locations/detail/atrium-health-lincoln/medical-services" rel="noopener">Atrium Health Lincoln: medical services</a></li><li><a href="https://www.statesvillenc.net/connections/43474-iredell-health-system/" rel="noopener">Iredell Health System</a></li><li><a href="https://caromonthealth.org/news/caromont-regional-medical-center-belmont-now-open/" rel="noopener">CaroMont Health: CaroMont Regional Medical Center–Belmont now open</a></li><li><a href="https://www.mcmillanpazdansmith.com/caromont-regional-medical-center-belmont-opens-designed-by-mcmillan-pazdan-smith/" rel="noopener">McMillan Pazdan Smith: CaroMont Belmont opens (54 beds)</a></li><li><a href="https://ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax/2026-individual-income-tax-estimator-worksheet" rel="noopener">NCDOR: 2026 income tax estimator</a></li><li><a href="https://taxnews.ey.com/news/2026-1630-north-carolina-law-progressively-lowers-personal-income-tax-rate-over-several-years" rel="noopener">EY Tax News: S.B. 257 rate schedule</a></li><li><a href="https://www.ncdor.gov/taxes-forms/property-tax/property-tax-rates/county-and-municipal-property-tax-rates-and-year-most-recent-reappraisal" rel="noopener">NCDOR: county and municipal tax rates</a></li><li><a href="https://www.duke-energy.com/community/lakes/services/permits-shoreline-activities" rel="noopener">Duke Energy: permits for shoreline activities</a></li><li>Drive times: OpenStreetMap routing (OSRM), town centers to the CLT terminal, without traffic</li></ul>
-<!-- /wp:html --></div>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p class="has-caption-font-size">Photo credits: Mooresville Main Street by Cdtew (CC BY-SA 3.0) and Governors Island by Christopher Sheridan (CC BY-SA 4.0), via <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>; Lake Norman sunset and Uptown Charlotte, licensed stock via Canva; other lifestyle photos are licensed stock; project photos are homes by Next Horizon Homes.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->

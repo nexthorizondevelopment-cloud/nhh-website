@@ -51,8 +51,8 @@ def bars(rows):
 
 GROUPS = {
     'lake-norman': [
-        ('The east shore and north Mecklenburg', ('Mooresville', 'Cornelius', 'Davidson', 'Huntersville'), ('towns/mooresville-lakeview-great-room.webp', 'Great room with tall arched windows to the lake', 'Our Lakeview Shores renovation in Mooresville.')),
-        ('The west shore', ('Denver', 'Sherrills Ford', 'Iron Station'), ('landing/custom-whitewash-exterior.webp', 'Whitewash Trail custom home exterior', 'Whitewash Trail, our custom lake home in Sherrills Ford.')),
+        ('The east shore and north Mecklenburg', ('Mooresville', 'Cornelius', 'Davidson', 'Huntersville'), ('relocation/pub-mooresville-main-street.webp', 'Main Street and the historic rail depot in downtown Mooresville', 'Main Street and the rail depot, Mooresville. Photo: Cdtew, CC BY-SA 3.0, via Wikimedia Commons.')),
+        ('The west shore', ('Denver', 'Sherrills Ford', 'Iron Station'), ('relocation/pub-lake-norman-governors-island.webp', 'Aerial view of Governors Island on Lake Norman', 'Governors Island on Lake Norman, Denver. Photo: Christopher Sheridan, CC BY-SA 4.0, via Wikimedia Commons.')),
         ('North of the lake and inland', ('Troutman', 'Lincolnton', 'Statesville', 'Stanley'), ('home/hero.webp', 'White farmhouse custom home on a wide lawn', 'Our NC-27 custom home in Iron Station.')),
     ],
 }
@@ -112,7 +112,7 @@ def guide_page(key, g):
                                [('Get the free guide', '#guide'), ('Talk to us about your move', '#inquiry')]))
         secs.append('<!-- wp:group {"layout":{"type":"constrained","contentSize":"1240px"},"style":{"spacing":{"padding":{"top":"24px"}}}} -->\n<div class="wp-block-group" style="padding-top:24px"><!-- wp:nhh/breadcrumbs /--></div>\n<!-- /wp:group -->')
     else:
-        secs.append(cover_hero('life/pontoon-lake.webp', 'A pontoon boat on a calm lake', 'Relocation guide', g['h1'],
+        secs.append(cover_hero('relocation/canva-blue-ridge.webp', 'The Blue Ridge Mountains at dusk', 'Relocation guide', g['h1'],
                                'A local builder\'s guide to the towns, the lake, the schools and the land, from a team that has built and renovated homes here since 2003.',
                                [('Get the free guide', '#guide'), ('Talk to us about your move', '#inquiry')]))
         secs.append('<!-- wp:group {"layout":{"type":"constrained","contentSize":"1240px"},"style":{"spacing":{"padding":{"top":"24px"}}}} -->\n<div class="wp-block-group" style="padding-top:24px"><!-- wp:nhh/breadcrumbs /--></div>\n<!-- /wp:group -->')
@@ -126,19 +126,19 @@ def guide_page(key, g):
             secs.append(band([eyebrow(f'Where to live · {i}'), h(2, title), wide_photo(*ph)]
                              + [items_row([(n, town_text(*tw[n])) for n in names])], warm=False))
     else:
-        secs.append(band([eyebrow('Where to live'), h(2, 'The towns'), wide_photo('life/family-dinner-outdoor.webp', 'Friends sharing dinner outdoors', 'Long dinners outside, most of the year.')]
+        secs.append(band([eyebrow('Where to live'), h(2, 'The towns'), wide_photo('relocation/pub-hickory-municipal.webp', 'Hickory Municipal Building in downtown Hickory', 'Hickory Municipal Building, downtown Hickory. Photo: Tylerg, CC BY-SA 3.0, via Wikimedia Commons.')]
                          + [items_row([(n, town_text(n, u, t)) for n, u, t in g['towns']])]))
-    secs.append(quote_band('life/family-dock-sunset.webp' if key == 'lake-norman' else 'life/kids-jump-dock.webp', 'Children on a dock at the lake',
+    secs.append(quote_band('relocation/canva-lake-norman-sunset.webp' if key == 'lake-norman' else 'life/family-dock-sunset.webp', 'Sunset over the lake from a dock',
                            ('&#8220;People move here for the water, the space and the drive to Charlotte.&#8221;' if key == 'lake-norman'
                             else '&#8220;A lake lot can answer to a county, a city or town, the state and Duke Energy all at once.&#8221;'),
-                           FACTS[key], 'Lifestyle photo: licensed stock image.'))
+                           FACTS[key], 'Lake Norman at sunset. Licensed stock photo via Canva.' if key == 'lake-norman' else 'Lifestyle photo: licensed stock image.'))
     trows = [[c, TAX[c][0], TAX[c][1], t, f'<a href="{TAX[c][2]}" rel="noopener">{TAX[c][3]}</a>'] for c, t in g['tax']]
     tax = [eyebrow('Taxes and cost of living'), h(2, 'Property, income and sales tax'), p(TAX_INTRO),
            table(['County', '2026-27 rate per $100', 'County tax on a $1,000,000 home', 'Towns in this guide', 'Source'], trows, 'nhh-reloc-table--tax',
                  TAX_TOWN if key == 'lake-norman' else ''),
            p(INCOME)] + ([p(SALES)] if g['sales'] else []) + [p(f'<em>{TAX_NOTE}</em>')]
     secs.append(band(tax, warm=True))
-    secs.append(band([eyebrow('Getting around'), h(2, 'The Charlotte connection'), lead(g['charlotte']), bars(g['glance']),
+    secs.append(band([eyebrow('Getting around'), h(2, 'The Charlotte connection'), wide_photo('relocation/canva-uptown-charlotte.webp', 'Uptown Charlotte skyline at dusk', 'Uptown Charlotte at dusk. Licensed stock photo via Canva.'), lead(g['charlotte']), bars(g['glance']),
                       p('Drive times to the airport terminal without traffic.', cls='nhh-reloc-table__note')] + [p(x) for x in ROADS]))
     land = [eyebrow('Finding land and building'), h(2, 'Check these before you make an offer'), p(LAND_INTRO),
             '<!-- wp:list {"ordered":true,"className":"nhh-steps"} -->\n<ol class="wp-block-list nhh-steps">'
@@ -153,7 +153,9 @@ def guide_page(key, g):
     src = ''.join(f'<li><a href="{u}" rel="noopener">{E(t)}</a></li>' if u else f'<li>{E(t)}</li>' for t, u in g['sources'] + COMMON_SOURCES)
     secs.append(band([h(3, 'Sources', 'title'),
                       p(f'Checked {CHECKED}. Tax rate sources are linked in the tax table. Town facts come from our town pages, which list their own sources. Schools, taxes and rules change: confirm them for the exact address.', cls='has-caption-font-size'),
-                      html_(f'<ul class="nhh-reloc-sources">{src}</ul>')], top='24px'))
+                      html_(f'<ul class="nhh-reloc-sources">{src}</ul>'),
+                      p(('Photo credits: ' + ('Mooresville Main Street by Cdtew (CC BY-SA 3.0) and Governors Island by Christopher Sheridan (CC BY-SA 4.0), via <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>; Lake Norman sunset and Uptown Charlotte, licensed stock via Canva; other lifestyle photos are licensed stock; project photos are homes by Next Horizon Homes.' if key == 'lake-norman' else
+                         'Hickory Municipal Building by Tylerg (CC BY-SA 3.0), via <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>; Blue Ridge Mountains and Uptown Charlotte, licensed stock via Canva; other lifestyle photos are licensed stock; project photos are homes by Next Horizon Homes.')), cls='has-caption-font-size')], top='24px'))
     return pattern(f'Relocation guide: {g["name"]}', f'nhh/relocation-{key}',
                    f'/relocation/{key}/ (0.6.74): {g["name"]} relocation guide page with the PDF download form. Copy approved by Matt, December 15, 2026.', secs)
 

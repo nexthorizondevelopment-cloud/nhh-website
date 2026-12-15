@@ -31,6 +31,16 @@ PHOTOS = {
     'sunroom': ('sunroom-lake.jpg', 'A lakeside sunroom by Next Horizon Homes.', 'own'),
     'waterford': ('waterford-porch.jpg', 'The porch at our Waterford renovation.', 'own'),
     'matt': ('matt-phillips.jpg', 'Matt Phillips', 'own'),
+    'lkn_aerial': ('canva-lake-norman-aerial.jpg', 'Lake Norman from the air. Licensed stock photo via Canva.', 'stock'),
+    'lkn_sunset': ('canva-lake-norman-sunset.jpg', 'Lake Norman at sunset. Licensed stock photo via Canva.', 'stock'),
+    'uptown': ('canva-uptown-charlotte.jpg', 'Uptown Charlotte at dusk. Licensed stock photo via Canva.', 'stock'),
+    'blue_ridge': ('canva-blue-ridge.jpg', 'The Blue Ridge Mountains of North Carolina. Licensed stock photo via Canva.', 'stock'),
+    'governors': ('pub-lake-norman-governors-island.jpg', 'Governors Island on Lake Norman, Denver. Photo: Christopher Sheridan, CC BY-SA 4.0.', 'cc'),
+    'mooresville_main': ('pub-mooresville-main-street.jpg', 'Main Street and the rail depot, Mooresville. Photo: Cdtew, CC BY-SA 3.0.', 'cc'),
+    'davidson': ('pub-davidson-carnegie.jpg', 'The former Carnegie Library at Davidson College. Photo: P. Hughes, CC BY 4.0.', 'cc'),
+    'clt': ('pub-clt-airport.jpg', 'Charlotte Douglas International Airport. Photo: Chris Taylor, CC BY 2.0.', 'cc'),
+    'hickory': ('pub-hickory-municipal.jpg', 'Hickory Municipal Building, downtown Hickory. Photo: Tylerg, CC BY-SA 3.0.', 'cc'),
+    'granite_falls': ('pub-granite-falls-main-street.jpg', 'Main Street, Granite Falls. Photo: Indy beetle, CC0.', 'cc'),
 }
 PLACE = {}  # filled when Canva stock arrives, e.g. 'charlotte': ('charlotte-skyline.jpg', 'Uptown Charlotte.')
 
@@ -131,6 +141,10 @@ def photo(key, h, cap=True, cls=''):
     return f'<figure class="{cls}"><img src="{f}" alt="" style="height:{h}"></figure>{capt}'
 
 
+def photo2(a, b, h):
+    return f'<div class="grid2" style="gap:.18in">' + ''.join(f'<div>{photo(k, h)}</div>' for k in (a, b)) + '</div>'
+
+
 def folio(n, title, light=False):
     return f'<div class="folio{" light" if light else ""}"><span>Next Horizon Homes · {E(title)}</span><span>{n:02d}</span></div>'
 
@@ -162,7 +176,7 @@ def contents(g, items):
 <div class="letter"><img src="{PHOTOS['matt'][0]}" alt="Matt Phillips"><div><div class="kicker" style="margin-bottom:6px">A note from Matt</div>
 <p>{letter}</p><p style="margin-top:8px">This guide covers the towns we work in, how far each one is from Charlotte's airport, and what to know before you buy land or a house to renovate. If you would like a second set of eyes on a town, a lot or a house, call me.</p>
 <div class="sig">Matt Phillips</div><p class="note">Founder, Next Horizon Homes · building and renovating homes here since 2003</p></div></div>
-<p class="note">Photos: project photos show homes built or renovated by Next Horizon Homes. Lifestyle photos are licensed stock images and do not show our clients or a specific place. Facts checked {CHECKED}; sources on the last page.</p>
+<p class="note">Photos: project photos show homes built or renovated by Next Horizon Homes. Lifestyle photos are licensed stock and do not show our clients or a specific place. Place photos are licensed stock via Canva or used under Creative Commons licenses; credits are on the last page. Facts checked {CHECKED}; sources on the last page.</p>
 </div>'''
 
 
@@ -184,7 +198,7 @@ def interlude(img, quote, who, n, gtitle, facts=()):
 
 def towns_page(kicker, title, towns, n, gtitle, img=None, img_h='2.5in', intro=None):
     t = ''.join(f'<div class="town"><h3>{E(nm)}</h3><p>{tx}</p></div>' for nm, _, tx in towns)
-    top = photo(img, img_h) if img else ''
+    top = (photo2(img[0], img[1], img_h) if isinstance(img, tuple) else photo(img, img_h)) if img else ''
     return pg(f'''<div class="body"><div class="kicker">{E(kicker)}</div><h2>{title}</h2>{f'<p class="lede">{intro}</p>' if intro else ''}{top}<div class="rule"></div><div class="cols">{t}</div></div>''', n, gtitle)
 
 
@@ -209,11 +223,11 @@ def taxes(g, n, gtitle, key):
 {f'<p class="note">{TAX_TOWN}</p>' if key == 'lake-norman' else ''}<p>{INCOME}</p>{f'<p>{SALES}</p>' if g['sales'] else ''}<p class="note">{TAX_NOTE}</p>'''
 
 
-def charlotte(g):
+def charlotte(g, img=None):
     rows = sorted(g['glance'], key=lambda r: int(r[4].split('about ')[1].split()[0]))
     mx = 90
     bars = ''.join(f'<div class="bar"><span>{r[0]}</span><i style="width:{int(r[4].split("about ")[1].split()[0]) / mx * 100:.0f}%"></i><em>{r[4].split("about ")[1]} · {r[4].split(",")[0]}</em></div>' for r in rows)
-    img = photo('charlotte', '2.3in') if 'charlotte' in PLACE else ''
+    img = photo(img, '2.6in') if img else ''
     return f'''<div class="kicker">Getting around</div><h2>The Charlotte connection</h2>{img}
 <p class="lede">{g['charlotte']}</p><div class="bars">{bars}</div><p class="note">Drive times to the airport terminal without traffic.</p>{''.join(f'<p>{x}</p>' for x in ROADS)}'''
 
@@ -224,9 +238,21 @@ def land(n, gtitle, img):
 <p class="lede">{LAND_INTRO}</p><ol class="check">{items}</ol><p class="note">{LAND_MORE}</p>{photo(img, '2.15in')}</div>''', n, gtitle)
 
 
+CREDIT_LINES = {
+    'governors': '“Governors Island, Lake Norman” by Christopher Sheridan, CC BY-SA 4.0',
+    'mooresville_main': '“Mooresville Historic District (Main Street)” by Cdtew, CC BY-SA 3.0',
+    'davidson': '“Davidson College – Former Carnegie Library” by P. Hughes, CC BY 4.0',
+    'clt': '“Charlotte ramp” by Chris Taylor, CC BY 2.0',
+    'hickory': '“Hickory Municipal Building” by Tylerg, CC BY-SA 3.0',
+    'granite_falls': '“Granite Falls, North Carolina 04” by Indy beetle, CC0',
+}
+
+
 def back(g, n, gtitle, img):
     srcs = ''.join(f'<li>{E(t)}{" (" + u.split("//")[1].split("/")[0] + ")" if u else ""}</li>' for t, u in g['sources'] + COMMON_SOURCES[:4]
                    + [(TAX[c][3] + ': 2026-27 tax rate', TAX[c][2]) for c, _ in g['tax']] + COMMON_SOURCES[4:])
+    keys = BACK_CREDITS[g['name']]
+    CREDITS = '; '.join(CREDIT_LINES[k] for k in keys) + '. All via Wikimedia Commons (commons.wikimedia.org); Creative Commons licenses at creativecommons.org/licenses. Other place photos: licensed stock via Canva.'
     return pg(f'''<div class="body"><div class="kicker">How we can help</div><h2>Building or renovating<br>from out of state</h2>
 <div class="grid2"><div><p class="lede" style="font-size:13pt">We walk the lot or the house for you, then meet by video call.</p>
 <p style="margin-top:8px">In Design &amp; Discovery, our preconstruction phase, we visit you or meet by video call, write a scope of work and a budget range, work out which services the project needs, and then give you an estimate. You make the big decisions before you move.</p>
@@ -234,8 +260,11 @@ def back(g, n, gtitle, img):
 <div>{photo(img, '2.35in')}</div></div>
 <div class="contact"><div><b>Talk to us about your move</b>Matt Phillips · NC General Contractor License #82063</div><span>(704) 966-0510<br>NextHorizonHomes.com<br>7680 Townsend Dr., Denver, NC 28037</span></div>
 <div><div class="kicker" style="margin-bottom:6px">Sources, checked {CHECKED}</div><ul class="srcs">{srcs}</ul>
-<p class="note" style="margin-top:6px">Town facts (permits, schools, parks, lake rules) come from the town pages on NextHorizonHomes.com, which list their own sources.</p></div>
+<p class="note" style="margin-top:6px"><b>Photo credits.</b> {CREDITS}</p><p class="note" style="margin-top:4px">Town facts (permits, schools, parks, lake rules) come from the town pages on NextHorizonHomes.com, which list their own sources.</p></div>
 <p class="disclaimer">This guide is general information for people considering a move to the {g["name"]} area. It is not legal, tax, real estate or engineering advice. Schools, tax rates, hospitals, rules and drive times change; confirm what applies to a specific address with the school district, county and other offices before you buy, design or build.</p></div>''', n, gtitle)
+
+
+BACK_CREDITS = {'Lake Norman': ['governors', 'mooresville_main', 'davidson', 'clt'], 'Lake Hickory': ['hickory', 'granite_falls']}
 
 
 def lake_norman():
@@ -243,21 +272,21 @@ def lake_norman():
     pages = [cover(g, 'lake-norman', 'aerial')]
     pages.append(pg(contents(g, [(3, 'The lake'), (4, 'Town by town'), (5, 'The east shore'), (6, 'The west shore'), (7, 'North and inland'),
                                   (9, 'What it costs to own here'), (10, 'The Charlotte connection'), (11, 'Before you make an offer'), (12, 'Building from out of state')]), 2, T))
-    pages.append(opener('01', 'The lake', 'North Carolina’s<br>inland sea', 'jump', g['intro'][0].split('. Its shoreline')[0] + '.',
+    pages.append(opener('01', 'The lake', 'North Carolina’s<br>inland sea', 'lkn_aerial', g['intro'][0].split('. Its shoreline')[0] + '.',
                         ['Its shoreline touches four counties, Mecklenburg, Iredell, Lincoln and Catawba, and that matters more than most buyers expect. The county decides your tax rate, your school district and who issues your building permit.'],
                         3, T, stats=g['stats']))
-    pages.append(glance(g, 4, T, 'pontoon'))
+    pages.append(glance(g, 4, T, 'governors'))
     pages.append(towns_page('Where to live · 1', 'The east shore and<br>north Mecklenburg', [tw[x] for x in ('Mooresville', 'Cornelius', 'Davidson', 'Huntersville')], 5, T,
-                            img='mooresville', img_h='2.7in'))
+                            img=('mooresville_main', 'davidson'), img_h='2.3in'))
     pages.append(towns_page('Where to live · 2', 'The west shore', [tw[x] for x in ('Denver', 'Sherrills Ford', 'Iron Station')], 6, T, img='whitewash', img_h='3.0in'))
     pages.append(towns_page('Where to live · 3', 'North of the lake<br>and inland', [tw[x] for x in ('Troutman', 'Lincolnton', 'Statesville', 'Stanley')], 7, T,
                             img='nc27', img_h='2.7in'))
-    pages.append(interlude('dock_sunset', '“People move here for the water, the space and the drive to Charlotte.”', 'Life on the lake', 8, T, facts=[
+    pages.append(interlude('lkn_sunset', '“People move here for the water, the space and the drive to Charlotte.”', 'Life on the lake', 8, T, facts=[
         ('Mountain Creek Park', '606 acres in Sherrills Ford.'), ('Mazeppa Park', '163 acres in Mooresville, with trails for biking.'),
         ('Rock Springs Nature Preserve', 'Trails and a playground in Denver.'), ('Lake Norman State Park', 'At the quiet north end of the lake, in Troutman.'),
         ('Liberty Park', 'In downtown Mooresville, off Main Street.'), ('Davidson', 'Older homes in walking distance of Main Street and Davidson College.')]))
-    pages.append(pg(f'<div class="body">{taxes(g, 9, T, "lake-norman")}</div>', 9, T))
-    pages.append(pg(f'<div class="body">{charlotte(g)}{photo("dinner_out", "2.0in")}</div>', 10, T))
+    pages.append(pg(f'<div class="body">{taxes(g, 9, T, "lake-norman")}{photo("clt", "2.3in")}</div>', 9, T))
+    pages.append(pg(f'<div class="body">{charlotte(g, "uptown")}</div>', 10, T))
     pages.append(land(11, T, 'sunroom'))
     pages.append(back(g, 12, T, 'grandparents'))
     return pages
@@ -267,14 +296,14 @@ def lake_hickory():
     g = GUIDES['lake-hickory']; T = g['title']
     pages = [cover(g, 'lake-hickory', 'jump')]
     pages.append(pg(contents(g, [(3, 'The lake'), (4, 'Town by town'), (6, 'What it costs to own here'), (6, 'The Charlotte connection'), (7, 'Before you make an offer'), (8, 'Building from out of state')]), 2, T))
-    pages.append(opener('01', 'The lake', 'Smaller, quieter,<br>foothills in view', 'pontoon', g['intro'][0].split('. It is smaller')[0] + '.',
+    pages.append(opener('01', 'The lake', 'Smaller, quieter,<br>foothills in view', 'blue_ridge', g['intro'][0].split('. It is smaller')[0] + '.',
                         ['It is smaller and quieter than Lake Norman, with the city of Hickory along its southern edge and the foothills in view. Its shoreline sits in more than one county, so a lake lot can answer to a county, a city or town, the state and Duke Energy all at once.'],
                         3, T, stats=g['stats'], h='4.95in'))
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>' for a, b, c, d, e in g['glance'])
     t = ''.join(f'<div class="town"><h3>{E(nm)}</h3><p>{tx}</p></div>' for nm, _, tx in g['towns'])
     pages.append(pg(f'''<div class="body"><div class="kicker">Where to live</div><h2>Town by town</h2>
 <table><thead><tr><th>Town</th><th>County</th><th>Public schools</th><th>Nearest hospitals</th><th>To CLT airport</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="note">{DRIVE_NOTE}</p>{photo('dinner_out', '2.3in')}<div class="rule"></div><div class="cols">{t}</div></div>''', 4, T))
+<p class="note">{DRIVE_NOTE}</p>{photo2('hickory', 'granite_falls', '2.1in')}<div class="rule"></div><div class="cols">{t}</div></div>''', 4, T))
     pages.append(interlude('dock_sunset', '“A lake lot can answer to a county, a city or town, the state and Duke Energy all at once.”', 'Life on the lake', 5, T, facts=[
         ('The SALT Block', 'Hickory Museum of Art, Catawba Science Center and the Western Piedmont Symphony, downtown.'),
         ('105 miles of shoreline', 'On a lake of nearly 4,223 acres, part of the Catawba River chain.'),
