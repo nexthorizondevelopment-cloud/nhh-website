@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.74
+Version: 0.6.75
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1392,3 +1392,27 @@ ol.nhh-next-steps li::before {
 .nhh-reloc-bar i { display: block; height: 10px; width: var(--w); background: var(--wp--preset--color--horizon-blue, #1D75A3); border-radius: 0 5px 5px 0; }
 .nhh-reloc-bar em { font-style: normal; color: var(--wp--preset--color--muted, #726F70); text-align: right; }
 @media (max-width: 600px) { .nhh-reloc-bar { grid-template-columns: 100px 1fr; } .nhh-reloc-bar em { grid-column: 2; text-align: left; margin-top: -6px; font-size: 13px; } .nhh-reloc-bar span { font-size: 17px; } }
+/* Relocation guide teaser (0.6.75) */
+.nhh-reloc-teaser-band { background: radial-gradient(120% 140% at 85% 30%, #1D75A3 0%, #165F86 35%, #0F3A52 75%); color: #fff; padding: clamp(48px, 7vw, 88px) 24px; margin-top: 0 !important; overflow: hidden; }
+.nhh-reloc-teaser { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.nhh-reloc-teaser__kicker { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #9CC6DD; margin: 0 0 14px !important; }
+.nhh-reloc-teaser__title { font-family: var(--wp--preset--font-family--garamond); font-weight: 500; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.05; color: #fff !important; margin: 0 0 18px !important; max-width: 16ch; }
+.nhh-reloc-teaser__sub { font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .86); max-width: 52ch; margin: 0 0 28px !important; }
+.nhh-reloc-teaser__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.nhh-reloc-teaser__btn { background: #fff !important; color: #0F3A52 !important; text-decoration: none !important; }
+.nhh-reloc-teaser__btn.is-ghost { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); }
+.nhh-reloc-teaser__covers { position: relative; height: clamp(280px, 30vw, 400px); }
+.nhh-reloc-teaser__cover { position: absolute; top: 50%; width: clamp(170px, 18vw, 250px); transition: transform .25s ease; }
+.nhh-reloc-teaser__cover img { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 28px 60px rgba(0, 0, 0, .38), 0 6px 16px rgba(0, 0, 0, .25); }
+.nhh-reloc-teaser__cover--0 { left: 8%; transform: translateY(-50%) rotate(-6deg); z-index: 1; }
+.nhh-reloc-teaser__cover--1 { left: 40%; transform: translateY(-46%) rotate(5deg); z-index: 2; }
+.nhh-reloc-teaser.is-single .nhh-reloc-teaser__cover--0 { left: 50%; transform: translate(-50%, -50%) rotate(-4deg); }
+.nhh-reloc-teaser__cover:hover { transform: translateY(-54%) rotate(0deg) scale(1.03) !important; z-index: 3; }
+.nhh-reloc-teaser.is-single .nhh-reloc-teaser__cover:hover { transform: translate(-50%, -54%) rotate(0deg) scale(1.03) !important; }
+@media (max-width: 781px) {
+	.nhh-reloc-teaser { grid-template-columns: 1fr; }
+	.nhh-reloc-teaser__covers { height: 300px; order: -1; }
+	.nhh-reloc-teaser__cover { width: 170px; }
+	.nhh-reloc-teaser__cover--0 { left: calc(50% - 170px); }
+	.nhh-reloc-teaser__cover--1 { left: calc(50% - 10px); }
+}

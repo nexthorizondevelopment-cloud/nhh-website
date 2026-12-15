@@ -266,6 +266,7 @@ for t in (TOWNS if __name__ == '__main__' else []):
  */
 ?>
 """
-    body = head + '\n\n'.join(sections) + '\n\n<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->\n\n' + inquiry_for(town, t['cta'])
+    teaser = 'nhh/relocation-teaser' + ('-lake-hickory' if slug in ('hickory-nc', 'lake-hickory') else '' if slug in ('conover-nc', 'newton-nc', 'maiden-nc') else '-lake-norman')
+    body = head + '\n\n'.join(sections) + f'\n\n<!-- wp:pattern {{"slug":"{teaser}"}} /-->' + '\n\n<!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->\n\n' + inquiry_for(town, t['cta'])
     open(os.path.join(OUT, f'town-{slug}.php'), 'w').write(body)
     print('wrote', slug)

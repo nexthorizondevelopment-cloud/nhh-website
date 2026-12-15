@@ -186,3 +186,40 @@ open(os.path.join(OUT, 'relocation.php'), 'w').write(hub())
 for k, g in GUIDES.items():
     open(os.path.join(OUT, f'relocation-{k}.php'), 'w').write(guide_page(k, g))
 print('ok')
+
+
+# ---------------------------------------------------------------- teaser (0.6.75)
+def teaser(which=None):
+    """Navy band with the guide cover(s) fanned beside a short pitch. which: None (both), 'lake-norman', 'lake-hickory'."""
+    keys = [which] if which else ['lake-norman', 'lake-hickory']
+    covers = ''.join(
+        f'<a class="nhh-reloc-teaser__cover nhh-reloc-teaser__cover--{i}" href="/relocation/{k}/">'
+        f'<img src="{COVER % k}" alt="Cover of {E(GUIDES[k]["title"])}" width="612" height="792" loading="lazy"/></a>'
+        for i, k in enumerate(keys))
+    if which:
+        g = GUIDES[which]
+        head = f'Moving to {g["name"]}?'
+        sub = (f'Our free {g["name"]} relocation guide covers the towns, schools, hospitals, taxes and the drive to Charlotte, '
+               'with a checklist for buying a lot. Written by a builder who has worked here since 2003.')
+        btns = [('Get the free guide', f'/relocation/{which}/#guide')]
+    else:
+        head = 'Moving to Lake Norman or Lake Hickory?'
+        sub = ('Two free relocation guides from a local builder: the towns, schools, hospitals, taxes and the drive to Charlotte, '
+               'with a checklist for buying a lot.')
+        btns = [('Lake Norman guide', '/relocation/lake-norman/'), ('Lake Hickory guide', '/relocation/lake-hickory/')]
+    b = ''.join(f'<a class="wp-element-button nhh-reloc-teaser__btn{" is-ghost" if i else ""}" href="{u}">{E(t)}</a>' for i, (t, u) in enumerate(btns))
+    inner = (f'<div class="nhh-reloc-teaser{" is-single" if which else ""}"><div class="nhh-reloc-teaser__text">'
+             f'<p class="nhh-reloc-teaser__kicker">Free relocation guide{"" if which else "s"} · PDF</p>'
+             f'<h2 class="nhh-reloc-teaser__title">{E(head)}</h2><p class="nhh-reloc-teaser__sub">{E(sub)}</p>'
+             f'<div class="nhh-reloc-teaser__btns">{b}</div></div><div class="nhh-reloc-teaser__covers">{covers}</div></div>')
+    return ('<!-- wp:group {"align":"full","className":"nhh-reloc-teaser-band","layout":{"type":"constrained","contentSize":"1240px"}} -->\n'
+            '<div class="wp-block-group alignfull nhh-reloc-teaser-band">' + html_(inner) + '</div>\n<!-- /wp:group -->')
+
+
+for _k in (None, 'lake-norman', 'lake-hickory'):
+    _slug = 'relocation-teaser' + (f'-{_k}' if _k else '')
+    _title = 'Relocation guide teaser' + (f': {GUIDES[_k]["name"]}' if _k else ': both guides')
+    open(os.path.join(OUT, f'{_slug}.php'), 'w').write(
+        f"<?php\n/**\n * Title: {_title}\n * Slug: nhh/{_slug}\n * Categories: nhh-sections\n"
+        f" * Description: Promo band linking to the relocation guide{'s' if not _k else ''} (0.6.75).\n *\n * @package NHH_Theme\n */\n?>\n" + teaser(_k) + '\n')
+print('teasers ok')

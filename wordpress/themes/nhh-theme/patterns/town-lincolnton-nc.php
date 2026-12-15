@@ -290,6 +290,8 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
+<!-- wp:pattern {"slug":"nhh/relocation-teaser-lake-norman"} /-->
+
 <!-- wp:pattern {"slug":"nhh/service-areas-strip"} /-->
 
 <!-- wp:group {"anchor":"inquiry","align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->

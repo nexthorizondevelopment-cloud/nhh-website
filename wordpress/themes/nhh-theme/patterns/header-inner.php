@@ -47,6 +47,7 @@
 <!-- wp:navigation-submenu {"label":"About","url":"/about-us/","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"About Us","url":"/about-us/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Our Team","url":"/our-team/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Relocation Guides","url":"/relocation/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Process","url":"/process/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Warranty","url":"/warranty/","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
@@ -81,6 +82,7 @@
 <!-- wp:navigation-submenu {"label":"About","url":"/about-us/","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"About Us","url":"/about-us/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Our Team","url":"/our-team/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Relocation Guides","url":"/relocation/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Process","url":"/process/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Warranty","url":"/warranty/","kind":"custom"} /-->
 <!-- /wp:navigation-submenu -->
