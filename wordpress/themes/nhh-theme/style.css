@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.72
+Version: 0.6.73
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1353,3 +1353,26 @@ ol.nhh-next-steps li::before {
 .entry-content .wp-block-list li a:not([class]),
 #inquiry li a:not([class]),
 .nhh-reviews__link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Relocation guides (0.6.73): /relocation/, /relocation/lake-norman/, /relocation/lake-hickory/ */
+.nhh-reloc-table { overflow-x: auto; margin-top: 24px; -webkit-overflow-scrolling: touch; }
+.nhh-reloc-table table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; line-height: 1.45; background: #fff; }
+.nhh-reloc-table th { text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--wp--preset--color--horizon-blue-700, #165F86); border-bottom: 2px solid var(--wp--preset--color--horizon-blue, #1D75A3); padding: 12px 14px; vertical-align: bottom; }
+.nhh-reloc-table td { padding: 12px 14px; border-bottom: 1px solid var(--wp--preset--color--hairline, #DEDCDC); vertical-align: top; }
+.nhh-reloc-table td:first-child { font-weight: 600; color: var(--wp--preset--color--horizon-blue-700, #165F86); white-space: nowrap; }
+.nhh-reloc-table a { text-decoration: underline; text-underline-offset: 3px; }
+.nhh-reloc-table__note { font-size: 14px; color: var(--wp--preset--color--muted, #726F70); margin-top: 12px !important; }
+.nhh-reloc-sources { font-size: 14px; line-height: 1.5; color: var(--wp--preset--color--muted, #726F70); padding-left: 18px; columns: 2 320px; column-gap: 40px; }
+.nhh-reloc-sources a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.nhh-reloc-card__cover { margin: 0 0 20px !important; }
+.nhh-reloc-card__cover img { width: 200px; height: auto; border: 1px solid rgba(35, 31, 32, .08); box-shadow: 0 16px 36px rgba(35, 31, 32, .16); }
+.nhh-details:has(> .nhh-detail:nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) {
+	.nhh-reloc-table table { min-width: 0; background: transparent; }
+	.nhh-reloc-table thead { display: none; }
+	.nhh-reloc-table tr { display: block; background: #fff; border: 1px solid var(--wp--preset--color--hairline, #DEDCDC); border-radius: 4px; padding: 12px 16px; margin-bottom: 12px; }
+	.nhh-reloc-table td { display: grid; grid-template-columns: 42% 1fr; gap: 12px; padding: 6px 0; border-bottom: 0; font-size: 15px; }
+	.nhh-reloc-table td::before { content: attr(data-label); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--wp--preset--color--muted, #726F70); }
+	.nhh-reloc-table td:first-child { display: block; font-size: 18px; white-space: normal; border-bottom: 1px solid var(--wp--preset--color--hairline, #DEDCDC); padding-bottom: 8px; margin-bottom: 4px; }
+	.nhh-reloc-table td:first-child::before { content: none; }
+}
