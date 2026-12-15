@@ -4,6 +4,7 @@
 Photos come from PHOTOS below. Place photos licensed through Matt's Canva account get added to
 PLACE (key -> file, caption) once Matt has placed real stock in the Canva design; until then the
 pages that would use them fall back to layouts without them.
+Covers: bake_cover.py hero-video-poster.jpg cover-lake-norman.jpg, and kids-jump-dock.jpg cover-lake-hickory.jpg 0.5.
 Render in a folder holding the photo JPEGs, logo-oval-400.png, Inter-Variable.ttf and the
 EB Garamond woff2 files: node ../guides/render.js <key>.html <key>.pdf
 """
@@ -80,7 +81,6 @@ td:first-child{font-family:"Garamond",Georgia,serif;font-size:11.5pt;color:var(-
 .note{font-size:7.2pt;color:var(--muted);line-height:1.45}
 /* cover */
 .cover img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,45,.55) 0%,rgba(10,30,45,0) 26%,rgba(10,30,45,0) 52%,rgba(10,30,45,.78) 100%)}
 .cover .mast{position:absolute;top:.5in;left:.6in;right:.6in;display:flex;justify-content:space-between;align-items:center;color:#fff}
 .cover .mast img{height:62px}
 .cover .mast span{font-size:7.5pt;letter-spacing:.24em;text-transform:uppercase;text-align:right;line-height:1.6}
@@ -142,8 +142,7 @@ def pg(inner, n=None, title='', light=False, cls=''):
 def cover(g, key, img):
     lines = ''.join(f'<div><b>{v}</b>{l}</div>' for v, l in g['stats'][:3])
     word = g['name'].split()[-1]
-    return pg(f'''<img class="bg" src="{PHOTOS[img][0]}" alt="">
-<div class="shade"></div>
+    return pg(f'''<img class="bg" src="cover-{key}.jpg" alt="">
 <div class="mast"><img src="logo-oval-400.png" alt="Next Horizon Homes"><span>Relocation Guide<br>Winter 2026–27</span></div>
 <div class="title"><div class="k">Living and building on</div><h1>Lake <i>{word}</i></h1>
 <div class="lines">{lines}<div><b>Free</b>Towns, schools, taxes and land, from a local builder</div></div></div>
@@ -266,7 +265,7 @@ def lake_norman():
 
 def lake_hickory():
     g = GUIDES['lake-hickory']; T = g['title']
-    pages = [cover(g, 'lake-hickory', 'dock_sunset')]
+    pages = [cover(g, 'lake-hickory', 'jump')]
     pages.append(pg(contents(g, [(3, 'The lake'), (4, 'Town by town'), (6, 'What it costs to own here'), (6, 'The Charlotte connection'), (7, 'Before you make an offer'), (8, 'Building from out of state')]), 2, T))
     pages.append(opener('01', 'The lake', 'Smaller, quieter,<br>foothills in view', 'pontoon', g['intro'][0].split('. It is smaller')[0] + '.',
                         ['It is smaller and quieter than Lake Norman, with the city of Hickory along its southern edge and the foothills in view. Its shoreline sits in more than one county, so a lake lot can answer to a county, a city or town, the state and Duke Energy all at once.'],
@@ -276,7 +275,7 @@ def lake_hickory():
     pages.append(pg(f'''<div class="body"><div class="kicker">Where to live</div><h2>Town by town</h2>
 <table><thead><tr><th>Town</th><th>County</th><th>Public schools</th><th>Nearest hospitals</th><th>To CLT airport</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="note">{DRIVE_NOTE}</p>{photo('dinner_out', '2.3in')}<div class="rule"></div><div class="cols">{t}</div></div>''', 4, T))
-    pages.append(interlude('jump', '“A lake lot can answer to a county, a city or town, the state and Duke Energy all at once.”', 'Life on the lake', 5, T, facts=[
+    pages.append(interlude('dock_sunset', '“A lake lot can answer to a county, a city or town, the state and Duke Energy all at once.”', 'Life on the lake', 5, T, facts=[
         ('The SALT Block', 'Hickory Museum of Art, Catawba Science Center and the Western Piedmont Symphony, downtown.'),
         ('105 miles of shoreline', 'On a lake of nearly 4,223 acres, part of the Catawba River chain.'),
         ('Two full hospitals', 'Frye Regional Medical Center and Catawba Valley Medical Center, in Hickory.')]))
