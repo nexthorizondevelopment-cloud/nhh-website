@@ -55,7 +55,11 @@
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><strong>Living space.</strong> Bedrooms, a kitchen, a great room and porches finished to the same standard as our custom homes.</li>
 <!-- /wp:list-item --></ul>
-<!-- /wp:list --></div>
+<!-- /wp:list -->
+
+<!-- wp:image {"id":19935,"sizeSlug":"full","linkDestination":"none","aspectRatio":"3/2","scale":"cover","className":"nhh-rounded","style":{"spacing":{"margin":{"top":"40px"}}}} -->
+<figure class="wp-block-image size-full nhh-rounded" style="margin-top:40px"><img src="/wp-content/uploads/2026/12/barndominium-golf-simulator-conceptual-rendering.webp" alt="Conceptual rendering of a barndominium golf simulator room under a vaulted ceiling with dark stained beams and a loft overlook" class="wp-image-19935" style="aspect-ratio:3/2;object-fit:cover"/><figcaption class="wp-element-caption">Conceptual rendering: a golf simulator bay under a vaulted, beamed ceiling like the one in the barndominium we're building near Denver. Not a photo of a finished project.</figcaption></figure>
+<!-- /wp:image --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained","contentSize":"1040px"}} -->

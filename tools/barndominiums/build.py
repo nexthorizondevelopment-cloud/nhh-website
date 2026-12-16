@@ -40,6 +40,12 @@ def table(head, rows):
     tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
     return f'<!-- wp:table {{"className":"nhh-faq-table nhh-space-table"}} -->\n<figure class="wp-block-table nhh-faq-table nhh-space-table"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></figure>\n<!-- /wp:table -->'
 
+def figure(src, media_id, alt, caption):
+    """A Media Library image with a caption. Renderings must say so in the caption."""
+    return (f'<!-- wp:image {{"id":{media_id},"sizeSlug":"full","linkDestination":"none","aspectRatio":"3/2","scale":"cover","className":"nhh-rounded","style":{{"spacing":{{"margin":{{"top":"40px"}}}}}}}} -->\n'
+            f'<figure class="wp-block-image size-full nhh-rounded" style="margin-top:40px"><img src="{src}" alt="{E(alt)}" class="wp-image-{media_id}" style="aspect-ratio:3/2;object-fit:cover"/>'
+            f'<figcaption class="wp-element-caption">{E(caption)}</figcaption></figure>\n<!-- /wp:image -->')
+
 def details(q, a):
     return f'<!-- wp:details {{"className":"nhh-faq-item"}} -->\n<details class="wp-block-details nhh-faq-item"><summary>{E(q)}</summary>' + "\n\n".join(para(x) for x in a) + "</details>\n<!-- /wp:details -->"
 
@@ -88,7 +94,11 @@ sections.append(band([h2("What we build into a barndominium", "Built for how you
     "<strong>Home gyms.</strong> A finished training room with space for equipment, mirrors and a place to stretch.",
     "<strong>Golf simulators.</strong> A bay sized for a full swing, with the screen and launch monitor planned from the start.",
     "<strong>Living space.</strong> Bedrooms, a kitchen, a great room and porches finished to the same standard as our custom homes.",
-])], size="880px"))
+]), figure(
+    "/wp-content/uploads/2026/12/barndominium-golf-simulator-conceptual-rendering.webp", 19935,
+    "Conceptual rendering of a barndominium golf simulator room under a vaulted ceiling with dark stained beams and a loft overlook",
+    "Conceptual rendering: a golf simulator bay under a vaulted, beamed ceiling like the one in the barndominium we're building near Denver. Not a photo of a finished project.",
+)], size="880px"))
 
 sections.append(band([h2("How much space does each one need?", "Space planning"),
     para("Plan the building around the activity, not the other way around. These are the published guidelines we start from; your plan is sized during Design &amp; Discovery."),
