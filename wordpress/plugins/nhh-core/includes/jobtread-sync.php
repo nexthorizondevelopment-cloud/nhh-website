@@ -459,7 +459,12 @@ function nhh_jt_sync(): string {
 			'post_status'  => 'publish',
 			'menu_order'   => 'completed' === $status ? 20 : 0,
 		);
-		if ( $post_id ) {
+		$merged = $post_id && get_post_meta( $post_id, '_nhh_jt_merged', true );
+		if ( $merged ) {
+			// A curated project page (professional photos, own copy) that also shows this job's
+			// site photos: JobTread adds photos only and never changes the page itself.
+			++$pages;
+		} elseif ( $post_id ) {
 			$postarr['ID'] = $post_id;
 			wp_update_post( wp_slash( $postarr ) );
 		} else {
@@ -471,16 +476,20 @@ function nhh_jt_sync(): string {
 			update_post_meta( $post_id, '_nhh_jt_job', $job_id );
 			nhh_jt_log( 'New project page: ' . $name );
 		}
-		++$pages;
-		update_post_meta( $post_id, 'nhh_summary', $headline );
-		foreach ( array( $type[0] => $type[1] ) as $slug => $label ) {
-			if ( ! term_exists( $slug, 'project_type' ) ) {
-				wp_insert_term( $label, 'project_type', array( 'slug' => $slug ) );
+		if ( $merged ) {
+			$name = get_the_title( $post_id ); // Photo descriptions use the page's own name.
+		} else {
+			++$pages;
+			update_post_meta( $post_id, 'nhh_summary', $headline );
+			foreach ( array( $type[0] => $type[1] ) as $slug => $label ) {
+				if ( ! term_exists( $slug, 'project_type' ) ) {
+					wp_insert_term( $label, 'project_type', array( 'slug' => $slug ) );
+				}
 			}
+			wp_set_object_terms( $post_id, array( $type[0] ), 'project_type' );
+			wp_set_object_terms( $post_id, array( $status ), 'project_status' );
+			wp_set_object_terms( $post_id, $town ? array( $town ) : array(), 'project_location' );
 		}
-		wp_set_object_terms( $post_id, array( $type[0] ), 'project_type' );
-		wp_set_object_terms( $post_id, array( $status ), 'project_status' );
-		wp_set_object_terms( $post_id, $town ? array( $town ) : array(), 'project_location' );
 
 		// Photos.
 		$have  = nhh_jt_attachments( $post_id );
@@ -558,7 +567,7 @@ function nhh_jt_sync(): string {
 	// Jobs switched to Off (or no longer found) are unpublished, not deleted.
 	$synced = get_posts( array( 'post_type' => 'nhh_project', 'post_status' => 'publish', 'meta_key' => '_nhh_jt_job', 'posts_per_page' => -1, 'fields' => 'ids' ) );
 	foreach ( $synced as $pid ) {
-		if ( ! in_array( (string) get_post_meta( $pid, '_nhh_jt_job', true ), $seen, true ) ) {
+		if ( ! in_array( (string) get_post_meta( $pid, '_nhh_jt_job', true ), $seen, true ) && ! get_post_meta( $pid, '_nhh_jt_merged', true ) ) {
 			wp_update_post( array( 'ID' => $pid, 'post_status' => 'draft' ) );
 			nhh_jt_log( 'Unpublished (Website set to Off in JobTread): ' . get_the_title( $pid ) );
 		}
@@ -586,6 +595,15 @@ function nhh_jt_order_gallery( int $post_id ): void {
 	}
 	usort( $rows, static fn( $a, $b ) => strcmp( $b[1] . sprintf( '%010d', $b[0] ), $a[1] . sprintf( '%010d', $a[0] ) ) );
 	$ids = array_map( static fn( $r ) => (int) $r[0], $rows );
+	if ( get_post_meta( $post_id, '_nhh_jt_merged', true ) ) {
+		// Merged page: its own gallery and photo stay; site photos go in their own list.
+		update_post_meta( $post_id, '_nhh_jt_gallery', $ids );
+		if ( $rows ) {
+			update_post_meta( $post_id, '_nhh_jt_updated', $rows[0][1] );
+			update_post_meta( $post_id, '_nhh_jt_started', end( $rows )[1] );
+		}
+		return;
+	}
 	update_post_meta( $post_id, 'nhh_gallery', $ids );
 	if ( $ids ) {
 		// The photo tagged "Website Cover" in JobTread is the header and thumbnail; otherwise the newest photo.
@@ -692,8 +710,8 @@ add_action(
 /**
  * Build updates: synced photos grouped by daily-log date, newest first.
  */
-function nhh_jt_render_updates( int $post_id ): string {
-	$ids = nhh_project_gallery_ids( $post_id );
+function nhh_jt_render_updates( int $post_id, ?array $ids = null ): string {
+	$ids = null === $ids ? nhh_project_gallery_ids( $post_id ) : array_values( array_filter( array_map( 'intval', $ids ) ) );
 	if ( ! $ids ) {
 		return '';
 	}

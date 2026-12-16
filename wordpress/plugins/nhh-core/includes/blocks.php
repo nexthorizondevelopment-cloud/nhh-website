@@ -297,8 +297,13 @@ function nhh_render_spec_strip( array $attributes, string $content = '', $block 
  */
 function nhh_render_project_gallery( array $attributes, string $content = '', $block = null ): string {
 	$post_id = nhh_block_post_id( $block );
+	$jt_after = '';
 	if ( 'nhh_project' === get_post_type( $post_id ) && get_post_meta( $post_id, '_nhh_jt_job', true ) && function_exists( 'nhh_jt_render_updates' ) ) {
-		return nhh_jt_render_updates( $post_id ); // Synced from JobTread: build updates by date.
+		if ( ! get_post_meta( $post_id, '_nhh_jt_merged', true ) ) {
+			return nhh_jt_render_updates( $post_id ); // Synced from JobTread: build updates by date.
+		}
+		// Merged page: the project's own gallery first, then the job-site photos from JobTread.
+		$jt_after = nhh_jt_render_updates( $post_id, (array) get_post_meta( $post_id, '_nhh_jt_gallery', true ) );
 	}
 	$ids     = nhh_project_gallery_ids( $post_id );
 	// Plan pages already show the featured photo beside the title, so the gallery starts after it.
@@ -306,7 +311,7 @@ function nhh_render_project_gallery( array $attributes, string $content = '', $b
 		$ids = array_values( array_diff( $ids, array( (int) get_post_thumbnail_id( $post_id ) ) ) );
 	}
 	if ( ! $ids ) {
-		return '';
+		return $jt_after;
 	}
 	$is_plan = in_array( get_post_type( $post_id ), array( 'property', 'adu-pages' ), true );
 	// Plans: two even rows. Projects: a portfolio, every photo shown with its caption.
@@ -345,7 +350,7 @@ function nhh_render_project_gallery( array $attributes, string $content = '', $b
 	if ( get_post_meta( $post_id, 'nhh_rendering', true ) ) {
 		$staged .= '<p class="nhh-gallery__note">' . esc_html__( 'Some images are conceptual renderings, not photos of completed work.', 'nhh-core' ) . '</p>';
 	}
-	return '<div ' . nhh_wrapper( $is_plan ? 'nhh-gallery' : 'nhh-gallery nhh-gallery--portfolio' ) . ' data-nhh-gallery>' . $figures . $more . $staged . '</div>';
+	return '<div ' . nhh_wrapper( $is_plan ? 'nhh-gallery' : 'nhh-gallery nhh-gallery--portfolio' ) . ' data-nhh-gallery>' . $figures . $more . $staged . '</div>' . $jt_after;
 }
 
 /**

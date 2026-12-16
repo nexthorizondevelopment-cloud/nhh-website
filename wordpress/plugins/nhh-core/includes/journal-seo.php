@@ -366,6 +366,8 @@ function nhh_old_redirects(): array {
 		'projects/denver-spec-home-2025-denver'              => '/projects/',
 		'projects/denver-spec-home-2026-denver'              => '/projects/',
 		'projects/denver-custom-home-denver'                 => '/projects/',
+		// The JobTread page for The Point's site photos was merged into The Point (0.6.74).
+		'projects/bath-window-renovation-mooresville' => '/projects/the-point/',
 		'custom-home-trends-whats-popular-in-2025'           => '/blog/',
 		'custom-home-builder-prices-lake-norman'             => '/custom-built-home-cost/',
 		'process-existing'                                   => '/process/',

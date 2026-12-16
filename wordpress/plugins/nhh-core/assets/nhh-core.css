@@ -651,3 +651,7 @@ div.nhh-video.nhh-video--facade {
 .nhh-intake-script p { margin: 0 0 6px; }
 .nhh-intake-script p:last-child { margin-bottom: 0; }
 .nhh-intake-result { font-weight: 600; }
+
+/* Journal: "Reviewed by" line under the byline (0.6.74) */
+.nhh-byline .nhh-reviewed-by { flex-basis: 100%; margin: 0; font-size: 14px; }
+.nhh-byline .nhh-reviewed-by::before { content: none !important; }
