@@ -3,7 +3,7 @@ Theme Name: NHH Theme
 Theme URI: https://nexthorizonhomes.com
 Description: Block theme for Next Horizon Homes. Brand kit palette and Inter, applied with a luxury builder's restraint: the homes lead, blue signals action. Works with the NHH Core plugin.
 Author: Next Horizon Homes
-Version: 0.6.78
+Version: 0.6.79
 Requires at least: 6.6
 Requires PHP: 8.1
 License: Proprietary
@@ -1471,3 +1471,16 @@ ol.nhh-next-steps li::before {
 }
 .alignfull:has(> .nhh-faq-item) > h2 { margin-bottom: 24px; }
 .nhh-faq-item > .nhh-faq-table { max-width: none; }
+
+/* Home project spotlight, 0.6.79 */
+.nhh-spotlight__grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 32px; }
+.nhh-spotlight__item { display: block; overflow: hidden; border-radius: 4px; }
+.nhh-spotlight__item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.nhh-spotlight__item:hover img { transform: scale(1.03); }
+.nhh-spotlight__item:not(.nhh-spotlight__item--main) { aspect-ratio: 3 / 2; }
+.nhh-spotlight__item--main { grid-row: span 2; }
+@media (max-width: 781px) {
+	.nhh-spotlight__grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; gap: 10px; }
+	.nhh-spotlight__item--main { grid-column: span 2; grid-row: auto; aspect-ratio: 3 / 2; }
+	.nhh-spotlight__link { text-align: left !important; }
+}

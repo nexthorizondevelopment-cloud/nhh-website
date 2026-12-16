@@ -410,6 +410,8 @@
 
 <!-- wp:pattern {"slug":"nhh/featured-projects"} /-->
 
+<!-- wp:pattern {"slug":"nhh/project-spotlight"} /-->
+
 <!-- wp:group {"align":"full","backgroundColor":"surface-warm","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-surface-warm-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center nhh-split"><!-- wp:column {"verticalAlignment":"center","width":"52%"} -->

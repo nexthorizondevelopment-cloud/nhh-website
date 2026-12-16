@@ -27,7 +27,7 @@ def f(n, code):
 
 project = dict(
     slug='the-point', title='The Point', type='renovation', location='Mooresville',
-    staged=False, featured=False, order=7,
+    staged=False, featured=True, order=7,
     summary='A kitchen and primary bathroom renovation in The Point on Lake Norman',
     story=[
         'We renovated the kitchen and primary bathroom in this home in The Point, a Lake Norman neighborhood on the Brawley School Road peninsula in Mooresville.',
@@ -35,12 +35,12 @@ project = dict(
     ],
     images=[
         (f(1, '008'), 'Primary bathroom with a freestanding tub, a patterned tile half-wall and a dark-stained vanity'),
-        (f(2, '002'), 'Renovated primary bathroom with a freestanding tub, a walk-in shower and marble-look tile'),
-        (f(6, '017'), 'Freestanding tub in front of a tiled half-wall with a patterned mosaic inset'),
-        (f(7, '020'), 'Tub filler and patterned mosaic tile behind a freestanding tub'),
+        (f(2, '002'), 'Renovated primary bathroom with a freestanding tub, a walk-in shower and two vanities'),
+        (f(5, '014'), 'Freestanding tub in front of a tiled half-wall with a patterned mosaic inset'),
+        (f(6, '017'), 'Tub filler and patterned mosaic tile behind a freestanding tub'),
         (f(4, '011'), 'Primary bathroom with a dark-stained vanity, a freestanding tub and a walk-in shower beyond'),
         (f(3, '005'), 'Vanity with dark-stained cabinets, a light countertop and a large mirror'),
-        (f(8, '023'), 'Walk-in shower with marble-look tile, rain and handheld shower heads and high windows'),
+        (f(7, '020'), 'Walk-in shower with marble-look tile, rain and handheld shower heads and high windows'),
         (f(10, '029'), 'Built-in shower niche in marble-look tile'),
     ],
 )

@@ -32,7 +32,7 @@ A copy is in `NHH Website\source\assets\projects\`. Each folder is matched to Jo
 | `assets/images/outdoor/sunroom.webp`, `sunroom-lake.webp` | 6961 Wateredge `49-…HDR 071.jpg`, `48-…HDR 068.jpg` (NHH built the sunroom and the addition below it) |
 | `assets/images/outdoor/lake-deck-sunroom.webp` | 6961 Wateredge `18-…EX 018.jpg` |
 | `assets/images/outdoor/screened-porch.webp` | 7438 Whitewash Trail `52-print-…HDR 089.jpg` |
-| `assets/images/projects/the-point-primary-bath*.webp` (Renovations), `the-point-primary-bath-room*.webp` (The Point page) | 124 Chesterwood Ct `1-…HDR 008.jpg`, `2-…HDR 002.jpg` (theme 0.6.78) |
+| `assets/images/projects/the-point-primary-bath*.webp` (Renovations), `the-point-primary-bath-room*.webp` (The Point page) | 124 Chesterwood Ct `1-…HDR 008.jpg`, `2-…HDR 002.jpg` (theme 0.6.78); home spotlight `the-point-tub`, `-tile`, `-shower` from `5-…HDR 014`, `6-…HDR 017`, `9-…HDR 026` (theme 0.6.79) |
 | Project page "The Point" (`projects-the-point.zip`, built by `tools/projects/the_point.py`) | 124 Chesterwood Ct, 8 of the 10 photos. Named for the neighborhood; no street address or owner name on the site |
 | Project pages (Tools → Import Projects, `source/projects/projects.zip`) | Built by `tools/projects/build.py`; the photo list for each project is in that script |
 
