@@ -148,11 +148,33 @@ https://www.youtube.com/watch?v=xpe4upyv7rA
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Our Work Near The Point</h2>
+<h2 class="wp-block-heading">Our Work in The Point</h2>
+<!-- /wp:heading -->
+
+<!-- wp:columns {"verticalAlignment":"center","className":"nhh-split","style":{"spacing":{"blockGap":{"left":"56px","top":"28px"},"margin":{"top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-split" style="margin-top:32px"><!-- wp:column {"verticalAlignment":"center","width":"56%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:56%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "3/2", "scale": "cover", "className": "nhh-rounded"} -->
+<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/the-point-primary-bath-room.webp' ) ); ?>" srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/the-point-primary-bath-room-800w.webp' ) ); ?> 800w, <?php echo esc_url( get_theme_file_uri( 'assets/images/projects/the-point-primary-bath-room.webp' ) ); ?> 1600w" sizes="(max-width: 781px) 100vw, 640px" alt="Renovated primary bathroom in The Point with a freestanding tub, a walk-in shower and marble-look tile" loading="lazy" style="aspect-ratio:3/2;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"44%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:44%"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">A kitchen and primary bath renovation</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>We work across the Mooresville side of the lake.</p>
+<p>We recently finished a kitchen and primary bathroom renovation here. The new primary bath has a freestanding tub, a walk-in shower with rain and handheld shower heads, and marble-look tile from floor to ceiling.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link"><a href="/projects/the-point/">See the project</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"48px"}}}} -->
+<p style="margin-top:48px">We also work across the Mooresville side of the lake.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"className":"nhh-link-row","style":{"spacing":{"blockGap":{"left":"40px","top":"32px"},"margin":{"top":"32px"}}}} -->

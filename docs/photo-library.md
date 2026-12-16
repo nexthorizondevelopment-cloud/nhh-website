@@ -12,6 +12,7 @@ A copy is in `NHH Website\source\assets\projects\`. Each folder is matched to Jo
 | `7438 Whitewash Trail CUSTOM`, `House Photos\7438 Whitewash Trail_Martin - Custom` | Martin Angela - Custom | 7438 Whitewash Trail, Sherrills Ford | Custom home: exteriors (`Exterior-updated`), kitchen, living, baths | Custom Homes, project page |
 | `800 Lakeview Shores RENO`, `800-lakeview-shores-loop-mooresville-nc-28117 RENO` | King Rick & Amy House- Reno (and King R&A Basement- Reno) | 800 Lakeview Shores Loop, Mooresville | Whole-house interior renovation: great room, kitchen, baths, bedrooms. No exterior or porch shots | Renovations, project page |
 | `8161 Waterford Drive RENO`, `8161_waterford_dr_original_...` | Butler Dawn & Josh - Reno (closed 2026-08-31) | 8161 Waterford Dr, Stanley | Exterior renovation with long covered front and back porches (cedar posts), landscaping, interiors | Renovations, project page; porches on Outdoor Living |
+| `124 Chesterwood Ct\images-for-web-or-mls` | Flie124Reno26-P1 (Kitchen & Primary Bathroom Renovation; P2 bonus room, new bath, office and garage is pending) | The Point, Mooresville | Primary bathroom only (10 photos, 2048 px): freestanding tub, patterned mosaic half-wall, walk-in shower, vanity. No kitchen photos yet | Project page "The Point", Renovations, The Point neighborhood page |
 | `For LSAs` | (not matched) | — | 15 numbered photos for Local Services Ads; not yet reviewed | — |
 
 ## Notes
@@ -31,6 +32,8 @@ A copy is in `NHH Website\source\assets\projects\`. Each folder is matched to Jo
 | `assets/images/outdoor/sunroom.webp`, `sunroom-lake.webp` | 6961 Wateredge `49-…HDR 071.jpg`, `48-…HDR 068.jpg` (NHH built the sunroom and the addition below it) |
 | `assets/images/outdoor/lake-deck-sunroom.webp` | 6961 Wateredge `18-…EX 018.jpg` |
 | `assets/images/outdoor/screened-porch.webp` | 7438 Whitewash Trail `52-print-…HDR 089.jpg` |
+| `assets/images/projects/the-point-primary-bath*.webp` (Renovations), `the-point-primary-bath-room*.webp` (The Point page) | 124 Chesterwood Ct `1-…HDR 008.jpg`, `2-…HDR 002.jpg` (theme 0.6.78) |
+| Project page "The Point" (`projects-the-point.zip`, built by `tools/projects/the_point.py`) | 124 Chesterwood Ct, 8 of the 10 photos. Named for the neighborhood; no street address or owner name on the site |
 | Project pages (Tools → Import Projects, `source/projects/projects.zip`) | Built by `tools/projects/build.py`; the photo list for each project is in that script |
 
 Not used until Matt confirms NHH built them: the 8161 Waterford porches (Butler scope was kitchen, two baths, framing, skylights, flooring) and the 6961 Wateredge deck, covered patio and dock.

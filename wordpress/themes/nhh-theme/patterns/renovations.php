@@ -95,6 +95,40 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"nhh-split","style":{"spacing":{"blockGap":{"left":"72px","top":"32px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center nhh-split"><!-- wp:column {"verticalAlignment":"center","width":"48%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:48%"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
+<p class="is-style-eyebrow has-horizon-blue-color has-text-color">Recently completed</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The Point, Mooresville</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>We renovated the kitchen and primary bathroom in this home in The Point, on Lake Norman&#8217;s Brawley School Road peninsula.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the primary bath, a freestanding tub sits in front of a tiled half-wall with a patterned mosaic inset. Marble-look tile runs floor to ceiling, the walk-in shower has rain and handheld shower heads, and high windows bring in daylight while keeping the room private.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/projects/the-point/">See The Point project</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"verticalAlignment":"center","width":"52%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:52%"><!-- wp:image {"sizeSlug": "full", "linkDestination": "none", "aspectRatio": "3/2", "scale": "cover", "className": "nhh-rounded"} -->
+<figure class="wp-block-image size-full nhh-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/the-point-primary-bath.webp' ) ); ?>" srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/projects/the-point-primary-bath-800w.webp' ) ); ?> 800w, <?php echo esc_url( get_theme_file_uri( 'assets/images/projects/the-point-primary-bath.webp' ) ); ?> 1600w" sizes="(max-width: 781px) 100vw, 640px" alt="Primary bathroom with a freestanding tub, a patterned tile half-wall and a dark-stained vanity" loading="lazy" style="aspect-ratio:3/2;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"horizon-blue"} -->
 <p class="is-style-eyebrow has-horizon-blue-color has-text-color">Craftsmanship</p>
 <!-- /wp:paragraph -->
