@@ -32,6 +32,18 @@ function nhh_journal_new_posts(): array {
 			),
 			'image'    => array( 'project', 'lake-pointe-estate-lake-hickory' ), // Featured image of that project page.
 		),
+		'the-point-kitchen-primary-bath-renovation' => array(
+			'title'    => 'Case Study: A Kitchen and Primary Bath Renovation in The Point on Lake Norman',
+			'excerpt'  => 'We renovated the kitchen and primary bathroom of a home in The Point, a Lake Norman neighborhood in Mooresville, in one planned project. Design & Discovery ran from December 2025 to March 2026; construction finished in December 2026. The kitchen got new quartz countertops, a new backsplash, lighting and paint; the primary bath was rebuilt around a freestanding tub, a large walk-in shower, a heated tile floor and new windows.',
+			'category' => 'renovations',
+			'date'     => '2027-01-04 09:00:00', // Scheduled: first full week of January 2027 (Matt, Dec 16).
+			'seo'      => array(
+				'Kitchen and Primary Bath Renovation Case Study: The Point, Lake Norman | Next Horizon Homes',
+				'How we renovated the kitchen and primary bath of a home in The Point, Mooresville: the plan, the selections, the build and the final details, from a licensed Lake Norman remodeler.',
+				'kitchen and bathroom remodeler Lake Norman',
+			),
+			'image'    => array( 'project', 'the-point' ),
+		),
 	);
 }
 
@@ -59,7 +71,7 @@ add_action(
 				'post_title'   => $p['title'],
 				'post_name'    => $slug,
 				'post_excerpt' => $p['excerpt'],
-				'post_content' => (string) file_get_contents( $file ), // phpcs:ignore WordPress.WP.AlternativeFunctions
+				'post_content' => str_replace( '{{IMG}}', get_theme_file_uri( 'assets/images/projects/' ), (string) file_get_contents( $file ) ), // phpcs:ignore WordPress.WP.AlternativeFunctions
 				'post_author'  => $author ? (int) $author[0] : 0,
 			);
 			if ( ! empty( $p['date'] ) ) {
