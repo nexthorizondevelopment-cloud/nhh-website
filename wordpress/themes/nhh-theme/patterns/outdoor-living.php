@@ -163,7 +163,11 @@ $nhh_renderings = array(
 <p>For a cabana with a bath or guest space, see <a href="/accessory-dwelling-units/">accessory dwelling units</a>.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"32px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:32px">Planning a sport court, a golf simulator or a collection garage? <a href="/custom-homes/barndominiums/">See our custom barndominiums</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"48px"}}},"layout":{"type":"constrained"}} -->

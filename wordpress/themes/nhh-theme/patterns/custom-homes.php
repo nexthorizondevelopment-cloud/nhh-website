@@ -201,7 +201,11 @@
 <p>Already working with an architect, or have a plan you love? We review it against your lot and your budget before you commit, and adapt it where the site calls for it.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"32px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:32px">Need room for a car collection, a court or a golf simulator? <a href="/custom-homes/barndominiums/">See our custom barndominiums</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"align":"full","className":"nhh-dd-band","backgroundColor":"horizon-blue","textColor":"surface-page","style":{"spacing":{"padding":{"top":"64px","bottom":"64px"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->

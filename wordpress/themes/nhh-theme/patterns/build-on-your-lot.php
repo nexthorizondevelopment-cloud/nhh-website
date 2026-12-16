@@ -193,7 +193,13 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"></div>
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"title"} -->
+<h3 class="wp-block-heading has-title-font-size">Custom barndominiums</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open, finished space for a car collection, an indoor court, a gym or a golf simulator, with living space built to custom-home standards. <a href="/custom-homes/barndominiums/">More about barndominiums</a>.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->

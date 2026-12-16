@@ -103,7 +103,11 @@
 <p>Private living space for family or guests, attached to the main home or set apart from it.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<!-- /wp:columns -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"32px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:32px">Want a garage, shop or court building with living space? <a href="/custom-homes/barndominiums/">See our custom barndominiums</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"48px"}}},"layout":{"type":"constrained"}} -->

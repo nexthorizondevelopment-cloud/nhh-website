@@ -37,3 +37,6 @@ A copy is in `NHH Website\source\assets\projects\`. Each folder is matched to Jo
 | Project pages (Tools → Import Projects, `source/projects/projects.zip`) | Built by `tools/projects/build.py`; the photo list for each project is in that script |
 
 Not used until Matt confirms NHH built them: the 8161 Waterford porches (Butler scope was kitchen, two baths, framing, skylights, flooring) and the 6961 Wateredge deck, covered patio and dock.
+
+## Barndominium plans (Dec 16, 2026)
+Ten THD barndominium plans (collection "barndominium") in source/plans/plans-barndominium.json, 96 image rows in image-list.csv. Screenshots and AI-generated THD images were skipped. Images import from THD by URL on the live site, or from local copies after Download Plan Images. The local test site cannot reach THD, so plan cards there show placeholders.

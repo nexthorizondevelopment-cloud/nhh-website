@@ -37,6 +37,7 @@
 <!-- wp:navigation-submenu {"label":"Services","url":"/custom-homes/","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"Custom Homes","url":"/custom-homes/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Build on Your Lot","url":"/custom-homes/build-on-your-lot/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Barndominiums","url":"/custom-homes/barndominiums/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Renovations","url":"/renovations/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Outdoor Living","url":"/outdoor-living/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Accessory Dwelling Units","url":"/accessory-dwelling-units/","kind":"custom"} /-->
@@ -72,6 +73,7 @@
 <!-- wp:navigation-submenu {"label":"Services","url":"/custom-homes/","kind":"custom"} -->
 <!-- wp:navigation-link {"label":"Custom Homes","url":"/custom-homes/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Build on Your Lot","url":"/custom-homes/build-on-your-lot/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Barndominiums","url":"/custom-homes/barndominiums/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Renovations","url":"/renovations/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Outdoor Living","url":"/outdoor-living/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Accessory Dwelling Units","url":"/accessory-dwelling-units/","kind":"custom"} /-->

@@ -102,7 +102,7 @@ function nhh_register_plan_data(): void {
  * Fixed collection terms (called on activation and by the seed).
  */
 function nhh_seed_plan_terms(): void {
-	foreach ( array( 'luxury' => 'Luxury', 'lake' => 'Lake house' ) as $slug => $name ) {
+	foreach ( array( 'luxury' => 'Luxury', 'lake' => 'Lake house', 'barndominium' => 'Barndominium' ) as $slug => $name ) {
 		if ( ! term_exists( $slug, 'plan_collection' ) ) {
 			wp_insert_term( $name, 'plan_collection', array( 'slug' => $slug ) );
 		}
@@ -125,8 +125,9 @@ function nhh_plan_filters( string $post_type ): array {
 		$filters['collection'] = array(
 			__( 'Collection', 'nhh-core' ),
 			array(
-				'luxury' => __( 'Luxury', 'nhh-core' ),
-				'lake'   => __( 'Lake house', 'nhh-core' ),
+				'luxury'       => __( 'Luxury', 'nhh-core' ),
+				'lake'         => __( 'Lake house', 'nhh-core' ),
+				'barndominium' => __( 'Barndominium', 'nhh-core' ),
 			),
 		);
 	}

@@ -27,6 +27,10 @@
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"48px","bottom":"var:preset|spacing|section"},"blockGap":"48px"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="padding-top:48px;padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:nhh/plan-grid {"postType":"property","count":12} /-->
 
+<!-- wp:paragraph {"className":"is-style-arrow-link"} -->
+<p class="is-style-arrow-link">Looking for a barndominium? <a href="/custom-home-plans/?collection=barndominium">See barndominium plans</a> or read about <a href="/custom-homes/barndominiums/">our custom barndominiums</a></p>
+<!-- /wp:paragraph -->
+
 <!-- wp:paragraph {"className":"nhh-plan-credit"} -->
 <p class="nhh-plan-credit">Plans are designed by The House Designers and shown with their permission. Any plan can be adapted to your lot, views and wish list.</p>
 <!-- /wp:paragraph -->
