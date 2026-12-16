@@ -57,6 +57,9 @@ function nhh_business_schema( bool $context = true ): array {
 			$b['areas']
 		),
 	);
+	if ( function_exists( 'nhh_ai_business_extras' ) ) {
+		$data = nhh_ai_business_extras( $data );
+	}
 	$logo = get_theme_mod( 'custom_logo' );
 	if ( $logo ) {
 		$data['logo'] = wp_get_attachment_image_url( (int) $logo, 'full' );

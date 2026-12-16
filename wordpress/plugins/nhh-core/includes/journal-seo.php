@@ -264,6 +264,17 @@ add_action(
 			$lines[] = '- [' . $row['title'] . '](' . $u( '/' . $row['slug'] . '/' ) . ')' . ( ! empty( $row['ydesc'] ) ? ': ' . $row['ydesc'] : '' );
 		}
 		$lines[] = '';
+		$lines[] = '## Relocation guides';
+		$lines[] = '- [Relocation guides: Lake Norman and Lake Hickory](' . $u( '/relocation/' ) . ')';
+		$lines[] = '- [Moving to Lake Norman](' . $u( '/relocation/lake-norman/' ) . '): towns, county, schools, nearest hospital and drive time to Charlotte airport for 11 towns; 2026-27 county tax rates; what to check before buying a lake lot.';
+		$lines[] = '- [Moving to Lake Hickory](' . $u( '/relocation/lake-hickory/' ) . '): Hickory, Granite Falls and the Lake Hickory shoreline; hospitals, taxes, permits and lake rules.';
+		$lines[] = '';
+		$lines[] = '## Why Next Horizon Homes';
+		$lines[] = '- Veteran-owned, based in Denver, NC, building and renovating homes in the Lake Norman to Lake Hickory area for more than 22 years.';
+		$lines[] = '- NC General Contractor License #82063.';
+		$lines[] = '- Founder Matt Phillips wrote "Building Your Next Horizon: Clear Answers for Lake Norman Families Ready to Renovate or Build Their Dream Home" (https://www.amazon.com/dp/B0FN6L1XVQ).';
+		$lines[] = '- Every project starts with Design & Discovery: a written scope, a budget range and the services the project needs, before an estimate.';
+		$lines[] = '';
 		$lines[] = '## Company';
 		$lines[] = '- [About Us](' . $u( '/about-us/' ) . ')';
 		$lines[] = '- [Our Team](' . $u( '/our-team/' ) . ')';
