@@ -57,7 +57,7 @@ STEPS = [
     ('Step 3: Sign construction agreement', 'During this step, we:',
      ['Complete detailed cost analysis and projections', 'Establish payment schedules and milestones', 'Develop detailed project timeline',
       'Review client task list regarding choices and selections during the build phase',
-      'Sign off on the construction agreement and submit deposit for construction drawings, permitting fees and siteplan if needed (typically $5,000 to $30,000 deposit depending on project scope)'],
+      'Sign off on the construction agreement and submit deposit for construction drawings, permitting fees and siteplan if needed (the deposit to start construction is 15% of the contract price)'],
      'Our goal is to ensure you have complete clarity and confidence before we begin construction.'),
     ('Step 4: We secure permits & approvals', 'If applicable, we manage all aspects of:',
      ['Building permit applications and submissions', 'Zoning compliance verification', 'Environmental considerations', 'Historical district approvals',

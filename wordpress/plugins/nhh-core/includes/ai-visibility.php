@@ -102,6 +102,10 @@ function nhh_ai_business_extras( array $e ): array {
 	$e['foundingDate'] = $b['founded'];
 	$e['identifier']   = array( '@type' => 'PropertyValue', 'propertyID' => 'NC General Contractor License', 'value' => $b['license'] );
 	$e['slogan']       = 'Custom homes and renovations from Lake Norman to Lake Hickory';
+	$e['memberOf']     = array(
+		array( '@type' => 'Organization', 'name' => 'National Association of Home Builders', 'alternateName' => 'NAHB', 'url' => 'https://www.nahb.org/' ),
+		array( '@type' => 'Organization', 'name' => 'Lake Norman Home Builders Association', 'alternateName' => 'LNHBA' ),
+	);
 	if ( $b['profiles'] ) {
 		$e['sameAs'] = array_values( array_unique( array_merge( (array) ( $e['sameAs'] ?? array() ), $b['profiles'] ) ) );
 	}

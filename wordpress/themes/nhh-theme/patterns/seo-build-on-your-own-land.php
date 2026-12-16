@@ -342,7 +342,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:table {"className":"nhh-table"} -->
-<figure class="wp-block-table nhh-table"><table><thead><tr><th>Cost Driver</th><th>What It Means for Your Budget</th></tr></thead><tbody><tr><td>Site work</td><td>Grading, driveway, well or septic, and utility taps or extensions vary the most lot to lot</td></tr><tr><td>Home size &amp; finishes</td><td>Square footage and the selections you choose drive the rest of the construction cost</td></tr><tr><td>Initial deposit</td><td>Most clients sign with a deposit between $5,000 and $30,000, depending on project size</td></tr><tr><td>Financing</td><td>We currently offer a 30-year fixed loan with a 2/1 buydown program on select projects</td></tr></tbody></table></figure>
+<figure class="wp-block-table nhh-table"><table><thead><tr><th>Cost Driver</th><th>What It Means for Your Budget</th></tr></thead><tbody><tr><td>Site work</td><td>Grading, driveway, well or septic, and utility taps or extensions vary the most lot to lot</td></tr><tr><td>Home size &amp; finishes</td><td>Square footage and the selections you choose drive the rest of the construction cost</td></tr><tr><td>Initial deposit</td><td>15% of the contract price when you sign the construction agreement</td></tr><tr><td>Financing</td><td>We currently offer a 30-year fixed loan with a 2/1 buydown program on select projects</td></tr></tbody></table></figure>
 <!-- /wp:table --></div>
 <!-- /wp:group -->
 

@@ -284,7 +284,11 @@
 <details class="wp-block-details"><summary>Does Cornelius have historic design review for houses?</summary><!-- wp:paragraph -->
 <p>We found no local historic district with design review for houses in the Town’s code. The Cornelius Historic Preservation Committee works on preserving the town’s history. Confirm with the Planning Department for your address.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

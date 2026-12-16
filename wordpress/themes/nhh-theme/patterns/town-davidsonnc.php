@@ -236,7 +236,11 @@
 <details class="wp-block-details"><summary>Who issues building permits in Davidson?</summary><!-- wp:paragraph -->
 <p>Mecklenburg County Code Enforcement, after the town’s zoning review, for the Mecklenburg part of town.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

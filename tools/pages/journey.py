@@ -19,7 +19,7 @@ STEPS = [
     ('Construction agreement', 'Everything is agreed in writing, so you start construction with complete clarity.',
      ['Review the final scope, schedule and budget', 'Sign and make the deposit for drawings, permits and site plan'],
      ['Detailed cost analysis', 'Payment schedule and milestones', 'Project timeline', 'Your task list for selections during the build'],
-     'Deposit typically $5,000 – $30,000, by scope'),
+     'Construction deposit: 15% of the contract price'),
     ('Permits & approvals', 'We handle the paperwork with the county, the HOA and the utilities.',
      ['Very little: we keep you posted as approvals come in'],
      ['Building permit applications and zoning checks', 'HOA and covenant reviews', 'Health department (septic) and site permits', 'Utility connection permits'],

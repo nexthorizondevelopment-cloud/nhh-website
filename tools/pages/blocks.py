@@ -148,11 +148,14 @@ def projects(h2, intro, ptype, eyebrow_text=None, count=3):
     return band([head, grid])
 
 
+FAQ_LINK = '\n\n<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->\n<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>\n<!-- /wp:paragraph -->'
+
+
 def faq(h2, entries):
     det = []
     for q, a in entries:
         det.append(f'<!-- wp:details -->\n<details class="wp-block-details"><summary>{E(q)}</summary><!-- wp:paragraph -->\n<p>{a}</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->')
-    inner = ('<!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->\n<div class="wp-block-group">' + h(2, h2) + '\n\n' + '\n\n'.join(det) + '</div>\n<!-- /wp:group -->')
+    inner = ('<!-- wp:group {"layout":{"type":"constrained","contentSize":"840px"}} -->\n<div class="wp-block-group">' + h(2, h2) + '\n\n' + '\n\n'.join(det) + FAQ_LINK + '</div>\n<!-- /wp:group -->')
     return band([inner], top='48px')
 
 

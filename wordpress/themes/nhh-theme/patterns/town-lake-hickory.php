@@ -286,7 +286,11 @@
 <details class="wp-block-details"><summary>Is building on Lake Hickory different from building in Hickory?</summary><!-- wp:paragraph -->
 <p>Yes. Inside the City of Hickory, city zoning and services apply. Around much of the lake, a county governs instead, and the shoreline adds the buffer and Duke Energy’s rules. See our <a href="/hickory-nc/">Hickory page</a> for in-town projects.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

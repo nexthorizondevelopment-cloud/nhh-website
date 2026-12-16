@@ -348,7 +348,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Financing a custom build works differently than a standard mortgage, since the bank is lending against a home that doesn&#x27;t exist yet. Most clients sign a construction agreement with an initial deposit between $5,000 and $30,000, depending on project size. We currently offer a 30-year fixed loan with a 2/1 buydown program on select projects, worth asking about if financing is part of your plan. For a full breakdown of what drives the overall price, see our <a href="/custom-home-builder-prices/">custom home builder prices guide</a>.</p>
+<p>Financing a custom build works differently than a standard mortgage, since the bank is lending against a home that doesn&#x27;t exist yet. When you sign the construction agreement, the deposit to start construction is 15% of the contract price. We currently offer a 30-year fixed loan with a 2/1 buydown program on select projects, worth asking about if financing is part of your plan. For a full breakdown of what drives the overall price, see our <a href="/custom-home-builder-prices/">custom home builder prices guide</a>.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -500,7 +500,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>How does financing a custom built home work?</summary><!-- wp:paragraph -->
-<p>Most clients sign a construction agreement with an initial deposit between $5,000 and $30,000. We currently offer a 30-year fixed loan with a 2/1 buydown program on select projects.</p>
+<p>When you sign the construction agreement, the deposit to start construction is 15% of the contract price. We currently offer a 30-year fixed loan with a 2/1 buydown program on select projects.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

@@ -240,7 +240,11 @@ https://www.youtube.com/watch?v=46Ih7xPSoto
 <details class="wp-block-details"><summary>Can I build a private dock?</summary><!-- wp:paragraph -->
 <p>On a waterfront lot, with a Duke Energy permit and HOA approval. Interior homes use deeded slips at the community docks.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

@@ -256,7 +256,11 @@
 <details class="wp-block-details"><summary>Does a Lincolnton lot have city water and sewer?</summary><!-- wp:paragraph -->
 <p>Inside the city limits, usually yes. Outside, check whether a line reaches; otherwise plan for a well and septic.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

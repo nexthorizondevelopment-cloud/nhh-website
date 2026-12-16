@@ -240,7 +240,11 @@
 <details class="wp-block-details"><summary>Have you worked in Trilogy?</summary><!-- wp:paragraph -->
 <p>Yes. Our Patio &amp; Four-Season Room project is in Trilogy Lake Norman.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

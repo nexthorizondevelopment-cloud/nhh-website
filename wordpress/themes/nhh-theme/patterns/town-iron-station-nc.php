@@ -260,7 +260,11 @@
 <details class="wp-block-details"><summary>How much land do I need for a house on septic?</summary><!-- wp:paragraph -->
 <p>It depends on the soil, not just the acreage. A smaller lot with good soil can work better than a larger one with poor soil.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

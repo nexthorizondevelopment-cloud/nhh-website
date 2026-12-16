@@ -194,7 +194,11 @@ add_action(
 			preg_match_all( '#<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>#is', $html, $m, PREG_SET_ORDER );
 			$faqs = array();
 			foreach ( $m as $qa ) {
-				$faqs[] = array( trim( html_entity_decode( wp_strip_all_tags( $qa[1] ), ENT_QUOTES ) ), trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $qa[2] ), ENT_QUOTES ) ) ) );
+				// Keep list items and table cells apart once the tags are stripped.
+				$answer = preg_replace( array( '#</t[dh]>#i', '#</tr>#i', '#</(li|p)>#i' ), array( ' | ', '. ', '$0 ' ), $qa[2] );
+				$answer = trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $answer ), ENT_QUOTES ) ) );
+				$answer = preg_replace( array( '/\s*\|\s*\./', '/\.\s*\./' ), '.', $answer );
+				$faqs[] = array( trim( html_entity_decode( wp_strip_all_tags( $qa[1] ), ENT_QUOTES ) ), $answer );
 			}
 		} else {
 			return;
@@ -269,9 +273,13 @@ add_action(
 		$lines[] = '- [Moving to Lake Norman](' . $u( '/relocation/lake-norman/' ) . '): towns, county, schools, nearest hospital and drive time to Charlotte airport for 11 towns; 2026-27 county tax rates; what to check before buying a lake lot.';
 		$lines[] = '- [Moving to Lake Hickory](' . $u( '/relocation/lake-hickory/' ) . '): Hickory, Granite Falls and the Lake Hickory shoreline; hospitals, taxes, permits and lake rules.';
 		$lines[] = '';
+		$lines[] = '## Frequently asked questions';
+		$lines[] = '- [FAQ](' . $u( '/faq/' ) . '): cost ($340 to $450 per square foot including site work; custom homes from $1 million in construction, renovations from $100,000), the 15% construction deposit, timelines (8+ months of construction, 12+ for larger homes), allowances, financing, lake lots, docks, septic, the 1-2-10 warranty through PWSC, and building from out of state.';
+		$lines[] = '';
 		$lines[] = '## Why Next Horizon Homes';
-		$lines[] = '- Veteran-owned, based in Denver, NC, building and renovating homes in the Lake Norman to Lake Hickory area for more than 22 years.';
-		$lines[] = '- NC General Contractor License #82063.';
+		$lines[] = '- Veteran-owned, based in Denver, NC; founder Matt Phillips served four years as a military medic and has built homes since 2003.';
+		$lines[] = '- NC General Contractor License #82063. Member of the National Association of Home Builders (NAHB) and the Lake Norman Home Builders Association (LNHBA).';
+		$lines[] = '- New homes carry a 1-2-10 warranty purchased through PWSC and backed by Zurich; it stays with the house.';
 		$lines[] = '- Founder Matt Phillips wrote "Building Your Next Horizon: Clear Answers for Lake Norman Families Ready to Renovate or Build Their Dream Home" (https://www.amazon.com/dp/B0FN6L1XVQ).';
 		$lines[] = '- Every project starts with Design & Discovery: a written scope, a budget range and the services the project needs, before an estimate.';
 		$lines[] = '';

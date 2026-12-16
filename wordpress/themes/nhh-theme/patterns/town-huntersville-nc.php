@@ -254,7 +254,11 @@
 <details class="wp-block-details"><summary>Can I build a dock on Lake Norman in Huntersville?</summary><!-- wp:paragraph -->
 <p>Usually, with a Duke Energy Lake Services permit.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

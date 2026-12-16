@@ -258,7 +258,11 @@
 <details class="wp-block-details"><summary>Is this the same as building on Lake Hickory?</summary><!-- wp:paragraph -->
 <p>No. Lakefront lots follow shoreline rules and can fall in other counties; see our Lake Hickory page.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

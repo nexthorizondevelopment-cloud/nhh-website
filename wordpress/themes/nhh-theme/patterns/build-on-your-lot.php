@@ -213,7 +213,7 @@
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><strong>2. Design &amp; discovery</strong><br>We evaluate your lot, develop the design direction, work through your selections, and nail down the full project scope. This is the phase that eliminates surprises before construction begins. <a href="/preconstruction/?path=lot">How Design &amp; Discovery works</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>3. Sign construction agreement</strong><br>Once we’ve got a plan you’re confident in, we formalize it with a construction agreement and an initial deposit (typically $5,000–$30,000 depending on the project).</li>
+<li><strong>3. Sign construction agreement</strong><br>Once we’ve got a plan you’re confident in, we formalize it with a construction agreement and a deposit of 15% of the contract price.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><strong>4. We secure permits &amp; approvals</strong><br>We handle all permitting, zoning reviews, and regulatory approvals — requirements differ county to county around Lake Norman, and we know them.</li>
 <!-- /wp:list-item --><!-- wp:list-item -->
@@ -360,7 +360,7 @@
 
 <!-- wp:details -->
 <details class="wp-block-details"><summary>How long does a BOYL build take?</summary><!-- wp:paragraph -->
-<p>It depends on the project. A home built from an existing plan typically runs 4 to 8 months from permit approval to move-in. Fully custom designs take longer. We give you a realistic timeline in the planning phase and update you if anything changes.</p>
+<p>Construction typically takes 8 months or more, depending on the size of the house; larger and more intricate homes can take 12 months or more. Design, pricing and permits usually take one to three months before that. We give you a realistic timeline in the planning phase and update you if anything changes.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details -->
 

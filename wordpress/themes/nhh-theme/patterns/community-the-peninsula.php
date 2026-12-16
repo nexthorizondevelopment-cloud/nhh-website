@@ -272,7 +272,11 @@ https://www.youtube.com/watch?v=8PeNLHT6ZLw
 <details class="wp-block-details"><summary>Is it better to renovate or rebuild?</summary><!-- wp:paragraph -->
 <p>It depends on the house’s position on the lot and the condition of its structure and systems. We price both when it’s close.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 

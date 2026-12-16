@@ -378,7 +378,11 @@
 <details class="wp-block-details"><summary>Can I build a dock on my lake lot?</summary><!-- wp:paragraph -->
 <p>Usually, with a permit from Duke Energy Lake Services, which reviews the lot against its Shoreline Management Plan. We plan the house and the dock together.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+
+<!-- wp:paragraph {"className":"is-style-arrow-link","style":{"spacing":{"margin":{"top":"28px"}}}} -->
+<p class="is-style-arrow-link" style="margin-top:28px"><a href="/faq/">More answers about cost, timelines and lake lots in our FAQ</a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
