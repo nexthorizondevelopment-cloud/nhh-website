@@ -1,6 +1,6 @@
 <?php
 /**
- * Agent pages at /agents/ (0.6.82 to 0.6.86).
+ * Agent pages at /agents/ (0.6.82 to 0.6.87).
  *
  * /agents/ shows "Mission control" inside the site layout: the flow view
  * (assets/agents/flow.html) in a frame that sizes itself, with its own full-screen button.
