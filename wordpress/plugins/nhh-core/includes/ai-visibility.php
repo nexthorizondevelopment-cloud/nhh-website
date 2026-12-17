@@ -159,3 +159,16 @@ add_action(
 	},
 	1
 );
+
+/*
+ * OpenAI (ChatGPT) Pixel setup script (0.6.79), added at Matt's request, Dec 17, 2026.
+ * Every front-end page, near the top of <head>, once per page. Pasted exactly as OpenAI
+ * provided it; "debug":true is OpenAI's default in that snippet.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		echo '<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"W6Mc9boA3sM5JGZNFBX7v4",debug:true});</script>' . "\n";
+	},
+	2
+);
