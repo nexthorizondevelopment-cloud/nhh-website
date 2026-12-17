@@ -1,14 +1,12 @@
 <?php
 /**
- * Agent brain page (/agents/), 0.6.82; 0.6.83 serves it only at /agents/?view=map.
+ * Agent pages at /agents/ (0.6.82 to 0.6.85).
  *
- * /agents/ shows the page's own editor content again (0.6.83). The NHH agent map
- * (assets/agents/index.html, "Mission control") opens full screen at /agents/?view=map,
- * once the visitor has passed the page's password.
- * The password gate stays WordPress's own: while a password is required, the theme shows
- * its normal password form. The page is never indexed or cached.
- *
- * To update the map, replace assets/agents/index.html and ship a new plugin version.
+ * /agents/ shows "Mission control" inside the site layout: the flow view
+ * (assets/agents/flow.html) in a frame that sizes itself, with its own full-screen button.
+ * /agents/?view=flow serves that view on its own, and /agents/?view=map the 3D map
+ * (assets/agents/index.html). Everything stays behind the page's password and is never
+ * indexed or cached. To update a view, replace its file and ship a new plugin version.
  *
  * @package NHH_Core
  */
@@ -42,13 +40,18 @@ add_action(
 		if ( 'publish' !== get_post_status( $post ) && ! current_user_can( 'read_private_pages' ) ) {
 			return;
 		}
-		if ( 'map' !== ( isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			return; // The page's own content.
+		$view = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$files = array(
+			'map'  => 'index.html',
+			'flow' => 'flow.html',
+		);
+		if ( ! isset( $files[ $view ] ) ) {
+			return; // The page itself, with the flow view framed in its content.
 		}
 		if ( post_password_required( $post ) ) {
 			return; // The theme renders the password form.
 		}
-		$file = NHH_CORE_DIR . 'assets/agents/index.html';
+		$file = NHH_CORE_DIR . 'assets/agents/' . $files[ $view ];
 		if ( ! is_readable( $file ) ) {
 			return;
 		}
@@ -58,6 +61,27 @@ add_action(
 		exit;
 	},
 	20
+);
+
+// The page body: the flow view in a frame that grows to its content (as the page's own block did).
+add_filter(
+	'the_content',
+	static function ( $content ) {
+		$pid = nhh_agents_page_id();
+		if ( ! $pid || ! is_page( $pid ) || ! in_the_loop() || ! is_main_query() || post_password_required( $pid ) ) {
+			return $content;
+		}
+		$src = add_query_arg(
+			array(
+				'view' => 'flow',
+				'v'    => NHH_CORE_VERSION,
+			),
+			get_permalink( $pid )
+		);
+		return '<div id="nhh-brain-wrap"><iframe id="nhh-brain" title="NHH mission control" src="' . esc_url( $src ) . '" allow="fullscreen" allowfullscreen style="width:100%;border:0;display:block;height:1800px"></iframe></div>'
+			. '<script>(function(){var f=document.getElementById("nhh-brain");window.addEventListener("message",function(e){if(e.source===f.contentWindow&&e.data&&e.data.nhhBrain){f.style.height=e.data.nhhBrain+"px"}})})();</script>';
+	},
+	99
 );
 
 add_filter(
