@@ -49,6 +49,7 @@ require_once NHH_CORE_DIR . 'includes/relocation.php';
 require_once NHH_CORE_DIR . 'includes/ai-visibility.php';
 require_once NHH_CORE_DIR . 'includes/faq.php';
 require_once NHH_CORE_DIR . 'includes/barndominiums.php';
+require_once NHH_CORE_DIR . 'includes/lead-attribution.php';
 require_once NHH_CORE_DIR . 'includes/journal-new.php';
 require_once NHH_CORE_DIR . 'includes/project-merges.php';
 require_once NHH_CORE_DIR . 'includes/portal/data.php';

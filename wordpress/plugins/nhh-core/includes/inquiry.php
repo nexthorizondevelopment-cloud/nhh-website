@@ -483,7 +483,7 @@ function nhh_jobtread_lead_payload( array $in ): array {
 		$job_fields[ $ids['job_type'] ] = $type[1];
 	}
 	$job_name = nhh_jobtread_job_base( $in['last'] ?: $in['first'], $type[0] );
-	return array(
+	return (array) apply_filters( 'nhh_jobtread_lead_payload', array(
 		'account_name'    => $name,
 		'customer_fields' => $customer,
 		'contact_name'    => $name,
@@ -492,7 +492,7 @@ function nhh_jobtread_lead_payload( array $in ): array {
 		'job_name'        => $job_name,
 		'job_fields'      => $job_fields,
 		'job_description' => implode( "\n", $notes ),
-	);
+	), $in );
 }
 
 /**
