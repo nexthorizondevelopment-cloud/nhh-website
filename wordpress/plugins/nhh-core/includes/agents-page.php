@@ -78,3 +78,78 @@ add_filter(
 	10,
 	2
 );
+
+/* ---------------------------------------------------------------------------------
+ * Page password, checked on the page itself (0.6.84)
+ *
+ * WordPress sends page passwords to wp-login.php, which Rocket.net puts behind a Cloudflare
+ * bot check that stops people at the door. As on the call intake page, this page's password
+ * box posts to the page instead. The password is still the one set in the page's Visibility
+ * (Password protected); the cookie holds a keyed hash of it, never the password, and changing
+ * the password logs every browser out. Each visit uses a fresh ?t= address so a cached copy
+ * is never served.
+ * ------------------------------------------------------------------------------- */
+
+const NHH_AGENTS_COOKIE = 'wp-postpass_nhhagents';
+
+function nhh_agents_cookie_value( string $password ): string {
+	return hash_hmac( 'sha256', $password, wp_salt( 'auth' ) . 'nhh-agents' );
+}
+
+add_filter(
+	'post_password_required',
+	static function ( $required, $post ) {
+		$post = get_post( $post );
+		if ( ! $post || (int) $post->ID !== nhh_agents_page_id() || '' === (string) $post->post_password ) {
+			return $required;
+		}
+		if ( ! $required ) {
+			return false; // Already unlocked the WordPress way.
+		}
+		$cookie = isset( $_COOKIE[ NHH_AGENTS_COOKIE ] ) ? (string) wp_unslash( $_COOKIE[ NHH_AGENTS_COOKIE ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		return ! ( '' !== $cookie && hash_equals( nhh_agents_cookie_value( (string) $post->post_password ), $cookie ) );
+	},
+	10,
+	2
+);
+
+add_action(
+	'template_redirect',
+	static function () {
+		$pid = nhh_agents_page_id();
+		if ( ! $pid || ! is_page( $pid ) || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! isset( $_POST['nhh_agents_pw'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
+		$given = (string) wp_unslash( $_POST['nhh_agents_pw'] ); // phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+		$real  = (string) get_post_field( 'post_password', $pid );
+		$view  = isset( $_POST['nhh_agents_view'] ) && 'map' === sanitize_key( wp_unslash( $_POST['nhh_agents_view'] ) ) ? 'map' : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$url   = $view ? add_query_arg( 'view', 'map', get_permalink( $pid ) ) : get_permalink( $pid );
+		if ( '' !== $real && hash_equals( $real, $given ) ) {
+			setcookie( NHH_AGENTS_COOKIE, nhh_agents_cookie_value( $real ), time() + 30 * DAY_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+			wp_safe_redirect( add_query_arg( 't', time(), $url ) );
+		} else {
+			wp_safe_redirect( add_query_arg( array( 'wrong' => 1, 't' => time() ), $url ) );
+		}
+		exit;
+	},
+	1
+);
+
+add_filter(
+	'the_password_form',
+	static function ( $output, $post = null ) {
+		$post = get_post( $post );
+		if ( ! $post || (int) $post->ID !== nhh_agents_page_id() ) {
+			return $output;
+		}
+		$view  = isset( $_GET['view'] ) && 'map' === sanitize_key( wp_unslash( $_GET['view'] ) ) ? 'map' : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$wrong = isset( $_GET['wrong'] ) ? '<p class="nhh-intake-wrong">That password did not work. Try again.</p>' : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		return '<form class="post-password-form nhh-intake-gate" method="post" action="' . esc_url( add_query_arg( 't', time(), get_permalink( $post ) ) ) . '">'
+			. '<p>This page is private. Enter its password to open it.</p>' . $wrong
+			. '<input type="hidden" name="nhh_agents_view" value="' . esc_attr( $view ) . '">'
+			. '<p><label for="nhh_agents_pw">Password</label> <input name="nhh_agents_pw" id="nhh_agents_pw" type="password" autocomplete="current-password" spellcheck="false" required> '
+			. '<input type="submit" class="wp-element-button" value="Open"></p></form>';
+	},
+	20,
+	2
+);
