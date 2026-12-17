@@ -144,3 +144,18 @@ add_action(
 		} );
 	}
 );
+
+/*
+ * Site verification meta tags (0.6.78). ChatGPT business profile claim, added at Matt's
+ * request, Dec 16, 2026. Front page only, which is where verifiers look.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! is_front_page() ) {
+			return;
+		}
+		echo '<meta name="business-profile-verification" content="wSzPrzb_pKemSd8DWaDdSSbp2taZRjs2OP9bo9K-Vtk">' . "\n";
+	},
+	1
+);
