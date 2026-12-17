@@ -172,3 +172,31 @@ add_action(
 	},
 	2
 );
+
+/*
+ * OpenAI Ads Pixel lead conversions (0.6.80): assets/oai-pixel.js sends lead_created after
+ * a successful submission of a lead form (inquiry, land review, luxury landing forms).
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$ids = array_values(
+			array_filter(
+				array_map(
+					'intval',
+					array(
+						get_option( 'nhh_gf_form_id' ),
+						get_option( 'nhh_gf_land_form_id' ),
+						get_option( 'nhh_gf_landing_custom' ),
+						get_option( 'nhh_gf_landing_renovation' ),
+					)
+				)
+			)
+		);
+		if ( ! $ids ) {
+			return;
+		}
+		wp_enqueue_script( 'nhh-oai-pixel', NHH_CORE_URL . 'assets/oai-pixel.js', array(), NHH_CORE_VERSION, true );
+		wp_add_inline_script( 'nhh-oai-pixel', 'window.nhhOai=' . wp_json_encode( array( 'leadForms' => $ids ) ) . ';', 'before' );
+	}
+);
