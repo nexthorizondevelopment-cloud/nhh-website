@@ -1,9 +1,10 @@
 <?php
 /**
- * Agent brain page (/agents/), 0.6.82.
+ * Agent brain page (/agents/), 0.6.82; 0.6.83 serves it only at /agents/?view=map.
  *
- * Serves the NHH agent brain (assets/agents/index.html) as a full-screen page at /agents/,
- * in place of the page's editor content, once the visitor has passed the page's password.
+ * /agents/ shows the page's own editor content again (0.6.83). The NHH agent map
+ * (assets/agents/index.html, "Mission control") opens full screen at /agents/?view=map,
+ * once the visitor has passed the page's password.
  * The password gate stays WordPress's own: while a password is required, the theme shows
  * its normal password form. The page is never indexed or cached.
  *
@@ -40,6 +41,9 @@ add_action(
 		$post = get_post( $pid );
 		if ( 'publish' !== get_post_status( $post ) && ! current_user_can( 'read_private_pages' ) ) {
 			return;
+		}
+		if ( 'map' !== ( isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return; // The page's own content.
 		}
 		if ( post_password_required( $post ) ) {
 			return; // The theme renders the password form.
