@@ -125,8 +125,8 @@ const T={core:{c:'#ffffff',n:'Core'},exec:{c:'#ffa94d',n:'Department heads'},age
 const N=[
 {id:'core',t:'core',l:'Matt · NHH',d:'The account owner. Every agent reports back here by push notification, email or a doc to review. Nothing goes to a client or agent without Matt sending it.'},
 {id:'cmo',t:'exec',l:'AI CMO · Marketing',sch:'Briefs Matt Mon and Thu, 3:19 pm (proposed)',d:'Director of Marketing & Client Acquisition. Keeps qualified custom-home and renovation clients coming in and protects how NHH shows up in search, AI answers and listings. Reads JobTread leads and Lead Source directly to report leads, qualified leads and cost per lead by channel.',chg:'Its own brief only.',rep:[['seo','Clicks, impressions, top queries and the Rank Math fixes it made'],['jour','The new Journal draft, why that topic, and questions for Matt'],['gpt','ChatGPT mentions, profile views, website clicks, any mismatch with Google'],['list','Where the BBB, BuildZoom and GuildQuality corrections stand'],['lsa','New LSA leads, JobTread matches, disputes to file, replies waiting'],['web','New public project summaries written from JobTread']]},
-{id:'cfo',t:'exec',l:'AI CFO · Controller',sch:'Briefs Matt Mon and Thu, 3:07 pm (proposed)',d:'Controller, finance and job costing. Turns QuickBooks and JobTread into a 4- and 13-week cash flow report, job costing by job and cost code, and what to bill and collect.',chg:'Its own brief only. Never changes QuickBooks or JobTread.',rep:[['fin','Cash vs bank, A/R and A/P aging, P&L, draws ready to bill, job profit flags']]},
-{id:'coo',t:'exec',l:'AI COO · Operations',sch:'Briefs Matt Mon and Thu, 3:31 pm (proposed)',d:'Director of Operations, preconstruction to closeout. Turns land and agent relationships into Design & Discovery agreements and contracts, and scores every active job On track, Watch or Off track from JobTread.',chg:'Its own brief only.',rep:[['land','New lots worth a look, ranked, with any prior outreach'],['d100','Who is waiting on Matt, agents to reach, land outreach drafts'],['lot','Feasibility packages due, materials received, budget vs $414/sf']]},
+{id:'cfo',t:'exec',l:'AI CFO · Controller',sch:'Briefs Matt Mon and Thu, 3:07 pm (proposed)',d:'Controller, finance and job costing. Turns QuickBooks and JobTread into a 4- and 13-week cash flow report, job costing by job and cost code, and what to bill and collect.',chg:'Its own brief only. Never changes QuickBooks or JobTread.',rep:[['fin','Cash vs bank, A/R and A/P aging, P&L, draws ready to bill and new draw schedules, job profit flags']]},
+{id:'coo',t:'exec',l:'AI COO · Operations',sch:'Briefs Matt Mon and Thu, 3:31 pm (proposed)',d:'Director of Operations, preconstruction to closeout. Turns land and agent relationships into Design & Discovery agreements and contracts, and scores every active job On track, Watch or Off track from JobTread.',chg:'Its own brief only.',rep:[['land','New lots worth a look, ranked, with any prior outreach'],['d100','Who is waiting on Matt, agents to reach, land outreach drafts'],['lot','Feasibility packages due, materials received, budget vs $414/sf'],['sales','Design & Discovery agreements drafted, sent and signed, and who is next']]},
 {id:'fin',t:'agent',l:'AI Staff Accountant',sch:'Weekdays 6:45 am',next:'Thu Dec 17, 6:45 am',last:'Today 6:46 am · still running',st:'pend',d:'Reads QuickBooks and JobTread and builds a 3-page branded PDF: cash vs bank, A/R and A/P aging, P&L vs prior period, a draw tracker and job profitability flags. Emails the summary to Matt.',chg:'Sends one email to Matt. Read-only everywhere else.'},
 {id:'land',t:'agent',l:'AI Land Acquisition Analyst',sch:'Weekdays 7:12 am',next:'Thu Dec 17, 7:12 am',last:'Today 7:12 am · succeeded',st:'ok',d:'Reads the Canopy MLS "Builder Watch" emails, checks each lot in MLS when signed in, de-duplicates by parcel, ranks custom-home fits and logs them.',chg:'Adds or updates rows in the Land Listing Watch Log.'},
 {id:'d100',t:'agent',l:'AI Business Development Manager',sch:'Mondays 7:34 am',next:'Mon Dec 21, 7:34 am',last:'Mon Dec 14 · succeeded',st:'ok',d:'Builds the Monday review: who is waiting on Matt, 5 to 8 agents to reach this week with draft emails, and up to 20 land drafts for Lake Norman lots on the market 90+ days.',chg:'Creates a new review doc. Never sends or drafts in Outlook.'},
@@ -139,6 +139,7 @@ const N=[
 {id:'lsa',t:'agent',l:'AI Lead Coordinator',sch:'Daily 7:41 am and 1:41 pm',next:'Today 1:41 pm',last:'Today 7:41 am · succeeded',st:'ok',d:'Reads new Google Local Services Ads leads, matches each caller to JobTread by phone, flags charged leads worth disputing with a ready-to-paste reason, drafts replies to message leads, and logs it all for Matt.',chg:'Updates the LSA Lead Log doc. Read-only in LSA and JobTread; Matt sends replies and files disputes.'},
 {id:'list',t:'agent',l:'AI Reputation Manager',sch:'Tuesdays 1:17 pm',next:'Tue Dec 22, 1:17 pm',last:'Not run yet',st:'none',d:'Follows Matt’s correction requests to BBB, BuildZoom and GuildQuality: checks whether each email was sent or answered, rechecks each listing for the old details, and says when all three are fixed and it can be turned off.',chg:'Outlook drafts for follow-ups only. Never sends or edits a listing.'},
 {id:'gpt',t:'agent',l:'AI Local Listings Manager',sch:'Monthly on the 2nd, 2:04 pm',next:'Sat Jan 2, 2:04 pm',last:'Not run yet',st:'none',d:'Compares the ChatGPT business profile with the Google Business Profile, flags mismatches and missing holiday hours, confirms the website verification tags and pixel, and logs mentions, profile views and website clicks.',chg:'Adds a metrics row to the ChatGPT profile SOP doc. Read-only everywhere else.'},
+{id:'sales',t:'agent',l:'AI Sales Coordinator',sch:'On demand (proposed)',last:'Proposed · not set up yet',st:'none',d:'Takes a qualified lead from first meeting to a signed Design & Discovery agreement: pulls the client and job from JobTread, writes the agreement with the Design & Discovery skill, tracks it until signed, and reports to the AI COO.',chg:'Writes the agreement into the client’s JobTread document. Matt sends it.'},
 {id:'qb',t:'system',l:'QuickBooks',d:'QuickBooks Online through the Intuit QuickBooks and QuickBooks Labs connectors.'},
 {id:'jt',t:'system',l:'JobTread',d:'Jobs, budgets, invoices, daily logs and custom fields for every project.'},
 {id:'ol',t:'system',l:'Outlook',d:'Microsoft 365 mail and calendar for matt@nexthorizonhomes.com.'},
@@ -164,8 +165,8 @@ const N=[
 {id:'pdf',t:'doc',l:'Snapshot PDFs',d:'NHH-Daily-Financial-Snapshot-<date>.pdf, delivered in each run.'},
 {id:'des',t:'skill',l:'NHH design system',d:'Brand colors, type, logo and components used on every branded output.'},
 {id:'rep',t:'skill',l:'NHH report layout',d:'Branded US Letter PDF layout for lot, teardown and ROM reports.'},
-{id:'draw',t:'skill',l:'NHH draw schedule',d:'On-demand skill: client draw schedule PDF from JobTread.'},
-{id:'dda',t:'skill',l:'Design & Discovery agreement',d:'On-demand skill: writes the agreement into the client’s JobTread document.'},
+{id:'draw',t:'skill',l:'NHH draw schedule',d:'On-demand skill: client draw schedule PDF from JobTread. Used by the AI Staff Accountant, which reports it to the AI CFO.'},
+{id:'dda',t:'skill',l:'Design & Discovery agreement',d:'On-demand skill: writes the agreement into the client’s JobTread document. Used by the AI Sales Coordinator, which reports to the AI COO.'},
 {id:'msk',t:'skill',l:'Morning brief skill',d:'Built-in skill the AI Executive Assistant uses to lay out the brief.'},
 {id:'dtype',t:'skill',l:'Design canvas',d:'Claude’s Design artifact type, used for site plans.'}
 ];
@@ -185,7 +186,7 @@ const E=[['fin','qb'],['fin','jt'],['fin','ol'],['fin','pdf'],['fin','des'],
 ['jour','gt'],['jour','wp'],['jour','seod'],['jour','jd'],
 ['web','jt'],['web','wp'],
 ['morn','msk'],['morn','ol',1],['morn','meet',1],['beat','morn'],['beat','ol',1],['beat','meet',1],
-['rep','des'],['draw','jt'],['draw','des'],['dda','jt'],['jt','wp'],['od','ol'],
+['rep','des'],['draw','jt'],['draw','des'],['dda','jt'],['draw','fin'],['dda','sales'],['sales','jt'],['jt','wp'],['od','ol'],
 ['core','gm'],
 ['lsa','lsa_g'],['lsa','jt'],['lsa','lsad'],
 ['list','ol'],['list','dirs'],
@@ -193,7 +194,6 @@ const E=[['fin','qb'],['fin','jt'],['fin','ol'],['fin','pdf'],['fin','des'],
 const boss={};N.filter(n=>n.t==='exec').forEach(x=>{E.push(['core',x.id]);x.rep.forEach(([a])=>{boss[a]=x.id;E.push([a,x.id])})});
 N.filter(n=>n.t==='agent'&&!boss[n.id]).forEach(n=>E.push(['core',n.id]));
 E.push(['cfo','qb'],['cfo','jt'],['coo','jt'],['cmo','jt']);
-['draw','dda'].forEach(s=>E.push(['core',s]));
 const by={};N.forEach((n,i)=>{n.i=i;by[n.id]=n;n.nb=[];n.x=(Math.random()-.5)*200;n.y=(Math.random()-.5)*200;n.z=(Math.random()-.5)*200;n.vx=n.vy=n.vz=0});
 const L=E.map(([a,b,inf])=>{by[a].nb.push(b);by[b].nb.push(a);return{a:by[a],b:by[b],inf:!!inf}});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
