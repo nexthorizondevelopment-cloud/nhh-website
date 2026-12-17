@@ -155,7 +155,10 @@ add_action(
 		if ( ! is_front_page() ) {
 			return;
 		}
-		echo '<meta name="business-profile-verification" content="wSzPrzb_pKemSd8DWaDdSSbp2taZRjs2OP9bo9K-Vtk">' . "\n";
+		// Dec 16 claim, and Dec 17 website verification (contact section).
+		foreach ( array( 'wSzPrzb_pKemSd8DWaDdSSbp2taZRjs2OP9bo9K-Vtk', '9-K46HnjR04m7xEbOqurxPZgnLVNQeQhDHP4o0KZ0DY' ) as $token ) {
+			echo '<meta name="business-profile-verification" content="' . esc_attr( $token ) . '">' . "\n";
+		}
 	},
 	1
 );
